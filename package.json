@@ -1,0 +1,10 @@
+{
+  "name": "oblivion",
+  "private": true,
+  "description": "Oblivion: change it once, forget it. Design system control for Figma.",
+  "workspaces": ["shared", "app"],
+  "scripts": {
+    "dev": "npm run dev -w app",
+    "build": "npm run build -w app"
+  }
+}
