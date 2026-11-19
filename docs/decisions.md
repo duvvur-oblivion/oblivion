@@ -62,3 +62,10 @@
 - Component renames approved.
 - Radius: multiples of 4, plus 2px where needed; control radius 8px (was 9).
 - Dependency audit rebuilt (v9.2): instant start, icon pages first, no deep instance walking, small lookup batches, saves progress per page, pauses every 8 pages for a file reload to free memory.
+
+## 2026-11-19 · Dependency audit, icon mapping, Button model
+- Dependency audit complete: 122 pages, 36,388 instances, 0 unresolved. 52 of 1,571 old icons used, 9,698 times. Avatar used 5,255 times.
+- New icon set identified as Iconsax (999 icons x 6 styles). Default style linear, bold for selected. Licence: Community kit allowed with visible credit + link to iconsax.io; code ships only the icons in use.
+- Decided: empty slots -> shapes; close -> close-circle; 5 brand logos without a match are dropped; Button = Bold model (288 variants).
+- Full mapping: docs/MIGRATION_MAPPING.md.
+- Work saved on git branch checkpoint/2026-11-19-before-independence (push from Terminal).
