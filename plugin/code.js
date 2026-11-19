@@ -3336,7 +3336,12 @@ async function v11Lookup(progress) {
 // Reads the icon's colour (including its colour token) so it can be put back after the swap.
 var v11Vars = {}
 async function v11Paint(node) {
-  var v = node.findOne(function (n) { return V11_SHAPES[n.type] && n.visible !== false && n.opacity !== 0 && ((Array.isArray(n.strokes) && n.strokes.length) || (Array.isArray(n.fills) && n.fills.length)) })
+  // hidden icons (e.g. a button's trailing icon) still need their colour read, so look inside hidden layers here
+  var prevSkip = figma.skipInvisibleInstanceChildren
+  figma.skipInvisibleInstanceChildren = false
+  var v
+  try { v = node.findOne(function (n) { return V11_SHAPES[n.type] && n.visible !== false && n.opacity !== 0 && ((Array.isArray(n.strokes) && n.strokes.length) || (Array.isArray(n.fills) && n.fills.length)) }) }
+  finally { figma.skipInvisibleInstanceChildren = prevSkip }
   if (!v) return null
   var list = v.strokes && v.strokes.length ? v.strokes : v.fills
   var p = list.find(function (x) { return x.type === 'SOLID' && x.visible !== false })
@@ -3354,7 +3359,11 @@ async function v11Paint(node) {
 function v11Recolour(node, paint) {
   if (!paint) return
   var swap = function (list) { return list.map(function (p) { return p.type === 'SOLID' && p.visible !== false && (p.opacity === undefined || p.opacity > 0) ? paint : p }) }
-  var shapes = node.findAll(function (n) { return V11_SHAPES[n.type] && n.opacity !== 0 })
+  var prevSkip = figma.skipInvisibleInstanceChildren
+  figma.skipInvisibleInstanceChildren = false
+  var shapes
+  try { shapes = node.findAll(function (n) { return V11_SHAPES[n.type] && n.opacity !== 0 }) }
+  finally { figma.skipInvisibleInstanceChildren = prevSkip }
   shapes.forEach(function (n) {
     try { if (Array.isArray(n.strokes) && n.strokes.length) n.strokes = swap(n.strokes) } catch (e) {}
     try { if (Array.isArray(n.fills) && n.fills.length && !(n.strokes && n.strokes.length)) n.fills = swap(n.fills) } catch (e) {}
@@ -3573,7 +3582,8 @@ async function v11Check(pageId, progress) {
       R.icons++
       if (!(m.id in mainPaint)) mainPaint[m.id] = await v11Paint(m)
       var mine = await v11Paint(inst), base = mainPaint[m.id]
-      var same = !mine || !base || (toHex(mine.color) === toHex(base.color) && JSON.stringify(mine.boundVariables || null) === JSON.stringify(base.boundVariables || null))
+      if (!mine || !base) { R.unreadable = (R.unreadable || 0) + 1; continue }
+      var same = (toHex(mine.color) === toHex(base.color) && JSON.stringify(mine.boundVariables || null) === JSON.stringify(base.boundVariables || null))
       var cs = R.components[owner.name] || (R.components[owner.name] = { icons: 0, defaultColour: 0, sizes: {} })
       cs.icons++; var sz = Math.round(inst.width) + '×' + Math.round(inst.height); cs.sizes[sz] = (cs.sizes[sz] || 0) + 1
       if (same) { cs.defaultColour++; R.defaultColour++ }
@@ -3603,7 +3613,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '11.1 · 19 Nov'
+var OBLIVION_PLUGIN_VERSION = '11.2 · 19 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : 'v9Ack', of: msg.type }) }

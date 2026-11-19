@@ -56,3 +56,11 @@ Plugin → Audit tab → **Phase 1b · Icon swap**. Preview first, then Apply.
 - Finding: on 15 component pages (Button, Input, Select, Badge, Switch, Alert, Avatar, Banner, Breadcrumb, Checkbox, ChatMessage, PageCard, Separator, Toast, FOUNDATIONS), swapping the first icon bound to an icon-swap property made Figma swap all the others through the shared default (7,198 icons). Those were not resized or recoloured by v11.0, so they may show the icon set's own colour and 24px size.
 - Fix: v11.1 records every icon's colour and size before swapping, then restores them on all icons, including the ones Figma swaps itself. Added "Check icon colours" (read-only) to measure it.
 - Plan: run the colour check. If icons lost their colour: restore the version "Before Oblivion icon swap", press Start over, Preview, Apply with v11.1.
+
+### Icon swap run 2 (v11.1, 19 Nov 2026, 17:56)
+
+- Restored "Before Oblivion icon swap", re-applied with v11.1. Check after apply: 0 old icons left (36 squircles kept on purpose).
+- Colour check: 8,918 new icons inside components; sizes all kept; 2,282 still in the icon set's own colour: Badge 560, Button 1,670 (half of each set), PricingPlan 40, PageSection 6, PageLogos 5, ContentToc 1.
+- Cause: these icons are hidden by default (e.g. a button's trailing icon). The plugin skips the inside of hidden layers to save memory, so it could not read or set their colour.
+- Fix v11.2: colour reading and recolouring look inside hidden layers. Colour check counts unreadable icons separately instead of as wrong.
+- Plan: restore "Before Oblivion icon swap" (the newest one), Start over, Preview, Apply with v11.2, then Check icon colours (target 0).
