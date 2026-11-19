@@ -33,3 +33,9 @@ Old collections stay untouched until Phase 5 cleanup.
 
 - v11 icon swap (from MIGRATION_MAPPING.md), preview first.
 - Phase 2: rebuild components on the new tokens, bottom-up.
+
+### Phase 1 verified (19 Nov 2026)
+
+- Applied in Figma; the exported `oblivion.tokens.json` matches the spec exactly (276 tokens: 109 / 73 / 91 / 3).
+- New package `packages/tokens`: `build.mjs` turns the export into `dist/tokens.css` (`--ob-*`, Light/Dark, responsive layout) and `dist/tokens.ts`. No dependencies. Tested in a browser.
+- The app still uses `--ui-*`; switching it to `--ob-*` is Phase 4.

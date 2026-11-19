@@ -1,0 +1,5276 @@
+{
+  "$description": "Oblivion design tokens. Generated from Figma by the Oblivion plugin; do not edit by hand.",
+  "palette": {
+    "neutral": {
+      "11": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0196,
+            0.0196,
+            0.0196
+          ],
+          "alpha": 1,
+          "hex": "#050505"
+        },
+        "$description": "Oblivion primitive (#050505). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/11",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-11)"
+          }
+        }
+      },
+      "15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.0431,
+            0.0431
+          ],
+          "alpha": 1,
+          "hex": "#0B0B0B"
+        },
+        "$description": "Oblivion primitive (#0B0B0B). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/15",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-15)"
+          }
+        }
+      },
+      "18": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0667,
+            0.0667,
+            0.0667
+          ],
+          "alpha": 1,
+          "hex": "#111111"
+        },
+        "$description": "Oblivion primitive (#111111). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/18",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-18)"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0863,
+            0.0863,
+            0.0863
+          ],
+          "alpha": 1,
+          "hex": "#161616"
+        },
+        "$description": "Oblivion primitive (#161616). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/20",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-20)"
+          }
+        }
+      },
+      "23": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1137,
+            0.1137,
+            0.1137
+          ],
+          "alpha": 1,
+          "hex": "#1D1D1D"
+        },
+        "$description": "Oblivion primitive (#1D1D1D). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/23",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-23)"
+          }
+        }
+      },
+      "27": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.149,
+            0.149,
+            0.149
+          ],
+          "alpha": 1,
+          "hex": "#262626"
+        },
+        "$description": "Oblivion primitive (#262626). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/27",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-27)"
+          }
+        }
+      },
+      "37": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.251,
+            0.251,
+            0.251
+          ],
+          "alpha": 1,
+          "hex": "#404040"
+        },
+        "$description": "Oblivion primitive (#404040). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/37",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-37)"
+          }
+        }
+      },
+      "47": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3608,
+            0.3608,
+            0.3608
+          ],
+          "alpha": 1,
+          "hex": "#5C5C5C"
+        },
+        "$description": "Oblivion primitive (#5C5C5C). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/47",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-47)"
+          }
+        }
+      },
+      "51": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "alpha": 1,
+          "hex": "#666666"
+        },
+        "$description": "Oblivion primitive (#666666). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/51",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-51)"
+          }
+        }
+      },
+      "54": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4314,
+            0.4314,
+            0.4314
+          ],
+          "alpha": 1,
+          "hex": "#6E6E6E"
+        },
+        "$description": "Oblivion primitive (#6E6E6E). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/54",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-54)"
+          }
+        }
+      },
+      "62": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5216,
+            0.5216,
+            0.5216
+          ],
+          "alpha": 1,
+          "hex": "#858585"
+        },
+        "$description": "Oblivion primitive (#858585). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/62",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-62)"
+          }
+        }
+      },
+      "64": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.549,
+            0.549,
+            0.549
+          ],
+          "alpha": 1,
+          "hex": "#8C8C8C"
+        },
+        "$description": "Oblivion primitive (#8C8C8C). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/64",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-64)"
+          }
+        }
+      },
+      "66": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5725,
+            0.5725,
+            0.5725
+          ],
+          "alpha": 1,
+          "hex": "#929292"
+        },
+        "$description": "Oblivion primitive (#929292). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/66",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-66)"
+          }
+        }
+      },
+      "76": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6902,
+            0.6902,
+            0.6902
+          ],
+          "alpha": 1,
+          "hex": "#B0B0B0"
+        },
+        "$description": "Oblivion primitive (#B0B0B0). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/76",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-76)"
+          }
+        }
+      },
+      "87": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8314,
+            0.8314,
+            0.8314
+          ],
+          "alpha": 1,
+          "hex": "#D4D4D4"
+        },
+        "$description": "Oblivion primitive (#D4D4D4). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/87",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-87)"
+          }
+        }
+      },
+      "92": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.902,
+            0.902,
+            0.902
+          ],
+          "alpha": 1,
+          "hex": "#E6E6E6"
+        },
+        "$description": "Oblivion primitive (#E6E6E6). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/92",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-92)"
+          }
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9294,
+            0.9294,
+            0.9294
+          ],
+          "alpha": 1,
+          "hex": "#EDEDED"
+        },
+        "$description": "Oblivion primitive (#EDEDED). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/95",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-95)"
+          }
+        }
+      },
+      "97": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.9569,
+            0.9569
+          ],
+          "alpha": 1,
+          "hex": "#F4F4F4"
+        },
+        "$description": "Oblivion primitive (#F4F4F4). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/97",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-97)"
+          }
+        }
+      },
+      "99": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9804,
+            0.9804
+          ],
+          "alpha": 1,
+          "hex": "#FAFAFA"
+        },
+        "$description": "Oblivion primitive (#FAFAFA). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/99",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-99)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$description": "Oblivion primitive (#FFFFFF). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/neutral/100",
+            "scopes": [],
+            "code": "var(--ob-palette-neutral-100)"
+          }
+        }
+      }
+    },
+    "green": {
+      "27": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0275,
+            0.1804,
+            0.0784
+          ],
+          "alpha": 1,
+          "hex": "#072E14"
+        },
+        "$description": "Oblivion primitive (#072E14). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/27",
+            "scopes": [],
+            "code": "var(--ob-palette-green-27)"
+          }
+        }
+      },
+      "39": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.3176,
+            0.1647
+          ],
+          "alpha": 1,
+          "hex": "#12512A"
+        },
+        "$description": "Oblivion primitive (#12512A). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/39",
+            "scopes": [],
+            "code": "var(--ob-palette-green-39)"
+          }
+        }
+      },
+      "45": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.3961,
+            0.1882
+          ],
+          "alpha": 1,
+          "hex": "#146530"
+        },
+        "$description": "Oblivion primitive (#146530). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/45",
+            "scopes": [],
+            "code": "var(--ob-palette-green-45)"
+          }
+        }
+      },
+      "53": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.502,
+            0.2392
+          ],
+          "alpha": 1,
+          "hex": "#15803D"
+        },
+        "$description": "Oblivion primitive (#15803D). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/53",
+            "scopes": [],
+            "code": "var(--ob-palette-green-53)"
+          }
+        }
+      },
+      "66": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1333,
+            0.6902,
+            0.2275
+          ],
+          "alpha": 1,
+          "hex": "#22B03A"
+        },
+        "$description": "Oblivion primitive (#22B03A). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/66",
+            "scopes": [],
+            "code": "var(--ob-palette-green-66)"
+          }
+        }
+      },
+      "81": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3569,
+            0.8902,
+            0.4196
+          ],
+          "alpha": 1,
+          "hex": "#5BE36B"
+        },
+        "$description": "Oblivion primitive (#5BE36B). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/81",
+            "scopes": [],
+            "code": "var(--ob-palette-green-81)"
+          }
+        }
+      },
+      "84": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4353,
+            0.9137,
+            0.4902
+          ],
+          "alpha": 1,
+          "hex": "#6FE97D"
+        },
+        "$description": "Oblivion primitive (#6FE97D). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/84",
+            "scopes": [],
+            "code": "var(--ob-palette-green-84)"
+          }
+        }
+      },
+      "86": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5255,
+            0.9333,
+            0.5725
+          ],
+          "alpha": 1,
+          "hex": "#86EE92"
+        },
+        "$description": "Oblivion primitive (#86EE92). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/86",
+            "scopes": [],
+            "code": "var(--ob-palette-green-86)"
+          }
+        }
+      },
+      "91": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6902,
+            0.9569,
+            0.7255
+          ],
+          "alpha": 1,
+          "hex": "#B0F4B9"
+        },
+        "$description": "Oblivion primitive (#B0F4B9). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/91",
+            "scopes": [],
+            "code": "var(--ob-palette-green-91)"
+          }
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8431,
+            0.9804,
+            0.8627
+          ],
+          "alpha": 1,
+          "hex": "#D7FADC"
+        },
+        "$description": "Oblivion primitive (#D7FADC). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/95",
+            "scopes": [],
+            "code": "var(--ob-palette-green-95)"
+          }
+        }
+      },
+      "98": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9333,
+            0.9922,
+            0.9412
+          ],
+          "alpha": 1,
+          "hex": "#EEFDF0"
+        },
+        "$description": "Oblivion primitive (#EEFDF0). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/green/98",
+            "scopes": [],
+            "code": "var(--ob-palette-green-98)"
+          }
+        }
+      }
+    },
+    "emerald": {
+      "51": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0157,
+            0.4706,
+            0.3412
+          ],
+          "alpha": 1,
+          "hex": "#047857"
+        },
+        "$description": "Oblivion primitive (#047857). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/emerald/51",
+            "scopes": [],
+            "code": "var(--ob-palette-emerald-51)"
+          }
+        }
+      },
+      "77": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2039,
+            0.8275,
+            0.6
+          ],
+          "alpha": 1,
+          "hex": "#34D399"
+        },
+        "$description": "Oblivion primitive (#34D399). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/emerald/77",
+            "scopes": [],
+            "code": "var(--ob-palette-emerald-77)"
+          }
+        }
+      },
+      "85": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4314,
+            0.9059,
+            0.7176
+          ],
+          "alpha": 1,
+          "hex": "#6EE7B7"
+        },
+        "$description": "Oblivion primitive (#6EE7B7). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/emerald/85",
+            "scopes": [],
+            "code": "var(--ob-palette-emerald-85)"
+          }
+        }
+      }
+    },
+    "red": {
+      "58": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627,
+            0.149,
+            0.149
+          ],
+          "alpha": 1,
+          "hex": "#DC2626"
+        },
+        "$description": "Oblivion primitive (#DC2626). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/red/58",
+            "scopes": [],
+            "code": "var(--ob-palette-red-58)"
+          }
+        }
+      },
+      "71": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.4196,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#FF6B5B"
+        },
+        "$description": "Oblivion primitive (#FF6B5B). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/red/71",
+            "scopes": [],
+            "code": "var(--ob-palette-red-71)"
+          }
+        }
+      }
+    },
+    "amber": {
+      "56": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7059,
+            0.3255,
+            0.0353
+          ],
+          "alpha": 1,
+          "hex": "#B45309"
+        },
+        "$description": "Oblivion primitive (#B45309). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/amber/56",
+            "scopes": [],
+            "code": "var(--ob-palette-amber-56)"
+          }
+        }
+      },
+      "81": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.7098,
+            0.2667
+          ],
+          "alpha": 1,
+          "hex": "#F5B544"
+        },
+        "$description": "Oblivion primitive (#F5B544). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/amber/81",
+            "scopes": [],
+            "code": "var(--ob-palette-amber-81)"
+          }
+        }
+      }
+    },
+    "blue": {
+      "55": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1451,
+            0.3882,
+            0.9216
+          ],
+          "alpha": 1,
+          "hex": "#2563EB"
+        },
+        "$description": "Oblivion primitive (#2563EB). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/blue/55",
+            "scopes": [],
+            "code": "var(--ob-palette-blue-55)"
+          }
+        }
+      },
+      "71": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4863,
+            0.6118,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#7C9CFF"
+        },
+        "$description": "Oblivion primitive (#7C9CFF). Feeds theme tokens only; never use directly.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 1 · Primitives",
+            "figmaName": "palette/blue/71",
+            "scopes": [],
+            "code": "var(--ob-palette-blue-71)"
+          }
+        }
+      }
+    }
+  },
+  "dimension": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "0px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/0",
+          "scopes": [],
+          "code": "var(--ob-dimension-0)"
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "1px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/1",
+          "scopes": [],
+          "code": "var(--ob-dimension-1)"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "2px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/2",
+          "scopes": [],
+          "code": "var(--ob-dimension-2)"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "4px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/4",
+          "scopes": [],
+          "code": "var(--ob-dimension-4)"
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "6px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/6",
+          "scopes": [],
+          "code": "var(--ob-dimension-6)"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "8px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/8",
+          "scopes": [],
+          "code": "var(--ob-dimension-8)"
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "10px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/10",
+          "scopes": [],
+          "code": "var(--ob-dimension-10)"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "12px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/12",
+          "scopes": [],
+          "code": "var(--ob-dimension-12)"
+        }
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "14px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/14",
+          "scopes": [],
+          "code": "var(--ob-dimension-14)"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "16px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/16",
+          "scopes": [],
+          "code": "var(--ob-dimension-16)"
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "20px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/20",
+          "scopes": [],
+          "code": "var(--ob-dimension-20)"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "24px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/24",
+          "scopes": [],
+          "code": "var(--ob-dimension-24)"
+        }
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "28px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/28",
+          "scopes": [],
+          "code": "var(--ob-dimension-28)"
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "32px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/32",
+          "scopes": [],
+          "code": "var(--ob-dimension-32)"
+        }
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "36px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/36",
+          "scopes": [],
+          "code": "var(--ob-dimension-36)"
+        }
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "40px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/40",
+          "scopes": [],
+          "code": "var(--ob-dimension-40)"
+        }
+      }
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "44px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/44",
+          "scopes": [],
+          "code": "var(--ob-dimension-44)"
+        }
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "48px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/48",
+          "scopes": [],
+          "code": "var(--ob-dimension-48)"
+        }
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "56px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/56",
+          "scopes": [],
+          "code": "var(--ob-dimension-56)"
+        }
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "64px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/64",
+          "scopes": [],
+          "code": "var(--ob-dimension-64)"
+        }
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "80px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/80",
+          "scopes": [],
+          "code": "var(--ob-dimension-80)"
+        }
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "96px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/96",
+          "scopes": [],
+          "code": "var(--ob-dimension-96)"
+        }
+      }
+    },
+    "128": {
+      "$type": "dimension",
+      "$value": {
+        "value": 128,
+        "unit": "px"
+      },
+      "$description": "128px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/128",
+          "scopes": [],
+          "code": "var(--ob-dimension-128)"
+        }
+      }
+    },
+    "600": {
+      "$type": "dimension",
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      },
+      "$description": "600px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/600",
+          "scopes": [],
+          "code": "var(--ob-dimension-600)"
+        }
+      }
+    },
+    "999": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "999px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/999",
+          "scopes": [],
+          "code": "var(--ob-dimension-999)"
+        }
+      }
+    },
+    "1024": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      },
+      "$description": "1024px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/1024",
+          "scopes": [],
+          "code": "var(--ob-dimension-1024)"
+        }
+      }
+    },
+    "1440": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1440,
+        "unit": "px"
+      },
+      "$description": "1440px. Primitive; use space, size or radius tokens instead.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "dimension/1440",
+          "scopes": [],
+          "code": "var(--ob-dimension-1440)"
+        }
+      }
+    }
+  },
+  "font-size": {
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "12px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/12",
+          "scopes": [],
+          "code": "var(--ob-font-size-12)"
+        }
+      }
+    },
+    "13": {
+      "$type": "dimension",
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "13px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/13",
+          "scopes": [],
+          "code": "var(--ob-font-size-13)"
+        }
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "14px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/14",
+          "scopes": [],
+          "code": "var(--ob-font-size-14)"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "16px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/16",
+          "scopes": [],
+          "code": "var(--ob-font-size-16)"
+        }
+      }
+    },
+    "18": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "18px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/18",
+          "scopes": [],
+          "code": "var(--ob-font-size-18)"
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "20px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/20",
+          "scopes": [],
+          "code": "var(--ob-font-size-20)"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "24px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/24",
+          "scopes": [],
+          "code": "var(--ob-font-size-24)"
+        }
+      }
+    },
+    "30": {
+      "$type": "dimension",
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      },
+      "$description": "30px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/30",
+          "scopes": [],
+          "code": "var(--ob-font-size-30)"
+        }
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "36px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/36",
+          "scopes": [],
+          "code": "var(--ob-font-size-36)"
+        }
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "48px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/48",
+          "scopes": [],
+          "code": "var(--ob-font-size-48)"
+        }
+      }
+    },
+    "60": {
+      "$type": "dimension",
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      },
+      "$description": "60px font size. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-size/60",
+          "scopes": [],
+          "code": "var(--ob-font-size-60)"
+        }
+      }
+    }
+  },
+  "line-height": {
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "16px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/16",
+          "scopes": [],
+          "code": "var(--ob-line-height-16)"
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "20px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/20",
+          "scopes": [],
+          "code": "var(--ob-line-height-20)"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "24px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/24",
+          "scopes": [],
+          "code": "var(--ob-line-height-24)"
+        }
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "28px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/28",
+          "scopes": [],
+          "code": "var(--ob-line-height-28)"
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "32px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/32",
+          "scopes": [],
+          "code": "var(--ob-line-height-32)"
+        }
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "36px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/36",
+          "scopes": [],
+          "code": "var(--ob-line-height-36)"
+        }
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "40px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/40",
+          "scopes": [],
+          "code": "var(--ob-line-height-40)"
+        }
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "56px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/56",
+          "scopes": [],
+          "code": "var(--ob-line-height-56)"
+        }
+      }
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      },
+      "$description": "72px line height. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "line-height/72",
+          "scopes": [],
+          "code": "var(--ob-line-height-72)"
+        }
+      }
+    }
+  },
+  "font-weight": {
+    "400": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$description": "Font weight 400. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-weight/400",
+          "scopes": [],
+          "code": "var(--ob-font-weight-400)"
+        }
+      }
+    },
+    "500": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$description": "Font weight 500. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-weight/500",
+          "scopes": [],
+          "code": "var(--ob-font-weight-500)"
+        }
+      }
+    },
+    "600": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$description": "Font weight 600. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-weight/600",
+          "scopes": [],
+          "code": "var(--ob-font-weight-600)"
+        }
+      }
+    },
+    "700": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$description": "Font weight 700. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-weight/700",
+          "scopes": [],
+          "code": "var(--ob-font-weight-700)"
+        }
+      }
+    }
+  },
+  "opacity": {
+    "0": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "0% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/0",
+          "scopes": [],
+          "code": "var(--ob-opacity-0)"
+        }
+      }
+    },
+    "8": {
+      "$type": "number",
+      "$value": 0.08,
+      "$description": "8% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/8",
+          "scopes": [],
+          "code": "var(--ob-opacity-8)"
+        }
+      }
+    },
+    "12": {
+      "$type": "number",
+      "$value": 0.12,
+      "$description": "12% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/12",
+          "scopes": [],
+          "code": "var(--ob-opacity-12)"
+        }
+      }
+    },
+    "16": {
+      "$type": "number",
+      "$value": 0.16,
+      "$description": "16% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/16",
+          "scopes": [],
+          "code": "var(--ob-opacity-16)"
+        }
+      }
+    },
+    "24": {
+      "$type": "number",
+      "$value": 0.24,
+      "$description": "24% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/24",
+          "scopes": [],
+          "code": "var(--ob-opacity-24)"
+        }
+      }
+    },
+    "40": {
+      "$type": "number",
+      "$value": 0.4,
+      "$description": "40% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/40",
+          "scopes": [],
+          "code": "var(--ob-opacity-40)"
+        }
+      }
+    },
+    "48": {
+      "$type": "number",
+      "$value": 0.48,
+      "$description": "48% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/48",
+          "scopes": [],
+          "code": "var(--ob-opacity-48)"
+        }
+      }
+    },
+    "64": {
+      "$type": "number",
+      "$value": 0.64,
+      "$description": "64% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/64",
+          "scopes": [],
+          "code": "var(--ob-opacity-64)"
+        }
+      }
+    },
+    "100": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "100% opacity. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "opacity/100",
+          "scopes": [],
+          "code": "var(--ob-opacity-100)"
+        }
+      }
+    },
+    "disabled": {
+      "$type": "number",
+      "$value": "{opacity.40}",
+      "$description": "Opacity of disabled content where a colour token is not used.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "opacity/disabled",
+          "scopes": [
+            "OPACITY"
+          ],
+          "code": "var(--ob-opacity-disabled)"
+        }
+      }
+    },
+    "scrim": {
+      "$type": "number",
+      "$value": "{opacity.64}",
+      "$description": "Opacity of the page dimmer.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "opacity/scrim",
+          "scopes": [
+            "OPACITY"
+          ],
+          "code": "var(--ob-opacity-scrim)"
+        }
+      }
+    }
+  },
+  "duration": {
+    "0": {
+      "$type": "duration",
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      },
+      "$description": "0ms. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "duration/0",
+          "scopes": [],
+          "code": "var(--ob-duration-0)"
+        }
+      }
+    },
+    "100": {
+      "$type": "duration",
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$description": "100ms. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "duration/100",
+          "scopes": [],
+          "code": "var(--ob-duration-100)"
+        }
+      }
+    },
+    "150": {
+      "$type": "duration",
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "150ms. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "duration/150",
+          "scopes": [],
+          "code": "var(--ob-duration-150)"
+        }
+      }
+    },
+    "200": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "200ms. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "duration/200",
+          "scopes": [],
+          "code": "var(--ob-duration-200)"
+        }
+      }
+    },
+    "300": {
+      "$type": "duration",
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$description": "300ms. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "duration/300",
+          "scopes": [],
+          "code": "var(--ob-duration-300)"
+        }
+      }
+    },
+    "400": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "400ms. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "duration/400",
+          "scopes": [],
+          "code": "var(--ob-duration-400)"
+        }
+      }
+    }
+  },
+  "font-family": {
+    "urbanist": {
+      "$type": "fontFamily",
+      "$value": "Urbanist",
+      "$description": "Urbanist. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-family/urbanist",
+          "scopes": [],
+          "code": "var(--ob-font-family-urbanist)"
+        }
+      }
+    },
+    "inter": {
+      "$type": "fontFamily",
+      "$value": "Inter",
+      "$description": "Inter. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-family/inter",
+          "scopes": [],
+          "code": "var(--ob-font-family-inter)"
+        }
+      }
+    },
+    "jetbrains-mono": {
+      "$type": "fontFamily",
+      "$value": "JetBrains Mono",
+      "$description": "JetBrains Mono. Primitive.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 1 · Primitives",
+          "figmaName": "font-family/jetbrains-mono",
+          "scopes": [],
+          "code": "var(--ob-font-family-jetbrains-mono)"
+        }
+      }
+    }
+  },
+  "color": {
+    "surface": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{palette.neutral.100}",
+        "$description": "The page background.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/surface/canvas",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-surface-canvas)",
+            "modes": {
+              "Light": "{palette.neutral.100}",
+              "Dark": "{palette.neutral.15}"
+            }
+          }
+        }
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{palette.neutral.100}",
+        "$description": "Default background of components that sit on the page.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/surface/default",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-surface-default)",
+            "modes": {
+              "Light": "{palette.neutral.100}",
+              "Dark": "{palette.neutral.15}"
+            }
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{palette.neutral.99}",
+        "$description": "Quiet, recessed areas: sidebars, wells.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/surface/sunken",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-surface-sunken)",
+            "modes": {
+              "Light": "{palette.neutral.99}",
+              "Dark": "{palette.neutral.18}"
+            }
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{palette.neutral.97}",
+        "$description": "Cards and panels that sit above the page.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/surface/raised",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-surface-raised)",
+            "modes": {
+              "Light": "{palette.neutral.97}",
+              "Dark": "{palette.neutral.20}"
+            }
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{palette.neutral.97}",
+        "$description": "Floating layers: menus, popovers, dialogs.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/surface/overlay",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-surface-overlay)",
+            "modes": {
+              "Light": "{palette.neutral.97}",
+              "Dark": "{palette.neutral.20}"
+            }
+          }
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.neutral.92}",
+        "$description": "Background of an item under the pointer.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/surface/hover",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-surface-hover)",
+            "modes": {
+              "Light": "{palette.neutral.92}",
+              "Dark": "{palette.neutral.27}"
+            }
+          }
+        }
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{palette.neutral.92}",
+        "$description": "Background of a selected item or row.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/surface/selected",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-surface-selected)",
+            "modes": {
+              "Light": "{palette.neutral.92}",
+              "Dark": "{palette.neutral.27}"
+            }
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{palette.neutral.15}",
+        "$description": "Inverted surfaces: tooltips, inverted chips.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/surface/inverse",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-surface-inverse)",
+            "modes": {
+              "Light": "{palette.neutral.15}",
+              "Dark": "{palette.neutral.95}"
+            }
+          }
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.neutral.15}",
+        "$description": "Headings and the most important text.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/text/primary",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-text-primary)",
+            "modes": {
+              "Light": "{palette.neutral.15}",
+              "Dark": "{palette.neutral.95}"
+            }
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.neutral.27}",
+        "$description": "Body copy.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/text/secondary",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-text-secondary)",
+            "modes": {
+              "Light": "{palette.neutral.27}",
+              "Dark": "{palette.neutral.87}"
+            }
+          }
+        }
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{palette.neutral.47}",
+        "$description": "Labels, captions and supporting text.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/text/tertiary",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-text-tertiary)",
+            "modes": {
+              "Light": "{palette.neutral.47}",
+              "Dark": "{palette.neutral.66}"
+            }
+          }
+        }
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{palette.neutral.54}",
+        "$description": "Placeholder text in fields. Never for text a user must read.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/text/placeholder",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-text-placeholder)",
+            "modes": {
+              "Light": "{palette.neutral.54}",
+              "Dark": "{palette.neutral.62}"
+            }
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{palette.neutral.54}",
+        "$description": "Text of disabled controls.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/text/disabled",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-text-disabled)",
+            "modes": {
+              "Light": "{palette.neutral.54}",
+              "Dark": "{palette.neutral.62}"
+            }
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{palette.neutral.100}",
+        "$description": "Text on inverse surfaces.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/text/inverse",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-text-inverse)",
+            "modes": {
+              "Light": "{palette.neutral.100}",
+              "Dark": "{palette.neutral.15}"
+            }
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{palette.neutral.100}",
+        "$description": "Text on accent and danger fills.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/text/on-accent",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-text-on-accent)",
+            "modes": {
+              "Light": "{palette.neutral.100}",
+              "Dark": "{palette.neutral.15}"
+            }
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{palette.green.53}",
+        "$description": "Links inside text.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/text/link",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-text-link)",
+            "modes": {
+              "Light": "{palette.green.53}",
+              "Dark": "{palette.green.81}"
+            }
+          }
+        }
+      }
+    },
+    "icon": {
+      "primary": {
+        "$type": "color",
+        "$value": "{palette.neutral.15}",
+        "$description": "Default icon colour.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/icon/primary",
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-icon-primary)",
+            "modes": {
+              "Light": "{palette.neutral.15}",
+              "Dark": "{palette.neutral.95}"
+            }
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{palette.neutral.47}",
+        "$description": "Quiet icons: hints, decorations.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/icon/secondary",
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-icon-secondary)",
+            "modes": {
+              "Light": "{palette.neutral.47}",
+              "Dark": "{palette.neutral.66}"
+            }
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{palette.neutral.54}",
+        "$description": "Icons of disabled controls.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/icon/disabled",
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-icon-disabled)",
+            "modes": {
+              "Light": "{palette.neutral.54}",
+              "Dark": "{palette.neutral.62}"
+            }
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{palette.neutral.100}",
+        "$description": "Icons on inverse surfaces.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/icon/inverse",
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-icon-inverse)",
+            "modes": {
+              "Light": "{palette.neutral.100}",
+              "Dark": "{palette.neutral.15}"
+            }
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{palette.neutral.100}",
+        "$description": "Icons on accent and danger fills.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/icon/on-accent",
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-icon-on-accent)",
+            "modes": {
+              "Light": "{palette.neutral.100}",
+              "Dark": "{palette.neutral.15}"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{palette.neutral.97}",
+        "$description": "Very quiet dividers.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/border/subtle",
+            "scopes": [
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-border-subtle)",
+            "modes": {
+              "Light": "{palette.neutral.97}",
+              "Dark": "{palette.neutral.23}"
+            }
+          }
+        }
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{palette.neutral.92}",
+        "$description": "Default dividers and card borders.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/border/default",
+            "scopes": [
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-border-default)",
+            "modes": {
+              "Light": "{palette.neutral.92}",
+              "Dark": "{palette.neutral.27}"
+            }
+          }
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{palette.neutral.64}",
+        "$description": "Borders of inputs and controls (3:1 against the background).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/border/strong",
+            "scopes": [
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-border-strong)",
+            "modes": {
+              "Light": "{palette.neutral.64}",
+              "Dark": "{palette.neutral.51}"
+            }
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{palette.neutral.15}",
+        "$description": "Borders on inverse surfaces.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/border/inverse",
+            "scopes": [
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-border-inverse)",
+            "modes": {
+              "Light": "{palette.neutral.15}",
+              "Dark": "{palette.neutral.95}"
+            }
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{palette.green.53}",
+        "$description": "Border of a focused field.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/border/focus",
+            "scopes": [
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-border-focus)",
+            "modes": {
+              "Light": "{palette.green.53}",
+              "Dark": "{palette.green.81}"
+            }
+          }
+        }
+      }
+    },
+    "accent": {
+      "default": {
+        "$type": "color",
+        "$value": "{palette.green.53}",
+        "$description": "Oblivion green: the one accent. Main actions and selected states.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/accent/default",
+            "scopes": [
+              "ALL_FILLS"
+            ],
+            "code": "var(--ob-color-accent-default)",
+            "modes": {
+              "Light": "{palette.green.53}",
+              "Dark": "{palette.green.81}"
+            }
+          }
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{palette.green.45}",
+        "$description": "Accent under the pointer.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/accent/hover",
+            "scopes": [
+              "ALL_FILLS"
+            ],
+            "code": "var(--ob-color-accent-hover)",
+            "modes": {
+              "Light": "{palette.green.45}",
+              "Dark": "{palette.green.84}"
+            }
+          }
+        }
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{palette.green.39}",
+        "$description": "Accent while pressed.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/accent/pressed",
+            "scopes": [
+              "ALL_FILLS"
+            ],
+            "code": "var(--ob-color-accent-pressed)",
+            "modes": {
+              "Light": "{palette.green.39}",
+              "Dark": "{palette.green.86}"
+            }
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{palette.green.53}",
+        "$description": "Green text on neutral surfaces (AA in both themes).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/accent/text",
+            "scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL",
+              "STROKE_COLOR"
+            ],
+            "code": "var(--ob-color-accent-text)",
+            "modes": {
+              "Light": "{palette.green.53}",
+              "Dark": "{palette.green.86}"
+            }
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.502,
+            0.2392
+          ],
+          "alpha": 0.12,
+          "hex": "#15803D"
+        },
+        "$description": "Soft green fill behind selected or highlighted items.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/accent/subtle",
+            "scopes": [
+              "ALL_FILLS"
+            ],
+            "code": "var(--ob-color-accent-subtle)",
+            "modes": {
+              "Light": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0824,
+                  0.502,
+                  0.2392
+                ],
+                "alpha": 0.12,
+                "hex": "#15803D"
+              },
+              "Dark": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.3569,
+                  0.8902,
+                  0.4196
+                ],
+                "alpha": 0.16,
+                "hex": "#5BE36B"
+              }
+            }
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "fill": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.green.53}",
+            "$description": "Primary button fill.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/primary/fill/default",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-primary-fill-default)",
+                "modes": {
+                  "Light": "{palette.green.53}",
+                  "Dark": "{palette.green.81}"
+                }
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{palette.green.45}",
+            "$description": "Primary button fill under the pointer.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/primary/fill/hover",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-primary-fill-hover)",
+                "modes": {
+                  "Light": "{palette.green.45}",
+                  "Dark": "{palette.green.84}"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{palette.green.39}",
+            "$description": "Primary button fill while pressed.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/primary/fill/pressed",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-primary-fill-pressed)",
+                "modes": {
+                  "Light": "{palette.green.39}",
+                  "Dark": "{palette.green.86}"
+                }
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{palette.neutral.92}",
+            "$description": "Primary button fill when disabled.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/primary/fill/disabled",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-primary-fill-disabled)",
+                "modes": {
+                  "Light": "{palette.neutral.92}",
+                  "Dark": "{palette.neutral.27}"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.neutral.100}",
+            "$description": "Primary button label and icon.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/primary/label/default",
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-primary-label-default)",
+                "modes": {
+                  "Light": "{palette.neutral.100}",
+                  "Dark": "{palette.neutral.15}"
+                }
+              }
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{palette.neutral.54}",
+            "$description": "Primary button label when disabled.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/primary/label/disabled",
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-primary-label-disabled)",
+                "modes": {
+                  "Light": "{palette.neutral.54}",
+                  "Dark": "{palette.neutral.62}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "secondary": {
+        "fill": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.neutral.92}",
+            "$description": "Secondary button fill (neutral grey: green stays the only accent).",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/secondary/fill/default",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-secondary-fill-default)",
+                "modes": {
+                  "Light": "{palette.neutral.92}",
+                  "Dark": "{palette.neutral.27}"
+                }
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{palette.neutral.87}",
+            "$description": "Secondary button fill under the pointer.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/secondary/fill/hover",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-secondary-fill-hover)",
+                "modes": {
+                  "Light": "{palette.neutral.87}",
+                  "Dark": "{palette.neutral.37}"
+                }
+              }
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{palette.neutral.76}",
+            "$description": "Secondary button fill while pressed.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/secondary/fill/pressed",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-secondary-fill-pressed)",
+                "modes": {
+                  "Light": "{palette.neutral.76}",
+                  "Dark": "{palette.neutral.47}"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.neutral.15}",
+            "$description": "Secondary button label and icon.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/secondary/label/default",
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-secondary-label-default)",
+                "modes": {
+                  "Light": "{palette.neutral.15}",
+                  "Dark": "{palette.neutral.95}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tertiary": {
+        "border": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.neutral.64}",
+            "$description": "Tertiary (outlined) button border.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/tertiary/border/default",
+                "scopes": [
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-tertiary-border-default)",
+                "modes": {
+                  "Light": "{palette.neutral.64}",
+                  "Dark": "{palette.neutral.51}"
+                }
+              }
+            }
+          }
+        },
+        "fill": {
+          "hover": {
+            "$type": "color",
+            "$value": "{palette.neutral.97}",
+            "$description": "Tertiary button fill under the pointer.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/tertiary/fill/hover",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-tertiary-fill-hover)",
+                "modes": {
+                  "Light": "{palette.neutral.97}",
+                  "Dark": "{palette.neutral.20}"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.neutral.15}",
+            "$description": "Tertiary button label and icon.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/tertiary/label/default",
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-tertiary-label-default)",
+                "modes": {
+                  "Light": "{palette.neutral.15}",
+                  "Dark": "{palette.neutral.95}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "text": {
+        "label": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.green.53}",
+            "$description": "Text button label.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/text/label/default",
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-text-label-default)",
+                "modes": {
+                  "Light": "{palette.green.53}",
+                  "Dark": "{palette.green.81}"
+                }
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{palette.green.45}",
+            "$description": "Text button label under the pointer.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/text/label/hover",
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-text-label-hover)",
+                "modes": {
+                  "Light": "{palette.green.45}",
+                  "Dark": "{palette.green.84}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "danger": {
+        "fill": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.red.58}",
+            "$description": "Destructive button fill. Only for actions that delete or cannot be undone.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/danger/fill/default",
+                "scopes": [
+                  "ALL_FILLS"
+                ],
+                "code": "var(--ob-color-action-danger-fill-default)",
+                "modes": {
+                  "Light": "{palette.red.58}",
+                  "Dark": "{palette.red.71}"
+                }
+              }
+            }
+          }
+        },
+        "label": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.neutral.100}",
+            "$description": "Destructive button label and icon.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/danger/label/default",
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-danger-label-default)",
+                "modes": {
+                  "Light": "{palette.neutral.100}",
+                  "Dark": "{palette.neutral.15}"
+                }
+              }
+            }
+          }
+        },
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.red.58}",
+            "$description": "Destructive label on secondary, tertiary and text buttons.",
+            "$extensions": {
+              "design.oblivion": {
+                "collection": "Oblivion 2 · Theme",
+                "figmaName": "color/action/danger/text/default",
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "STROKE_COLOR"
+                ],
+                "code": "var(--ob-color-action-danger-text-default)",
+                "modes": {
+                  "Light": "{palette.red.58}",
+                  "Dark": "{palette.red.71}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{palette.green.53}",
+        "$description": "Focus ring around the focused control (keyboard users).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/focus/ring",
+            "scopes": [
+              "STROKE_COLOR",
+              "EFFECT_COLOR"
+            ],
+            "code": "var(--ob-color-focus-ring)",
+            "modes": {
+              "Light": "{palette.green.53}",
+              "Dark": "{palette.green.81}"
+            }
+          }
+        }
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0196,
+            0.0196,
+            0.0196
+          ],
+          "alpha": 0.48,
+          "hex": "#050505"
+        },
+        "$description": "Dims the page behind dialogs and sheets.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/overlay/scrim",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "code": "var(--ob-color-overlay-scrim)",
+            "modes": {
+              "Light": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0196,
+                  0.0196,
+                  0.0196
+                ],
+                "alpha": 0.48,
+                "hex": "#050505"
+              },
+              "Dark": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0196,
+                  0.0196,
+                  0.0196
+                ],
+                "alpha": 0.64,
+                "hex": "#050505"
+              }
+            }
+          }
+        }
+      }
+    },
+    "selection": {
+      "fill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.502,
+            0.2392
+          ],
+          "alpha": 0.24,
+          "hex": "#15803D"
+        },
+        "$description": "Selected text and selected areas.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 2 · Theme",
+            "figmaName": "color/selection/fill",
+            "scopes": [
+              "ALL_FILLS"
+            ],
+            "code": "var(--ob-color-selection-fill)",
+            "modes": {
+              "Light": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0824,
+                  0.502,
+                  0.2392
+                ],
+                "alpha": 0.24,
+                "hex": "#15803D"
+              },
+              "Dark": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.3569,
+                  0.8902,
+                  0.4196
+                ],
+                "alpha": 0.24,
+                "hex": "#5BE36B"
+              }
+            }
+          }
+        }
+      }
+    },
+    "shadow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0196,
+          0.0196,
+          0.0196
+        ],
+        "alpha": 0.08,
+        "hex": "#050505"
+      },
+      "$description": "Colour of every elevation shadow.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 2 · Theme",
+          "figmaName": "color/shadow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ],
+          "code": "var(--ob-color-shadow)",
+          "modes": {
+            "Light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0196,
+                0.0196,
+                0.0196
+              ],
+              "alpha": 0.08,
+              "hex": "#050505"
+            },
+            "Dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0196,
+                0.0196,
+                0.0196
+              ],
+              "alpha": 0.48,
+              "hex": "#050505"
+            }
+          }
+        }
+      }
+    },
+    "feedback": {
+      "success": {
+        "fill": {
+          "$type": "color",
+          "$value": "{palette.emerald.51}",
+          "$description": "Solid success fill: badges, banners, toasts.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/success/fill",
+              "scopes": [
+                "ALL_FILLS"
+              ],
+              "code": "var(--ob-color-feedback-success-fill)",
+              "modes": {
+                "Light": "{palette.emerald.51}",
+                "Dark": "{palette.emerald.77}"
+              }
+            }
+          }
+        },
+        "fill-subtle": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0157,
+              0.4706,
+              0.3412
+            ],
+            "alpha": 0.12,
+            "hex": "#047857"
+          },
+          "$description": "Soft success background.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/success/fill-subtle",
+              "scopes": [
+                "ALL_FILLS"
+              ],
+              "code": "var(--ob-color-feedback-success-fill-subtle)",
+              "modes": {
+                "Light": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.0157,
+                    0.4706,
+                    0.3412
+                  ],
+                  "alpha": 0.12,
+                  "hex": "#047857"
+                },
+                "Dark": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.2039,
+                    0.8275,
+                    0.6
+                  ],
+                  "alpha": 0.16,
+                  "hex": "#34D399"
+                }
+              }
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.emerald.51}",
+          "$description": "Success text on neutral or subtle backgrounds (AA).",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/success/text",
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL",
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-success-text)",
+              "modes": {
+                "Light": "{palette.emerald.51}",
+                "Dark": "{palette.emerald.85}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0157,
+              0.4706,
+              0.3412
+            ],
+            "alpha": 0.4,
+            "hex": "#047857"
+          },
+          "$description": "Success border.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/success/border",
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-success-border)",
+              "modes": {
+                "Light": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.0157,
+                    0.4706,
+                    0.3412
+                  ],
+                  "alpha": 0.4,
+                  "hex": "#047857"
+                },
+                "Dark": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.2039,
+                    0.8275,
+                    0.6
+                  ],
+                  "alpha": 0.4,
+                  "hex": "#34D399"
+                }
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{palette.emerald.51}",
+          "$description": "Success icon.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/success/icon",
+              "scopes": [
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-success-icon)",
+              "modes": {
+                "Light": "{palette.emerald.51}",
+                "Dark": "{palette.emerald.85}"
+              }
+            }
+          }
+        }
+      },
+      "warning": {
+        "fill": {
+          "$type": "color",
+          "$value": "{palette.amber.56}",
+          "$description": "Solid warning fill: badges, banners, toasts.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/warning/fill",
+              "scopes": [
+                "ALL_FILLS"
+              ],
+              "code": "var(--ob-color-feedback-warning-fill)",
+              "modes": {
+                "Light": "{palette.amber.56}",
+                "Dark": "{palette.amber.81}"
+              }
+            }
+          }
+        },
+        "fill-subtle": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7059,
+              0.3255,
+              0.0353
+            ],
+            "alpha": 0.12,
+            "hex": "#B45309"
+          },
+          "$description": "Soft warning background.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/warning/fill-subtle",
+              "scopes": [
+                "ALL_FILLS"
+              ],
+              "code": "var(--ob-color-feedback-warning-fill-subtle)",
+              "modes": {
+                "Light": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.7059,
+                    0.3255,
+                    0.0353
+                  ],
+                  "alpha": 0.12,
+                  "hex": "#B45309"
+                },
+                "Dark": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.9608,
+                    0.7098,
+                    0.2667
+                  ],
+                  "alpha": 0.16,
+                  "hex": "#F5B544"
+                }
+              }
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.amber.56}",
+          "$description": "Warning text on neutral or subtle backgrounds (AA).",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/warning/text",
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL",
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-warning-text)",
+              "modes": {
+                "Light": "{palette.amber.56}",
+                "Dark": "{palette.amber.81}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7059,
+              0.3255,
+              0.0353
+            ],
+            "alpha": 0.4,
+            "hex": "#B45309"
+          },
+          "$description": "Warning border.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/warning/border",
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-warning-border)",
+              "modes": {
+                "Light": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.7059,
+                    0.3255,
+                    0.0353
+                  ],
+                  "alpha": 0.4,
+                  "hex": "#B45309"
+                },
+                "Dark": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.9608,
+                    0.7098,
+                    0.2667
+                  ],
+                  "alpha": 0.4,
+                  "hex": "#F5B544"
+                }
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{palette.amber.56}",
+          "$description": "Warning icon.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/warning/icon",
+              "scopes": [
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-warning-icon)",
+              "modes": {
+                "Light": "{palette.amber.56}",
+                "Dark": "{palette.amber.81}"
+              }
+            }
+          }
+        }
+      },
+      "danger": {
+        "fill": {
+          "$type": "color",
+          "$value": "{palette.red.58}",
+          "$description": "Solid danger fill: badges, banners, toasts.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/danger/fill",
+              "scopes": [
+                "ALL_FILLS"
+              ],
+              "code": "var(--ob-color-feedback-danger-fill)",
+              "modes": {
+                "Light": "{palette.red.58}",
+                "Dark": "{palette.red.71}"
+              }
+            }
+          }
+        },
+        "fill-subtle": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8627,
+              0.149,
+              0.149
+            ],
+            "alpha": 0.12,
+            "hex": "#DC2626"
+          },
+          "$description": "Soft danger background.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/danger/fill-subtle",
+              "scopes": [
+                "ALL_FILLS"
+              ],
+              "code": "var(--ob-color-feedback-danger-fill-subtle)",
+              "modes": {
+                "Light": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.8627,
+                    0.149,
+                    0.149
+                  ],
+                  "alpha": 0.12,
+                  "hex": "#DC2626"
+                },
+                "Dark": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    1,
+                    0.4196,
+                    0.3569
+                  ],
+                  "alpha": 0.16,
+                  "hex": "#FF6B5B"
+                }
+              }
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.red.58}",
+          "$description": "Danger text on neutral or subtle backgrounds (AA).",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/danger/text",
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL",
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-danger-text)",
+              "modes": {
+                "Light": "{palette.red.58}",
+                "Dark": "{palette.red.71}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8627,
+              0.149,
+              0.149
+            ],
+            "alpha": 0.4,
+            "hex": "#DC2626"
+          },
+          "$description": "Danger border.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/danger/border",
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-danger-border)",
+              "modes": {
+                "Light": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.8627,
+                    0.149,
+                    0.149
+                  ],
+                  "alpha": 0.4,
+                  "hex": "#DC2626"
+                },
+                "Dark": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    1,
+                    0.4196,
+                    0.3569
+                  ],
+                  "alpha": 0.4,
+                  "hex": "#FF6B5B"
+                }
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{palette.red.58}",
+          "$description": "Danger icon.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/danger/icon",
+              "scopes": [
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-danger-icon)",
+              "modes": {
+                "Light": "{palette.red.58}",
+                "Dark": "{palette.red.71}"
+              }
+            }
+          }
+        }
+      },
+      "info": {
+        "fill": {
+          "$type": "color",
+          "$value": "{palette.blue.55}",
+          "$description": "Solid info fill: badges, banners, toasts.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/info/fill",
+              "scopes": [
+                "ALL_FILLS"
+              ],
+              "code": "var(--ob-color-feedback-info-fill)",
+              "modes": {
+                "Light": "{palette.blue.55}",
+                "Dark": "{palette.blue.71}"
+              }
+            }
+          }
+        },
+        "fill-subtle": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1451,
+              0.3882,
+              0.9216
+            ],
+            "alpha": 0.12,
+            "hex": "#2563EB"
+          },
+          "$description": "Soft info background.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/info/fill-subtle",
+              "scopes": [
+                "ALL_FILLS"
+              ],
+              "code": "var(--ob-color-feedback-info-fill-subtle)",
+              "modes": {
+                "Light": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.1451,
+                    0.3882,
+                    0.9216
+                  ],
+                  "alpha": 0.12,
+                  "hex": "#2563EB"
+                },
+                "Dark": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.4863,
+                    0.6118,
+                    1
+                  ],
+                  "alpha": 0.16,
+                  "hex": "#7C9CFF"
+                }
+              }
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{palette.blue.55}",
+          "$description": "Info text on neutral or subtle backgrounds (AA).",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/info/text",
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL",
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-info-text)",
+              "modes": {
+                "Light": "{palette.blue.55}",
+                "Dark": "{palette.blue.71}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1451,
+              0.3882,
+              0.9216
+            ],
+            "alpha": 0.4,
+            "hex": "#2563EB"
+          },
+          "$description": "Info border.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/info/border",
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-info-border)",
+              "modes": {
+                "Light": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.1451,
+                    0.3882,
+                    0.9216
+                  ],
+                  "alpha": 0.4,
+                  "hex": "#2563EB"
+                },
+                "Dark": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.4863,
+                    0.6118,
+                    1
+                  ],
+                  "alpha": 0.4,
+                  "hex": "#7C9CFF"
+                }
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{palette.blue.55}",
+          "$description": "Info icon.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 2 · Theme",
+              "figmaName": "color/feedback/info/icon",
+              "scopes": [
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ],
+              "code": "var(--ob-color-feedback-info-icon)",
+              "modes": {
+                "Light": "{palette.blue.55}",
+                "Dark": "{palette.blue.71}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "space": {
+    "inset": {
+      "extra-small": {
+        "$type": "dimension",
+        "$value": "{dimension.4}",
+        "$description": "Padding inside a component (4px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/inset/extra-small",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-inset-extra-small)"
+          }
+        }
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": "{dimension.8}",
+        "$description": "Padding inside a component (8px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/inset/small",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-inset-small)"
+          }
+        }
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": "{dimension.12}",
+        "$description": "Padding inside a component (12px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/inset/medium",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-inset-medium)"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{dimension.16}",
+        "$description": "Padding inside a component (16px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/inset/large",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-inset-large)"
+          }
+        }
+      },
+      "extra-large": {
+        "$type": "dimension",
+        "$value": "{dimension.24}",
+        "$description": "Padding inside a component (24px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/inset/extra-large",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-inset-extra-large)"
+          }
+        }
+      }
+    },
+    "gap": {
+      "extra-small": {
+        "$type": "dimension",
+        "$value": "{dimension.4}",
+        "$description": "Space between items inside a component (4px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/gap/extra-small",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-gap-extra-small)"
+          }
+        }
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": "{dimension.8}",
+        "$description": "Space between items inside a component (8px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/gap/small",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-gap-small)"
+          }
+        }
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": "{dimension.12}",
+        "$description": "Space between items inside a component (12px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/gap/medium",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-gap-medium)"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{dimension.16}",
+        "$description": "Space between items inside a component (16px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/gap/large",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-gap-large)"
+          }
+        }
+      },
+      "extra-large": {
+        "$type": "dimension",
+        "$value": "{dimension.24}",
+        "$description": "Space between items inside a component (24px).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "space/gap/extra-large",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-gap-extra-large)"
+          }
+        }
+      }
+    },
+    "layout": {
+      "gutter": {
+        "$type": "dimension",
+        "$value": "{dimension.16}",
+        "$description": "Space between page columns.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 4 · Layout",
+            "figmaName": "space/layout/gutter",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-layout-gutter)",
+            "modes": {
+              "Compact": "{dimension.16}",
+              "Medium": "{dimension.24}",
+              "Expanded": "{dimension.32}"
+            }
+          }
+        }
+      },
+      "section": {
+        "$type": "dimension",
+        "$value": "{dimension.32}",
+        "$description": "Space between page sections.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 4 · Layout",
+            "figmaName": "space/layout/section",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-layout-section)",
+            "modes": {
+              "Compact": "{dimension.32}",
+              "Medium": "{dimension.48}",
+              "Expanded": "{dimension.64}"
+            }
+          }
+        }
+      },
+      "page-margin": {
+        "$type": "dimension",
+        "$value": "{dimension.16}",
+        "$description": "Space between the page edge and content.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 4 · Layout",
+            "figmaName": "space/layout/page-margin",
+            "scopes": [
+              "GAP"
+            ],
+            "code": "var(--ob-space-layout-page-margin)",
+            "modes": {
+              "Compact": "{dimension.16}",
+              "Medium": "{dimension.32}",
+              "Expanded": "{dimension.48}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "size": {
+    "control": {
+      "small": {
+        "$type": "dimension",
+        "$value": "{dimension.28}",
+        "$description": "Height of small controls (buttons, fields).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/control/small",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-control-small)"
+          }
+        }
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": "{dimension.36}",
+        "$description": "Height of medium controls.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/control/medium",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-control-medium)"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{dimension.44}",
+        "$description": "Height of large controls; meets the touch target.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/control/large",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-control-large)"
+          }
+        }
+      }
+    },
+    "icon": {
+      "small": {
+        "$type": "dimension",
+        "$value": "{dimension.16}",
+        "$description": "Small icons.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/icon/small",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-icon-small)"
+          }
+        }
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": "{dimension.20}",
+        "$description": "Default icon size inside controls.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/icon/medium",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-icon-medium)"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{dimension.24}",
+        "$description": "Large icons (the icons are drawn at 24).",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/icon/large",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-icon-large)"
+          }
+        }
+      }
+    },
+    "avatar": {
+      "extra-small": {
+        "$type": "dimension",
+        "$value": "{dimension.20}",
+        "$description": "Avatar in dense lists.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/avatar/extra-small",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-avatar-extra-small)"
+          }
+        }
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": "{dimension.24}",
+        "$description": "Avatar in menus and chips.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/avatar/small",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-avatar-small)"
+          }
+        }
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": "{dimension.32}",
+        "$description": "Default avatar.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/avatar/medium",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-avatar-medium)"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{dimension.40}",
+        "$description": "Avatar in headers and cards.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/avatar/large",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-avatar-large)"
+          }
+        }
+      },
+      "extra-large": {
+        "$type": "dimension",
+        "$value": "{dimension.56}",
+        "$description": "Profile avatar.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/avatar/extra-large",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-avatar-extra-large)"
+          }
+        }
+      }
+    },
+    "touch-target": {
+      "minimum": {
+        "$type": "dimension",
+        "$value": "{dimension.44}",
+        "$description": "Smallest tappable area on touch screens.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "size/touch-target/minimum",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "code": "var(--ob-size-touch-target-minimum)"
+          }
+        }
+      }
+    }
+  },
+  "radius": {
+    "fine": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "Hairline-soft corners: tags, indicators.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "radius/fine",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "code": "var(--ob-radius-fine)"
+        }
+      }
+    },
+    "small": {
+      "$type": "dimension",
+      "$value": "{dimension.4}",
+      "$description": "Checkboxes, badges.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "radius/small",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "code": "var(--ob-radius-small)"
+        }
+      }
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "{dimension.8}",
+      "$description": "Buttons and fields.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "radius/control",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "code": "var(--ob-radius-control)"
+        }
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": "{dimension.12}",
+      "$description": "Menus, popovers, small panels.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "radius/container",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "code": "var(--ob-radius-container)"
+        }
+      }
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$description": "Cards.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "radius/card",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "code": "var(--ob-radius-card)"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$description": "Dialogs and sheets.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "radius/overlay",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "code": "var(--ob-radius-overlay)"
+        }
+      }
+    },
+    "large": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$description": "Large hero surfaces.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "radius/large",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "code": "var(--ob-radius-large)"
+        }
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{dimension.999}",
+      "$description": "Fully rounded: pills, avatars, switches.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "radius/pill",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "code": "var(--ob-radius-pill)"
+        }
+      }
+    }
+  },
+  "border-width": {
+    "default": {
+      "$type": "dimension",
+      "$value": "{dimension.1}",
+      "$description": "Default border.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "border-width/default",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "code": "var(--ob-border-width-default)"
+        }
+      }
+    },
+    "strong": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "Emphasised border.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "border-width/strong",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "code": "var(--ob-border-width-strong)"
+        }
+      }
+    },
+    "focus": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "Focus ring width.",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "border-width/focus",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "code": "var(--ob-border-width-focus)"
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "compact": {
+      "$type": "dimension",
+      "$value": "{dimension.0}",
+      "$description": "Phones (from 0px).",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "breakpoint/compact",
+          "scopes": [],
+          "code": "var(--ob-breakpoint-compact)"
+        }
+      }
+    },
+    "medium": {
+      "$type": "dimension",
+      "$value": "{dimension.600}",
+      "$description": "Tablets (from 600px).",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "breakpoint/medium",
+          "scopes": [],
+          "code": "var(--ob-breakpoint-medium)"
+        }
+      }
+    },
+    "expanded": {
+      "$type": "dimension",
+      "$value": "{dimension.1024}",
+      "$description": "Laptops (from 1024px).",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "breakpoint/expanded",
+          "scopes": [],
+          "code": "var(--ob-breakpoint-expanded)"
+        }
+      }
+    },
+    "wide": {
+      "$type": "dimension",
+      "$value": "{dimension.1440}",
+      "$description": "Large screens (from 1440px).",
+      "$extensions": {
+        "design.oblivion": {
+          "collection": "Oblivion 3 · Scale",
+          "figmaName": "breakpoint/wide",
+          "scopes": [],
+          "code": "var(--ob-breakpoint-wide)"
+        }
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": {
+        "$type": "duration",
+        "$value": "{duration.0}",
+        "$description": "No animation.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "motion/duration/instant",
+            "scopes": [],
+            "code": "var(--ob-motion-duration-instant)"
+          }
+        }
+      },
+      "quick": {
+        "$type": "duration",
+        "$value": "{duration.100}",
+        "$description": "Small feedback: hover, press.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "motion/duration/quick",
+            "scopes": [],
+            "code": "var(--ob-motion-duration-quick)"
+          }
+        }
+      },
+      "moderate": {
+        "$type": "duration",
+        "$value": "{duration.200}",
+        "$description": "Opening menus and popovers.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "motion/duration/moderate",
+            "scopes": [],
+            "code": "var(--ob-motion-duration-moderate)"
+          }
+        }
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "{duration.300}",
+        "$description": "Dialogs and sheets entering.",
+        "$extensions": {
+          "design.oblivion": {
+            "collection": "Oblivion 3 · Scale",
+            "figmaName": "motion/duration/slow",
+            "scopes": [],
+            "code": "var(--ob-motion-duration-slow)"
+          }
+        }
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "large": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.urbanist}",
+          "$description": "Font of display large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/display/large/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-display-large-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.60}",
+          "$description": "Size of display large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/display/large/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-display-large-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.72}",
+          "$description": "Line height of display large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/display/large/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-display-large-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.600}",
+          "$description": "Weight of display large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/display/large/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-display-large-font-weight)"
+            }
+          }
+        }
+      },
+      "medium": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.urbanist}",
+          "$description": "Font of display medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/display/medium/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-display-medium-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.48}",
+          "$description": "Size of display medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/display/medium/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-display-medium-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.56}",
+          "$description": "Line height of display medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/display/medium/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-display-medium-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.600}",
+          "$description": "Weight of display medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/display/medium/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-display-medium-font-weight)"
+            }
+          }
+        }
+      }
+    },
+    "heading": {
+      "large": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.urbanist}",
+          "$description": "Font of heading large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/large/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-heading-large-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.30}",
+          "$description": "Size of heading large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/large/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-heading-large-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.36}",
+          "$description": "Line height of heading large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/large/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-heading-large-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.600}",
+          "$description": "Weight of heading large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/large/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-heading-large-font-weight)"
+            }
+          }
+        }
+      },
+      "medium": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.urbanist}",
+          "$description": "Font of heading medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/medium/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-heading-medium-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.24}",
+          "$description": "Size of heading medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/medium/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-heading-medium-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.32}",
+          "$description": "Line height of heading medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/medium/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-heading-medium-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.600}",
+          "$description": "Weight of heading medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/medium/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-heading-medium-font-weight)"
+            }
+          }
+        }
+      },
+      "small": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.inter}",
+          "$description": "Font of heading small text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/small/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-heading-small-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.20}",
+          "$description": "Size of heading small text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/small/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-heading-small-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.28}",
+          "$description": "Line height of heading small text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/small/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-heading-small-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.600}",
+          "$description": "Weight of heading small text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/heading/small/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-heading-small-font-weight)"
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "large": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.inter}",
+          "$description": "Font of body large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/large/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-body-large-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.16}",
+          "$description": "Size of body large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/large/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-body-large-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.24}",
+          "$description": "Line height of body large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/large/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-body-large-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.400}",
+          "$description": "Weight of body large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/large/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-body-large-font-weight)"
+            }
+          }
+        }
+      },
+      "medium": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.inter}",
+          "$description": "Font of body medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/medium/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-body-medium-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.14}",
+          "$description": "Size of body medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/medium/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-body-medium-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.20}",
+          "$description": "Line height of body medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/medium/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-body-medium-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.400}",
+          "$description": "Weight of body medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/medium/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-body-medium-font-weight)"
+            }
+          }
+        }
+      },
+      "small": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.inter}",
+          "$description": "Font of body small text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/small/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-body-small-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.12}",
+          "$description": "Size of body small text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/small/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-body-small-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.16}",
+          "$description": "Line height of body small text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/small/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-body-small-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.400}",
+          "$description": "Weight of body small text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/body/small/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-body-small-font-weight)"
+            }
+          }
+        }
+      }
+    },
+    "label": {
+      "large": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.inter}",
+          "$description": "Font of label large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/label/large/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-label-large-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.14}",
+          "$description": "Size of label large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/label/large/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-label-large-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.20}",
+          "$description": "Line height of label large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/label/large/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-label-large-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.500}",
+          "$description": "Weight of label large text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/label/large/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-label-large-font-weight)"
+            }
+          }
+        }
+      },
+      "medium": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.inter}",
+          "$description": "Font of label medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/label/medium/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-label-medium-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.12}",
+          "$description": "Size of label medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/label/medium/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-label-medium-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.16}",
+          "$description": "Line height of label medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/label/medium/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-label-medium-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.500}",
+          "$description": "Weight of label medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/label/medium/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-label-medium-font-weight)"
+            }
+          }
+        }
+      }
+    },
+    "caption": {
+      "medium": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.inter}",
+          "$description": "Font of caption medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/caption/medium/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-caption-medium-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.12}",
+          "$description": "Size of caption medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/caption/medium/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-caption-medium-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.16}",
+          "$description": "Line height of caption medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/caption/medium/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-caption-medium-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.400}",
+          "$description": "Weight of caption medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/caption/medium/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-caption-medium-font-weight)"
+            }
+          }
+        }
+      }
+    },
+    "code": {
+      "medium": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font-family.jetbrains-mono}",
+          "$description": "Font of code medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/code/medium/font-family",
+              "scopes": [
+                "FONT_FAMILY"
+              ],
+              "code": "var(--ob-typography-code-medium-font-family)"
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.13}",
+          "$description": "Size of code medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/code/medium/font-size",
+              "scopes": [
+                "FONT_SIZE"
+              ],
+              "code": "var(--ob-typography-code-medium-font-size)"
+            }
+          }
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.20}",
+          "$description": "Line height of code medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/code/medium/line-height",
+              "scopes": [
+                "LINE_HEIGHT"
+              ],
+              "code": "var(--ob-typography-code-medium-line-height)"
+            }
+          }
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.400}",
+          "$description": "Weight of code medium text.",
+          "$extensions": {
+            "design.oblivion": {
+              "collection": "Oblivion 3 · Scale",
+              "figmaName": "typography/code/medium/font-weight",
+              "scopes": [
+                "FONT_WEIGHT"
+              ],
+              "code": "var(--ob-typography-code-medium-font-weight)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

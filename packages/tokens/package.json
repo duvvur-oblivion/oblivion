@@ -1,0 +1,13 @@
+{
+  "name": "@oblivion/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Oblivion design tokens as CSS variables and TypeScript, generated from the Figma export.",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    ".": "./dist/tokens.ts",
+    "./tokens.json": "./oblivion.tokens.json"
+  },
+  "scripts": { "build": "node build.mjs" }
+}
