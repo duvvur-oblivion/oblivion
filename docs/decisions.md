@@ -69,3 +69,11 @@
 - Decided: empty slots -> shapes; close -> close-circle; 5 brand logos without a match are dropped; Button = Bold model (288 variants).
 - Full mapping: docs/MIGRATION_MAPPING.md.
 - Work saved on git branch checkpoint/2026-11-19-before-independence (push from Terminal).
+
+## 19 Nov 2026 · Phase 1 foundations built (plugin v10.0)
+
+- New tokens live in 4 new collections next to the old ones: Primitives (hidden), Theme (Light/Dark), Scale, Layout (Compact/Medium/Expanded).
+- Primitive colours are named by lightness (`palette/green/53` = #15803D), so the name says how light it is.
+- Control radius goes from 9 to 8 (multiples of 4, with 2 for fine details).
+- Transparent colours (accent subtle, scrim, selection, shadow, feedback subtle/border) are stored as colours with alpha, because a Figma alias cannot add opacity.
+- Fix 2 is retired and marked "do not run" in the plugin.

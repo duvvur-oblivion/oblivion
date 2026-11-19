@@ -1,0 +1,35 @@
+# Oblivion migration log
+
+What changed in the Figma file and the code, in order. Newest at the bottom.
+Rule: build the new beside the old, verify, and only then remove the old.
+
+## Phase 0 · Audit and mapping (17–19 Nov 2026)
+
+- Read-only audit, token fix 1 (applied), dependency audit v2 (122 pages, 36,388 instances, 0 unresolved).
+- Icon mapping: `docs/MIGRATION_MAPPING.md` (52 old icons → Iconsax).
+- Git checkpoint branch: `checkpoint/2026-11-19-before-independence`.
+
+## Phase 1 · New foundations (plugin v10.0, 19 Nov 2026)
+
+Plugin → Audit tab → **Phase 1 · New Oblivion foundations** (Preview, then Apply).
+Adds, never deletes. Running it again only fixes what differs.
+
+| Added | Count | Notes |
+| --- | --- | --- |
+| Oblivion 1 · Primitives | 109 | `palette/<hue>/<lightness>`, `dimension/*`, `font-size/*`, `line-height/*`, `font-weight/*`, `opacity/*`, `duration/*`, `font-family/*`. Hidden from publishing, no scopes. |
+| Oblivion 2 · Theme (Light, Dark) | 73 | `color/surface`, `text`, `icon`, `border`, `accent`, `action/<hierarchy>/<part>/<state>`, `feedback/<intent>/<part>`, `focus`, `overlay`, `selection`, `shadow`. |
+| Oblivion 3 · Scale | 91 | `space/inset`, `space/gap`, `size/*`, `radius/*` (2, 4, 8, 12, 16, 16, 24, 999), `border-width/*`, `opacity/*`, `motion/duration/*`, `breakpoint/*`, `typography/<role>/<size>/*`. |
+| Oblivion 4 · Layout (Compact, Medium, Expanded) | 3 | `space/layout/gutter`, `section`, `page-margin`. |
+| Text styles `Oblivion/<Role>/<Size>` | 12 | Bound to the typography tokens. Code style falls back to Roboto Mono if JetBrains Mono is not installed. |
+| Effect styles `Oblivion/Elevation/*` | 3 | Raised, Floating, Overlay; colour bound to `color/shadow`. |
+
+Every token has scopes, a `var(--ob-…)` code name and a description.
+"Export new tokens (JSON)" writes `oblivion.tokens.json` (W3C design tokens format).
+
+Visible change: none yet. Components still use the old tokens until Phase 2 rebinds them.
+Old collections stay untouched until Phase 5 cleanup.
+
+## Next
+
+- v11 icon swap (from MIGRATION_MAPPING.md), preview first.
+- Phase 2: rebuild components on the new tokens, bottom-up.

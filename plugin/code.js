@@ -2901,6 +2901,369 @@ async function v9Report() {
 }
 // ==V9D-END==
 
+// ==V10F-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// PHASE 1 · NEW OBLIVION FOUNDATIONS
+// Builds the new token collections NEXT TO the old ones (nothing old is
+// touched or deleted). Everything is described in one readable SPEC below;
+// the applier just makes Figma match the SPEC. Run it again any time: it
+// only creates what is missing and updates what differs.
+// ═════════════════════════════════════════════════════════════
+
+// ── Collection names ──
+var OB = {
+  PRIM: 'Oblivion 1 · Primitives',  // raw values, hidden
+  THEME: 'Oblivion 2 · Theme',      // colours by purpose, Light + Dark
+  SCALE: 'Oblivion 3 · Scale',      // spacing, sizes, radius, type by purpose
+  LAYOUT: 'Oblivion 4 · Layout'     // spacing that changes with screen size
+}
+
+// ── Layer 1: primitives (name = what the value IS) ──
+// Colour names: palette/<hue>/<lightness 0–100, measured in OKLab>
+var OB_COLORS = {
+  'palette/neutral/100': '#FFFFFF', 'palette/neutral/99': '#FAFAFA', 'palette/neutral/97': '#F4F4F4', 'palette/neutral/95': '#EDEDED',
+  'palette/neutral/92': '#E6E6E6', 'palette/neutral/87': '#D4D4D4', 'palette/neutral/76': '#B0B0B0', 'palette/neutral/66': '#929292',
+  'palette/neutral/64': '#8C8C8C', 'palette/neutral/62': '#858585', 'palette/neutral/54': '#6E6E6E', 'palette/neutral/51': '#666666',
+  'palette/neutral/47': '#5C5C5C', 'palette/neutral/37': '#404040', 'palette/neutral/27': '#262626', 'palette/neutral/23': '#1D1D1D',
+  'palette/neutral/20': '#161616', 'palette/neutral/18': '#111111', 'palette/neutral/15': '#0B0B0B', 'palette/neutral/11': '#050505',
+  'palette/green/98': '#EEFDF0', 'palette/green/95': '#D7FADC', 'palette/green/91': '#B0F4B9', 'palette/green/86': '#86EE92',
+  'palette/green/84': '#6FE97D', 'palette/green/81': '#5BE36B', 'palette/green/66': '#22B03A', 'palette/green/53': '#15803D',
+  'palette/green/45': '#146530', 'palette/green/39': '#12512A', 'palette/green/27': '#072E14',
+  'palette/emerald/85': '#6EE7B7', 'palette/emerald/77': '#34D399', 'palette/emerald/51': '#047857',
+  'palette/red/71': '#FF6B5B', 'palette/red/58': '#DC2626', 'palette/amber/81': '#F5B544', 'palette/amber/56': '#B45309',
+  'palette/blue/71': '#7C9CFF', 'palette/blue/55': '#2563EB'
+}
+var OB_DIMENSIONS = [0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, 96, 128, 600, 999, 1024, 1440]
+var OB_FONT_SIZES = [12, 13, 14, 16, 18, 20, 24, 30, 36, 48, 60]
+var OB_LINE_HEIGHTS = [16, 20, 24, 28, 32, 36, 40, 56, 72]
+var OB_FONT_WEIGHTS = [400, 500, 600, 700]
+var OB_OPACITIES = [0, 8, 12, 16, 24, 40, 48, 64, 100]
+var OB_DURATIONS = [0, 100, 150, 200, 300, 400]
+var OB_FONTS = { 'font-family/urbanist': 'Urbanist', 'font-family/inter': 'Inter', 'font-family/jetbrains-mono': 'JetBrains Mono' }
+
+// ── Layer 2: theme colours (name = what the value is FOR) ──
+// [light, dark]; a string is a primitive to link to; {p, a} is a primitive at an opacity (stored as a colour, kept in sync by the plugin)
+var N = function (l) { return 'palette/neutral/' + l }, G = function (l) { return 'palette/green/' + l }
+var OB_THEME = {
+  'color/surface/canvas':   [N(100), N(15), 'The page background.'],
+  'color/surface/default':  [N(100), N(15), 'Default background of components that sit on the page.'],
+  'color/surface/sunken':   [N(99), N(18), 'Quiet, recessed areas: sidebars, wells.'],
+  'color/surface/raised':   [N(97), N(20), 'Cards and panels that sit above the page.'],
+  'color/surface/overlay':  [N(97), N(20), 'Floating layers: menus, popovers, dialogs.'],
+  'color/surface/hover':    [N(92), N(27), 'Background of an item under the pointer.'],
+  'color/surface/selected': [N(92), N(27), 'Background of a selected item or row.'],
+  'color/surface/inverse':  [N(15), N(95), 'Inverted surfaces: tooltips, inverted chips.'],
+  'color/text/primary':     [N(15), N(95), 'Headings and the most important text.'],
+  'color/text/secondary':   [N(27), N(87), 'Body copy.'],
+  'color/text/tertiary':    [N(47), N(66), 'Labels, captions and supporting text.'],
+  'color/text/placeholder': [N(54), N(62), 'Placeholder text in fields. Never for text a user must read.'],
+  'color/text/disabled':    [N(54), N(62), 'Text of disabled controls.'],
+  'color/text/inverse':     [N(100), N(15), 'Text on inverse surfaces.'],
+  'color/text/on-accent':   [N(100), N(15), 'Text on accent and danger fills.'],
+  'color/text/link':        [G(53), G(81), 'Links inside text.'],
+  'color/icon/primary':     [N(15), N(95), 'Default icon colour.'],
+  'color/icon/secondary':   [N(47), N(66), 'Quiet icons: hints, decorations.'],
+  'color/icon/disabled':    [N(54), N(62), 'Icons of disabled controls.'],
+  'color/icon/inverse':     [N(100), N(15), 'Icons on inverse surfaces.'],
+  'color/icon/on-accent':   [N(100), N(15), 'Icons on accent and danger fills.'],
+  'color/border/subtle':    [N(97), N(23), 'Very quiet dividers.'],
+  'color/border/default':   [N(92), N(27), 'Default dividers and card borders.'],
+  'color/border/strong':    [N(64), N(51), 'Borders of inputs and controls (3:1 against the background).'],
+  'color/border/inverse':   [N(15), N(95), 'Borders on inverse surfaces.'],
+  'color/border/focus':     [G(53), G(81), 'Border of a focused field.'],
+  'color/accent/default':   [G(53), G(81), 'Oblivion green: the one accent. Main actions and selected states.'],
+  'color/accent/hover':     [G(45), G(84), 'Accent under the pointer.'],
+  'color/accent/pressed':   [G(39), G(86), 'Accent while pressed.'],
+  'color/accent/text':      [G(53), G(86), 'Green text on neutral surfaces (AA in both themes).'],
+  'color/accent/subtle':    [{ p: G(53), a: 12 }, { p: G(81), a: 16 }, 'Soft green fill behind selected or highlighted items.'],
+  'color/action/primary/fill/default':  [G(53), G(81), 'Primary button fill.'],
+  'color/action/primary/fill/hover':    [G(45), G(84), 'Primary button fill under the pointer.'],
+  'color/action/primary/fill/pressed':  [G(39), G(86), 'Primary button fill while pressed.'],
+  'color/action/primary/fill/disabled': [N(92), N(27), 'Primary button fill when disabled.'],
+  'color/action/primary/label/default': [N(100), N(15), 'Primary button label and icon.'],
+  'color/action/primary/label/disabled':[N(54), N(62), 'Primary button label when disabled.'],
+  'color/action/secondary/fill/default':  [N(92), N(27), 'Secondary button fill (neutral grey: green stays the only accent).'],
+  'color/action/secondary/fill/hover':    [N(87), N(37), 'Secondary button fill under the pointer.'],
+  'color/action/secondary/fill/pressed':  [N(76), N(47), 'Secondary button fill while pressed.'],
+  'color/action/secondary/label/default': [N(15), N(95), 'Secondary button label and icon.'],
+  'color/action/tertiary/border/default': [N(64), N(51), 'Tertiary (outlined) button border.'],
+  'color/action/tertiary/fill/hover':     [N(97), N(20), 'Tertiary button fill under the pointer.'],
+  'color/action/tertiary/label/default':  [N(15), N(95), 'Tertiary button label and icon.'],
+  'color/action/text/label/default':      [G(53), G(81), 'Text button label.'],
+  'color/action/text/label/hover':        [G(45), G(84), 'Text button label under the pointer.'],
+  'color/action/danger/fill/default':     ['palette/red/58', 'palette/red/71', 'Destructive button fill. Only for actions that delete or cannot be undone.'],
+  'color/action/danger/label/default':    [N(100), N(15), 'Destructive button label and icon.'],
+  'color/action/danger/text/default':     ['palette/red/58', 'palette/red/71', 'Destructive label on secondary, tertiary and text buttons.'],
+  'color/focus/ring':       [G(53), G(81), 'Focus ring around the focused control (keyboard users).'],
+  'color/overlay/scrim':    [{ p: N(11), a: 48 }, { p: N(11), a: 64 }, 'Dims the page behind dialogs and sheets.'],
+  'color/selection/fill':   [{ p: G(53), a: 24 }, { p: G(81), a: 24 }, 'Selected text and selected areas.'],
+  'color/shadow':           [{ p: N(11), a: 8 }, { p: N(11), a: 48 }, 'Colour of every elevation shadow.']
+}
+var OB_FEEDBACK = { success: ['palette/emerald/51', 'palette/emerald/77', 'palette/emerald/85'], warning: ['palette/amber/56', 'palette/amber/81', 'palette/amber/81'], danger: ['palette/red/58', 'palette/red/71', 'palette/red/71'], info: ['palette/blue/55', 'palette/blue/71', 'palette/blue/71'] }
+for (var fbk in OB_FEEDBACK) {
+  var fb = OB_FEEDBACK[fbk]
+  OB_THEME['color/feedback/' + fbk + '/fill'] = [fb[0], fb[1], 'Solid ' + fbk + ' fill: badges, banners, toasts.']
+  OB_THEME['color/feedback/' + fbk + '/fill-subtle'] = [{ p: fb[0], a: 12 }, { p: fb[1], a: 16 }, 'Soft ' + fbk + ' background.']
+  OB_THEME['color/feedback/' + fbk + '/text'] = [fb[0], fb[2], fbk.charAt(0).toUpperCase() + fbk.slice(1) + ' text on neutral or subtle backgrounds (AA).']
+  OB_THEME['color/feedback/' + fbk + '/border'] = [{ p: fb[0], a: 40 }, { p: fb[1], a: 40 }, fbk.charAt(0).toUpperCase() + fbk.slice(1) + ' border.']
+  OB_THEME['color/feedback/' + fbk + '/icon'] = [fb[0], fb[2], fbk.charAt(0).toUpperCase() + fbk.slice(1) + ' icon.']
+}
+
+// ── Layer 2: scale (sizes by purpose; one mode) ── [primitive, description]
+var OB_SIZE_NAMES = ['extra-small', 'small', 'medium', 'large', 'extra-large']
+var OB_SCALE = {}
+;[4, 8, 12, 16, 24].forEach(function (v, i) {
+  OB_SCALE['space/inset/' + OB_SIZE_NAMES[i]] = ['dimension/' + v, 'Padding inside a component (' + v + 'px).']
+  OB_SCALE['space/gap/' + OB_SIZE_NAMES[i]] = ['dimension/' + v, 'Space between items inside a component (' + v + 'px).']
+})
+var OB_SCALE_MORE = {
+  'size/control/small': [28, 'Height of small controls (buttons, fields).'], 'size/control/medium': [36, 'Height of medium controls.'], 'size/control/large': [44, 'Height of large controls; meets the touch target.'],
+  'size/icon/small': [16, 'Small icons.'], 'size/icon/medium': [20, 'Default icon size inside controls.'], 'size/icon/large': [24, 'Large icons (the icons are drawn at 24).'],
+  'size/avatar/extra-small': [20, 'Avatar in dense lists.'], 'size/avatar/small': [24, 'Avatar in menus and chips.'], 'size/avatar/medium': [32, 'Default avatar.'], 'size/avatar/large': [40, 'Avatar in headers and cards.'], 'size/avatar/extra-large': [56, 'Profile avatar.'],
+  'size/touch-target/minimum': [44, 'Smallest tappable area on touch screens.'],
+  'radius/fine': [2, 'Hairline-soft corners: tags, indicators.'], 'radius/small': [4, 'Checkboxes, badges.'], 'radius/control': [8, 'Buttons and fields.'], 'radius/container': [12, 'Menus, popovers, small panels.'],
+  'radius/card': [16, 'Cards.'], 'radius/overlay': [16, 'Dialogs and sheets.'], 'radius/large': [24, 'Large hero surfaces.'], 'radius/pill': [999, 'Fully rounded: pills, avatars, switches.'],
+  'border-width/default': [1, 'Default border.'], 'border-width/strong': [2, 'Emphasised border.'], 'border-width/focus': [2, 'Focus ring width.'],
+  'breakpoint/compact': [0, 'Phones (from 0px).'], 'breakpoint/medium': [600, 'Tablets (from 600px).'], 'breakpoint/expanded': [1024, 'Laptops (from 1024px).'], 'breakpoint/wide': [1440, 'Large screens (from 1440px).']
+}
+for (var sk in OB_SCALE_MORE) OB_SCALE[sk] = ['dimension/' + OB_SCALE_MORE[sk][0], OB_SCALE_MORE[sk][1]]
+OB_SCALE['opacity/disabled'] = ['opacity/40', 'Opacity of disabled content where a colour token is not used.']
+OB_SCALE['opacity/scrim'] = ['opacity/64', 'Opacity of the page dimmer.']
+OB_SCALE['motion/duration/instant'] = ['duration/0', 'No animation.']
+OB_SCALE['motion/duration/quick'] = ['duration/100', 'Small feedback: hover, press.']
+OB_SCALE['motion/duration/moderate'] = ['duration/200', 'Opening menus and popovers.']
+OB_SCALE['motion/duration/slow'] = ['duration/300', 'Dialogs and sheets entering.']
+// typography: role/size → family, size, line height, weight
+var OB_TYPE = {
+  'display/large': ['urbanist', 60, 72, 600], 'display/medium': ['urbanist', 48, 56, 600],
+  'heading/large': ['urbanist', 30, 36, 600], 'heading/medium': ['urbanist', 24, 32, 600], 'heading/small': ['inter', 20, 28, 600],
+  'body/large': ['inter', 16, 24, 400], 'body/medium': ['inter', 14, 20, 400], 'body/small': ['inter', 12, 16, 400],
+  'label/large': ['inter', 14, 20, 500], 'label/medium': ['inter', 12, 16, 500], 'caption/medium': ['inter', 12, 16, 400],
+  'code/medium': ['jetbrains-mono', 13, 20, 400]
+}
+for (var tk in OB_TYPE) {
+  var t = OB_TYPE[tk], what = tk.replace('/', ' ')
+  OB_SCALE['typography/' + tk + '/font-family'] = ['font-family/' + t[0], 'Font of ' + what + ' text.']
+  OB_SCALE['typography/' + tk + '/font-size'] = ['font-size/' + t[1], 'Size of ' + what + ' text.']
+  OB_SCALE['typography/' + tk + '/line-height'] = ['line-height/' + t[2], 'Line height of ' + what + ' text.']
+  OB_SCALE['typography/' + tk + '/font-weight'] = ['font-weight/' + t[3], 'Weight of ' + what + ' text.']
+}
+// ── Layout (changes with screen size) ── [compact, medium, expanded]
+var OB_LAYOUT = {
+  'space/layout/gutter': [16, 24, 32, 'Space between page columns.'],
+  'space/layout/section': [32, 48, 64, 'Space between page sections.'],
+  'space/layout/page-margin': [16, 32, 48, 'Space between the page edge and content.']
+}
+// ── Text and effect styles ──
+var OB_FONT_STYLE = { Urbanist: F_NAMES.Urbanist, Inter: F_NAMES.Inter, 'JetBrains Mono': { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' } }
+var OB_ELEVATION = { raised: [0, 1, 3, 0, 'Cards resting on the page.'], floating: [0, 8, 24, -4, 'Menus and popovers.'], overlay: [0, 16, 48, -8, 'Dialogs and sheets.'] }
+
+// ── how every token shows up in Figma pickers ──
+function obScopes(name, type, col) {
+  if (col === OB.PRIM) return [] // primitives never show in pickers
+  if (type === 'STRING') return /\/font-family$/.test(name) ? ['FONT_FAMILY'] : []
+  if (type === 'FLOAT') {
+    if (/^space\//.test(name)) return ['GAP']
+    if (/^size\//.test(name)) return ['WIDTH_HEIGHT']
+    if (/^radius\//.test(name)) return ['CORNER_RADIUS']
+    if (/^border-width\//.test(name)) return ['STROKE_FLOAT']
+    if (/^opacity\//.test(name)) return ['OPACITY']
+    if (/\/font-size$/.test(name)) return ['FONT_SIZE']
+    if (/\/line-height$/.test(name)) return ['LINE_HEIGHT']
+    if (/\/font-weight$/.test(name)) return ['FONT_WEIGHT']
+    return [] // motion, breakpoints: for code only
+  }
+  if (/^color\/surface\//.test(name) || name === 'color/overlay/scrim') return ['FRAME_FILL', 'SHAPE_FILL']
+  if (/^color\/text\//.test(name) || /\/text$/.test(name) || /\/label\//.test(name) || /\/text\//.test(name)) return ['TEXT_FILL', 'SHAPE_FILL', 'STROKE_COLOR']
+  if (/^color\/icon\//.test(name) || /\/icon$/.test(name)) return ['SHAPE_FILL', 'STROKE_COLOR']
+  if (/^color\/border\//.test(name) || /\/border(\/|$)/.test(name)) return ['STROKE_COLOR']
+  if (name === 'color/focus/ring') return ['STROKE_COLOR', 'EFFECT_COLOR']
+  if (name === 'color/shadow') return ['EFFECT_COLOR']
+  if (/^color\//.test(name)) return ['ALL_FILLS']
+  if (/^space\//.test(name)) return ['GAP']
+  if (/^size\//.test(name)) return ['WIDTH_HEIGHT']
+  if (/^radius\//.test(name)) return ['CORNER_RADIUS']
+  if (/^border-width\//.test(name)) return ['STROKE_FLOAT']
+  if (/^opacity\//.test(name)) return ['OPACITY']
+  if (/\/font-family$/.test(name)) return ['FONT_FAMILY']
+  if (/\/font-size$/.test(name)) return ['FONT_SIZE']
+  if (/\/line-height$/.test(name)) return ['LINE_HEIGHT']
+  if (/\/font-weight$/.test(name)) return ['FONT_WEIGHT']
+  return [] // motion, breakpoints: for code only
+}
+function obSame(a, b) {
+  if (a === undefined || a === null) return false
+  if (a.type === 'VARIABLE_ALIAS' || b.type === 'VARIABLE_ALIAS') return a.type === b.type && a.id === b.id
+  if (typeof a === 'object' && 'r' in a) return toHex(a, a.a === undefined ? 1 : a.a) === toHex(b, b.a === undefined ? 1 : b.a)
+  return a === b
+}
+function obCode(name) { return 'var(--ob-' + name.replace(/\//g, '-') + ')' }
+
+// ── the full spec as a flat list ──
+function obSpec() {
+  var list = []
+  for (var c in OB_COLORS) list.push({ col: OB.PRIM, name: c, type: 'COLOR', values: [OB_COLORS[c]], desc: 'Oblivion primitive (' + OB_COLORS[c] + '). Feeds theme tokens only; never use directly.' })
+  OB_DIMENSIONS.forEach(function (v) { list.push({ col: OB.PRIM, name: 'dimension/' + v, type: 'FLOAT', values: [v], desc: v + 'px. Primitive; use space, size or radius tokens instead.' }) })
+  OB_FONT_SIZES.forEach(function (v) { list.push({ col: OB.PRIM, name: 'font-size/' + v, type: 'FLOAT', values: [v], desc: v + 'px font size. Primitive.' }) })
+  OB_LINE_HEIGHTS.forEach(function (v) { list.push({ col: OB.PRIM, name: 'line-height/' + v, type: 'FLOAT', values: [v], desc: v + 'px line height. Primitive.' }) })
+  OB_FONT_WEIGHTS.forEach(function (v) { list.push({ col: OB.PRIM, name: 'font-weight/' + v, type: 'FLOAT', values: [v], desc: 'Font weight ' + v + '. Primitive.' }) })
+  OB_OPACITIES.forEach(function (v) { list.push({ col: OB.PRIM, name: 'opacity/' + v, type: 'FLOAT', values: [v], desc: v + '% opacity. Primitive.' }) })
+  OB_DURATIONS.forEach(function (v) { list.push({ col: OB.PRIM, name: 'duration/' + v, type: 'FLOAT', values: [v], desc: v + 'ms. Primitive.' }) })
+  for (var f in OB_FONTS) list.push({ col: OB.PRIM, name: f, type: 'STRING', values: [OB_FONTS[f]], desc: OB_FONTS[f] + '. Primitive.' })
+  for (var t in OB_THEME) list.push({ col: OB.THEME, name: t, type: 'COLOR', values: [OB_THEME[t][0], OB_THEME[t][1]], desc: OB_THEME[t][2] })
+  for (var s in OB_SCALE) list.push({ col: OB.SCALE, name: s, type: /font-family$/.test(s) ? 'STRING' : 'FLOAT', values: [OB_SCALE[s][0]], desc: OB_SCALE[s][1] })
+  for (var l in OB_LAYOUT) list.push({ col: OB.LAYOUT, name: l, type: 'FLOAT', values: ['dimension/' + OB_LAYOUT[l][0], 'dimension/' + OB_LAYOUT[l][1], 'dimension/' + OB_LAYOUT[l][2]], desc: OB_LAYOUT[l][3] })
+  return list
+}
+var OB_COLLECTIONS = [[OB.PRIM, ['Value'], true], [OB.THEME, ['Light', 'Dark'], false], [OB.SCALE, ['Default'], false], [OB.LAYOUT, ['Compact', 'Medium', 'Expanded'], false]]
+
+// ── apply (or preview) ──
+async function v10Foundations(apply, progress) {
+  var R = { apply: !!apply, counts: {}, changes: [], failed: [], notes: [] }
+  function note(kind, name, to) { R.counts[kind] = (R.counts[kind] || 0) + 1; if (R.changes.length < 800) R.changes.push({ kind: kind, name: name, to: String(to) }) }
+  async function act(kind, name, to, fn) { note(kind, name, to); if (!apply) return; try { await fn() } catch (e) { if (R.failed.length < 30) R.failed.push(kind + ' · ' + name + ': ' + ((e && e.message) || e)) } }
+  progress('Reading variables…', 2); await tick()
+  var cols = await figma.variables.getLocalVariableCollectionsAsync()
+  var all = await figma.variables.getLocalVariablesAsync()
+  var colByName = {}
+  // 1. collections and modes
+  for (var ci = 0; ci < OB_COLLECTIONS.length; ci++) {
+    var cdef = OB_COLLECTIONS[ci], col = cols.find(function (c) { return c.name === cdef[0] })
+    if (!col) {
+      await act('New collection', cdef[0], cdef[1].join(' + '), function () {
+        var nc = figma.variables.createVariableCollection(cdef[0])
+        nc.renameMode(nc.modes[0].modeId, cdef[1][0])
+        for (var m = 1; m < cdef[1].length; m++) nc.addMode(cdef[1][m])
+        nc.hiddenFromPublishing = cdef[2]
+        colByName[cdef[0]] = nc
+      })
+    } else colByName[cdef[0]] = col
+  }
+  // 2. variables (primitives first, so links have something to point at)
+  var spec = obSpec(), byKey = {}
+  all.forEach(function (v) { byKey[v.variableCollectionId + '|' + v.name] = v })
+  var made = {} // name → variable, across the new collections
+  function findVar(colName, name) { var c = colByName[colName]; if (!c) return null; return made[name] || byKey[c.id + '|' + name] || null }
+  for (var i = 0; i < spec.length; i++) {
+    var d = spec[i], c = colByName[d.col]
+    if (i % 25 === 0) { progress('Tokens ' + (i + 1) + ' / ' + spec.length, 5 + Math.round(75 * i / spec.length)); await tick() }
+    var v = c ? byKey[c.id + '|' + d.name] : null
+    if (!v) {
+      await act('New token', d.name, d.col.replace('Oblivion ', ''), (function (dd, cc) { return function () { made[dd.name] = figma.variables.createVariable(dd.name, cc, dd.type) } })(d, c))
+      v = made[d.name]
+    } else made[d.name] = v
+    if (!apply && !v) { note('Token value', d.name, d.values.length + ' mode(s)'); note('Scopes', d.name, obScopes(d.name, d.type, d.col).join(', ') || 'hidden'); note('Code name', d.name, obCode(d.name)); note('Description', d.name, d.desc.slice(0, 40)); continue }
+    if (!v) continue
+    // values per mode
+    var modes = c.modes
+    for (var m = 0; m < modes.length; m++) {
+      var want = d.values[Math.min(m, d.values.length - 1)], val
+      if (typeof want === 'string' && /^(palette|dimension|font-size|line-height|font-weight|opacity|duration|font-family)\//.test(want)) {
+        var target = findVar(OB.PRIM, want)
+        if (!target) { R.failed.push('Missing primitive ' + want + ' for ' + d.name); continue }
+        val = figma.variables.createVariableAlias(target)
+      } else if (want && typeof want === 'object' && want.p) {
+        var hex = OB_COLORS[want.p], rgb = hexToRgb(hex)
+        val = { r: rgb.r, g: rgb.g, b: rgb.b, a: want.a / 100 }
+      } else if (d.type === 'COLOR') val = hexToRgb(want)
+      else val = want
+      var cur = v.valuesByMode[modes[m].modeId]
+      if (!obSame(cur, val)) await act('Token value', d.name + (modes.length > 1 ? ' · ' + modes[m].name : ''), typeof want === 'object' ? want.p + ' @' + want.a + '%' : want, (function (vv, mid, x) { return function () { vv.setValueForMode(mid, x) } })(v, modes[m].modeId, val))
+    }
+    var sc = obScopes(d.name, d.type, d.col), code = obCode(d.name)
+    if (JSON.stringify((v.scopes || []).slice().sort()) !== JSON.stringify(sc.slice().sort())) await act('Scopes', d.name, sc.join(', ') || 'hidden', function () { v.scopes = sc })
+    if (!v.codeSyntax || v.codeSyntax.WEB !== code) await act('Code name', d.name, code, function () { v.setVariableCodeSyntax('WEB', code) })
+    if (v.description !== d.desc) await act('Description', d.name, d.desc.slice(0, 40), function () { v.description = d.desc })
+  }
+  // 3. text styles bound to the typography tokens
+  progress('Text styles…', 82); await tick()
+  var styles = await figma.getLocalTextStylesAsync()
+  for (var tk in OB_TYPE) {
+    var t = OB_TYPE[tk], sname = 'Oblivion/' + tk.split('/').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1) }).join('/')
+    var fam = OB_FONTS['font-family/' + t[0]], font = { family: fam, style: OB_FONT_STYLE[fam][t[3]] }
+    var st = styles.find(function (x) { return x.name === sname })
+    if (st && st.fontSize === t[1] && st.lineHeight && st.lineHeight.value === t[2] && st.fontName && (st.fontName.family === fam || t[0] === 'jetbrains-mono') && st.boundVariables && st.boundVariables.fontSize) continue
+    await act(st ? 'Text style (refresh)' : 'New text style', sname, fam + ' ' + t[1] + '/' + t[2], (function (sn, ss, fnt, key, tt) {
+      return async function () {
+        var fallback = false
+        if (!(await fLoad(fnt))) {
+          var alts = ['Roboto Mono', 'IBM Plex Mono', 'Courier New'], ok = false
+          if (fnt.family === 'JetBrains Mono') for (var ai = 0; ai < alts.length && !ok; ai++) { var alt = { family: alts[ai], style: 'Regular' }; if (await fLoad(alt)) { fnt = alt; ok = true; fallback = true } }
+          if (!ok) throw new Error('font not installed: ' + fnt.family + ' ' + fnt.style)
+          R.notes.push(sn + ': ' + fam + ' is not installed, used ' + fnt.family + ' for now (install JetBrains Mono and run again).')
+        }
+        var s = ss || figma.createTextStyle()
+        s.name = sn
+        s.fontName = fnt; s.fontSize = tt[1]; s.lineHeight = { unit: 'PIXELS', value: tt[2] }
+        s.description = 'Oblivion text style: ' + key.replace('/', ' ') + '. Built from typography/' + key + '/* tokens.'
+        var bind = function (field, name) { var vv = made[name]; if (vv) { try { s.setBoundVariable(field, vv) } catch (e) {} } }
+        if (!fallback) bind('fontFamily', 'typography/' + key + '/font-family'); bind('fontSize', 'typography/' + key + '/font-size')
+        bind('lineHeight', 'typography/' + key + '/line-height'); bind('fontWeight', 'typography/' + key + '/font-weight')
+      }
+    })(sname, st, font, tk, t))
+  }
+  // 4. elevation effect styles, shadow colour bound to color/shadow
+  progress('Elevation…', 92); await tick()
+  var effects = await figma.getLocalEffectStylesAsync()
+  for (var ek in OB_ELEVATION) {
+    var e = OB_ELEVATION[ek], ename = 'Oblivion/Elevation/' + ek.charAt(0).toUpperCase() + ek.slice(1)
+    var es = effects.find(function (x) { return x.name === ename })
+    var ef0 = es && es.effects && es.effects[0]
+    if (ef0 && ef0.offset && ef0.offset.y === e[1] && ef0.radius === e[2] && ef0.spread === e[3] && ef0.boundVariables && ef0.boundVariables.color) continue
+    await act(es ? 'Effect style (refresh)' : 'New effect style', ename, 'y ' + e[1] + ', blur ' + e[2], (function (en, ex, ee, key) {
+      return function () {
+        var s = ex || figma.createEffectStyle()
+        s.name = en; s.description = 'Oblivion elevation: ' + key + '. ' + ee[4] + ' Shadow colour from color/shadow.'
+        var eff = { type: 'DROP_SHADOW', color: { r: 0, g: 0, b: 0, a: 0.1 }, offset: { x: ee[0], y: ee[1] }, radius: ee[2], spread: ee[3], visible: true, blendMode: 'NORMAL' }
+        var sv = made['color/shadow']
+        if (sv) eff = figma.variables.setBoundVariableForEffect(eff, 'color', sv)
+        s.effects = [eff]
+      }
+    })(ename, es, e, ek))
+  }
+  progress(apply ? 'Applied' : 'Preview ready', 100)
+  return R
+}
+
+// ── export the new tokens as one W3C Design Tokens file ──
+async function v10Export() {
+  var cols = (await figma.variables.getLocalVariableCollectionsAsync()).filter(function (c) { return /^Oblivion \d · /.test(c.name) })
+  var all = await figma.variables.getLocalVariablesAsync()
+  var byId = {}; all.forEach(function (v) { byId[v.id] = v })
+  var root = { $description: 'Oblivion design tokens. Generated from Figma by the Oblivion plugin; do not edit by hand.' }
+  function put(path, token) { var parts = path.split('/'), node = root; for (var i = 0; i < parts.length - 1; i++) node = node[parts[i]] = node[parts[i]] || {}; node[parts[parts.length - 1]] = token }
+  function typeOf(v) {
+    if (v.resolvedType === 'COLOR') return 'color'
+    if (v.resolvedType === 'STRING') return /font-family/.test(v.name) ? 'fontFamily' : 'string'
+    if (/font-weight/.test(v.name)) return 'fontWeight'
+    if (/duration/.test(v.name)) return 'duration'
+    if (/^opacity|\/opacity\//.test(v.name)) return 'number'
+    return 'dimension'
+  }
+  function out(v, val) {
+    if (val && val.type === 'VARIABLE_ALIAS') { var t = byId[val.id]; return t ? '{' + t.name.replace(/\//g, '.') + '}' : null }
+    var ty = typeOf(v)
+    if (ty === 'color') { var a = val.a === undefined ? 1 : val.a; return { colorSpace: 'srgb', components: [val.r, val.g, val.b].map(function (x) { return Math.round(x * 10000) / 10000 }), alpha: Math.round(a * 1000) / 1000, hex: toHex(val, 1) } }
+    if (ty === 'dimension') return { value: val, unit: 'px' }
+    if (ty === 'duration') return { value: val, unit: 'ms' }
+    if (ty === 'number' && /opacity/.test(v.name)) return val / 100
+    return val
+  }
+  cols.forEach(function (c) {
+    c.variableIds.forEach(function (id) {
+      var v = byId[id]; if (!v) return
+      var first = c.modes[0], token = { $type: typeOf(v), $value: out(v, v.valuesByMode[first.modeId]), $description: v.description || '' }
+      var ext = { collection: c.name, figmaName: v.name, scopes: v.scopes, code: v.codeSyntax && v.codeSyntax.WEB }
+      if (c.modes.length > 1) { ext.modes = {}; c.modes.forEach(function (m) { ext.modes[m.name] = out(v, v.valuesByMode[m.modeId]) }) }
+      token.$extensions = { 'design.oblivion': ext }
+      put(v.name, token)
+    })
+  })
+  return root
+}
+// ==V10F-END==
+
+
 
 
 // Saved progress (inside the file, so it survives a restart)
@@ -2908,10 +3271,10 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '9.5 · 19 Nov'
+var OBLIVION_PLUGIN_VERSION = '10.0 · 19 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
-  if (msg && /^v9/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: 'v9Ack', of: msg.type }) }
+  if (msg && /^v9[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: 'v9Ack', of: msg.type }) }
   var progress = function (text) { figma.ui.postMessage({ type: 'progress', text: text }) }
   try {
     if (msg.type === 'v5Init') {
@@ -2986,6 +3349,15 @@ figma.ui.onmessage = async function (msg) {
         var r8 = await v8Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v8Step', id: msg.id, text: t, pct: pct }) })
         figma.ui.postMessage({ type: 'v8PageDone', id: msg.id, data: r8, secs: Math.round((Date.now() - cstart8) / 1000) })
       } catch (e) { figma.ui.postMessage({ type: 'v8Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v10Run') {
+      try {
+        var r10 = await v10Foundations(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v10Step', text: t, pct: pct }) })
+        if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
+        figma.ui.postMessage({ type: 'v10Done', data: r10 })
+      } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v10Export') {
+      try { figma.ui.postMessage({ type: 'v10ExportData', data: await v10Export() }) }
+      catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v9Init') {
       try { figma.ui.postMessage({ type: 'v9Ready', data: await v9Init(), file: figma.root.name }) }
       catch (e) { figma.ui.postMessage({ type: 'v9Error', id: 'init', message: (e && e.message) || String(e) }) }
