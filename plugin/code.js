@@ -3263,6 +3263,284 @@ async function v10Export() {
 }
 // ==V10F-END==
 
+// ==V11S-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// V11 ICON SWAP: old icons (page "〰️ Icon") → Iconsax (page "Icon 2")
+// Follows docs/MIGRATION_MAPPING.md. Page by page, resumable, one run.
+//   Preview: counts what would change. Changes nothing.
+//   Apply:   saves a version first, then on each page:
+//     1. icons placed directly in components and frames → swapped (colour and size kept)
+//     2. icon-swap properties whose default is an old icon → default set to the new icon
+//     3. instances that override an icon-swap property with an old icon → new icon
+// Never deletes anything. The old icon page stays until cleanup.
+// ═════════════════════════════════════════════════════════════
+var V11_MAP = {
+  'rocket': 'shapes', 'search': 'search-normal', 'chevron-down': 'arrow-down', 'arrow-right': 'Line arrow-right',
+  'circle-check': 'tick-circle', 'house': 'home', 'book-open': 'book', 'user': 'user',
+  'chevrons-left-right-ellipsis': 'more', 'chevrons-down-up': 'arrow-2', 'check': 'check', 'terminal': 'code',
+  'align-start-vertical': 'align-left', 'align-horizontal-space-around': 'align-horizontally', 'chevron-right': 'arrow-right',
+  'arrow-down': 'Line arrow-down', 'arrow-up-right': 'export', 'x': 'close-circle', 'square-square': '3square',
+  'image': 'gallery', 'circle-user': 'profile-circle', 'squircle': null, 'chevron-up': 'arrow-up', 'construction': 'information',
+  'simple-icons/github': 'global', 'info': 'info-circle', 'square-play': 'video-square', 'align-start-horizontal': 'align-top',
+  'file-plus': 'document-upload', 'align-center-horizontal': 'align-horizontally', 'triangle-alert': 'danger',
+  'align-horizontal-justify-start': 'align-left', 'file-pen': 'document-text', 'align-horizontal-space-between': 'align-horizontally',
+  'lightbulb': 'lamp-on', 'hash': 'hashtag', 'align-center-vertical': 'align-vertically', 'align-vertical-justify-start': 'align-top',
+  'vscode-icons:file-type-pnpm': 'global', 'arrow-left': 'Line arrow-left', 'wand-sparkles': 'magicpen', 'simple-icons/discord': 'global',
+  'simple-icons/x': 'global', 'simple-icons/instagram': 'instagram', 'simple-icons/linkedin': 'global', 'simple-icons:facebook': 'facebook',
+  'component': 'component', 'app-window-mac': 'monitor', 'align-horizontal-justify-end': 'align-right',
+  'align-horizontal-justify-center': 'align-horizontally', 'database': 'data', 'minus': 'minus'
+}
+var V11_STYLE = 'linear'
+var V11_STORE = 'ob-swap-v1'
+var V11_SHAPES = { VECTOR: 1, BOOLEAN_OPERATION: 1, ELLIPSE: 1, RECTANGLE: 1, LINE: 1, POLYGON: 1, STAR: 1 }
+function v11OldPage() { return figma.root.children.find(function (p) { return /icon/i.test(p.name) && !/2/.test(p.name) }) }
+function v11NewPage() { return figma.root.children.find(function (p) { return /^\s*icon\s*2\s*$/i.test(p.name) }) }
+
+// Builds old id → new linear-variant id. Saved, so later pages don't reload the icon pages.
+async function v11Lookup(progress) {
+  var key = V11_STORE + ':map:' + figma.root.id
+  var saved = await figma.clientStorage.getAsync(key)
+  if (saved && saved.version === 2) return saved
+  var oldPage = v11OldPage(), newPage = v11NewPage()
+  if (!oldPage) throw new Error('Could not find the old icon page (a page with "Icon" in its name).')
+  if (!newPage) throw new Error('Could not find the page "Icon 2".')
+  progress('Reading the old icons…', 3); await tick()
+  await oldPage.loadAsync()
+  var oldComps = oldPage.findAllWithCriteria({ types: ['COMPONENT'] })
+  progress('Reading the new icons…', 6); await tick()
+  await newPage.loadAsync()
+  var sets = newPage.findAllWithCriteria({ types: ['COMPONENT_SET'] })
+  var byName = {}
+  for (var i = 0; i < sets.length; i++) {
+    var s = sets[i], nm = s.name.trim(), props = Object.keys(s.variantGroupProperties || {})
+    var plain = props.length === 1 && props[0] === 'Style'
+    if (byName[nm] && (byName[nm].plain || !plain)) continue // keep the first, prefer sets with only "Style"
+    var v = s.children.find(function (c) { return c.name.replace(/\s/g, '') === 'Style=' + V11_STYLE }) || s.children.find(function (c) { return c.name.indexOf('Style=' + V11_STYLE) >= 0 })
+    if (v) byName[nm] = { id: v.id, setKey: s.key, plain: plain }
+  }
+  var map = {}, names = {}, keys = {}, missing = []
+  oldComps.forEach(function (c) {
+    var nm = c.name.trim()
+    if (!(nm in V11_MAP)) return
+    names[c.id] = nm; keys[c.key] = nm
+    var target = V11_MAP[nm]
+    if (target === null) return
+    if (byName[target]) map[c.id] = { id: byName[target].id, name: target, setKey: byName[target].setKey }
+    else if (missing.indexOf(target) < 0) missing.push(target)
+  })
+  var out = { version: 2, map: map, names: names, keys: keys, missing: missing, oldPage: oldPage.id, newPage: newPage.id }
+  await figma.clientStorage.setAsync(key, out)
+  return out
+}
+
+// Reads the icon's colour (including its colour token) so it can be put back after the swap.
+var v11Vars = {}
+async function v11Paint(node) {
+  var v = node.findOne(function (n) { return V11_SHAPES[n.type] && n.visible !== false && n.opacity !== 0 && ((Array.isArray(n.strokes) && n.strokes.length) || (Array.isArray(n.fills) && n.fills.length)) })
+  if (!v) return null
+  var list = v.strokes && v.strokes.length ? v.strokes : v.fills
+  var p = list.find(function (x) { return x.type === 'SOLID' && x.visible !== false })
+  if (!p) return null
+  var plain = { type: 'SOLID', color: { r: p.color.r, g: p.color.g, b: p.color.b }, opacity: p.opacity === undefined ? 1 : p.opacity, visible: true, blendMode: p.blendMode || 'NORMAL' }
+  var bound = p.boundVariables && p.boundVariables.color && p.boundVariables.color.id
+  if (bound) {
+    try {
+      var variable = v11Vars[bound] || (v11Vars[bound] = await figma.variables.getVariableByIdAsync(bound))
+      if (variable) return figma.variables.setBoundVariableForPaint(plain, 'color', variable)
+    } catch (e) {}
+  }
+  return plain
+}
+function v11Recolour(node, paint) {
+  if (!paint) return
+  var swap = function (list) { return list.map(function (p) { return p.type === 'SOLID' && p.visible !== false && (p.opacity === undefined || p.opacity > 0) ? paint : p }) }
+  var shapes = node.findAll(function (n) { return V11_SHAPES[n.type] && n.opacity !== 0 })
+  shapes.forEach(function (n) {
+    try { if (Array.isArray(n.strokes) && n.strokes.length) n.strokes = swap(n.strokes) } catch (e) {}
+    try { if (Array.isArray(n.fills) && n.fills.length && !(n.strokes && n.strokes.length)) n.fills = swap(n.fills) } catch (e) {}
+  })
+}
+function v11Where(n) {
+  var p = n.parent
+  while (p && p.type !== 'PAGE') { if (p.type === 'COMPONENT' || p.type === 'COMPONENT_SET') return 'component'; p = p.parent }
+  return 'frame'
+}
+
+async function v11State() { return (await figma.clientStorage.getAsync(V11_STORE + ':' + figma.root.id)) || { preview: {}, apply: {} } }
+async function v11Init() {
+  var s = await v9Timeout(v11State().catch(function () { return null }), 4000, null) || { preview: {}, apply: {} }
+  var oldP = v11OldPage(), newP = v11NewPage()
+  var pages = figma.root.children.filter(function (p) { return p !== oldP && p !== newP }).map(function (p) { return { id: p.id, name: p.name.trim() } })
+  return { pages: pages, done: s, oldPage: oldP ? oldP.name.trim() : null, newPage: newP ? newP.name.trim() : null }
+}
+// scope 'preview' clears only preview results (used before every preview and the final check); 'all' clears everything
+async function v11Reset(scope) {
+  var all = scope === 'all', st = await v11State()
+  await figma.clientStorage.setAsync(V11_STORE + ':' + figma.root.id, { preview: {}, apply: all ? {} : st.apply })
+  await figma.clientStorage.deleteAsync(V11_STORE + ':map:' + figma.root.id)
+  var keys = await figma.clientStorage.keysAsync(), prefix = V11_STORE + ':page:' + figma.root.id + ':' + (all ? '' : 'preview:')
+  for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(prefix) === 0) await figma.clientStorage.deleteAsync(keys[i])
+}
+async function v11Checkpoint() {
+  try { await figma.saveVersionHistoryAsync('Before Oblivion icon swap', 'Saved by the Oblivion plugin before swapping old icons to Iconsax.'); return true } catch (e) { return false }
+}
+
+async function v11Page(pageId, apply, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var L = await v11Lookup(progress)
+  var page = await figma.getNodeByIdAsync(pageId)
+  if (!page) throw new Error('Page not found')
+  progress('Loading page…', 8); await tick()
+  await page.loadAsync()
+  var R = { page: page.name.trim(), apply: !!apply, direct: {}, defaults: [], overrides: 0, kept: {}, failed: [], partial: false, checked: 0 }
+  function count(bucket, name, where) { var b = R[bucket][name] || (R[bucket][name] = { total: 0, component: 0, frame: 0 }); b.total++; if (where) b[where]++ }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  var deadline = Date.now() + 240000
+
+  // walk the page, not opening instances
+  var stack = page.children.slice(), insts = [], seen = 0
+  while (stack.length) {
+    var n = stack.pop()
+    if (n.type === 'INSTANCE') { insts.push(n); continue }
+    if ('children' in n) for (var c = n.children.length - 1; c >= 0; c--) stack.push(n.children[c])
+    if (++seen % 3000 === 0) { progress('Reading layers… ' + seen, 10); await tick() }
+  }
+
+  // 1. icons placed directly: find which instances are old icons
+  var later = []
+  for (var b = 0; b < insts.length; b += 40) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var batch = insts.slice(b, b + 40)
+    var mains = await Promise.all(batch.map(function (x) {
+      var small = x.width <= 72 && x.height <= 72
+      return small ? v9Timeout(x.getMainComponentAsync().catch(function () { return null }), 4000, null) : Promise.resolve(undefined)
+    }))
+    for (var j = 0; j < batch.length; j++) {
+      var inst = batch[j], main = mains[j]
+      R.checked++
+      if (!main || !L.names[main.id]) continue
+      var oldName = L.names[main.id], to = L.map[main.id], where = v11Where(inst)
+      if (!to) { count('kept', oldName, where); continue }
+      count('direct', oldName + ' → ' + to.name, where)
+      if (!apply) continue
+      try {
+        var target = await figma.getNodeByIdAsync(to.id)
+        var w = inst.width, h = inst.height, paint = await v11Paint(inst)
+        try { inst.swapComponent(target) }
+        catch (e) {
+          // an icon bound to an icon-swap property may refuse a direct swap: step 2 swaps it through the property default
+          if (inst.componentPropertyReferences && inst.componentPropertyReferences.mainComponent) { later.push({ inst: inst, w: w, h: h, paint: paint, name: oldName }); continue }
+          throw e
+        }
+        if (Math.abs(inst.width - w) > 0.5 || Math.abs(inst.height - h) > 0.5) inst.resize(w, h)
+        v11Recolour(inst, paint)
+      } catch (e) { fail('Swap ' + oldName + ' in ' + R.page + ': ' + ((e && e.message) || e)) }
+    }
+    progress('Icons checked ' + Math.min(b + 40, insts.length) + ' / ' + insts.length, 10 + Math.round(60 * b / Math.max(1, insts.length)))
+    await tick()
+  }
+
+  // 2. icon-swap property defaults on components defined here
+  progress('Component properties…', 75); await tick()
+  var defs = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter(function (d) { return !(d.type === 'COMPONENT' && d.parent && d.parent.type === 'COMPONENT_SET') })
+  for (var d = 0; d < defs.length; d++) {
+    var pd = {}
+    try { pd = defs[d].componentPropertyDefinitions || {} } catch (e) { continue }
+    for (var key in pd) {
+      if (pd[key].type !== 'INSTANCE_SWAP') continue
+      var def = pd[key].defaultValue, tgt = L.map[def]
+      var pref = pd[key].preferredValues || [], prefOld = pref.some(function (p) { return L.keys[p.key] })
+      if (!tgt && !prefOld) continue
+      R.defaults.push({ component: defs[d].name, property: key.replace(/#[^#]*$/, ''), from: L.names[def] || '(kept)', to: tgt ? tgt.name : '(kept)', preferredFixed: prefOld })
+      if (!apply) continue
+      try {
+        var change = {}
+        if (tgt) change.defaultValue = tgt.id
+        if (prefOld) {
+          var seenK = {}, np = []
+          pref.forEach(function (p) {
+            var nm = L.keys[p.key], id = null
+            if (nm) { for (var oid in L.names) if (L.names[oid] === nm && L.map[oid]) { id = L.map[oid]; break } }
+            var item = nm ? (id ? { type: 'COMPONENT_SET', key: id.setKey } : null) : p
+            if (item && !seenK[item.key]) { seenK[item.key] = 1; np.push(item) }
+          })
+          change.preferredValues = np
+        }
+        defs[d].editComponentProperty(key, change)
+      } catch (e) { fail('Default of ' + defs[d].name + ' · ' + key.replace(/#[^#]*$/, '') + ': ' + ((e && e.message) || e)) }
+    }
+  }
+  defs = null
+  // icons that were swapped through their property default: put size and colour back
+  for (var lt = 0; lt < later.length; lt++) {
+    var L2 = later[lt]
+    try {
+      var nowMain = await L2.inst.getMainComponentAsync()
+      if (nowMain && L.names[nowMain.id]) { fail('Could not swap ' + L2.name + ' (bound to a property) in ' + R.page); continue }
+      if (Math.abs(L2.inst.width - L2.w) > 0.5 || Math.abs(L2.inst.height - L2.h) > 0.5) L2.inst.resize(L2.w, L2.h)
+      v11Recolour(L2.inst, L2.paint)
+    } catch (e) { fail('After default swap: ' + ((e && e.message) || e)) }
+  }
+  later = null
+
+  // 3. instances that override an icon-swap property with an old icon
+  progress('Overrides on instances…', 85); await tick()
+  var defaultsCache = {}
+  for (var k = 0; k < insts.length; k++) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var it = insts[k], props
+    if (it.removed) continue
+    try { props = it.componentProperties } catch (e) { continue }
+    var hits = []
+    for (var pk in props) if (props[pk].type === 'INSTANCE_SWAP' && L.map[props[pk].value]) hits.push(pk)
+    if (!hits.length) continue
+    // a value equal to the main component's default is inherited: it follows when that component's page is done
+    var m2 = await v9Timeout(it.getMainComponentAsync().catch(function () { return null }), 4000, null)
+    var owner = m2 && m2.parent && m2.parent.type === 'COMPONENT_SET' ? m2.parent : m2
+    var defsOf = owner ? (defaultsCache[owner.id] || (defaultsCache[owner.id] = (function () { try { return owner.componentPropertyDefinitions } catch (e) { return {} } })())) : {}
+    for (var h = 0; h < hits.length; h++) {
+      var pk2 = hits[h], val = props[pk2].value
+      if (owner && !owner.remote && defsOf[pk2] && defsOf[pk2].defaultValue === val) continue
+      R.overrides++
+      if (!apply) continue
+      try {
+        var nested = it.findOne(function (x) { return x.type === 'INSTANCE' && x.componentPropertyReferences && x.componentPropertyReferences.mainComponent === pk2 })
+        var paint2 = nested ? await v11Paint(nested) : null
+        var set = {}; set[pk2] = L.map[val].id
+        it.setProperties(set)
+        var nested2 = it.findOne(function (x) { return x.type === 'INSTANCE' && x.componentPropertyReferences && x.componentPropertyReferences.mainComponent === pk2 })
+        if (nested2) v11Recolour(nested2, paint2)
+      } catch (e) { fail('Override on ' + it.name + ': ' + ((e && e.message) || e)) }
+    }
+    if (k % 200 === 0) { progress('Overrides checked ' + k + ' / ' + insts.length, 85 + Math.round(12 * k / insts.length)); await tick() }
+  }
+  insts = null
+
+  await figma.clientStorage.setAsync(V11_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + pageId, R)
+  var st = await v11State(); st[apply ? 'apply' : 'preview'][pageId] = R.partial ? 'partial' : true
+  await figma.clientStorage.setAsync(V11_STORE + ':' + figma.root.id, st)
+  progress('Done', 100)
+  var direct = 0; for (var dk in R.direct) direct += R.direct[dk].total
+  return { page: R.page, direct: direct, defaults: R.defaults.length, overrides: R.overrides, failed: R.failed.length, partial: R.partial }
+}
+
+async function v11Report(apply) {
+  var L = await figma.clientStorage.getAsync(V11_STORE + ':map:' + figma.root.id)
+  var pages = [], totals = { direct: 0, defaults: 0, overrides: 0, failed: 0, kept: 0 }, byIcon = {}
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var p = figma.root.children[i]
+    var r = await figma.clientStorage.getAsync(V11_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + p.id)
+    if (!r) continue
+    pages.push(r)
+    for (var k in r.direct) { totals.direct += r.direct[k].total; byIcon[k] = (byIcon[k] || 0) + r.direct[k].total }
+    for (var q in r.kept) totals.kept += r.kept[q].total
+    totals.defaults += r.defaults.length; totals.overrides += r.overrides; totals.failed += r.failed.length
+  }
+  return { tool: 'Oblivion icon swap v11', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), style: V11_STYLE, totals: totals, byIcon: byIcon, missingNewIcons: L ? L.missing : null, pages: pages }
+}
+// ==V11S-END==
+
+
 
 
 
@@ -3271,10 +3549,10 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '10.0 · 19 Nov'
+var OBLIVION_PLUGIN_VERSION = '11.0 · 19 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
-  if (msg && /^v9[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: 'v9Ack', of: msg.type }) }
+  if (msg && /^v(9|11)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : 'v9Ack', of: msg.type }) }
   var progress = function (text) { figma.ui.postMessage({ type: 'progress', text: text }) }
   try {
     if (msg.type === 'v5Init') {
@@ -3355,6 +3633,20 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v11Init') {
+      try { figma.ui.postMessage({ type: 'v11Ready', data: await v11Init() }) } catch (e) { figma.ui.postMessage({ type: 'v11Error', id: 'init', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v11Checkpoint') {
+      figma.ui.postMessage({ type: 'v11Checkpointed', ok: await v11Checkpoint() })
+    } else if (msg.type === 'v11Page') {
+      var t11 = Date.now()
+      try {
+        var r11 = await v11Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v11Step', id: msg.id, text: t, pct: pct }) })
+        figma.ui.postMessage({ type: 'v11PageDone', id: msg.id, data: r11, secs: Math.round((Date.now() - t11) / 1000) })
+      } catch (e) { figma.ui.postMessage({ type: 'v11Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v11Report') {
+      try { figma.ui.postMessage({ type: 'v11ReportData', data: await v11Report(!!msg.apply), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v11Error', id: 'report', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v11Reset') {
+      await v11Reset(msg.scope); figma.ui.postMessage({ type: 'v11Ready', data: await v11Init() })
     } else if (msg.type === 'v10Export') {
       try { figma.ui.postMessage({ type: 'v10ExportData', data: await v10Export() }) }
       catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }

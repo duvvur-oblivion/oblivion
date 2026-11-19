@@ -39,3 +39,13 @@ Old collections stay untouched until Phase 5 cleanup.
 - Applied in Figma; the exported `oblivion.tokens.json` matches the spec exactly (276 tokens: 109 / 73 / 91 / 3).
 - New package `packages/tokens`: `build.mjs` turns the export into `dist/tokens.css` (`--ob-*`, Light/Dark, responsive layout) and `dist/tokens.ts`. No dependencies. Tested in a browser.
 - The app still uses `--ui-*`; switching it to `--ob-*` is Phase 4.
+
+## Phase 1b · Icon swap (plugin v11.0, 19 Nov 2026)
+
+Plugin → Audit tab → **Phase 1b · Icon swap**. Preview first, then Apply.
+
+- Uses `docs/MIGRATION_MAPPING.md` (built into the plugin as `V11_MAP`). Style: linear. Where a name exists twice in Icon 2, the first set with only a "Style" property wins.
+- Apply saves a version ("Before Oblivion icon swap") first, then on every page: swaps icons placed in components and frames (keeps colour token and size), moves icon-swap property defaults to the new icon, and updates instances that override a property with an old icon. Instances that just inherit a default are left alone; they follow the component.
+- `squircle` is left as is (no replacement, docs only).
+- After Apply, the plugin runs the preview again as a check. Target: 0 old icons left.
+- Nothing is deleted. The old icon page stays until cleanup (Phase 5).

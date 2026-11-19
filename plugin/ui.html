@@ -100,6 +100,19 @@
   <div class="row2" style="margin-top:8px"><button id="nExport" class="ghost">Export new tokens (JSON)</button></div>
   <div class="msg" id="nMsg"></div>
 
+  <div class="title" style="margin-top:18px">Phase 1b · Icon swap (old icons → Iconsax)</div>
+  <div class="sub">Follows MIGRATION_MAPPING.md. Swaps icons inside components first, then icon-swap defaults, then overrides on pages. Colour and size are kept; style is <b>linear</b>. Nothing is deleted. Preview changes nothing.</div>
+  <div class="now hidden" id="sPages"></div>
+  <label class="cb"><input type="checkbox" id="sSaved"> I've saved a version (the plugin also saves one before applying)</label>
+  <div class="row2" style="margin-top:10px"><button id="sPrev" class="ghost">Preview swap</button><button id="sApply" disabled>Apply swap</button></div>
+  <div class="row2" style="margin-top:8px"><button id="sStop" class="ghost" disabled>Stop after this page</button><button id="sReset" class="ghost">Start over</button></div>
+  <div class="bar"><i id="sBar"></i></div>
+  <div class="meta"><span id="sCount">–</span><span id="sEta"></span></div>
+  <div class="now hidden" id="sNow"></div>
+  <div class="checks hidden" id="sTotals"></div>
+  <div class="row2" style="margin-top:8px"><button id="sSave" class="ghost">Download swap report</button></div>
+  <div class="msg" id="sMsg"></div>
+
   <div class="title" style="margin-top:18px">Fix 1 · Tokens</div>
   <div class="sub">Secondary → neutral grey, success → its own green, scopes, code names, descriptions, transparent roles, mode names, text styles. Adds and renames only; nothing is deleted.</div>
   <label class="cb"><input type="checkbox" id="fSaved"> I've saved a version first (File → Save to version history)</label>
@@ -645,6 +658,79 @@
       else if (m.type === 'v10Error') { busy = false; $('nMsg').textContent = 'Stopped: ' + m.message; $('nMsg').className = 'msg err'; sync() }
     })
     sync()
+  })()
+</script>
+<script>
+  // ── V11 ICON SWAP ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var S = { busy: false, stop: false, apply: false, verify: false, pages: [], queue: [], done: {}, times: [], previewed: false, sum: null, lastBeat: 0 }
+    function render() {
+      var n = S.pages.length - S.queue.length
+      $('sCount').textContent = S.pages.length ? (S.busy ? n + ' / ' + S.pages.length + ' pages' : '') : 'Press Preview'
+      $('sBar').style.width = (S.pages.length && S.busy ? Math.round(100 * n / S.pages.length) : 0) + '%'
+      if (S.times.length && S.busy) { var avg = S.times.reduce(function (a, b) { return a + b }, 0) / S.times.length, left = Math.round(avg * S.queue.length / 60); $('sEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left' } else $('sEta').textContent = ''
+      $('sPrev').disabled = S.busy; $('sApply').disabled = S.busy || !S.previewed || !$('sSaved').checked; $('sStop').disabled = !S.busy; $('sReset').disabled = S.busy; $('sSave').disabled = S.busy
+      if (S.sum) {
+        $('sTotals').className = 'checks'
+        $('sTotals').innerHTML = '<div>' + (S.verify ? 'Old icons left' : S.apply ? 'Icons swapped' : 'Icons to swap') + ': <b>' + S.sum.direct + '</b></div><div>Swap defaults: <b>' + S.sum.defaults + '</b></div><div>Overrides: <b>' + S.sum.overrides + '</b></div>' + (S.sum.failed ? '<div style="color:#ff6b5b">Problems: <b>' + S.sum.failed + '</b></div>' : '') + (S.sum.partial ? '<div>Unfinished pages: <b>' + S.sum.partial + '</b></div>' : '')
+      }
+    }
+    function start(apply, verify) { S.apply = apply; S.verify = verify; S.busy = true; S.stop = false; S.times = []; S.sum = { direct: 0, defaults: 0, overrides: 0, failed: 0, partial: 0 }; $('sMsg').textContent = ''; $('sMsg').className = 'msg'; $('sNow').className = 'now'; $('sNow').textContent = 'Getting the page list…'; render(); post(verify || !apply ? { type: 'v11Reset', scope: 'preview' } : { type: 'v11Init' }) }
+    function next() {
+      if (!S.queue.length) {
+        S.busy = false; render()
+        if (S.apply && !S.verify) { $('sNow').textContent = 'Swap applied. Now checking that no old icons are left…'; post({ type: 'v11Report', apply: true }); setTimeout(function () { start(false, true) }, 300); return }
+        $('sNow').textContent = S.verify ? (S.sum.direct + S.sum.defaults + S.sum.overrides === 0 ? 'Check passed: no old icons left.' : 'Check finished: some old icons are left (see the report).') : 'Preview finished. Nothing has changed yet.'
+        if (!S.apply && !S.verify) S.previewed = true
+        render(); post({ type: 'v11Report', apply: false }); return
+      }
+      if (S.stop) { S.busy = false; $('sNow').textContent = 'Stopped. Press the same button to carry on.'; render(); return }
+      post({ type: 'v11Page', id: S.queue[0], apply: S.apply })
+    }
+    setInterval(function () {
+      if (!S.busy || !S.lastBeat) return
+      var secs = Math.round((Date.now() - S.lastBeat) / 1000)
+      if (secs >= 300 && !document.getElementById('sSkip')) {
+        $('sMsg').innerHTML = 'No progress for ' + secs + 's. <a href="#" id="sSkip" style="color:#86ee92">Skip this page</a> (run again later to finish it).'; $('sMsg').className = 'msg err'
+        document.getElementById('sSkip').onclick = function (e) { e.preventDefault(); $('sMsg').textContent = 'Skipped.'; S.queue.shift(); S.lastBeat = Date.now(); next() }
+      }
+    }, 3000)
+    $('sSaved').onchange = render
+    $('sPrev').onclick = function () { start(false, false) }
+    $('sApply').onclick = function () { S.apply = true; $('sNow').className = 'now'; $('sNow').textContent = 'Saving a version first…'; S.busy = true; render(); post({ type: 'v11Checkpoint' }) }
+    $('sStop').onclick = function () { S.stop = true; $('sStop').disabled = true }
+    $('sReset').onclick = function () { post({ type: 'v11Reset', scope: 'all' }); S.previewed = false; S.sum = null; $('sTotals').className = 'checks hidden'; $('sMsg').textContent = 'Saved progress cleared.'; render() }
+    $('sSave').onclick = function () { post({ type: 'v11Report', apply: S.apply && !S.verify }) }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v11/.test(m.type)) return
+      S.lastBeat = Date.now()
+      if (m.type === 'v11Ack') return
+      if (m.type === 'v11Checkpointed') { $('sMsg').textContent = m.ok ? 'Version saved: "Before Oblivion icon swap".' : 'Could not save a version automatically; your own saved version is the backup.'; start(true, false) }
+      else if (m.type === 'v11Ready') {
+        var d = m.data
+        $('sPages').className = 'now'; $('sPages').innerHTML = 'Old icons: <b>' + esc(d.oldPage || 'not found') + '</b> → new icons: <b>' + esc(d.newPage || 'not found') + '</b>'
+        if (!d.oldPage || !d.newPage) { S.busy = false; $('sMsg').textContent = 'Icon pages not found.'; $('sMsg').className = 'msg err'; render(); return }
+        S.pages = d.pages; var done = (S.apply && !S.verify ? d.done.apply : d.done.preview) || {}
+        S.queue = S.pages.filter(function (p) { return done[p.id] !== true }).map(function (p) { return p.id })
+        render(); if (S.busy) next()
+      } else if (m.type === 'v11Step') { var p = S.pages.find(function (x) { return x.id === m.id }); $('sNow').innerHTML = '<b>' + esc(p ? p.name : '') + '</b> · ' + esc(m.text) }
+      else if (m.type === 'v11PageDone') {
+        var r = m.data; S.sum.direct += r.direct; S.sum.defaults += r.defaults; S.sum.overrides += r.overrides; S.sum.failed += r.failed; if (r.partial) S.sum.partial++
+        S.times.push(m.secs); S.queue.shift(); render(); next()
+      } else if (m.type === 'v11ReportData') {
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-icon-swap-' + (m.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+        if (m.data.missingNewIcons && m.data.missingNewIcons.length) { $('sMsg').textContent = 'Not found in Icon 2: ' + m.data.missingNewIcons.join(', '); $('sMsg').className = 'msg err' }
+      } else if (m.type === 'v11Error') {
+        $('sMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('sMsg').className = 'msg err'
+        if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
+        S.sum.failed++; S.queue.shift(); render(); next()
+      }
+    })
+    render()
   })()
 </script>
 <script>
