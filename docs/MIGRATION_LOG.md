@@ -49,3 +49,10 @@ Plugin → Audit tab → **Phase 1b · Icon swap**. Preview first, then Apply.
 - `squircle` is left as is (no replacement, docs only).
 - After Apply, the plugin runs the preview again as a check. Target: 0 old icons left.
 - Nothing is deleted. The old icon page stays until cleanup (Phase 5).
+
+### Icon swap run 1 (v11.0, 19 Nov 2026, 17:33)
+
+- Preview: 9,662 icons, 77 swap defaults, 1,883 overrides. Applied: 0 problems.
+- Finding: on 15 component pages (Button, Input, Select, Badge, Switch, Alert, Avatar, Banner, Breadcrumb, Checkbox, ChatMessage, PageCard, Separator, Toast, FOUNDATIONS), swapping the first icon bound to an icon-swap property made Figma swap all the others through the shared default (7,198 icons). Those were not resized or recoloured by v11.0, so they may show the icon set's own colour and 24px size.
+- Fix: v11.1 records every icon's colour and size before swapping, then restores them on all icons, including the ones Figma swaps itself. Added "Check icon colours" (read-only) to measure it.
+- Plan: run the colour check. If icons lost their colour: restore the version "Before Oblivion icon swap", press Start over, Preview, Apply with v11.1.

@@ -3407,7 +3407,7 @@ async function v11Page(pageId, apply, progress) {
   }
 
   // 1. icons placed directly: find which instances are old icons
-  var later = []
+  var later = [], todo = []
   for (var b = 0; b < insts.length; b += 40) {
     if (Date.now() > deadline) { R.partial = true; break }
     var batch = insts.slice(b, b + 40)
@@ -3423,22 +3423,33 @@ async function v11Page(pageId, apply, progress) {
       if (!to) { count('kept', oldName, where); continue }
       count('direct', oldName + ' → ' + to.name, where)
       if (!apply) continue
-      try {
-        var target = await figma.getNodeByIdAsync(to.id)
-        var w = inst.width, h = inst.height, paint = await v11Paint(inst)
-        try { inst.swapComponent(target) }
-        catch (e) {
-          // an icon bound to an icon-swap property may refuse a direct swap: step 2 swaps it through the property default
-          if (inst.componentPropertyReferences && inst.componentPropertyReferences.mainComponent) { later.push({ inst: inst, w: w, h: h, paint: paint, name: oldName }); continue }
-          throw e
-        }
-        if (Math.abs(inst.width - w) > 0.5 || Math.abs(inst.height - h) > 0.5) inst.resize(w, h)
-        v11Recolour(inst, paint)
-      } catch (e) { fail('Swap ' + oldName + ' in ' + R.page + ': ' + ((e && e.message) || e)) }
+      // record everything first: swapping one icon can make Figma swap others (through a shared property default)
+      try { todo.push({ inst: inst, name: oldName, to: to, w: inst.width, h: inst.height, paint: await v11Paint(inst) }) }
+      catch (e) { fail('Read ' + oldName + ' in ' + R.page + ': ' + ((e && e.message) || e)) }
     }
-    progress('Icons checked ' + Math.min(b + 40, insts.length) + ' / ' + insts.length, 10 + Math.round(60 * b / Math.max(1, insts.length)))
+    progress('Icons checked ' + Math.min(b + 40, insts.length) + ' / ' + insts.length, 10 + Math.round(40 * b / Math.max(1, insts.length)))
     await tick()
   }
+  // then swap, and put size and colour back on every icon, including the ones Figma already swapped
+  for (var t = 0; t < todo.length; t++) {
+    var it0 = todo[t]
+    try {
+      var cur = await v9Timeout(it0.inst.getMainComponentAsync().catch(function () { return null }), 4000, null)
+      if (cur && L.names[cur.id]) {
+        var target = await figma.getNodeByIdAsync(it0.to.id)
+        try { it0.inst.swapComponent(target) }
+        catch (e) {
+          // an icon bound to an icon-swap property may refuse a direct swap: step 2 swaps it through the property default
+          if (it0.inst.componentPropertyReferences && it0.inst.componentPropertyReferences.mainComponent) { later.push(it0); continue }
+          throw e
+        }
+      } else R.followed = (R.followed || 0) + 1
+      if (Math.abs(it0.inst.width - it0.w) > 0.5 || Math.abs(it0.inst.height - it0.h) > 0.5) it0.inst.resize(it0.w, it0.h)
+      v11Recolour(it0.inst, it0.paint)
+    } catch (e) { fail('Swap ' + it0.name + ' in ' + R.page + ': ' + ((e && e.message) || e)) }
+    if (t % 100 === 0) { progress('Swapping ' + t + ' / ' + todo.length, 50 + Math.round(25 * t / Math.max(1, todo.length))); await tick() }
+  }
+  todo = null
 
   // 2. icon-swap property defaults on components defined here
   progress('Component properties…', 75); await tick()
@@ -3538,6 +3549,49 @@ async function v11Report(apply) {
   }
   return { tool: 'Oblivion icon swap v11', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), style: V11_STYLE, totals: totals, byIcon: byIcon, missingNewIcons: L ? L.missing : null, pages: pages }
 }
+// Read-only: are the new icons inside components still showing the icon set's own colour?
+// "Default colour" means the colour was not carried over (it should match the label in most components).
+async function v11Check(pageId, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var L = await v11Lookup(progress), newIds = {}
+  for (var o in L.map) newIds[L.map[o].id] = L.map[o].name
+  var page = await figma.getNodeByIdAsync(pageId)
+  progress('Loading page…', 5); await tick()
+  await page.loadAsync()
+  var R = { page: page.name.trim(), icons: 0, defaultColour: 0, components: {} }
+  var stack = page.children.slice(), insts = []
+  while (stack.length) { var n = stack.pop(); if (n.type === 'INSTANCE') { if (n.width <= 72 && n.height <= 72) insts.push(n); continue } if ('children' in n) for (var c = n.children.length - 1; c >= 0; c--) stack.push(n.children[c]) }
+  var mainPaint = {}
+  for (var b = 0; b < insts.length; b += 40) {
+    var batch = insts.slice(b, b + 40)
+    var mains = await Promise.all(batch.map(function (x) { return v9Timeout(x.getMainComponentAsync().catch(function () { return null }), 4000, null) }))
+    for (var j = 0; j < batch.length; j++) {
+      var m = mains[j]; if (!m || !newIds[m.id]) continue
+      var inst = batch[j], owner = null, p = inst.parent
+      while (p && p.type !== 'PAGE') { if (p.type === 'COMPONENT_SET' || (p.type === 'COMPONENT' && !(p.parent && p.parent.type === 'COMPONENT_SET'))) { owner = p; break } p = p.parent }
+      if (!owner) continue
+      R.icons++
+      if (!(m.id in mainPaint)) mainPaint[m.id] = await v11Paint(m)
+      var mine = await v11Paint(inst), base = mainPaint[m.id]
+      var same = !mine || !base || (toHex(mine.color) === toHex(base.color) && JSON.stringify(mine.boundVariables || null) === JSON.stringify(base.boundVariables || null))
+      var cs = R.components[owner.name] || (R.components[owner.name] = { icons: 0, defaultColour: 0, sizes: {} })
+      cs.icons++; var sz = Math.round(inst.width) + '×' + Math.round(inst.height); cs.sizes[sz] = (cs.sizes[sz] || 0) + 1
+      if (same) { cs.defaultColour++; R.defaultColour++ }
+    }
+    if (b % 400 === 0) { progress('Checked ' + b + ' / ' + insts.length, 10 + Math.round(85 * b / insts.length)); await tick() }
+  }
+  await figma.clientStorage.setAsync(V11_STORE + ':check:' + figma.root.id + ':' + pageId, R)
+  progress('Done', 100)
+  return { page: R.page, icons: R.icons, defaultColour: R.defaultColour }
+}
+async function v11CheckReport() {
+  var pages = [], icons = 0, bad = 0
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var r = await figma.clientStorage.getAsync(V11_STORE + ':check:' + figma.root.id + ':' + figma.root.children[i].id)
+    if (r && r.icons) { pages.push(r); icons += r.icons; bad += r.defaultColour }
+  }
+  return { tool: 'Oblivion icon colour check', file: figma.root.name, date: new Date().toISOString(), iconsInComponents: icons, withIconSetColour: bad, pages: pages }
+}
 // ==V11S-END==
 
 
@@ -3549,7 +3603,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '11.0 · 19 Nov'
+var OBLIVION_PLUGIN_VERSION = '11.1 · 19 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : 'v9Ack', of: msg.type }) }
@@ -3643,6 +3697,14 @@ figma.ui.onmessage = async function (msg) {
         var r11 = await v11Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v11Step', id: msg.id, text: t, pct: pct }) })
         figma.ui.postMessage({ type: 'v11PageDone', id: msg.id, data: r11, secs: Math.round((Date.now() - t11) / 1000) })
       } catch (e) { figma.ui.postMessage({ type: 'v11Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v11CheckPage') {
+      var tc = Date.now()
+      try {
+        var rc = await v11Check(msg.id, function (t, pct) { figma.ui.postMessage({ type: 'v11Step', id: msg.id, text: t, pct: pct }) })
+        figma.ui.postMessage({ type: 'v11CheckDone', id: msg.id, data: rc, secs: Math.round((Date.now() - tc) / 1000) })
+      } catch (e) { figma.ui.postMessage({ type: 'v11Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v11CheckReport') {
+      try { figma.ui.postMessage({ type: 'v11CheckReportData', data: await v11CheckReport() }) } catch (e) { figma.ui.postMessage({ type: 'v11Error', id: 'report', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v11Report') {
       try { figma.ui.postMessage({ type: 'v11ReportData', data: await v11Report(!!msg.apply), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v11Error', id: 'report', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v11Reset') {

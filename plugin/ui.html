@@ -110,7 +110,7 @@
   <div class="meta"><span id="sCount">–</span><span id="sEta"></span></div>
   <div class="now hidden" id="sNow"></div>
   <div class="checks hidden" id="sTotals"></div>
-  <div class="row2" style="margin-top:8px"><button id="sSave" class="ghost">Download swap report</button></div>
+  <div class="row2" style="margin-top:8px"><button id="sSave" class="ghost">Download swap report</button><button id="sCheck" class="ghost">Check icon colours</button></div>
   <div class="msg" id="sMsg"></div>
 
   <div class="title" style="margin-top:18px">Fix 1 · Tokens</div>
@@ -698,6 +698,12 @@
         document.getElementById('sSkip').onclick = function (e) { e.preventDefault(); $('sMsg').textContent = 'Skipped.'; S.queue.shift(); S.lastBeat = Date.now(); next() }
       }
     }, 3000)
+    var C = { busy: false, queue: [], bad: 0, icons: 0 }
+    function cnext() {
+      if (!C.queue.length) { C.busy = false; S.busy = false; render(); $('sCheck').disabled = false; $('sNow').innerHTML = 'Colour check done: <b>' + C.icons + '</b> new icons inside components, <b>' + C.bad + '</b> still in the icon set\'s own colour.'; post({ type: 'v11CheckReport' }); return }
+      post({ type: 'v11CheckPage', id: C.queue[0] })
+    }
+    $('sCheck').onclick = function () { C.busy = true; S.busy = true; C.bad = 0; C.icons = 0; render(); $('sCheck').disabled = true; $('sNow').className = 'now'; $('sNow').textContent = 'Checking icon colours…'; C.wait = true; post({ type: 'v11Init' }) }
     $('sSaved').onchange = render
     $('sPrev').onclick = function () { start(false, false) }
     $('sApply').onclick = function () { S.apply = true; $('sNow').className = 'now'; $('sNow').textContent = 'Saving a version first…'; S.busy = true; render(); post({ type: 'v11Checkpoint' }) }
@@ -714,10 +720,13 @@
         var d = m.data
         $('sPages').className = 'now'; $('sPages').innerHTML = 'Old icons: <b>' + esc(d.oldPage || 'not found') + '</b> → new icons: <b>' + esc(d.newPage || 'not found') + '</b>'
         if (!d.oldPage || !d.newPage) { S.busy = false; $('sMsg').textContent = 'Icon pages not found.'; $('sMsg').className = 'msg err'; render(); return }
+        if (C.wait) { C.wait = false; S.pages = d.pages; C.queue = d.pages.map(function (p) { return p.id }); cnext(); return }
         S.pages = d.pages; var done = (S.apply && !S.verify ? d.done.apply : d.done.preview) || {}
         S.queue = S.pages.filter(function (p) { return done[p.id] !== true }).map(function (p) { return p.id })
         render(); if (S.busy) next()
       } else if (m.type === 'v11Step') { var p = S.pages.find(function (x) { return x.id === m.id }); $('sNow').innerHTML = '<b>' + esc(p ? p.name : '') + '</b> · ' + esc(m.text) }
+      else if (m.type === 'v11CheckDone') { C.icons += m.data.icons; C.bad += m.data.defaultColour; C.queue.shift(); $('sCount').textContent = (S.pages.length - C.queue.length) + ' / ' + S.pages.length + ' pages'; cnext() }
+      else if (m.type === 'v11CheckReportData') { try { var a2 = document.createElement('a'); a2.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a2.download = 'oblivion-icon-colour-check-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a2); a2.click(); a2.remove() } catch (e) {} }
       else if (m.type === 'v11PageDone') {
         var r = m.data; S.sum.direct += r.direct; S.sum.defaults += r.defaults; S.sum.overrides += r.overrides; S.sum.failed += r.failed; if (r.partial) S.sum.partial++
         S.times.push(m.secs); S.queue.shift(); render(); next()
@@ -727,6 +736,7 @@
       } else if (m.type === 'v11Error') {
         $('sMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('sMsg').className = 'msg err'
         if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
+        if (C.busy) { C.queue.shift(); cnext(); return }
         S.sum.failed++; S.queue.shift(); render(); next()
       }
     })
