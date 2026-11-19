@@ -1,6 +1,8 @@
 # Migration mapping
 
 Living document. Every old → new mapping for the Oblivion independence migration.
+**Icon migration: applied and verified 19 Nov 2026 (0 old references, 0 colour losses).**
+
 Status values: **Decided** (you chose), **Exact** (same icon), **Close** (same meaning, different drawing: check visually), **Needs you** (decision), **No match** (not in the new set).
 
 ## Icons: Lucide (page "〰️ Icon") → Iconsax (page "Icon 2")

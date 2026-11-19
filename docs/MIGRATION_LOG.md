@@ -64,3 +64,12 @@ Plugin → Audit tab → **Phase 1b · Icon swap**. Preview first, then Apply.
 - Cause: these icons are hidden by default (e.g. a button's trailing icon). The plugin skips the inside of hidden layers to save memory, so it could not read or set their colour.
 - Fix v11.2: colour reading and recolouring look inside hidden layers. Colour check counts unreadable icons separately instead of as wrong.
 - Plan: restore "Before Oblivion icon swap" (the newest one), Start over, Preview, Apply with v11.2, then Check icon colours (target 0).
+
+### Icon swap run 3 (v11.2, 19 Nov 2026, 18:20) · DONE
+
+- Restored "Before Oblivion icon swap", Start over, Preview, Apply with v11.2.
+- Applied: 9,662 icons swapped (350 of them swapped by Figma through shared defaults, then resized and recoloured by the plugin), 1,877 overrides, 0 problems.
+- ❖ Button hit the 4-minute page limit at the last step; a second preview found nothing left (0 icons, 0 overrides).
+- Colour check: 8,918 new icons inside components, **0** in the icon set's own colour. All sizes kept.
+- Old icon page "〰️ Icon" is no longer referenced (except 36 `squircle` shapes on docs pages, kept on purpose). It stays until Phase 5 cleanup.
+- Recommended: save a named version in Figma: "Icons migrated to Iconsax".
