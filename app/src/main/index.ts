@@ -1,15 +1,19 @@
-import { app, BrowserWindow, shell } from 'electron'
+import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { join } from 'path'
+import { bridgeStatus, startBridge } from './bridge'
+import { listSystems, systemsFolder } from './store'
+
+let win: BrowserWindow | null = null
 
 function createWindow(): void {
-  const win = new BrowserWindow({
+  win = new BrowserWindow({
     width: 1440,
     height: 900,
     minWidth: 1100,
     minHeight: 700,
     title: 'Oblivion',
     backgroundColor: '#050505',
-    titleBarStyle: 'hiddenInset', // Mac-style window with the traffic lights over the app
+    titleBarStyle: 'hiddenInset',
     show: false,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -18,22 +22,35 @@ function createWindow(): void {
     }
   })
 
-  win.once('ready-to-show', () => win.show())
+  win.once('ready-to-show', () => win?.show())
+  win.on('closed', () => { win = null })
 
-  // Links to websites open in your normal browser, not inside Oblivion.
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url)
     return { action: 'deny' }
   })
 
   if (process.env['ELECTRON_RENDERER_URL']) {
-    win.loadURL(process.env['ELECTRON_RENDERER_URL']) // while developing
+    win.loadURL(process.env['ELECTRON_RENDERER_URL'])
   } else {
-    win.loadFile(join(__dirname, '../renderer/index.html')) // the installed app
+    win.loadFile(join(__dirname, '../renderer/index.html'))
   }
 }
 
 app.whenReady().then(() => {
+  // What the screens are allowed to ask for:
+  ipcMain.handle('systems:list', () => listSystems())
+  ipcMain.handle('bridge:status', () => bridgeStatus())
+  ipcMain.handle('systems:reveal', () => shell.openPath(systemsFolder()))
+
+  // When the Figma plugin registers a file, tell the screen and bring Oblivion to the front.
+  startBridge((ds) => {
+    if (!win) createWindow()
+    win?.webContents.send('systems:changed', ds.id)
+    if (win?.isMinimized()) win.restore()
+    win?.focus()
+  })
+
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

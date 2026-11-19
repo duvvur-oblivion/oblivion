@@ -1,0 +1,614 @@
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #050505; color: #ededed; font-family: Urbanist, -apple-system, system-ui, sans-serif; font-size: 13px; padding: 14px;
+         background-image: radial-gradient(#161616 1.2px, transparent 1.2px); background-size: 22px 22px; }
+  .head { display: flex; align-items: center; gap: 10px; }
+  .head b { font-weight: 500; font-size: 18px; }
+  .conn { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #929292; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff6b5b; flex-shrink: 0; }
+  .dot.on { background: #5be36b; box-shadow: 0 0 10px rgba(91, 227, 107, .7); }
+  .tabs { display: flex; background: #111; border: 1px solid #262626; border-radius: 12px; padding: 3px; margin-top: 12px; }
+  .tabs button { flex: 1; margin: 0; height: 30px; background: none; box-shadow: none; color: #b0b0b0; font-weight: 500; font-size: 13px; border-radius: 9px; }
+  .tabs button.on { background: #5be36b; color: #050505; font-weight: 600; }
+  .card { margin-top: 10px; border-radius: 16px; border: 1px solid #262626; padding: 14px; background: linear-gradient(165deg, #1a1a1a, #0b0b0b); }
+  .title { font-size: 15px; font-weight: 500; }
+  .sub { color: #929292; font-size: 12px; margin-top: 3px; line-height: 1.4; }
+  button { width: 100%; margin-top: 10px; height: 38px; border-radius: 11px; border: none; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+           background: #5be36b; color: #050505; box-shadow: 0 0 22px rgba(91, 227, 107, .22); }
+  button:disabled { background: #1d1d1d; color: #666; box-shadow: none; cursor: default; }
+  button.ghost { background: #141414; color: #d4d4d4; border: 1px solid #262626; box-shadow: none; font-weight: 500; }
+  .row2 { display: flex; gap: 8px; } .row2 button { flex: 1; }
+  .bar { height: 6px; border-radius: 4px; background: #1d1d1d; margin-top: 12px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #5be36b; transition: width .3s; }
+  .meta { display: flex; justify-content: space-between; font-size: 11.5px; color: #929292; margin-top: 6px; }
+  .now { margin-top: 10px; border: 1px solid #1f3b24; background: #0d1a10; border-radius: 10px; padding: 9px 10px; font-size: 12px; color: #86ee92; min-height: 36px; line-height: 1.45; }
+  .now small { display: block; color: #929292; }
+  .list { margin-top: 10px; height: 300px; overflow: auto; border: 1px solid #1d1d1d; border-radius: 12px; }
+  .pg { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #141414; font-size: 12px; }
+  .pg .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #d4d4d4; }
+  .pg .st { font-size: 11px; color: #858585; white-space: nowrap; }
+  .pg.done .st { color: #5be36b; } .pg.error .st { color: #ff6b5b; } .pg.work { background: #0d1a10; } .pg.work .st { color: #86ee92; }
+  .pg.done .nm { color: #929292; }
+  .checks { margin-top: 10px; font-size: 11.5px; border: 1px solid #1d1d1d; border-radius: 10px; overflow: hidden; }
+  .checks div { display: flex; padding: 5px 9px; border-bottom: 1px solid #141414; gap: 6px; }
+  .checks span:first-child { flex: 1; color: #b0b0b0; } .checks .ok { color: #5be36b; } .checks .bad { color: #ff6b5b; }
+  .msg { margin-top: 8px; font-size: 12px; color: #929292; line-height: 1.45; } .msg.err { color: #ff6b5b; } .msg.ok { color: #5be36b; }
+  label.cb { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 12px; color: #ffb4a9; line-height: 1.4; cursor: pointer; }
+  label.cb input { margin-top: 2px; accent-color: #5be36b; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .stat { border: 1px solid #262626; border-radius: 12px; padding: 9px 11px; background: rgba(255, 255, 255, .02); }
+  .stat b { display: block; font-size: 19px; font-weight: 500; } .stat span { color: #858585; font-size: 11.5px; }
+  .hidden { display: none; }
+</style>
+
+<div class="head">
+  <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="40 10.3" transform="rotate(-50 12 12)"/><circle cx="12" cy="12" r="2.6" fill="#5BE36B"/></svg>
+  <b>Oblivion</b>
+  <span id="ver" style="font-size:11px;color:#858585;margin-left:6px">engine…</span><span class="conn"><span id="dot" class="dot"></span><span id="conn">Checking…</span></span>
+</div>
+<div class="tabs"><button id="tTheme" class="on">Theme</button><button id="tAudit">Audit</button><button id="tReg">Register</button></div>
+
+<!-- THEME -->
+<div id="pTheme" class="card">
+  <div class="title">Oblivion, page by page</div>
+  <div class="sub">First the Light + Dark themes (variables), then every page in order. Progress is saved in the file, so you can pause, close Figma and continue later.</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="count">–</span><span id="eta"></span></div>
+  <div class="now" id="now">Ready.<small>Tip: open a small page (e.g. README) before starting; the themes step is fastest there.</small></div>
+  <label class="cb" id="savedRow"><input type="checkbox" id="saved"> I've saved a version first (Figma menu → File → Save to version history)</label>
+  <div class="row2"><button id="start" disabled>Start</button><button id="pause" class="ghost" disabled>Pause after this page</button></div>
+  <div class="checks hidden" id="checks"></div>
+  <div class="list" id="list"></div>
+  <div class="row2"><button id="retry" class="ghost">Retry pages with errors</button><button id="reset" class="ghost">Start over</button></div>
+  <div class="msg" id="msg"></div>
+</div>
+
+<!-- REGISTER -->
+
+<!-- AUDIT -->
+<div id="pAudit" class="card hidden">
+  <div class="title">Audit this design system</div>
+  <div class="sub">Reads only. Nothing in your file changes. Checks every page: tokens, how components use them, names, properties and descriptions.</div>
+  <div class="bar"><i id="aBar"></i></div>
+  <div class="meta"><span id="aCount">–</span><span id="aEta"></span></div>
+  <div class="now" id="aNow">Ready.<small>Takes a while on big files. You can keep working in another file meanwhile.</small></div>
+  <div class="row2" style="margin-top:10px"><button id="aStart">Start audit</button><button id="aStop" class="ghost" disabled>Stop after this page</button></div>
+  <div class="stats" id="aStats"></div>
+  <div class="list" id="aList" style="height:180px"></div>
+  <div class="row2" style="margin-top:10px"><button id="aSave" class="ghost" disabled>Download report</button><button id="aCopy" class="ghost" disabled>Copy report</button></div>
+  <textarea id="aText" style="position:absolute;left:-9999px;top:0;width:10px;height:10px"></textarea>
+  <div class="msg" id="aMsg"></div>
+
+  <div class="title" style="margin-top:18px">Dependencies · icons, avatars, components</div>
+  <div class="sub">Reads only. Icon pages first, then every other page, in one run. Nothing can hang: slow lookups give up after 4 s and a page stops after 3 min with what it has. When it finishes, the report downloads by itself.</div>
+  <div class="row2" style="margin-top:10px"><button id="dStart" class="ghost">Start / continue</button><button id="dStop" class="ghost" disabled>Stop after this page</button></div>
+  <div class="bar"><i id="dBar"></i></div>
+  <div class="meta"><span id="dCount">–</span><span id="dEta"></span></div>
+  <div class="now hidden" id="dNow"></div>
+  <div class="row2" style="margin-top:8px"><button id="dSave" class="ghost">Download dependency report</button><button id="dReset" class="ghost">Start over</button></div>
+  <div class="msg" id="dMsg"></div>
+
+  <div class="title" style="margin-top:18px">Fix 1 · Tokens</div>
+  <div class="sub">Secondary → neutral grey, success → its own green, scopes, code names, descriptions, transparent roles, mode names, text styles. Adds and renames only; nothing is deleted.</div>
+  <label class="cb"><input type="checkbox" id="fSaved"> I've saved a version first (File → Save to version history)</label>
+  <div class="row2" style="margin-top:10px"><button id="fPrev" class="ghost">Preview token fixes</button><button id="fApply" disabled>Apply token fixes</button></div>
+  <div class="now hidden" id="fNow"></div>
+  <div class="checks hidden" id="fCounts"></div>
+  <div class="list hidden" id="fList" style="height:160px"></div>
+  <div class="msg" id="fMsg"></div>
+
+  <div class="title" style="margin-top:18px">Fix 2 · Components</div>
+  <div class="sub">Plain property names (size, variant, color…), missing descriptions + code names, LocalSelect → LocaleSelect, spacing bound to tokens, exact text styles. Renames and links only; nothing is deleted. Goes page by page.</div>
+  <label class="cb"><input type="checkbox" id="cSaved"> I've saved a version after Fix 1 (File → Save to version history)</label>
+  <div class="row2" style="margin-top:10px"><button id="cPrev" class="ghost">Preview component fixes</button><button id="cApply" disabled>Apply component fixes</button></div>
+  <div class="row2" style="margin-top:8px"><button id="cStop" class="ghost" disabled>Stop after this page</button></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <div class="meta"><span id="cCount">–</span><span id="cEta"></span></div>
+  <div class="now hidden" id="cNow"></div>
+  <div class="checks hidden" id="cCounts"></div>
+  <div class="list hidden" id="cList" style="height:160px"></div>
+  <div class="msg" id="cMsg"></div>
+</div>
+
+<div id="pReg" class="card hidden">
+  <div class="title" id="file">Register this file in Oblivion</div>
+  <div class="sub" id="progress">Reads only. Nothing in your file changes.</div>
+  <div class="stats">
+    <div class="stat"><b id="sVars">–</b><span>Variables</span></div>
+    <div class="stat"><b id="sModes">–</b><span>Themes (modes)</span></div>
+    <div class="stat"><b id="sStyles">–</b><span>Styles</span></div>
+    <div class="stat"><b id="sComps">–</b><span>Components</span></div>
+  </div>
+  <button id="rescan" class="ghost">Read this file</button>
+  <button id="register" disabled>Register in Oblivion</button>
+  <div class="msg" id="rmsg"></div>
+</div>
+
+<script>
+  var BRIDGE = 'http://localhost:4770'
+  var $ = function (id) { return document.getElementById(id) }
+  var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+
+  // ── tabs ──
+  var TABS = [['tTheme', 'pTheme'], ['tAudit', 'pAudit'], ['tReg', 'pReg']]
+  TABS.forEach(function (t) { $(t[0]).onclick = function () { TABS.forEach(function (o) { $(o[0]).className = o[0] === t[0] ? 'on' : ''; $(o[1]).className = o[1] === t[1] ? 'card' : 'card hidden' }) } })
+
+  // ── queue ──
+  var phaseTimes = {}, errs = {}, pages = [], prog = {}, running = false, pauseAsked = false, currentId = null, pageStart = 0, lastBeat = 0, times = []
+  function statusOf(id) { return prog[id] || 'waiting' }
+  function render() {
+    var rows = allRows()
+    $('list').innerHTML = rows.map(function (p) {
+      var s = currentId === p.id ? 'work' : statusOf(p.id)
+      var label = s === 'work' ? 'working…' : s === 'done' ? 'done ✓' : s === 'error' ? 'error' : 'waiting'
+      return '<div class="pg ' + s + '" id="r_' + p.id.replace(/[:;]/g, '_') + '"><span class="nm">' + esc(p.name) + '</span><span class="st">' + label + '</span></div>'
+    }).join('')
+    var total = rows.length, done = rows.filter(function (p) { return statusOf(p.id) === 'done' }).length
+    $('bar').style.width = Math.round(100 * done / total) + '%'
+    $('count').textContent = done + ' of ' + total + ' done'
+    var phaseOf = function (id) { return id === 'themes' || id === 'foundations' ? 'once' : id.indexOf('f:') === 0 ? 'fonts' : 'pages' }
+    var guess = { once: 30, fonts: 6, pages: 40 }
+    var left = rows.filter(function (p) { return statusOf(p.id) !== 'done' }).reduce(function (sum, p) {
+      var ph = phaseOf(p.id), arr = phaseTimes[ph]
+      return sum + (arr && arr.length ? arr.reduce(function (a, b) { return a + b }, 0) / arr.length : guess[ph])
+    }, 0)
+    if (left > 0) {
+      $('eta').textContent = '≈ ' + (left > 3600 ? Math.round(left / 360) / 10 + ' h' : Math.max(1, Math.round(left / 60)) + ' min') + ' left'
+    }
+    var cur = $('r_' + String(currentId).replace(/[:;]/g, '_')); if (cur) cur.scrollIntoView({ block: 'nearest' })
+    $('start').disabled = running || !$('saved').checked
+    $('pause').disabled = !running
+  }
+  function allRows() {
+    return [{ id: 'themes', name: '① Themes: Light + Dark variables' }].concat(pages)
+      .concat([{ id: 'foundations', name: '② Foundations: Urbanist + Inter, radius' }])
+      .concat(pages.map(function (p) { return { id: 'f:' + p.id, name: 'Fonts + clean-up · ' + p.name } }))
+  }
+  function next() {
+    if (pauseAsked) { running = false; pauseAsked = false; currentId = null; $('now').innerHTML = 'Paused. Click Start to continue from here.'; render(); return }
+    var todo = (allRows().find(function (p) { return statusOf(p.id) !== 'done' && statusOf(p.id) !== 'error' }) || {}).id
+    if (!todo) { running = false; currentId = null; $('now').innerHTML = 'All pages done ✓<small>Pages with errors can be retried below.</small>'; render(); return }
+    currentId = todo; pageStart = Date.now(); lastBeat = Date.now(); render()
+    if (todo === 'themes') post({ type: 'v5Themes' })
+    else if (todo === 'foundations') post({ type: 'v5Foundations' })
+    else if (todo.indexOf('f:') === 0) post({ type: 'v5Fonts', id: todo.slice(2) })
+    else if (todo.indexOf('c:') === 0) post({ type: 'v5Clean', id: todo.slice(2) })
+    else if (todo.indexOf('c:') === 0) post({ type: 'v5Clean', id: todo.slice(2) })
+    else post({ type: 'v5Page', id: todo })
+  }
+  $('saved').onchange = render
+  $('start').onclick = function () { running = true; pauseAsked = false; $('msg').textContent = ''; next() }
+  $('pause').onclick = function () { pauseAsked = true; $('pause').disabled = true; $('pause').textContent = 'Pausing after this page…' }
+  $('retry').onclick = function () { Object.keys(prog).forEach(function (k) { if (prog[k] === 'error') delete prog[k] }); render(); if (!running && $('saved').checked) { running = true; next() } }
+  $('reset').onclick = function () { if (running) return; post({ type: 'v5Reset' }) }
+
+  // heartbeat: show how long since the last update, so a slow page never looks frozen
+  setInterval(function () {
+    if (!running || !currentId) return
+    var secs = Math.round((Date.now() - lastBeat) / 1000), total = Math.round((Date.now() - pageStart) / 1000)
+    var el = $('beat'); if (el) el.textContent = 'This page: ' + total + 's · last update ' + secs + 's ago' + (secs > 90 ? ' (Figma is working on a big step; it\'s still going)' : '')
+  }, 1000)
+
+  // ── register ──
+  var data = null, connected = false
+  function rmsg(t, k) { $('rmsg').textContent = t; $('rmsg').className = 'msg ' + (k || '') }
+  async function checkConnection() {
+    try { var r = await fetch(BRIDGE + '/health'); var j = await r.json(); connected = j.app === 'oblivion' } catch (e) { connected = false }
+    $('dot').className = 'dot' + (connected ? ' on' : ''); $('conn').textContent = connected ? 'App connected' : 'App not open'
+    $('register').disabled = !(data && connected)
+  }
+  checkConnection(); setInterval(checkConnection, 5000)
+  $('rescan').onclick = function () { data = null; $('progress').textContent = 'Reading…'; post({ type: 'scan' }) }
+  $('register').onclick = async function () {
+    $('register').disabled = true; rmsg('Sending to Oblivion…')
+    try {
+      var r = await fetch(BRIDGE + '/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      var j = await r.json(); if (!r.ok) throw new Error(j.error || 'Something went wrong')
+      rmsg('Registered ✓ ' + j.tokens + ' tokens and ' + j.components + ' components.', 'ok')
+    } catch (e) { rmsg('Could not register: ' + e.message, 'err') }
+    $('register').disabled = !(data && connected)
+  }
+
+  onmessage = function (event) {
+    var m = event.data.pluginMessage
+    if (!m) return
+    if (m.type === 'v5Pages') { pages = m.pages.filter(function (p) { return !/oblivion brand/i.test(p.name) }); prog = m.progress || {}; render() }
+    if (m.type === 'v5Step') {
+      lastBeat = Date.now()
+      var name = m.id === 'themes' ? 'Themes' : m.id === 'foundations' ? 'Foundations' : ((allRows().find(function (p) { return p.id === m.id }) || {}).name || '')
+      $('now').innerHTML = '<b>' + esc(name) + '</b> · ' + esc(m.text) + (m.pct !== undefined ? ' (' + m.pct + '%)' : '') + '<small id="beat"></small>'
+    }
+    if (m.type === 'v5ThemesDone') {
+      var d = m.data
+      times.push((Date.now() - pageStart) / 1000)
+      if (d.error) { prog.themes = 'error'; $('msg').textContent = 'Themes: ' + d.error; $('msg').className = 'msg err'; running = false; currentId = null; render(); return }
+      prog.themes = 'done'
+      $('checks').className = 'checks'
+      $('checks').innerHTML = '<div><span><b>Contrast (WCAG AA)</b></span><span>Light</span><span>Dark</span></div>' + d.checks.map(function (c) {
+        return '<div><span>' + esc(c.name) + ' (≥' + c.min + ')</span><span class="' + (c.light >= c.min ? 'ok' : 'bad') + '">' + c.light + '</span><span class="' + (c.dark >= c.min ? 'ok' : 'bad') + '">' + c.dark + '</span></div>'
+      }).join('')
+      $('msg').textContent = 'Themes ✓ ' + d.primitives + ' Oblivion primitives · ' + d.remapped + ' Nuxt ramp colours replaced · ' + d.light + ' Light + ' + d.dark + ' Dark tokens · ' + d.alpha + ' transparent tokens' + (d.skipped && d.skipped.length ? ' · Skipped: ' + d.skipped.join(' | ') : '')
+      $('msg').className = 'msg ok'
+      next()
+    }
+    if (m.type === 'v5PageDone') {
+      (phaseTimes.pages = phaseTimes.pages || []).push(m.secs)
+      times.push(m.secs); if (times.length > 12) times.shift()
+      prog[m.id] = 'done'
+      var s = m.data
+      $('msg').textContent = 'Last page: ' + m.secs + 's · ' + s.text + ' text · ' + s.logos + ' logos · ' + s.cards + ' cards · ' + s.images + ' images · ' + s.tokens + ' layers themed' + (s.failed ? ' · ' + s.failed + ' issues: ' + s.notes.join(' | ') : '')
+      $('msg').className = s.failed ? 'msg err' : 'msg'
+      $('pause').textContent = 'Pause after this page'
+      next()
+    }
+    if (m.type === 'v5FoundationsDone') {
+      var fd = m.data; prog.foundations = 'done'; times.push((Date.now() - pageStart) / 1000)
+      $('msg').textContent = 'Foundations ✓ ' + fd.fontVars + ' font variables → Inter · heading variable → Urbanist ' + (fd.headingVar ? '✓' : '✗') + ' · ' + fd.styles + ' text styles · ' + fd.radius + ' radius tokens' + (fd.skipped.length ? ' · Skipped: ' + fd.skipped.join(' | ') : '')
+      $('msg').className = fd.skipped.length ? 'msg err' : 'msg ok'
+      next()
+    }
+    if (m.type === 'v5FontsDone') {
+      (phaseTimes.fonts = phaseTimes.fonts || []).push(m.secs); if (phaseTimes.fonts.length > 15) phaseTimes.fonts.shift()
+      times.push(m.secs); if (times.length > 12) times.shift()
+      prog[m.id] = 'done'
+      var fs = m.data
+      $('msg').textContent = 'Last page: ' + m.secs + 's · ' + fs.text + ' text layers re-fonted (' + fs.segments + ' runs)' + (fs.cleaned ? ' · ' + fs.cleaned + ' leftovers removed' : '') + (fs.failed ? ' · ' + fs.failed + ' issues: ' + fs.notes.join(' | ') : '')
+      $('msg').className = fs.failed ? 'msg err' : 'msg'
+      $('pause').textContent = 'Pause after this page'
+      next()
+    }
+    if (m.type === 'v5CleanDone') {
+      times.push(m.secs); if (times.length > 12) times.shift()
+      prog[m.id] = 'done'
+      var cd = m.data
+      $('msg').textContent = 'Clean-up: ' + m.secs + 's · ' + cd.temp + ' leftover layers removed · ' + cd.hidden + ' hidden layers removed · ' + cd.images + (cd.failed ? ' · ' + cd.failed + ' issues: ' + cd.notes.join(' | ') : '')
+      $('msg').className = cd.failed ? 'msg err' : 'msg'
+      $('pause').textContent = 'Pause after this page'
+      next()
+    }
+    if (m.type === 'v5CleanDone') {
+      times.push(m.secs); if (times.length > 12) times.shift()
+      prog[m.id] = 'done'
+      var cd = m.data
+      $('msg').textContent = 'Clean-up: ' + m.secs + 's · ' + cd.temp + ' leftover layers removed · ' + cd.hidden + ' hidden layers removed · ' + cd.images + (cd.failed ? ' · ' + cd.failed + ' issues: ' + cd.notes.join(' | ') : '')
+      $('msg').className = cd.failed ? 'msg err' : 'msg'
+      $('pause').textContent = 'Pause after this page'
+      next()
+    }
+    if (m.type === 'v5PageError') { prog[m.id] = 'error'; errs[m.id] = m.message; $('msg').textContent = 'Error on a page: ' + m.message + ' (skipped; you can retry it later)'; $('msg').className = 'msg err'; next() }
+    if (m.type === 'error') { $('msg').textContent = 'Stopped: ' + m.message; $('msg').className = 'msg err'; running = false; currentId = null; render() }
+    if (m.type === 'progress') $('progress').textContent = m.text
+    if (m.type === 'scanned') {
+      data = m.data
+      $('file').textContent = data.fileName; $('progress').textContent = data.collections.length + ' variable collections found'
+      $('sVars').textContent = data.collections.reduce(function (n, c) { return n + c.variables.length }, 0)
+      $('sModes').textContent = data.collections.reduce(function (n, c) { return Math.max(n, c.modes.length) }, 0) || '–'
+      $('sStyles').textContent = data.styles.paint.length + data.styles.text.length + data.styles.effect.length
+      $('sComps').textContent = data.components.length
+      $('register').disabled = !(data && connected)
+    }
+  }
+  post({ type: 'v5Init' })
+</script>
+
+<script>
+  // ── AUDIT (reads only) ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var A = { file: '', pages: [], vars: null, results: {}, errors: {}, queue: [], running: false, stop: false, current: null, t0: 0, times: [] }
+    function pct(a, b) { return a + b ? Math.round(100 * a / (a + b)) + '%' : '–' }
+    function summary() {
+      var t = { sets: 0, comps: 0, variants: 0, internal: 0, noDesc: 0, oddProps: 0, fb: 0, fr: 0, sb: 0, sr: 0, rb: 0, rr: 0, pb: 0, pr: 0, generic: 0, textNoStyle: 0, text: 0 }
+      Object.keys(A.results).forEach(function (id) {
+        A.results[id].components.forEach(function (c) {
+          if (c.internal) { t.internal++; return }
+          if (c.kind === 'set') t.sets++; else t.comps++
+          t.variants += c.variants
+          if (!c.description) t.noDesc++
+          if (c.props.some(function (p) { return p.oddChars })) t.oddProps++
+          var s = c.stats
+          t.fb += s.fills.bound; t.fr += s.fills.raw; t.sb += s.strokes.bound; t.sr += s.strokes.raw
+          t.rb += s.radius.bound; t.rr += s.radius.raw; t.pb += s.spacing.bound; t.pr += s.spacing.raw
+          t.generic += s.generic.count; t.text += s.text.nodes; t.textNoStyle += s.text.noStyle
+        })
+      })
+      return t
+    }
+    function render() {
+      var t = summary(), v = A.vars ? A.vars.totals : null
+      var cells = [
+        [t.sets + t.comps, 'Components (sets + single)'], [t.variants.toLocaleString(), 'Variants'],
+        [pct(t.fb + t.sb, t.fr + t.sr), 'Colours bound to tokens'], [pct(t.rb, t.rr), 'Radii bound to tokens'],
+        [pct(t.pb, t.pr), 'Spacing bound to tokens'], [t.noDesc, 'Without a description'],
+        [t.oddProps, 'With emoji / odd property names'], [t.generic.toLocaleString(), 'Generic layer names'],
+        [v ? v.variables : '–', 'Variables'], [v ? v.noDescription : '–', 'Variables without description'],
+        [v ? v.allScopes : '–', 'Variables shown everywhere'], [A.vars ? A.vars.duplicateNames.length : '–', 'Duplicate token names']
+      ]
+      $('aStats').innerHTML = cells.map(function (c) { return '<div class="stat"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></div>' }).join('')
+      var rows = [{ id: 'vars', name: 'Variables + styles' }].concat(A.pages)
+      $('aList').innerHTML = rows.map(function (p) {
+        var st = A.current === p.id ? 'work' : A.errors[p.id] ? 'error' : (p.id === 'vars' ? A.vars : A.results[p.id]) ? 'done' : ''
+        var label = st === 'work' ? 'Reading…' : st === 'error' ? 'Error' : st === 'done' ? (p.id === 'vars' ? 'Done' : (A.results[p.id].components.length + ' components')) : 'Waiting'
+        return '<div class="pg ' + st + '"><span class="nm">' + esc(p.name) + '</span><span class="st">' + esc(label) + '</span></div>'
+      }).join('')
+      var done = Object.keys(A.results).length + Object.keys(A.errors).filter(function (k) { return k !== 'vars' }).length
+      $('aCount').textContent = done + ' / ' + A.pages.length + ' pages'
+      $('aBar').style.width = (A.pages.length ? Math.round(100 * done / A.pages.length) : 0) + '%'
+      if (A.times.length && A.running) {
+        var avg = A.times.reduce(function (a, b) { return a + b }, 0) / A.times.length
+        var left = Math.round(avg * (A.pages.length - done) / 60)
+        $('aEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left'
+      } else $('aEta').textContent = ''
+      var has = !!A.vars || Object.keys(A.results).length
+      $('aSave').disabled = !has; $('aCopy').disabled = !has
+    }
+    function report() {
+      return JSON.stringify({ tool: 'Oblivion audit v6', file: A.file, date: new Date().toISOString(), summary: summary(), variables: A.vars,
+        pages: A.pages.map(function (p) { return { name: p.name, error: A.errors[p.id] || undefined, components: A.results[p.id] ? A.results[p.id].components : undefined } }) })
+    }
+    function next() {
+      if (A.stop || !A.queue.length) {
+        A.running = false; A.current = null; $('aStart').disabled = false; $('aStop').disabled = true
+        $('aNow').innerHTML = A.queue.length ? 'Stopped. Press Start audit to continue.' : 'Audit finished. Download the report and send it to Claude.'
+        render(); return
+      }
+      A.current = A.queue[0]; A.t0 = Date.now(); render()
+      post({ type: 'v6AuditPage', id: A.current })
+    }
+    $('aStart').onclick = function () {
+      A.running = true; A.stop = false; $('aStart').disabled = true; $('aStop').disabled = false; $('aMsg').textContent = ''
+      $('aNow').textContent = 'Reading variables…'
+      if (A.pages.length && A.vars) { A.queue = A.pages.map(function (p) { return p.id }).filter(function (id) { return !A.results[id] }); next() }
+      else post({ type: 'v6AuditInit' })
+    }
+    $('aStop').onclick = function () { A.stop = true; $('aStop').disabled = true; $('aNow').innerHTML += '<small>Stopping after this page…</small>' }
+    $('aSave').onclick = function () {
+      try {
+        var blob = new Blob([report()], { type: 'application/json' })
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob)
+        a.download = 'oblivion-audit-' + new Date().toISOString().slice(0, 10) + '.json'
+        document.body.appendChild(a); a.click(); a.remove()
+        $('aMsg').textContent = 'Saved to your Downloads folder.'; $('aMsg').className = 'msg ok'
+      } catch (e) { $('aMsg').textContent = 'Download failed: use Copy report instead.'; $('aMsg').className = 'msg err' }
+    }
+    $('aCopy').onclick = function () {
+      var t = $('aText'); t.value = report(); t.select()
+      var ok = false; try { ok = document.execCommand('copy') } catch (e) {}
+      $('aMsg').textContent = ok ? 'Copied. Paste it into a file or into the chat.' : 'Copy failed: use Download report.'; $('aMsg').className = ok ? 'msg ok' : 'msg err'
+    }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m) return
+      if (m.type === 'v6Pages') {
+        A.file = m.file; A.pages = m.pages; A.current = 'vars'; render()
+        post({ type: 'v6AuditVars' })
+      } else if (m.type === 'v6VarsDone') {
+        A.vars = m.data; A.current = null
+        A.queue = A.pages.map(function (p) { return p.id }).filter(function (id) { return !A.results[id] })
+        next()
+      } else if (m.type === 'v6Step') {
+        var p = A.pages.find(function (x) { return x.id === m.id })
+        $('aNow').innerHTML = '<b>' + esc(p ? p.name : '') + '</b> · ' + esc(m.text)
+      } else if (m.type === 'v6PageDone') {
+        A.results[m.id] = m.data; delete A.errors[m.id]; A.times.push(m.secs); A.queue.shift(); next()
+      } else if (m.type === 'v6AuditError') {
+        A.errors[m.id] = m.message
+        $('aMsg').textContent = (m.id === 'vars' ? 'Variables' : 'A page') + ': ' + m.message; $('aMsg').className = 'msg err'
+        if (m.id === 'vars') { A.vars = { totals: {}, duplicateNames: [], error: m.message }; A.current = null; A.queue = A.pages.map(function (p) { return p.id }); next() }
+        else { A.queue.shift(); next() }
+      }
+    })
+    render()
+  })()
+</script>
+
+<script>
+  // ── FIX 1: tokens ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var previewed = false, busy = false
+    function sync() { $('fApply').disabled = busy || !previewed || !$('fSaved').checked; $('fPrev').disabled = busy }
+    $('fSaved').onchange = sync
+    var lastMsg = 0, lastText = ''
+    setInterval(function () {
+      if (!busy) return
+      var secs = Math.round((Date.now() - lastMsg) / 1000)
+      if (secs >= 15) {
+        $('fMsg').innerHTML = 'No reply from the plugin for ' + secs + 's (last step: ' + esc(lastText || 'none') + '). Open Plugins → Development → Show/Hide console and send Claude a screenshot. <a href="#" id="fCancel" style="color:#86ee92">Reset</a>'
+        $('fMsg').className = 'msg err'
+        var c = $('fCancel'); if (c) c.onclick = function (e) { e.preventDefault(); busy = false; $('fMsg').textContent = ''; sync() }
+      }
+    }, 1000)
+    function run(apply) {
+      lastMsg = Date.now(); lastText = ''
+      busy = true; sync(); $('fMsg').textContent = ''; $('fNow').className = 'now'; $('fNow').textContent = apply ? 'Applying…' : 'Preparing preview…'
+      post({ type: 'v7Tokens', apply: apply, opts: { textStyles: true } })
+    }
+    $('fPrev').onclick = function () { run(false) }
+    $('fApply').onclick = function () { run(true) }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m) return
+      if (/^v7/.test(m.type)) { lastMsg = Date.now(); if (m.text) lastText = m.text }
+      if (m.type === 'v7Step') $('fNow').textContent = m.text + (m.pct !== undefined ? ' (' + m.pct + '%)' : '')
+      else if (m.type === 'v7Done') {
+        busy = false; var d = m.data
+        $('fCounts').className = 'checks'
+        $('fCounts').innerHTML = Object.keys(d.counts).map(function (k) { return '<div><span>' + esc(k) + '</span><span class="ok">' + d.counts[k] + '</span></div>' }).join('') || '<div><span>Nothing to change</span></div>'
+        $('fList').className = 'list'
+        $('fList').innerHTML = d.changes.slice(0, 400).map(function (c) { return '<div class="pg"><span class="nm">' + esc(c.kind + ' · ' + c.name) + '</span><span class="st">' + esc(String(c.to).slice(0, 40)) + '</span></div>' }).join('')
+        if (d.apply) {
+          previewed = false
+          $('fNow').textContent = 'Applied.'
+          $('fMsg').textContent = d.failed.length ? d.failed.length + ' changes failed: ' + d.failed.slice(0, 5).join(' | ') : 'All changes applied. Run the audit again to check.'
+          $('fMsg').className = d.failed.length ? 'msg err' : 'msg ok'
+        } else {
+          previewed = true
+          $('fNow').textContent = 'Preview ready: nothing has changed yet.'
+          $('fMsg').textContent = 'Check the list, tick the version box, then Apply.'; $('fMsg').className = 'msg'
+        }
+        sync()
+      } else if (m.type === 'v7Error') { busy = false; $('fMsg').textContent = 'Stopped: ' + m.message; $('fMsg').className = 'msg err'; sync() }
+    })
+    sync()
+  })()
+</script>
+
+<script>
+  // ── FIX 2: components (page by page) ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var S = { apply: false, busy: false, stop: false, previewed: false, pages: [], queue: [], done: {}, errors: {}, counts: {}, changes: [], failed: [], times: [], last: 0, lastText: '' }
+    function sync() {
+      $('cApply').disabled = S.busy || !S.previewed || !$('cSaved').checked
+      $('cPrev').disabled = S.busy; $('cStop').disabled = !S.busy
+    }
+    $('cSaved').onchange = sync
+    function add(d) {
+      Object.keys(d.counts).forEach(function (k) { S.counts[k] = (S.counts[k] || 0) + d.counts[k] })
+      S.changes = S.changes.concat(d.changes || []).slice(0, 600); S.failed = S.failed.concat(d.failed || [])
+    }
+    function render() {
+      var n = Object.keys(S.done).length + Object.keys(S.errors).length
+      $('cCount').textContent = n + ' / ' + S.pages.length + ' pages'
+      $('cBar').style.width = (S.pages.length ? Math.round(100 * n / S.pages.length) : 0) + '%'
+      if (S.times.length && S.busy) { var avg = S.times.reduce(function (a, b) { return a + b }, 0) / S.times.length; var left = Math.round(avg * (S.pages.length - n) / 60); $('cEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left' } else $('cEta').textContent = ''
+      $('cCounts').className = 'checks'
+      $('cCounts').innerHTML = Object.keys(S.counts).map(function (k) { var info = /left/.test(k); return '<div><span>' + esc(k) + '</span><span class="' + (info ? '' : 'ok') + '">' + S.counts[k].toLocaleString() + '</span></div>' }).join('') || '<div><span>Nothing yet</span></div>'
+      $('cList').className = 'list'
+      $('cList').innerHTML = S.changes.slice(0, 400).map(function (c) { return '<div class="pg"><span class="nm">' + esc(c.kind + ' · ' + c.name) + '</span><span class="st">' + esc(String(c.to).slice(0, 34)) + '</span></div>' }).join('')
+    }
+    function start(apply) {
+      S = { apply: apply, busy: true, stop: false, previewed: S.previewed, pages: [], queue: [], done: {}, errors: {}, counts: {}, changes: [], failed: [], times: [], last: Date.now(), lastText: '' }
+      $('cMsg').textContent = ''; $('cNow').className = 'now'; $('cNow').textContent = apply ? 'Starting…' : 'Preparing preview…'
+      sync(); post({ type: 'v8Init', apply: apply })
+    }
+    function next() {
+      if (S.stop || !S.queue.length) {
+        S.busy = false
+        if (!S.queue.length) {
+          if (S.apply) { S.previewed = false; $('cNow').textContent = 'Applied on every page.'; $('cMsg').textContent = S.failed.length ? S.failed.length + ' changes failed: ' + S.failed.slice(0, 4).join(' | ') : 'Done. Run the audit again and send the report to Claude.'; $('cMsg').className = S.failed.length ? 'msg err' : 'msg ok' }
+          else { S.previewed = true; $('cNow').textContent = 'Preview ready: nothing has changed yet.'; $('cMsg').textContent = 'Check the counts, tick the version box, then Apply.'; $('cMsg').className = 'msg' }
+        } else $('cNow').textContent = 'Stopped. ' + (S.apply ? 'Press Apply again to continue from the start (finished pages are skipped quickly).' : 'Preview again when ready.')
+        render(); sync(); return
+      }
+      post({ type: 'v8Page', id: S.queue[0], apply: S.apply })
+    }
+    $('cPrev').onclick = function () { start(false) }
+    $('cApply').onclick = function () { start(true) }
+    $('cStop').onclick = function () { S.stop = true; $('cStop').disabled = true }
+    setInterval(function () {
+      if (!S.busy) return
+      var secs = Math.round((Date.now() - S.last) / 1000)
+      if (secs >= 60) { $('cMsg').textContent = 'No reply for ' + secs + 's (last: ' + (S.lastText || 'none') + '). A big page can take a while; if this keeps growing, open Plugins → Development → Show/Hide console and send Claude a screenshot.'; $('cMsg').className = 'msg err' }
+    }, 2000)
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v8/.test(m.type)) return
+      S.last = Date.now(); if (m.text) S.lastText = m.text
+      if (m.type === 'v8Ready') {
+        S.pages = m.pages; S.queue = m.pages.map(function (p) { return p.id })
+        add({ counts: m.vars.length ? { 'Code name removed (tones)': m.vars.length } : {}, changes: m.vars })
+        render(); next()
+      } else if (m.type === 'v8Step') {
+        var p = S.pages.find(function (x) { return x.id === m.id })
+        $('cNow').innerHTML = '<b>' + esc(p ? p.name : '') + '</b> · ' + esc(m.text); $('cMsg').textContent = ''
+      } else if (m.type === 'v8PageDone') {
+        S.done[m.id] = true; S.times.push(m.secs); add(m.data); S.queue.shift(); render(); next()
+      } else if (m.type === 'v8Error') {
+        if (m.id === 'init') { S.busy = false; $('cMsg').textContent = 'Stopped: ' + m.message; $('cMsg').className = 'msg err'; sync(); return }
+        S.errors[m.id] = m.message; S.failed.push('Page error: ' + m.message); S.queue.shift(); render(); next()
+      }
+    })
+    sync()
+  })()
+</script>
+
+<script>
+  // ── DEPENDENCY AUDIT v2 (reads only, resumable) ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var PER_RUN = 100000
+    var D = { busy: false, stop: false, pages: [], done: {}, queue: [], ranThisRun: 0, file: '', times: [], loaded: false }
+    function render() {
+      var n = Object.keys(D.done).filter(function (k) { return D.pages.some(function (p) { return p.id === k }) }).length
+      $('dCount').textContent = D.loaded ? n + ' / ' + D.pages.length + ' pages' : 'Press Start'
+      $('dBar').style.width = (D.pages.length ? Math.round(100 * n / D.pages.length) : 0) + '%'
+      if (D.times.length && D.busy) { var avg = D.times.reduce(function (a, b) { return a + b }, 0) / D.times.length; var left = Math.round(avg * (D.pages.length - n) / 60); $('dEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min of reading left' } else $('dEta').textContent = ''
+      $('dStart').disabled = D.busy; $('dStop').disabled = !D.busy; $('dReset').disabled = D.busy; $('dSave').disabled = D.busy
+    }
+    function next() {
+      if (!D.queue.length) { D.busy = false; $('dNow').textContent = 'All pages read. Downloading the report…'; render(); post({ type: 'v9Report' }); return }
+      if (D.stop) { D.busy = false; $('dNow').textContent = 'Stopped. Press Start / continue to carry on.'; render(); return }
+      if (D.ranThisRun >= PER_RUN) { D.busy = false; $('dNow').innerHTML = '<b>Memory break.</b> Save (Cmd+S), close this file tab and reopen it, then reopen the plugin and press Start / continue. Progress is kept.'; render(); return }
+      D.ranThisRun++
+      post({ type: 'v9Page', id: D.queue[0] })
+    }
+    var lastBeat9 = 0
+    setInterval(function () {
+      if (!D.busy || !lastBeat9) return
+      var secs = Math.round((Date.now() - lastBeat9) / 1000)
+      if (secs >= 240 && !document.getElementById('dSkip')) {
+        $('dMsg').innerHTML = 'No progress for ' + secs + 's on this page. <a href="#" id="dSkip" style="color:#86ee92">Skip this page</a> (it is listed in the report as skipped), or quit and reopen Figma: finished pages are kept.'
+        $('dMsg').className = 'msg err'
+        document.getElementById('dSkip').onclick = function (e) { e.preventDefault(); $('dMsg').textContent = 'Skipped.'; D.queue.shift(); lastBeat9 = Date.now(); next() }
+      }
+    }, 3000)
+    var acked = false
+    function watchAck(what) {
+      acked = false
+      setTimeout(function () {
+        if (acked) return
+        D.busy = false; render()
+        $('dMsg').innerHTML = 'The plugin engine did not answer (' + esc(what) + '). Quit Figma completely (Cmd+Q), reopen the file, reopen the plugin and try again. If it happens again: Plugins → Development → Show/Hide console, and send Claude a screenshot.'
+        $('dMsg').className = 'msg err'
+      }, 5000)
+    }
+    $('dStart').onclick = function () { watchAck('page list'); D.busy = true; D.stop = false; D.ranThisRun = 0; $('dMsg').textContent = ''; $('dNow').className = 'now'; $('dNow').textContent = 'Getting the page list…'; render(); post({ type: 'v9Init' }) }
+    $('dStop').onclick = function () { D.stop = true; $('dStop').disabled = true }
+    $('dReset').onclick = function () { post({ type: 'v9Reset' }); $('dMsg').textContent = 'Saved progress cleared.' }
+    $('dSave').onclick = function () { $('dMsg').textContent = 'Preparing the report…'; post({ type: 'v9Report' }) }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v9/.test(m.type)) return
+      lastBeat9 = Date.now()
+      if (m.type === 'v9Ack') { acked = true; return }
+      if (m.type === 'v9Ready') {
+        D.loaded = true; D.file = m.file; D.pages = m.data.pages; D.done = m.data.done || {}
+        D.queue = D.pages.filter(function (p) { return !D.done[p.id] }).map(function (p) { return p.id })
+        var ip = m.data.iconPages || []
+        $('dMsg').textContent = ip.length ? 'Icon pages read: ' + ip.map(function (x) { return x.name + ' (' + x.count + ')' }).join(', ') : 'Icon pages are read first.'
+        render(); if (D.busy) next()
+      } else if (m.type === 'v9Step') { var p = D.pages.find(function (x) { return x.id === m.id }); $('dNow').innerHTML = '<b>' + esc(p ? p.name : '') + '</b> · ' + esc(m.text) }
+      else if (m.type === 'v9PageDone') { D.done[m.id] = true; D.times.push(m.secs); D.queue.shift(); render(); next() }
+      else if (m.type === 'v9ReportData') {
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data)], { type: 'application/json' })); a.download = 'oblivion-dependencies-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); $('dMsg').textContent = 'Saved to your Downloads folder.'; $('dMsg').className = 'msg ok' }
+        catch (e) { $('dMsg').textContent = 'Download failed: ' + e.message; $('dMsg').className = 'msg err' }
+      } else if (m.type === 'v9Error') {
+        $('dMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('dMsg').className = 'msg err'
+        if (m.id === 'init' || m.id === 'report') { D.busy = false; render(); return }
+        D.queue.shift(); render(); next()
+      }
+    })
+    render()
+  })()
+</script>
+<script>
+  // engine check: shows the code version that is actually running
+  (function () {
+    var tries = 0
+    function ping() { parent.postMessage({ pluginMessage: { type: 'ping' } }, '*') }
+    window.addEventListener('message', function (e) { var m = e.data && e.data.pluginMessage; if (m && m.type === 'pong') { tries = -1; document.getElementById('ver').textContent = 'v' + m.version } })
+    ping(); var t = setInterval(function () { if (tries < 0) return clearInterval(t); if (++tries > 3) { clearInterval(t); document.getElementById('ver').textContent = 'engine not answering'; document.getElementById('ver').style.color = '#ff6b5b' } else ping() }, 1500)
+  })()
+</script>
