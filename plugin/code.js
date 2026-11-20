@@ -4033,6 +4033,364 @@ async function v13AddPhotos(files, progress) {
 }
 // ==V13A-END==
 
+// ==V14C-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// PHASE 2 · STEPS 3+4 · COMPONENTS: RENAME + TOKEN SWITCH (one pass, page by page)
+// A. Renames: component and page names (approved list), property names without emoji
+//    (sentence case, "Show …" for toggles), option names (xs → Extra small, Focus → Focused…),
+//    a description where missing.
+// B. Token switch: every link to an old variable (--ui-*, Tailwind spacing, old radius)
+//    inside components and docs frames is relinked to the Oblivion token.
+//    Spacing is rounded up to the 4px grid (decided 20 Nov); 6px radius → 8px.
+// Nothing is deleted. Instances keep their choices (Figma links by id, not by name).
+// Inside instances, only the instance itself is touched; its contents follow the main component.
+// ═════════════════════════════════════════════════════════════
+var V14_STORE = 'ob-comp-v1'
+var V14_COMP_RENAME = {
+  'Input': 'Text field', 'TextArea': 'Text area', 'Textarea': 'Text area', 'InputNumber': 'Number field', 'InputTags': 'Tag field',
+  'InputMenu': 'Combobox / Input', 'SelectMenu': 'Combobox / Select', 'PinInput': 'Code field', 'PinInputItem': '_Part / Code field / Cell',
+  'Modal': 'Dialog', 'Slideover': 'Side sheet', 'Drawer': 'Bottom sheet', 'Chip': 'Status dot', 'Kbd': 'Keyboard key',
+  'Separator': 'Divider', 'Progress': 'Progress bar', 'PageHero': 'Hero section', 'PageSection': 'Feature section',
+  'PageCTA': 'Call-to-action section', 'PageLogos': 'Logo strip', 'PageAccordion': 'FAQ', 'ChatMessages': 'Chat thread',
+  'ChatMessage': 'Chat message', 'ChatPrompt': 'Chat composer', 'ChatPromptSubmit': 'Chat composer / Send button',
+  'ChatPalette': 'Assistant panel', 'ColorModeSelect': 'Theme switcher / Select', 'ColorModeSwitch': 'Theme switcher / Switch',
+  'ColorModeButton': 'Theme switcher / Button', 'ColorModeAvatar': 'Theme switcher / Avatar', 'ColorModeImage': 'Theme switcher / Image',
+  'LocalSelect': 'Language select', 'LocaleSelect': 'Language select',
+  'prose': 'Content blocks / Prose', 'ProseCard': 'Content blocks / Card', 'ProseCardGroup': 'Content blocks / Card group',
+  'ProsePre': 'Content blocks / Code', 'CodeCollapse': 'Content blocks / Code collapse', 'CodeGroup': 'Content blocks / Code group',
+  'CodeTree': 'Content blocks / Code tree', 'CodePreview': 'Content blocks / Code preview', 'Callout': 'Content blocks / Callout',
+  'DashboardSidebar': 'Sidebar', 'DashboardPanel': 'Panel', 'DashboardToolbar': 'Toolbar', 'DashboardNavbar': 'Top bar',
+  'DashboardSearch': 'Search dialog', 'DashboardSearchButton': 'Search button', 'DashboardGroup': 'Dashboard layout',
+  'ContentSearch': 'Docs search', 'ContentSearchButton': 'Docs search button', 'ContentNavigation': 'Docs navigation',
+  'ContentToc': 'Table of contents', 'ContentSurround': 'Previous and next links', 'Error': 'Error page', 'AuthForm': 'Sign-in form'
+}
+// variant-per-set families: "InputOutline" → "Text field / Outlined"
+var V14_FAMILIES = [['InputTags', 'Tag field'], ['Input', 'Text field'], ['Select', 'Select'], ['Button', 'Button']]
+var V14_APPEAR = { 'Outline': 'Outlined', 'Soft': 'Soft', 'Subtle': 'Subtle', 'Ghost': 'Ghost', 'None': 'Plain', 'Solid': 'Filled', 'Link': 'Link',
+  'Primary': 'Primary', 'Secondary': 'Secondary', 'Neutral': 'Neutral', 'Success': 'Success', 'Info': 'Info', 'Warning': 'Warning', 'Error': 'Danger' }
+var V14_SKIP_NAMES = /\(old\)$|^_duplicate-|^Oblivion Logo$/
+var V14_PROP_RENAME = {
+  'IconLeadingName': 'Leading icon', 'LeadingIconName': 'Leading icon', 'IconTrailingName': 'Trailing icon', 'IconName': 'Icon',
+  'IconName1': 'Icon 1', 'IconName2': 'Icon 2', 'IconName3': 'Icon 3', 'SeparatorIconName': 'Separator icon', 'ActiveIconName': 'Active icon',
+  'DefaultIconName': 'Default icon', 'PlaceholderLabel': 'Placeholder', 'PlaceholderText': 'Placeholder', 'PlaceholderSlot': 'Placeholder',
+  'DescriptionSlot': 'Description', 'LabelSlot': 'Label', 'HelpSlot': 'Help text', 'HintSlot': 'Hint', 'SeparatorSlot': 'Separator',
+  'Color': 'Intent', 'HighlightColor': 'Highlight intent', 'Device': 'Breakpoint', 'Variant': 'Appearance', 'Span': 'Text', 'Span2': 'Text 2',
+  'isOpen': 'Open', 'IsOpen': 'Open', 'IsLabel': 'Label', 'RoundedFull': 'Fully rounded', 'Prev/Next': 'Previous and next',
+  'Prev/Next Position': 'Previous and next position', 'LeadingSlot': 'Leading content', 'TrailingSlot': 'Trailing content'
+}
+var V14_STATE_WORDS = /^(Active|Open|Selected|Error|Compact|Reverse|Square|Fully rounded|Highlight|Collapsible|Completed|Required|External|Default)$/
+var V14_VALUE = {
+  '3xs': '3x small', '2xs': '2x small', 'xs': 'Extra small', 'sm': 'Small', 'md': 'Medium', 'lg': 'Large', 'xl': 'Extra large', '2xl': '2x large', '3xl': '3x large',
+  'Focus': 'Focused', 'Focus (or hover)': 'Focused', 'Hover (focus)': 'Hover', 'hover': 'Hover', 'Disable': 'Disabled',
+  'Default + focus': 'Focused', 'Active + focus': 'Active focused', 'false': 'False', 'true': 'True', 'Span': 'Text', 'Kbd': 'Keyboard key',
+  'Horizontal (Mobile': 'Horizontal (mobile)', 'Solid': 'Filled', 'Outline': 'Outlined', 'Error': 'Danger', 'Primary': 'Accent'
+}
+function v14Words(s) { return s.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/_/g, ' ').replace(/\s+/g, ' ').trim() }
+function v14Sentence(s) { var w = v14Words(s); return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() }
+function v14Strip(n) { return n.replace(/#[^#]*$/, '').replace(/^[^A-Za-z0-9]+/, '').trim() }
+function v14PropName(raw, type) {
+  var hadEye = /^\s*👁/.test(raw), base = v14Strip(raw)
+  var name = V14_PROP_RENAME[base] || V14_PROP_RENAME[base.replace(/\s+/g, '')]
+  if (!name) {
+    var m = /^Icon(Leading|Trailing)$/.exec(base); if (m) name = (m[1] === 'Leading' ? 'Leading' : 'Trailing') + ' icon'
+    m = !name && /^Avatar(Leading|Trailing)$/.exec(base); if (m) name = (m[1] === 'Leading' ? 'Leading' : 'Trailing') + ' avatar'
+    m = !name && /^(.+)Slot$/.exec(base.replace(/\s+/g, '')); if (m) name = v14Sentence(m[1]) + ' slot'
+    if (!name) name = v14Sentence(base)
+  }
+  if (type === 'BOOLEAN' || (type === 'VARIANT' && hadEye)) {
+    if (!V14_STATE_WORDS.test(name) && !/^Show /.test(name) && !/^(Open|Active)/.test(name)) name = 'Show ' + name.charAt(0).toLowerCase() + name.slice(1)
+  }
+  return name
+}
+function v14Value(prop, v) {
+  if (prop === 'Intent' || prop === 'Highlight intent') return v === 'Primary' ? 'Accent' : v === 'Error' ? 'Danger' : v
+  if (prop === 'Appearance') return v === 'Solid' ? 'Filled' : v === 'Outline' ? 'Outlined' : v === 'Span' ? 'Text' : v
+  if (V14_VALUE[v] && !/^(Primary|Error|Solid|Outline)$/.test(v)) return V14_VALUE[v]
+  return v.charAt(0).toUpperCase() + v.slice(1)
+}
+function v14CompName(raw) {
+  var n = raw.trim()
+  if (V14_SKIP_NAMES.test(n) || /^_Part \//.test(n) || / \/ /.test(n)) return n
+  if (V14_COMP_RENAME[n]) return V14_COMP_RENAME[n]
+  for (var i = 0; i < V14_FAMILIES.length; i++) {
+    var f = V14_FAMILIES[i], m = new RegExp('^' + f[0] + '(Outline|Soft|Subtle|Ghost|None|Solid|Link|Primary|Secondary|Neutral|Success|Info|Warning|Error)$').exec(n)
+    if (m) return f[1] + ' / ' + V14_APPEAR[m[1]]
+  }
+  if (/^[A-Z][a-z]+([A-Z][a-z]+)+$/.test(n)) return v14Sentence(n) // BlogPost → Blog post
+  return n
+}
+function v14Desc(name, props) {
+  var list = props.map(function (p) { return p.name + (p.type === 'VARIANT' ? ' (' + p.values.slice(0, 6).join(', ') + (p.values.length > 6 ? '…' : '') + ')' : '') })
+  var code = name.replace(/^_Part \/ /, '').split(' / ')[0].replace(/(^|[\s-])(\w)/g, function (m, a, b) { return b.toUpperCase() }).replace(/\W/g, '')
+  return name + ' (Oblivion). ' + (list.length ? 'Properties: ' + list.join('; ') + '. ' : '') + 'Uses Oblivion tokens only. Code: <' + code + ' />'
+}
+
+// ── token map: old variable → Oblivion token ──
+var V14_COLOR = {
+  '--ui-primary': 'color/accent/default', '--ui-secondary': 'color/text/secondary', '--ui-neutral': 'color/text/primary',
+  '--ui-success': 'color/feedback/success/fill', '--ui-info': 'color/feedback/info/fill', '--ui-warning': 'color/feedback/warning/fill', '--ui-error': 'color/feedback/danger/fill',
+  '--ui-text-dimmed': 'color/text/placeholder', '--ui-text-muted': 'color/text/tertiary', '--ui-text-toned': 'color/text/secondary', '--ui-text': 'color/text/secondary',
+  '--ui-text-highlighted': 'color/text/primary', '--ui-text-inverted': 'color/text/inverse',
+  '--ui-bg': 'color/surface/canvas', '--ui-bg-muted': 'color/surface/sunken', '--ui-bg-elevated': 'color/surface/raised', '--ui-bg-accented': 'color/surface/hover', '--ui-bg-inverted': 'color/surface/inverse',
+  '--ui-border': 'color/border/default', '--ui-border-muted': 'color/border/subtle', '--ui-border-accented': 'color/border/strong', '--ui-border-inverted': 'color/border/inverse',
+  '--ui-primary-tone': 'color/accent/text', '--ui-secondary-tone': 'color/text/secondary', '--ui-success-tone': 'color/feedback/success/text',
+  '--ui-info-tone': 'color/feedback/info/text', '--ui-warning-tone': 'color/feedback/warning/text', '--ui-error-tone': 'color/feedback/danger/text'
+}
+var V14_INTENT = { success: 'success', info: 'info', warning: 'warning', error: 'danger' }
+function v14ColorTarget(name, isText) {
+  var n = name.split('/').pop().trim(), t = V14_COLOR[n]
+  if (!t) {
+    var m = /^--ui-(primary|secondary|success|info|warning|error)-(\d+)$/.exec(n)
+    if (m) {
+      var a = +m[2], k = m[1]
+      if (k === 'primary') t = a <= 50 ? 'color/accent/subtle' : 'color/accent/hover'
+      else if (k === 'secondary') t = a <= 50 ? 'color/surface/hover' : 'color/text/secondary'
+      else t = 'color/feedback/' + V14_INTENT[k] + '/' + (a <= 20 ? 'fill-subtle' : a <= 50 ? 'border' : 'fill')
+    }
+    m = !t && /^--ui-(bg|bg-elevated|bg-accented|bg-inverted|text-highlighted|text-muted)-(\d+)$/.exec(n)
+    if (m) t = { 'bg': 'color/surface/canvas', 'bg-elevated': 'color/surface/raised', 'bg-accented': 'color/surface/hover', 'bg-inverted': +m[2] <= 20 ? 'color/overlay/scrim' : 'color/surface/inverse', 'text-highlighted': 'color/text/primary', 'text-muted': 'color/surface/hover' }[m[1]]
+  }
+  if (t && isText) { // text uses the readable text variants
+    if (/^color\/feedback\/\w+\/fill$/.test(t)) t = t.replace(/\/fill$/, '/text')
+    if (t === 'color/accent/default') t = 'color/accent/text'
+  }
+  return t || null
+}
+function v14Grid(px) { return Math.ceil(px / 4) * 4 }
+var V14_SPACE_STEPS = { 4: 'extra-small', 8: 'small', 12: 'medium', 16: 'large', 24: 'extra-large', 32: '2x-large', 48: '3x-large' }
+function v14RadiusTarget(px) {
+  if (px >= 999) return 'radius/pill'
+  if (px <= 2) return 'radius/fine'
+  if (px <= 4) return 'radius/small'
+  if (px <= 9) return 'radius/control'
+  if (px <= 12) return 'radius/container'
+  if (px <= 18) return 'radius/card'
+  return 'radius/large'
+}
+var V14_PAD = { paddingLeft: 1, paddingRight: 1, paddingTop: 1, paddingBottom: 1 }
+var V14_GAP = { itemSpacing: 1, counterAxisSpacing: 1 }
+var V14_SIZE = { width: 1, height: 1, minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1 }
+var V14_RAD = { topLeftRadius: 1, topRightRadius: 1, bottomLeftRadius: 1, bottomRightRadius: 1 }
+var V14_STROKE = { strokeWeight: 1, strokeTopWeight: 1, strokeBottomWeight: 1, strokeLeftWeight: 1, strokeRightWeight: 1 }
+// returns { target: token name or 'dimension/<px>', px, note }
+function v14FloatTarget(oldVar, field, px) {
+  var col = oldVar.__col || ''
+  if (V14_RAD[field] || /rounded|radius/i.test(oldVar.name + col)) return { target: v14RadiusTarget(px) }
+  if (V14_STROKE[field]) return { target: px <= 1 ? 'border-width/default' : 'border-width/strong' }
+  if (V14_PAD[field] || V14_GAP[field]) {
+    var g = v14Grid(px), step = V14_SPACE_STEPS[g]
+    if (step) return { target: 'space/' + (V14_PAD[field] ? 'inset' : 'gap') + '/' + step, px: g, rounded: g !== px }
+    return { target: 'dimension/' + g, px: g, rounded: g !== px }
+  }
+  if (V14_SIZE[field]) return { target: 'dimension/' + px, px: px } // sizes are not rounded
+  return { target: 'dimension/' + px, px: px }
+}
+
+async function v14Tokens() {
+  var cols = await figma.variables.getLocalVariableCollectionsAsync(), all = await figma.variables.getLocalVariablesAsync()
+  var colName = {}; cols.forEach(function (c) { colName[c.id] = c.name })
+  var isNew = function (v) { return /^Oblivion [1234] · /.test(colName[v.variableCollectionId] || '') }
+  var NEW = {}, OLD = {}
+  all.forEach(function (v) { v.__col = colName[v.variableCollectionId]; if (isNew(v)) NEW[v.name] = v; else OLD[v.id] = v })
+  if (!NEW['color/accent/default']) throw new Error('Oblivion tokens not found. Run Phase 1 first.')
+  return { NEW: NEW, OLD: OLD, cols: cols }
+}
+// adds the bigger spacing steps (32, 48) once
+async function v14EnsureSpace(T, apply, note) {
+  var scale = T.cols.find(function (c) { return c.name === 'Oblivion 3 · Scale' })
+  ;[['2x-large', 32], ['3x-large', 48]].forEach(function (s) {
+    ;['inset', 'gap'].forEach(function (k) {
+      var name = 'space/' + k + '/' + s[0]
+      if (T.NEW[name]) return
+      note('New token', name, s[1] + 'px')
+      if (!apply || !scale) return
+      var prim = T.NEW['dimension/' + s[1]]
+      var v = figma.variables.createVariable(name, scale, 'FLOAT')
+      v.setValueForMode(scale.modes[0].modeId, prim ? figma.variables.createVariableAlias(prim) : s[1])
+      v.scopes = ['GAP']; v.setVariableCodeSyntax('WEB', 'var(--ob-' + name.replace(/\//g, '-') + ')')
+      v.description = (k === 'inset' ? 'Padding inside a component (' : 'Space between items inside a component (') + s[1] + 'px).'
+      T.NEW[name] = v
+    })
+  })
+}
+
+async function v14State() { return (await figma.clientStorage.getAsync(V14_STORE + ':' + figma.root.id)) || { preview: {}, apply: {} } }
+async function v14Init() {
+  var s = await v9Timeout(v14State().catch(function () { return null }), 4000, null) || { preview: {}, apply: {} }
+  var skip = /icon|^〰️ Old|Oblivion Brand|^—+|COMPONENTS/i
+  var pages = figma.root.children.filter(function (p) { return !skip.test(p.name.trim()) || /Typography|Templates|README|Presets|Getting Started|Welcome/.test(p.name) })
+    .map(function (p) { return { id: p.id, name: p.name.trim() } })
+  return { pages: pages, done: s }
+}
+async function v14Reset(scope) {
+  var st = await v14State()
+  await figma.clientStorage.setAsync(V14_STORE + ':' + figma.root.id, { preview: {}, apply: scope === 'all' ? {} : st.apply })
+  var keys = await figma.clientStorage.keysAsync(), prefix = V14_STORE + ':page:' + figma.root.id + ':' + (scope === 'all' ? '' : 'preview:')
+  for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(prefix) === 0) await figma.clientStorage.deleteAsync(keys[i])
+}
+
+async function v14Page(pageId, apply, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = await figma.getNodeByIdAsync(pageId)
+  if (!page) throw new Error('Page not found')
+  progress('Loading page…', 3); await tick()
+  await page.loadAsync()
+  var T = await v14Tokens()
+  var R = { page: page.name.trim(), apply: !!apply, renames: { components: 0, properties: 0, values: 0, descriptions: 0, pages: 0 }, examples: [], tokens: {}, rounded: 0, unmapped: {}, conflicts: [], failed: [], partial: false }
+  function ex(kind, from, to) { if (R.examples.length < 120) R.examples.push({ kind: kind, from: from, to: to }) }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  function tok(from, to) { var k = from + ' → ' + to; R.tokens[k] = (R.tokens[k] || 0) + 1 }
+  await v14EnsureSpace(T, apply, function (k, n, t) { ex(k, n, t) })
+  var deadline = Date.now() + 240000
+
+  // ── A. renames on components defined here ──
+  var defs = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter(function (d) { return !(d.type === 'COMPONENT' && d.parent && d.parent.type === 'COMPONENT_SET') })
+  for (var i = 0; i < defs.length; i++) {
+    var d = defs[i]
+    try {
+      var newName = v14CompName(d.name)
+      if (newName !== d.name.trim()) { R.renames.components++; ex('Component', d.name.trim(), newName); if (apply) d.name = newName }
+      var pd = {}; try { pd = d.componentPropertyDefinitions || {} } catch (e) {}
+      var used = {}, propsOut = [], varMap = {}
+      Object.keys(pd).forEach(function (key) { if (pd[key].type === 'VARIANT') used[key] = true })
+      // variant properties: rename via the variant names (property + values together)
+      if (d.type === 'COMPONENT_SET') {
+        var vprops = Object.keys(pd).filter(function (k) { return pd[k].type === 'VARIANT' })
+        var taken = {}
+        vprops.forEach(function (k) {
+          var nn = v14PropName(k, 'VARIANT'); var base = nn, n2 = 2
+          while (taken[nn]) nn = base + ' ' + n2++
+          taken[nn] = true; varMap[k] = nn
+        })
+        // a property whose options would merge (Focus + Focus (or hover) → Focused) keeps its option names
+        var keepVals = {}
+        vprops.forEach(function (k) {
+          var opts = pd[k].variantOptions || [], mapped = opts.map(function (o) { return v14Value(varMap[k], o) })
+          if (new Set(mapped).size < opts.length) { keepVals[varMap[k]] = true; R.conflicts.push(newName + ' · ' + varMap[k] + ': options would merge (' + opts.join(', ') + '); kept as they are') }
+        })
+        var newNames = d.children.map(function (v) {
+          return v.name.split(',').map(function (pair) {
+            var kv = pair.split('='); if (kv.length < 2) return pair.trim()
+            var pk = kv[0].trim(), pv = kv.slice(1).join('=').trim(), np = varMap[pk] || v14PropName(pk, 'VARIANT')
+            return np + '=' + (keepVals[np] ? pv : v14Value(np, pv))
+          }).join(', ')
+        })
+        var seen = {}, clash = newNames.some(function (n) { if (seen[n]) return true; seen[n] = 1; return false })
+        if (clash) { // keep values as they are, rename only the properties
+          R.conflicts.push(newName + ': two options would get the same name; kept option names')
+          newNames = d.children.map(function (v) { return v.name.split(',').map(function (pair) { var kv = pair.split('='); if (kv.length < 2) return pair.trim(); var pk = kv[0].trim(); return (varMap[pk] || v14PropName(pk, 'VARIANT')) + '=' + kv.slice(1).join('=').trim() }).join(', ') })
+        }
+        d.children.forEach(function (v, vi) {
+          if (v.name !== newNames[vi]) { R.renames.values++; if (vi < 2) ex('Variant', v.name, newNames[vi]); if (apply) v.name = newNames[vi] }
+        })
+        vprops.forEach(function (k) { if (varMap[k] !== k) R.renames.properties++; propsOut.push({ name: varMap[k], type: 'VARIANT', values: Array.from(new Set((pd[k].variantOptions || []).map(function (o) { return keepVals[varMap[k]] ? o : v14Value(varMap[k], o) }))) }) })
+        Object.keys(varMap).forEach(function (k) { taken[varMap[k]] = true })
+        used = taken
+      }
+      // other properties: rename in place (instances keep their values)
+      Object.keys(pd).forEach(function (key) {
+        var p = pd[key]; if (p.type === 'VARIANT') return
+        var nn = v14PropName(key, p.type), base = nn, n2 = 2
+        while (used[nn]) nn = base + ' ' + n2++
+        used[nn] = true
+        propsOut.push({ name: nn, type: p.type, values: [] })
+        if (nn !== v14Strip(key) || /^[^A-Za-z0-9]/.test(key)) {
+          R.renames.properties++; ex('Property', key.replace(/#[^#]*$/, ''), nn)
+          if (apply) { try { d.editComponentProperty(key, { name: nn }) } catch (e) { fail('Property ' + key.replace(/#[^#]*$/, '') + ' on ' + newName + ': ' + ((e && e.message) || e)) } }
+        }
+      })
+      if (!d.description || !d.description.trim()) { R.renames.descriptions++; if (apply) d.description = v14Desc(newName, propsOut) }
+    } catch (e) { fail('Rename ' + d.name + ': ' + ((e && e.message) || e)) }
+    if (i % 10 === 0) { progress('Renaming ' + (i + 1) + ' / ' + defs.length, 5 + Math.round(20 * i / Math.max(1, defs.length))); await tick() }
+  }
+  // page name follows its main component
+  var pm = /^(\s*❖\s*)(.+)$/.exec(page.name)
+  if (pm) { var pn = v14CompName(pm[2].trim()).split(' / ')[0]; if (pn !== pm[2].trim()) { R.renames.pages++; ex('Page', page.name.trim(), '❖ ' + pn); if (apply) page.name = '❖ ' + pn } }
+  defs = null
+
+  // ── B. token switch: walk the page without opening instances ──
+  var stack = page.children.slice(), seen2 = 0
+  async function swapPaints(node, field) {
+    var list = node[field]
+    if (list === figma.mixed) { // text with several colours: switch each run
+      if (node.type !== 'TEXT' || field !== 'fills') return
+      var segs = []; try { segs = node.getStyledTextSegments(['fills']) } catch (e) { return }
+      for (var si = 0; si < segs.length; si++) {
+        var sg = segs[si], segChanged = false
+        var nf = sg.fills.map(function (p) {
+          var b = p.boundVariables && p.boundVariables.color; if (!b) return p
+          var ov = T.OLD[b.id]; if (!ov) return p
+          var t = v14ColorTarget(ov.name, true), nv = t && T.NEW[t]
+          if (!nv) { R.unmapped[ov.name] = (R.unmapped[ov.name] || 0) + 1; return p }
+          tok(ov.name, t); segChanged = true
+          return apply ? figma.variables.setBoundVariableForPaint(p, 'color', nv) : p
+        })
+        if (segChanged && apply) { try { node.setRangeFills(sg.start, sg.end, nf) } catch (e) { fail('Text colours in ' + node.name + ': ' + ((e && e.message) || e)) } }
+      }
+      return
+    }
+    if (!Array.isArray(list) || !list.length) return
+    var changed = false
+    var next = list.map(function (p) {
+      var b = p.boundVariables && p.boundVariables.color; if (!b) return p
+      var ov = T.OLD[b.id]; if (!ov) return p
+      var t = v14ColorTarget(ov.name, node.type === 'TEXT' && field === 'fills')
+      var nv = t && T.NEW[t]
+      if (!nv) { R.unmapped[ov.name] = (R.unmapped[ov.name] || 0) + 1; return p }
+      tok(ov.name, t); changed = true
+      return apply ? figma.variables.setBoundVariableForPaint(p, 'color', nv) : p
+    })
+    if (changed && apply) node[field] = next
+  }
+  while (stack.length) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var n = stack.pop()
+    try {
+      if ('fills' in n) await swapPaints(n, 'fills')
+      if ('strokes' in n) await swapPaints(n, 'strokes')
+      var bv = n.boundVariables || {}
+      for (var field in bv) {
+        if (field === 'fills' || field === 'strokes' || field === 'effects' || field === 'textRangeFills' || field === 'componentProperties') continue
+        var ref = bv[field]; if (!ref || Array.isArray(ref) || !ref.id) continue
+        var ov2 = T.OLD[ref.id]; if (!ov2 || ov2.resolvedType !== 'FLOAT') continue
+        var px = typeof n[field] === 'number' ? n[field] : null
+        if (px === null) continue
+        if (!(V14_PAD[field] || V14_GAP[field] || V14_SIZE[field] || V14_RAD[field] || V14_STROKE[field])) { var uk = ov2.name + ' (' + field + ')'; R.unmapped[uk] = (R.unmapped[uk] || 0) + 1; continue } // type, opacity…: later steps
+        var ft = v14FloatTarget(ov2, field, px), nv2 = T.NEW[ft.target]
+        if (!nv2) { R.unmapped[ov2.name + ' (' + field + ', ' + px + 'px)'] = (R.unmapped[ov2.name + ' (' + field + ', ' + px + 'px)'] || 0) + 1; continue }
+        tok(ov2.name + (ft.rounded ? ' (' + px + '→' + ft.px + 'px)' : ''), ft.target)
+        if (ft.rounded) R.rounded++
+        if (apply) n.setBoundVariable(field, nv2)
+      }
+    } catch (e) { fail((n.name || n.type) + ': ' + ((e && e.message) || e)) }
+    if (n.type !== 'INSTANCE' && 'children' in n) for (var c = n.children.length - 1; c >= 0; c--) stack.push(n.children[c])
+    if (++seen2 % 1500 === 0) { progress('Tokens: ' + seen2 + ' layers', 30 + Math.min(65, Math.round(seen2 / 400))); await tick() }
+  }
+  R.layers = seen2
+  await figma.clientStorage.setAsync(V14_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + pageId, R)
+  var st = await v14State(); st[apply ? 'apply' : 'preview'][pageId] = R.partial ? 'partial' : true
+  await figma.clientStorage.setAsync(V14_STORE + ':' + figma.root.id, st)
+  progress('Done', 100)
+  var links = 0; for (var k in R.tokens) links += R.tokens[k]
+  var un = 0; for (var u in R.unmapped) un += R.unmapped[u]
+  return { page: R.page, renames: R.renames.components + R.renames.properties + R.renames.values + R.renames.pages, descriptions: R.renames.descriptions, links: links, rounded: R.rounded, unmapped: un, failed: R.failed.length, partial: R.partial }
+}
+
+async function v14Report(apply) {
+  var pages = [], tot = { components: 0, properties: 0, values: 0, descriptions: 0, pages: 0, links: 0, rounded: 0, unmapped: 0, failed: 0 }, map = {}, un = {}
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var r = await figma.clientStorage.getAsync(V14_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + figma.root.children[i].id)
+    if (!r) continue
+    pages.push(r)
+    for (var k in r.renames) tot[k] += r.renames[k]
+    for (var t in r.tokens) { map[t] = (map[t] || 0) + r.tokens[t]; tot.links += r.tokens[t] }
+    for (var u in r.unmapped) { un[u] = (un[u] || 0) + r.unmapped[u]; tot.unmapped += r.unmapped[u] }
+    tot.rounded += r.rounded; tot.failed += r.failed.length
+  }
+  return { tool: 'Oblivion components: rename + token switch v14', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), totals: tot, tokenMap: map, unmapped: un, pages: pages }
+}
+// ==V14C-END==
+
 
 
 
@@ -4042,10 +4400,10 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '13.2 · 20 Nov'
+var OBLIVION_PLUGIN_VERSION = '14.0 · 20 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
-  if (msg && /^v(9|11)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : 'v9Ack', of: msg.type }) }
+  if (msg && /^v(9|11|14)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : 'v9Ack', of: msg.type }) }
   var progress = function (text) { figma.ui.postMessage({ type: 'progress', text: text }) }
   try {
     if (msg.type === 'v5Init') {
@@ -4126,6 +4484,21 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v14Init') {
+      try { figma.ui.postMessage({ type: 'v14Ready', data: await v14Init() }) } catch (e) { figma.ui.postMessage({ type: 'v14Error', id: 'init', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v14Reset') {
+      await v14Reset(msg.scope); figma.ui.postMessage({ type: 'v14Ready', data: await v14Init() })
+    } else if (msg.type === 'v14Checkpoint') {
+      var ok14 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion component renames and token switch', 'Saved by the Oblivion plugin.') } catch (e) { ok14 = false }
+      figma.ui.postMessage({ type: 'v14Checkpointed', ok: ok14 })
+    } else if (msg.type === 'v14Page') {
+      var t14 = Date.now()
+      try {
+        var r14 = await v14Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v14Step', id: msg.id, text: t, pct: pct }) })
+        figma.ui.postMessage({ type: 'v14PageDone', id: msg.id, data: r14, secs: Math.round((Date.now() - t14) / 1000) })
+      } catch (e) { figma.ui.postMessage({ type: 'v14Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v14Report') {
+      try { figma.ui.postMessage({ type: 'v14ReportData', data: await v14Report(!!msg.apply), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v14Error', id: 'report', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v13Plan') {
       try { figma.ui.postMessage({ type: 'v13Planned', data: await v13Plan() }) } catch (e) { figma.ui.postMessage({ type: 'v13Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v13Build') {

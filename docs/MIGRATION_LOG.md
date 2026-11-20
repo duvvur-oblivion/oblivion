@@ -108,3 +108,20 @@ Plugin → Audit tab → **Phase 2 · Step 2 · Avatar**: Preview, Build Avatar 
 
 - **Avatar page replacement**: move the new Avatar, Avatar group and Identity from `❖ Avatar · Oblivion` into the original pages (`❖ Avatar`, `❖ AvatarGroup` → `❖ Avatar group`, `❖ User` → `❖ Identity`), in the old components' exact spots, matching the original documentation layout (title, description, properties, sizes, examples) rewritten for the new components. Old components move to `〰️ Old components (remove in cleanup)`. Portraits become an "Avatar photos" section on `❖ Avatar` (no white frame background). Then remove the temporary page. Needs a screenshot of the original `❖ Avatar` page first.
 - Working mode from now on: two steps per round, to go faster.
+
+## Phase 2 · Steps 3+4 · Components: renames + token switch (plugin v14.0, 20 Nov 2026)
+
+Decisions (20 Nov): spacing rounds **up** to the 4px grid (2→4, 6→8, 10→12, 14→16); old 6px and 9px radius → 8px (`radius/control`); 10/12 → 12, 15–18 → 16, 24+ → 24, 9999 → pill.
+
+**A · Renames** (component sets and standalone components; page names follow)
+- Approved list: Input → Text field, TextArea → Text area, InputNumber → Number field, InputTags → Tag field, InputMenu → Combobox / Input, SelectMenu → Combobox / Select, PinInput → Code field, PinInputItem → `_Part / Code field / Cell`, Modal → Dialog, Slideover → Side sheet, Drawer → Bottom sheet, Chip → Status dot, Kbd → Keyboard key, Separator → Divider, Progress → Progress bar, PageHero → Hero section, PageSection → Feature section, PageCTA → Call-to-action section, PageLogos → Logo strip, PageAccordion → FAQ, Chat* → Chat thread / message / composer, ChatPalette → Assistant panel, ColorMode* → Theme switcher / …, LocalSelect → Language select, Prose*/Code*/Callout → Content blocks / …, Dashboard* → Sidebar, Panel, Toolbar, Top bar, Search dialog, Content* → Docs search, Docs navigation, Table of contents, Previous and next links; Error → Error page; AuthForm → Sign-in form.
+- One-set-per-variant families: `InputOutline` → `Text field / Outlined`, `ButtonPrimary` → `Button / Primary`, `SelectGhost` → `Select / Ghost`, `InputTagsSoft` → `Tag field / Soft` (None → Plain, Outline → Outlined, Solid → Filled). Merged into single sets in the next pair (Button Bold model).
+- Other CamelCase names → sentence case (BlogPost → Blog post). "(old)" components are not renamed.
+- Properties: emoji removed, sentence case; toggles "Show …" (👁️ IconLeading → Show leading icon); swaps "Leading icon", "Trailing icon", "Body slot"; Color → Intent, Variant → Appearance, Device → Breakpoint, LeadingSlot → Leading content.
+- Options: xs/sm/md/lg/xl → Extra small/Small/Medium/Large/Extra large; Focus → Focused; Disable → Disabled; Primary → Accent and Error → Danger (Intent); Solid → Filled, Outline → Outlined (Appearance); Span → Text; false/true → False/True. A property whose options would merge keeps its option names (listed in the report).
+- Descriptions added where missing (name, properties, code name).
+
+**B · Token switch** (all layers on component and docs pages, not inside instances)
+- Colours: --ui-bg → surface/canvas, bg-muted → sunken, bg-elevated → raised, bg-accented → hover, bg-inverted → inverse; text-highlighted → text/primary, text/toned → text/secondary, text-muted → tertiary, text-dimmed → placeholder, text-inverted → inverse; border → border/default, muted → subtle, accented → strong; primary → accent/default (accent/text on text); success/info/warning/error → feedback/*/fill (…/text on text); *-tone → readable text variants; alpha 10–20% → fill-subtle (accent/subtle), 25–50% → border, 75–90% → fill (accent/hover); secondary → text/secondary.
+- Spacing: padding → `space/inset/*`, gaps → `space/gap/*` (new steps 2x-large 32, 3x-large 48 added); other values → `dimension/*`. Widths/heights keep their exact size (`dimension/*`, not rounded).
+- Left for later steps (reported, not changed): typography variables (font size etc.), effects, overrides inside instances, unknown variables.
