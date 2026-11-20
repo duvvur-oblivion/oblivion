@@ -90,7 +90,7 @@
   <div class="msg" id="dMsg"></div>
 
   <div class="title" style="margin-top:18px">Phase 2 · Step 2 · Avatar</div>
-  <div class="sub">Builds the new Avatar on its own page "❖ Avatar · Oblivion": Avatar (40 variants), Avatar group and Identity, all on tokens. The old Avatar, AvatarGroup and User are only renamed "(old)"; nothing is deleted.<br><br><b>Photos (optional, any time):</b> download portraits from unsplash.com (button "Download free" → Small) and keep the file names; they contain the photographer's name, so the credits write themselves.</div>
+  <div class="sub">Builds the new Avatar on its own page "❖ Avatar · Oblivion": Avatar (40 variants), Avatar group and Identity, all on tokens. The old Avatar, AvatarGroup and User are only renamed "(old)"; nothing is deleted.<br><br><b>Faces:</b> 16 original Oblivion portrait illustrations are built in and added automatically. Optional: "Add photos…" to bring in your own photos later.</div>
   <label class="cb"><input type="checkbox" id="aSaved2"> I've saved a version (the plugin also saves one before building)</label>
   <div class="row2" style="margin-top:10px"><button id="aPlan" class="ghost">Preview</button><button id="aBuild" disabled>Build Avatar</button></div>
   <div class="row2" style="margin-top:8px"><button id="aPhotos" class="ghost">Add photos…</button><button id="aCredits" class="ghost" disabled>Download photo credits</button></div>
@@ -827,11 +827,11 @@
       else if (m.type === 'v13Planned') {
         busy = false; var d = m.data
         if (d.exists) { now('The new Avatar is already built on "❖ Avatar · Oblivion".'); planned = false }
-        else { planned = true; now('Will build: Avatar (<b>' + d.avatarVariants + '</b> variants), Avatar group (<b>' + d.groupVariants + '</b>), Identity (<b>' + d.identityVariants + '</b>). Photos ready: <b>' + d.photos + '</b>.<br>Renamed only: ' + (d.renames.map(function (r) { return esc(r.from + ' → ' + r.to) }).join(', ') || 'none found')) }
+        else { planned = true; now('Will build: Avatar (<b>' + d.avatarVariants + '</b> variants), Avatar group (<b>' + d.groupVariants + '</b>), Identity (<b>' + d.identityVariants + '</b>). Faces: <b>' + (d.photos ? d.photos + ' of your photos' : '16 built-in portraits') + '</b>.<br>Renamed only: ' + (d.renames.map(function (r) { return esc(r.from + ' → ' + r.to) }).join(', ') || 'none found')) }
         sync()
       } else if (m.type === 'v13Built') {
         busy = false; planned = false; var b = m.data
-        now('Built ✓ Avatar (' + b.avatarVariants + ' variants), Avatar group (' + b.groupVariants + '), Identity (' + b.identityVariants + ') on "' + esc(b.page) + '".' + (b.photos ? '' : '<br>No photos yet: Photo variants show a grey circle until you add photos.'))
+        now('Built ✓ Avatar (' + b.avatarVariants + ' variants), Avatar group (' + b.groupVariants + '), Identity (' + b.identityVariants + ') on "' + esc(b.page) + '".' + '')
         $('aMsg2').textContent = ''; sync()
       } else if (m.type === 'v13PhotosAdded') {
         busy = false; var p = m.data; credits = credits.concat(p.credits)
