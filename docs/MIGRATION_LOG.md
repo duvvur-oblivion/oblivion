@@ -84,3 +84,20 @@ Plugin → Audit tab → **Phase 2 · Step 1 · Icon library**. Preview, then Ap
 - Icon colour linked to `color/icon/primary` (Light #0B0B0B, Dark #EDEDED). Icons recoloured inside components keep their own colour.
 - Description on every icon (style rule, tokens, code name). Pages renamed: `❖ Icons`, `〰️ Old icons (remove in cleanup)`.
 - Skipped (not single icons): Flags, Payment Icons, Snow.
+
+### Step 1 result (20 Nov 2026)
+
+- Icon library cleanup applied. Preview afterwards: 0 changes left across 996 icon sets (Snow, Flags, Payment Icons skipped on purpose).
+
+## Phase 2 · Step 2 · Avatar (plugin v13.0, 20 Nov 2026)
+
+Plugin → Audit tab → **Phase 2 · Step 2 · Avatar**: Preview, Build Avatar (saves "Before Oblivion Avatar" first), Add photos.
+
+- New page `❖ Avatar · Oblivion`:
+  - **Avatar**: Appearance (Photo, Initials, Icon, Anonymous) × Size (Extra small 20, Small 24, Medium 32, Large 40, Extra large 56) × Shape (Circle, Rounded square) = 40 variants. Booleans: Show status, Show badge, Show ring. Text: Initials, Badge count. Default: Photo · Medium · Circle.
+  - **Avatar group**: Size (Small, Medium, Large), 4 avatars + count, Show count.
+  - **Identity** (replaces User): Size (Small, Medium, Large); Name, Description, Show description.
+- Tokens: size/avatar/*, radius/pill (circle) or radius/small|control|container (rounded square), color/accent/default (initials), color/surface/hover, color/icon/secondary, color/feedback/success|danger/fill, color/surface/canvas (cut-out rings), space/gap/*, Oblivion text styles.
+- Not on tokens yet: initials and badge font sizes (8–20px, no matching type tokens); ring offset; negative overlap in Avatar group.
+- Old `Avatar`, `AvatarGroup`, `User` renamed "(old)" only. Swapping instances to the new components is a later step.
+- Photos: picked by hand from Unsplash/Pexels (the build machine can't reach them); credits are generated from the file names into CREDITS-avatar-photos.md.

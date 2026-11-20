@@ -3728,6 +3728,304 @@ async function v12Icons(apply, progress) {
 }
 // ==V12I-END==
 
+// ==V13A-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// PHASE 2 · STEP 2 · AVATAR (new, built next to the old one)
+// Creates page "❖ Avatar · Oblivion" with three component sets:
+//   Avatar          Appearance (Photo, Initials, Icon, Anonymous) × Size (5) × Shape (Circle, Rounded square) = 40 variants
+//                   + Show status, Show badge, Show ring, Initials, Badge count
+//   Avatar group    Size (Small, Medium, Large) + Show count
+//   Identity        Size (Small, Medium, Large) + Name, Description, Show description
+// Every colour, size, radius and gap is a token. Old components are only renamed "(old)".
+// Photos: "Add photos" brings in images you pick (e.g. from Unsplash) and writes the credits.
+// ═════════════════════════════════════════════════════════════
+var V13_PAGE = '❖ Avatar · Oblivion'
+var V13_SIZES = [
+  { name: 'Extra small', px: 20, tok: 'size/avatar/extra-small', sq: 'radius/small', sqPx: 4, font: 8, icon: 12, dot: 6, badge: 12, badgeFont: 8 },
+  { name: 'Small', px: 24, tok: 'size/avatar/small', sq: 'radius/small', sqPx: 4, font: 10, icon: 14, dot: 8, badge: 14, badgeFont: 9 },
+  { name: 'Medium', px: 32, tok: 'size/avatar/medium', sq: 'radius/control', sqPx: 8, font: 12, icon: 18, dot: 10, badge: 16, badgeFont: 10 },
+  { name: 'Large', px: 40, tok: 'size/avatar/large', sq: 'radius/control', sqPx: 8, font: 14, icon: 20, dot: 12, badge: 16, badgeFont: 10 },
+  { name: 'Extra large', px: 56, tok: 'size/avatar/extra-large', sq: 'radius/container', sqPx: 12, font: 20, icon: 28, dot: 14, badge: 20, badgeFont: 12 }
+]
+var V13_APPEAR = ['Photo', 'Initials', 'Icon', 'Anonymous']
+var V13_SHAPES = ['Circle', 'Rounded square']
+var V13_OLD = { 'Avatar': '❖ Avatar', 'AvatarGroup': '❖ AvatarGroup', 'User': '❖ User' }
+
+async function v13Vars() {
+  var cols = (await figma.variables.getLocalVariableCollectionsAsync()).filter(function (c) { return /^Oblivion [234] · /.test(c.name) })
+  var ids = {}; cols.forEach(function (c) { ids[c.id] = true })
+  var map = {}
+  ;(await figma.variables.getLocalVariablesAsync()).forEach(function (v) { if (ids[v.variableCollectionId]) map[v.name] = v })
+  var need = ['color/accent/default', 'color/surface/hover', 'color/surface/canvas', 'color/text/on-accent', 'color/text/primary', 'color/text/secondary', 'color/text/tertiary', 'color/icon/secondary', 'color/feedback/success/fill', 'color/feedback/danger/fill', 'radius/pill', 'space/gap/small', 'space/gap/medium', 'space/inset/extra-small']
+  V13_SIZES.forEach(function (s) { need.push(s.tok, s.sq) })
+  var missing = need.filter(function (n) { return !map[n] })
+  if (missing.length) throw new Error('Missing tokens: ' + missing.slice(0, 6).join(', ') + '. Run Phase 1 (New Oblivion foundations) first.')
+  return map
+}
+function v13Solid(V, name) { return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0.5, g: 0.5, b: 0.5 } }, 'color', V[name]) }
+function v13Bind(node, field, v) { try { node.setBoundVariable(field, v) } catch (e) {} }
+function v13Radius(node, v, px) {
+  node.cornerRadius = px
+  ;['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius'].forEach(function (f) { v13Bind(node, f, v) })
+}
+function v13Size(node, v, px) { node.resize(px, px); v13Bind(node, 'width', v); v13Bind(node, 'height', v) }
+
+async function v13Photos() {
+  var page = figma.root.children.find(function (p) { return p.name.trim() === V13_PAGE })
+  if (!page) return []
+  await page.loadAsync()
+  var frame = page.findOne(function (n) { return n.type === 'FRAME' && n.name === 'Avatar photos' })
+  if (!frame) return []
+  var out = []
+  frame.children.forEach(function (c) { var f = Array.isArray(c.fills) && c.fills.find(function (p) { return p.type === 'IMAGE' }); if (f) out.push(f.imageHash) })
+  return out
+}
+function v13PhotoFill(hash) { return { type: 'IMAGE', scaleMode: 'FILL', imageHash: hash } }
+
+async function v13Plan() {
+  var R = { avatarVariants: 40, groupVariants: 3, identityVariants: 3, renames: [], photos: (await v13Photos()).length, exists: false }
+  R.exists = !!figma.root.children.find(function (p) { return p.name.trim() === V13_PAGE && p.children.length > 1 })
+  for (var name in V13_OLD) {
+    var pg = figma.root.children.find(function (p) { return p.name.trim() === V13_OLD[name] })
+    if (!pg) continue
+    await pg.loadAsync()
+    var c = pg.children.find(function (n) { return (n.type === 'COMPONENT_SET' || n.type === 'COMPONENT') && n.name.trim() === name })
+    if (c) R.renames.push({ page: V13_OLD[name], from: name, to: name + ' (old)' })
+  }
+  return R
+}
+
+async function v13Build(progress) {
+  var plan = await v13Plan()
+  if (plan.exists) throw new Error('The page "' + V13_PAGE + '" already has the new Avatar. To rebuild it, delete that page first (only the new page; the old Avatar is untouched).')
+  var V = await v13Vars()
+  progress('Loading fonts…', 5)
+  var semi = { family: 'Inter', style: F_NAMES.Inter[600] }, med = { family: 'Inter', style: F_NAMES.Inter[500] }, reg = { family: 'Inter', style: F_NAMES.Inter[400] }
+  var fontList = [semi, med, reg]
+  for (var fi = 0; fi < fontList.length; fi++) if (!(await fLoad(fontList[fi]))) throw new Error('Font not available: Inter ' + fontList[fi].style)
+  var styles = await figma.getLocalTextStylesAsync()
+  var ts = function (n) { return styles.find(function (s) { return s.name === n }) }
+  // the user icon from the cleaned icon library
+  var iconsPage = v12IconsPage(), userIcon = null
+  if (iconsPage) {
+    await iconsPage.loadAsync()
+    var us = iconsPage.findOne(function (n) { return n.type === 'COMPONENT_SET' && n.name === 'user' })
+    if (us) userIcon = us.children.find(function (c) { return c.name.replace(/\s/g, '') === 'Style=Linear' }) || us.children[0]
+  }
+  var photos = await v13Photos()
+  var page = figma.root.children.find(function (p) { return p.name.trim() === V13_PAGE })
+  if (!page) { page = figma.createPage(); page.name = V13_PAGE }
+  await page.loadAsync()
+
+  // ── 1. Avatar variants ──
+  var comps = [], byKey = {}
+  var order = []
+  V13_APPEAR.forEach(function (a) { V13_SHAPES.forEach(function (sh) { V13_SIZES.forEach(function (sz) { order.push({ a: a, sh: sh, sz: sz }) }) }) })
+  // default variant first: Photo · Medium · Circle
+  order.sort(function (x, y) { return (x.a === 'Photo' && x.sh === 'Circle' && x.sz.name === 'Medium' ? -1 : 0) - (y.a === 'Photo' && y.sh === 'Circle' && y.sz.name === 'Medium' ? -1 : 0) })
+  for (var i = 0; i < order.length; i++) {
+    var o = order[i], s = o.sz, px = s.px, circle = o.sh === 'Circle'
+    var c = figma.createComponent()
+    c.name = 'Appearance=' + o.a + ', Size=' + s.name + ', Shape=' + o.sh
+    c.fills = []; c.clipsContent = false
+    v13Size(c, V[s.tok], px)
+    var content = figma.createFrame(); content.name = 'Content'; content.clipsContent = true
+    c.appendChild(content); content.x = 0; content.y = 0
+    v13Size(content, V[s.tok], px)
+    if (circle) v13Radius(content, V['radius/pill'], 999); else v13Radius(content, V[s.sq], s.sqPx)
+    content.constraints = { horizontal: 'SCALE', vertical: 'SCALE' }
+    if (o.a === 'Photo') content.fills = photos.length ? [v13PhotoFill(photos[0])] : [v13Solid(V, 'color/surface/hover')]
+    else if (o.a === 'Initials') {
+      content.fills = [v13Solid(V, 'color/accent/default')]
+      var t = figma.createText(); t.name = 'Initials'; t.fontName = semi; t.characters = 'PD'; t.fontSize = s.font
+      t.textAlignHorizontal = 'CENTER'; t.textAlignVertical = 'CENTER'; t.textAutoResize = 'NONE'; t.resize(px, px)
+      t.fills = [v13Solid(V, 'color/text/on-accent')]
+      content.appendChild(t); t.x = 0; t.y = 0; t.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' }
+    } else {
+      content.fills = [v13Solid(V, 'color/surface/hover')]
+      if (o.a === 'Icon' && userIcon) {
+        var ic = userIcon.createInstance(); ic.name = 'Icon'
+        content.appendChild(ic); ic.resize(s.icon, s.icon); ic.x = (px - s.icon) / 2; ic.y = (px - s.icon) / 2
+        ic.constraints = { horizontal: 'CENTER', vertical: 'CENTER' }
+        v11Recolour(ic, v13Solid(V, 'color/icon/secondary'))
+      }
+    }
+    // ring (selected / speaking): 2px, 1px gap
+    var ring = figma.createFrame(); ring.name = 'Ring'; ring.fills = []
+    c.appendChild(ring); ring.resize(px + 6, px + 6); ring.x = -3; ring.y = -3
+    ring.strokes = [v13Solid(V, 'color/accent/default')]; ring.strokeWeight = 2; ring.strokeAlign = 'INSIDE'
+    if (circle) v13Radius(ring, V['radius/pill'], 999); else ring.cornerRadius = s.sqPx + 3
+    ring.visible = false
+    // status dot (online)
+    var dot = figma.createEllipse(); dot.name = 'Status'
+    c.appendChild(dot); dot.resize(s.dot, s.dot); dot.x = px - s.dot; dot.y = px - s.dot
+    dot.fills = [v13Solid(V, 'color/feedback/success/fill')]; dot.strokes = [v13Solid(V, 'color/surface/canvas')]; dot.strokeWeight = 2; dot.strokeAlign = 'OUTSIDE'
+    dot.constraints = { horizontal: 'MAX', vertical: 'MAX' }; dot.visible = false
+    // badge (count)
+    var badge = figma.createFrame(); badge.name = 'Badge'
+    badge.layoutMode = 'HORIZONTAL'; badge.primaryAxisSizingMode = 'AUTO'; badge.counterAxisSizingMode = 'FIXED'
+    badge.primaryAxisAlignItems = 'CENTER'; badge.counterAxisAlignItems = 'CENTER'
+    badge.paddingLeft = badge.paddingRight = 4; v13Bind(badge, 'paddingLeft', V['space/inset/extra-small']); v13Bind(badge, 'paddingRight', V['space/inset/extra-small'])
+    badge.fills = [v13Solid(V, 'color/feedback/danger/fill')]; v13Radius(badge, V['radius/pill'], 999)
+    var bt = figma.createText(); bt.name = 'Badge count'; bt.fontName = semi; bt.characters = '3'; bt.fontSize = s.badgeFont
+    bt.fills = [v13Solid(V, 'color/text/on-accent')]
+    badge.appendChild(bt)
+    c.appendChild(badge); badge.resize(Math.max(s.badge, badge.width), s.badge); badge.primaryAxisSizingMode = 'AUTO'; badge.minWidth = s.badge
+    badge.x = px - badge.width + Math.round(s.badge / 3); badge.y = -Math.round(s.badge / 3)
+    badge.constraints = { horizontal: 'MAX', vertical: 'MIN' }; badge.visible = false
+    page.appendChild(c)
+    comps.push(c); byKey[o.a + '|' + s.name + '|' + o.sh] = c
+    if (i % 4 === 0) { progress('Avatar variants ' + (i + 1) + ' / ' + order.length, 10 + Math.round(40 * i / order.length)); await tick() }
+  }
+  var set = figma.combineAsVariants(comps, page)
+  set.name = 'Avatar'
+  // tidy grid: rows = appearance × shape, columns = sizes
+  V13_APPEAR.forEach(function (a, ai) { V13_SHAPES.forEach(function (sh, si) { V13_SIZES.forEach(function (sz, zi) {
+    var n = byKey[a + '|' + sz.name + '|' + sh]; n.x = 32 + zi * 88; n.y = 32 + (ai * 2 + si) * 88
+  }) }) })
+  set.resizeWithoutConstraints(32 * 2 + 4 * 88 + 56, 32 * 2 + 7 * 88 + 56)
+  var kStatus = set.addComponentProperty('Show status', 'BOOLEAN', false)
+  var kBadge = set.addComponentProperty('Show badge', 'BOOLEAN', false)
+  var kRing = set.addComponentProperty('Show ring', 'BOOLEAN', false)
+  var kInit = set.addComponentProperty('Initials', 'TEXT', 'PD')
+  var kCount = set.addComponentProperty('Badge count', 'TEXT', '3')
+  set.children.forEach(function (v) {
+    v.children.forEach(function (n) {
+      if (n.name === 'Status') n.componentPropertyReferences = { visible: kStatus }
+      if (n.name === 'Ring') n.componentPropertyReferences = { visible: kRing }
+      if (n.name === 'Badge') { n.componentPropertyReferences = { visible: kBadge }; var bt2 = n.findOne(function (x) { return x.name === 'Badge count' }); if (bt2) bt2.componentPropertyReferences = { characters: kCount } }
+    })
+    var it = v.findOne(function (x) { return x.name === 'Initials' && x.type === 'TEXT' }); if (it) it.componentPropertyReferences = { characters: kInit }
+  })
+  set.description = 'Avatar: shows a person (Circle) or a team or company (Rounded square). Appearance: Photo by default; Initials when there is no photo; ' +
+    'Icon or Anonymous for unknown people. Sizes follow size/avatar/* (20, 24, 32, 40, 56); Medium (32) is the default. ' +
+    'Show status for presence, Show badge for unread counts, Show ring for selected or speaking. ' +
+    'Code: <Avatar appearance="photo" size="medium" shape="circle" showStatus />'
+  set.x = 0; set.y = 0
+  progress('Avatar group…', 60); await tick()
+
+  // ── 2. Avatar group ──
+  var gSizes = [['Small', 'Small', -6], ['Medium', 'Medium', -8], ['Large', 'Large', -10]], gComps = [], counters = []
+  for (var g = 0; g < gSizes.length; g++) {
+    var gs = gSizes[g], gc = figma.createComponent()
+    gc.name = 'Size=' + gs[0]; gc.fills = []
+    gc.layoutMode = 'HORIZONTAL'; gc.primaryAxisSizingMode = 'AUTO'; gc.counterAxisSizingMode = 'AUTO'; gc.itemSpacing = gs[2]
+    gc.counterAxisAlignItems = 'CENTER'
+    for (var k = 0; k < 4; k++) {
+      var inst = byKey['Photo|' + gs[1] + '|Circle'].createInstance(); inst.name = 'Avatar ' + (k + 1)
+      gc.appendChild(inst)
+      var ct = inst.findOne(function (x) { return x.name === 'Content' })
+      if (ct) { ct.strokes = [v13Solid(V, 'color/surface/canvas')]; ct.strokeWeight = 2; ct.strokeAlign = 'INSIDE'; if (photos.length) ct.fills = [v13PhotoFill(photos[k % photos.length])] }
+    }
+    var cnt = byKey['Initials|' + gs[1] + '|Circle'].createInstance(); cnt.name = 'Count'
+    gc.appendChild(cnt)
+    try { var pp = {}; pp[kInit] = '+3'; cnt.setProperties(pp) } catch (e) {}
+    var cc = cnt.findOne(function (x) { return x.name === 'Content' })
+    if (cc) { cc.fills = [v13Solid(V, 'color/surface/hover')]; cc.strokes = [v13Solid(V, 'color/surface/canvas')]; cc.strokeWeight = 2; cc.strokeAlign = 'INSIDE' }
+    var ctx = cnt.findOne(function (x) { return x.name === 'Initials' && x.type === 'TEXT' }); if (ctx) ctx.fills = [v13Solid(V, 'color/text/secondary')]
+    page.appendChild(gc); gComps.push(gc); counters.push(cnt)
+  }
+  var gset = figma.combineAsVariants(gComps, page); gset.name = 'Avatar group'
+  gComps.forEach(function (n, gi) { n.x = 32; n.y = 32 + gi * 72 })
+  gset.resizeWithoutConstraints(320, 32 * 2 + 2 * 72 + 48)
+  var kShowCount = gset.addComponentProperty('Show count', 'BOOLEAN', true)
+  counters.forEach(function (cn) { cn.componentPropertyReferences = { visible: kShowCount } })
+  gset.description = 'Avatar group: up to 4 overlapping avatars plus a count ("+3"). Change each avatar\'s photo by selecting it. Show count off when everyone is visible. Code: <AvatarGroup size="medium" max={4} />'
+  gset.x = 0; gset.y = set.height + 64
+  progress('Identity…', 80); await tick()
+
+  // ── 3. Identity (avatar + name + description) ──
+  var idSizes = [['Small', 'Small', 'space/gap/small', 'Oblivion/Label/Medium', 'Oblivion/Caption/Medium'],
+                 ['Medium', 'Medium', 'space/gap/small', 'Oblivion/Label/Large', 'Oblivion/Caption/Medium'],
+                 ['Large', 'Large', 'space/gap/medium', 'Oblivion/Label/Large', 'Oblivion/Body/Small']]
+  var iComps = [], names = [], descs = []
+  for (var q = 0; q < idSizes.length; q++) {
+    var is = idSizes[q], ic2 = figma.createComponent()
+    ic2.name = 'Size=' + is[0]; ic2.fills = []
+    ic2.layoutMode = 'HORIZONTAL'; ic2.primaryAxisSizingMode = 'AUTO'; ic2.counterAxisSizingMode = 'AUTO'; ic2.counterAxisAlignItems = 'CENTER'
+    ic2.itemSpacing = is[2] === 'space/gap/small' ? 8 : 12; v13Bind(ic2, 'itemSpacing', V[is[2]])
+    var av = byKey['Photo|' + is[1] + '|Circle'].createInstance(); av.name = 'Avatar'; ic2.appendChild(av)
+    if (photos.length) { var avc = av.findOne(function (x) { return x.name === 'Content' }); if (avc) avc.fills = [v13PhotoFill(photos[0])] }
+    var col = figma.createFrame(); col.name = 'Text'; col.fills = []
+    col.layoutMode = 'VERTICAL'; col.primaryAxisSizingMode = 'AUTO'; col.counterAxisSizingMode = 'AUTO'; col.itemSpacing = 0
+    ic2.appendChild(col)
+    var nm = figma.createText(); nm.name = 'Name'; nm.fontName = med; nm.characters = 'Alex Morgan'
+    var nst = ts(is[3]); if (nst) await nm.setTextStyleIdAsync(nst.id)
+    nm.fills = [v13Solid(V, 'color/text/primary')]; col.appendChild(nm)
+    var ds = figma.createText(); ds.name = 'Description'; ds.fontName = reg; ds.characters = 'Product designer'
+    var dst = ts(is[4]); if (dst) await ds.setTextStyleIdAsync(dst.id)
+    ds.fills = [v13Solid(V, 'color/text/tertiary')]; col.appendChild(ds)
+    page.appendChild(ic2); iComps.push(ic2); names.push(nm); descs.push(ds)
+  }
+  var iset = figma.combineAsVariants(iComps, page); iset.name = 'Identity'
+  iComps.forEach(function (n, ii) { n.x = 32; n.y = 32 + ii * 72 })
+  iset.resizeWithoutConstraints(320, 32 * 2 + 2 * 72 + 48)
+  var kName = iset.addComponentProperty('Name', 'TEXT', 'Alex Morgan')
+  var kDesc = iset.addComponentProperty('Description', 'TEXT', 'Product designer')
+  var kShowDesc = iset.addComponentProperty('Show description', 'BOOLEAN', true)
+  names.forEach(function (n) { n.componentPropertyReferences = { characters: kName } })
+  descs.forEach(function (n) { n.componentPropertyReferences = { characters: kDesc, visible: kShowDesc } })
+  iset.description = 'Identity: avatar with a name and an optional description (role, email, status). Replaces the old "User". Code: <Identity name="Alex Morgan" description="Product designer" size="medium" />'
+  iset.x = 400; iset.y = set.height + 64
+
+  // ── 4. old components: renamed only ──
+  progress('Renaming the old components…', 92); await tick()
+  for (var name in V13_OLD) {
+    var pg = figma.root.children.find(function (p) { return p.name.trim() === V13_OLD[name] })
+    if (!pg) continue
+    await pg.loadAsync()
+    var oc = pg.children.find(function (n) { return (n.type === 'COMPONENT_SET' || n.type === 'COMPONENT') && n.name.trim() === name })
+    if (oc) oc.name = name + ' (old)'
+  }
+  progress('Done', 100)
+  return { built: true, page: V13_PAGE, avatarVariants: set.children.length, groupVariants: gset.children.length, identityVariants: iset.children.length, photos: photos.length, renames: plan.renames, setId: set.id }
+}
+
+// ── photos: bring in images the designer picked, write credits from the file names ──
+function v13Credit(file) {
+  var base = file.replace(/\.[a-z0-9]+$/i, '')
+  var m = /^(.+)-([A-Za-z0-9_-]{11})-unsplash$/.exec(base)
+  if (m) return { name: m[1].split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1) }).join(' '), source: 'Unsplash', url: 'https://unsplash.com/photos/' + m[2], license: 'Unsplash License' }
+  m = /^pexels-(.+?)-(\d+)$/.exec(base)
+  if (m) return { name: m[1].split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1) }).join(' '), source: 'Pexels', url: 'https://www.pexels.com/photo/' + m[2] + '/', license: 'Pexels License' }
+  return { name: '(add photographer)', source: '(add source)', url: '', license: '(check licence)', file: file }
+}
+async function v13AddPhotos(files, progress) {
+  var page = figma.root.children.find(function (p) { return p.name.trim() === V13_PAGE })
+  if (!page) { page = figma.createPage(); page.name = V13_PAGE }
+  await page.loadAsync()
+  var frame = page.findOne(function (n) { return n.type === 'FRAME' && n.name === 'Avatar photos' })
+  if (!frame) {
+    frame = figma.createFrame(); frame.name = 'Avatar photos'; page.appendChild(frame)
+    frame.layoutMode = 'HORIZONTAL'; frame.layoutWrap = 'WRAP'; frame.primaryAxisSizingMode = 'FIXED'; frame.counterAxisSizingMode = 'AUTO'
+    frame.resize(8 * 64 + 32, 100); frame.itemSpacing = 8; frame.counterAxisSpacing = 8
+    frame.paddingLeft = frame.paddingRight = frame.paddingTop = frame.paddingBottom = 16
+    frame.x = -700; frame.y = 0
+  }
+  var credits = []
+  for (var i = 0; i < files.length; i++) {
+    var img = figma.createImage(new Uint8Array(files[i].bytes))
+    var cr = v13Credit(files[i].name); credits.push(cr)
+    var e = figma.createEllipse(); e.resize(56, 56)
+    e.name = 'Photo ' + String(frame.children.length + 1).padStart(2, '0') + ' · ' + cr.name + ' (' + cr.source + ')'
+    e.fills = [v13PhotoFill(img.hash)]
+    frame.appendChild(e)
+    if (i % 4 === 0) { progress('Photos ' + (i + 1) + ' / ' + files.length, Math.round(90 * i / files.length)); await tick() }
+  }
+  // if the Avatar is already built, show the first photo in its Photo variants
+  var set = page.findOne(function (n) { return n.type === 'COMPONENT_SET' && n.name === 'Avatar' })
+  var hashes = await v13Photos(), updated = 0
+  if (set && hashes.length) {
+    set.children.forEach(function (v) {
+      if (!/Appearance=Photo/.test(v.name)) return
+      var ct = v.findOne(function (x) { return x.name === 'Content' }); if (ct) { ct.fills = [v13PhotoFill(hashes[0])]; updated++ }
+    })
+  }
+  progress('Done', 100)
+  return { added: files.length, total: hashes.length, credits: credits, updatedVariants: updated }
+}
+// ==V13A-END==
+
 
 
 
@@ -3737,7 +4035,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '12.0 · 20 Nov'
+var OBLIVION_PLUGIN_VERSION = '13.0 · 20 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : 'v9Ack', of: msg.type }) }
@@ -3821,6 +4119,19 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v13Plan') {
+      try { figma.ui.postMessage({ type: 'v13Planned', data: await v13Plan() }) } catch (e) { figma.ui.postMessage({ type: 'v13Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v13Build') {
+      try {
+        try { await figma.saveVersionHistoryAsync('Before Oblivion Avatar', 'Saved by the Oblivion plugin before building the new Avatar.') } catch (e) {}
+        var r13 = await v13Build(function (t, pct) { figma.ui.postMessage({ type: 'v13Step', text: t, pct: pct }) })
+        var built = await figma.getNodeByIdAsync(r13.setId); if (built) { figma.currentPage = built.parent; figma.viewport.scrollAndZoomIntoView([built]) }
+        figma.notify('Oblivion Avatar built ✓')
+        figma.ui.postMessage({ type: 'v13Built', data: r13 })
+      } catch (e) { figma.ui.postMessage({ type: 'v13Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v13AddPhotos') {
+      try { figma.ui.postMessage({ type: 'v13PhotosAdded', data: await v13AddPhotos(msg.files, function (t, pct) { figma.ui.postMessage({ type: 'v13Step', text: t, pct: pct }) }) }) }
+      catch (e) { figma.ui.postMessage({ type: 'v13Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v12Run') {
       try {
         if (msg.apply) { try { await figma.saveVersionHistoryAsync('Before Oblivion icon cleanup', 'Saved by the Oblivion plugin before renaming icons and linking their colour.') } catch (e) {} }
