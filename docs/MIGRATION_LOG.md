@@ -102,3 +102,4 @@ Plugin → Audit tab → **Phase 2 · Step 2 · Avatar**: Preview, Build Avatar 
 - Old `Avatar`, `AvatarGroup`, `User` renamed "(old)" only. Swapping instances to the new components is a later step.
 - Photos: picked by hand from Unsplash/Pexels (the build machine can't reach them); credits are generated from the file names into CREDITS-avatar-photos.md.
 - Update (v13.1): faces are 16 original Oblivion portrait illustrations (drawn for this system, no licence or credit needed), built into the plugin and added automatically when no photos were picked. Preview sheet: `docs/assets/avatar-portraits/portraits-preview.png`. "Add photos…" still works for real photos later.
+- v13.2: the build finished, but jumping to the new page failed (Figma needs setCurrentPageAsync in this plugin mode). Fixed.

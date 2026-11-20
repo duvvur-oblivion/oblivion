@@ -4042,7 +4042,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '13.1 · 20 Nov'
+var OBLIVION_PLUGIN_VERSION = '13.2 · 20 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : 'v9Ack', of: msg.type }) }
@@ -4132,7 +4132,7 @@ figma.ui.onmessage = async function (msg) {
       try {
         try { await figma.saveVersionHistoryAsync('Before Oblivion Avatar', 'Saved by the Oblivion plugin before building the new Avatar.') } catch (e) {}
         var r13 = await v13Build(function (t, pct) { figma.ui.postMessage({ type: 'v13Step', text: t, pct: pct }) })
-        var built = await figma.getNodeByIdAsync(r13.setId); if (built) { figma.currentPage = built.parent; figma.viewport.scrollAndZoomIntoView([built]) }
+        try { var built = await figma.getNodeByIdAsync(r13.setId); if (built) { await figma.setCurrentPageAsync(built.parent); figma.viewport.scrollAndZoomIntoView([built]) } } catch (e) {}
         figma.notify('Oblivion Avatar built ✓')
         figma.ui.postMessage({ type: 'v13Built', data: r13 })
       } catch (e) { figma.ui.postMessage({ type: 'v13Error', message: (e && e.message) || String(e) }) }
