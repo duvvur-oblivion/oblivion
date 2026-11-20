@@ -73,3 +73,14 @@ Plugin → Audit tab → **Phase 1b · Icon swap**. Preview first, then Apply.
 - Colour check: 8,918 new icons inside components, **0** in the icon set's own colour. All sizes kept.
 - Old icon page "〰️ Icon" is no longer referenced (except 36 `squircle` shapes on docs pages, kept on purpose). It stays until Phase 5 cleanup.
 - Recommended: save a named version in Figma: "Icons migrated to Iconsax".
+
+## Phase 2 · Step 1 · Icon library cleanup (plugin v12.0, 20 Nov 2026)
+
+Plugin → Audit tab → **Phase 2 · Step 1 · Icon library**. Preview, then Apply (saves "Before Oblivion icon cleanup" first).
+
+- Names → lowercase-with-dashes, matching code (`Line arrow-right` → `line-arrow-right`, `bitcoin-(btc)` → `bitcoin-btc`).
+- Same name twice: the set the icon swap used keeps the name; an identical drawing becomes `_duplicate-<name>` (hidden from publishing, not deleted); a different drawing becomes `<name>-2`.
+- Extra `Property 2` removed from 19 sets; Style values capitalised (`Style=Linear`).
+- Icon colour linked to `color/icon/primary` (Light #0B0B0B, Dark #EDEDED). Icons recoloured inside components keep their own colour.
+- Description on every icon (style rule, tokens, code name). Pages renamed: `❖ Icons`, `〰️ Old icons (remove in cleanup)`.
+- Skipped (not single icons): Flags, Payment Icons, Snow.

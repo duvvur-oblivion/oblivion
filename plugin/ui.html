@@ -89,6 +89,17 @@
   <div class="row2" style="margin-top:8px"><button id="dSave" class="ghost">Download dependency report</button><button id="dReset" class="ghost">Start over</button></div>
   <div class="msg" id="dMsg"></div>
 
+  <div class="title" style="margin-top:18px">Phase 2 · Step 1 · Icon library</div>
+  <div class="sub">Cleans up the Iconsax page: names to lowercase-with-dashes, duplicate names resolved, the extra "Property 2" removed, Style values capitalised, icon colour linked to <b>color/icon/primary</b> (follows Light/Dark), a description on every icon, page renamed to "❖ Icons". Renames and links only; instances stay connected. Nothing is deleted.</div>
+  <label class="cb"><input type="checkbox" id="iSaved"> I've saved a version (the plugin also saves one before applying)</label>
+  <div class="row2" style="margin-top:10px"><button id="iPrev" class="ghost">Preview</button><button id="iApply" disabled>Apply</button></div>
+  <div class="bar"><i id="iBar"></i></div>
+  <div class="now hidden" id="iNow"></div>
+  <div class="checks hidden" id="iCounts"></div>
+  <div class="list hidden" id="iList" style="height:160px"></div>
+  <div class="row2" style="margin-top:8px"><button id="iSave" class="ghost" disabled>Download icon report</button></div>
+  <div class="msg" id="iMsg"></div>
+
   <div class="title" style="margin-top:18px">Phase 1 · New Oblivion foundations</div>
   <div class="sub">Builds the new token system <b>next to</b> the old one: 4 collections (Primitives, Theme, Scale, Layout), text styles and elevation styles, each token with scopes, a --ob- code name and a description. Nothing old is changed or deleted. Safe to run again.</div>
   <label class="cb"><input type="checkbox" id="nSaved"> I've saved a version first (File → Save to version history)</label>
@@ -741,6 +752,36 @@
       }
     })
     render()
+  })()
+</script>
+<script>
+  // ── PHASE 2 · STEP 1 · ICON LIBRARY ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var busy = false, previewed = false, last = null
+    function sync() { $('iPrev').disabled = busy; $('iApply').disabled = busy || !previewed || !$('iSaved').checked; $('iSave').disabled = busy || !last }
+    $('iSaved').onchange = sync
+    function run(apply) { busy = true; $('iMsg').textContent = ''; $('iMsg').className = 'msg'; $('iNow').className = 'now'; $('iNow').textContent = apply ? 'Saving a version, then applying…' : 'Checking…'; sync(); post({ type: 'v12Run', apply: apply }) }
+    $('iPrev').onclick = function () { run(false) }
+    $('iApply').onclick = function () { run(true) }
+    $('iSave').onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(last, null, 1)], { type: 'application/json' })); a.download = 'oblivion-icon-library-' + (last.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v12/.test(m.type)) return
+      if (m.type === 'v12Step') { $('iNow').textContent = m.text; $('iBar').style.width = (m.pct || 0) + '%' }
+      else if (m.type === 'v12Done') {
+        busy = false; last = m.data; var d = m.data, keys = Object.keys(d.counts), total = keys.reduce(function (a, k) { return a + d.counts[k] }, 0)
+        $('iCounts').className = 'checks'
+        $('iCounts').innerHTML = '<div>Icons: <b>' + d.icons + '</b></div>' + keys.map(function (k) { return '<div>' + esc(k) + ': <b>' + d.counts[k] + '</b></div>' }).join('') + '<div>Duplicate names: <b>' + d.duplicates.length + '</b></div>' + (d.skipped.length ? '<div>Skipped (not single icons): <b>' + d.skipped.length + '</b></div>' : '')
+        $('iList').className = 'list'; $('iList').innerHTML = d.changes.map(function (c) { return '<div class="pg"><span class="nm">' + esc(c.kind) + ' · ' + esc(c.name) + '</span><span class="st">' + esc(c.to) + '</span></div>' }).join('')
+        if (d.apply) { $('iNow').textContent = 'Applied ' + total + ' changes. Press Preview again: it should find almost nothing.'; previewed = false } else { $('iNow').textContent = total + ' changes to make. Nothing has changed yet. Download the report to review names.'; previewed = true }
+        if (d.failed.length) { $('iMsg').innerHTML = d.failed.map(esc).join('<br>'); $('iMsg').className = 'msg err' }
+        sync()
+      } else if (m.type === 'v12Error') { busy = false; $('iMsg').textContent = 'Stopped: ' + m.message; $('iMsg').className = 'msg err'; sync() }
+    })
+    sync()
   })()
 </script>
 <script>

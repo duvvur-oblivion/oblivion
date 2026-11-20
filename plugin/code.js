@@ -3293,8 +3293,8 @@ var V11_MAP = {
 var V11_STYLE = 'linear'
 var V11_STORE = 'ob-swap-v1'
 var V11_SHAPES = { VECTOR: 1, BOOLEAN_OPERATION: 1, ELLIPSE: 1, RECTANGLE: 1, LINE: 1, POLYGON: 1, STAR: 1 }
-function v11OldPage() { return figma.root.children.find(function (p) { return /icon/i.test(p.name) && !/2/.test(p.name) }) }
-function v11NewPage() { return figma.root.children.find(function (p) { return /^\s*icon\s*2\s*$/i.test(p.name) }) }
+function v11OldPage() { return v12OldPage() }
+function v11NewPage() { return v12IconsPage() }
 
 // Builds old id → new linear-variant id. Saved, so later pages don't reload the icon pages.
 async function v11Lookup(progress) {
@@ -3604,6 +3604,130 @@ async function v11CheckReport() {
 }
 // ==V11S-END==
 
+// ==V12I-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// PHASE 2 · STEP 1 · ICON LIBRARY CLEANUP (page "Icon 2")
+// Renames and links only. Nothing is deleted; instances stay connected
+// (Figma links instances by id, not by name).
+//   1. Names → lowercase-with-dashes ("Line arrow-right" → "line-arrow-right")
+//   2. Same name twice: identical drawing → "_duplicate-<name>" (underscore hides it from publishing);
+//      different drawing → "<name>-2", "<name>-3"
+//   3. Extra variant property ("Property 2=…") removed; Style values capitalised (Style=Linear)
+//   4. Icon colour linked to the token color/icon/primary (follows Light/Dark).
+//      Icons that already have their own colour in a component keep it.
+//   5. A description on every icon; page renamed to "❖ Icons"
+// ═════════════════════════════════════════════════════════════
+var V12_SKIP = { 'flags': 1, 'payment icons': 1, 'snow': 1 }
+var V12_SHAPES = { VECTOR: 1, BOOLEAN_OPERATION: 1, ELLIPSE: 1, RECTANGLE: 1, LINE: 1, POLYGON: 1, STAR: 1 }
+function v12Kebab(n) { return n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') }
+function v12Cap(s) { return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() }
+function v12Hash(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return h }
+function v12Sig(set) {
+  var v = set.children.find(function (c) { return /style=linear/i.test(c.name.replace(/\s/g, '')) }) || set.children[0]
+  if (!v) return 'empty'
+  var parts = []
+  v.findAll(function (n) { return n.type === 'VECTOR' }).forEach(function (n) { try { (n.vectorPaths || []).forEach(function (p) { parts.push(p.data) }) } catch (e) {} })
+  return Math.round(v.width) + 'x' + Math.round(v.height) + ':' + v12Hash(parts.join('|'))
+}
+function v12Desc(name) {
+  return 'Icon: ' + name + '. Iconsax, 24px grid, 1.5px stroke. Style=Linear by default; Style=Bold for selected or active states. ' +
+    'Colour follows color/icon/* tokens; size with size/icon/* (16, 20, 24). Code: <Icon name="' + name + '" />'
+}
+function v12IconsPage() { return figma.root.children.find(function (p) { return /^\s*icon\s*2\s*$/i.test(p.name) || /^\s*❖\s*icons\s*$/i.test(p.name) }) }
+function v12OldPage() { return figma.root.children.find(function (p) { return /old icons/i.test(p.name) || (/icon/i.test(p.name) && !/2/.test(p.name) && !/❖/.test(p.name)) }) }
+
+async function v12Icons(apply, progress) {
+  var R = { apply: !!apply, counts: {}, renames: [], duplicates: [], skipped: [], failed: [], changes: [] }
+  function note(kind, name, to) { R.counts[kind] = (R.counts[kind] || 0) + 1; if (R.changes.length < 600) R.changes.push({ kind: kind, name: name, to: String(to) }) }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  var page = v12IconsPage()
+  if (!page) throw new Error('Could not find the page "Icon 2" (or "❖ Icons").')
+  progress('Loading the icon page…', 2); await tick()
+  await page.loadAsync()
+  var vars = await figma.variables.getLocalVariablesAsync('COLOR'), cols = await figma.variables.getLocalVariableCollectionsAsync()
+  var theme = cols.find(function (c) { return c.name === 'Oblivion 2 · Theme' })
+  var iconVar = theme && vars.find(function (v) { return v.variableCollectionId === theme.id && v.name === 'color/icon/primary' })
+  if (!iconVar) throw new Error('Token color/icon/primary not found. Run Phase 1 (New Oblivion foundations) first.')
+  var sets = page.findAllWithCriteria({ types: ['COMPONENT_SET'] })
+
+  // 1–2. plan the names
+  progress('Planning names…', 6); await tick()
+  // group by the new name; the keeper is the set the icon swap used (first set with only a Style property)
+  var groups = {}, order = []
+  for (var i = 0; i < sets.length; i++) {
+    var s = sets[i], raw = s.name, props = Object.keys(s.variantGroupProperties || {})
+    if (V12_SKIP[raw.trim().toLowerCase()] || props.indexOf('Style') < 0) { R.skipped.push(raw); continue }
+    var base = raw.trim().charAt(0) === '_' ? '_' + v12Kebab(raw.trim().slice(1)) : v12Kebab(raw) // keep the hidden-from-publishing underscore
+    if (!groups[base]) { groups[base] = []; order.push(base) }
+    groups[base].push({ set: s, from: raw, plain: props.length === 1 })
+  }
+  var plan = [], taken = {}
+  order.forEach(function (base) { taken[base] = true })
+  for (var g = 0; g < order.length; g++) {
+    var base2 = order[g], list = groups[base2]
+    var keep = list.find(function (x) { return x.plain }) || list[0]
+    plan.push({ set: keep.set, from: keep.from, to: base2 })
+    if (list.length > 1) {
+      var keepSig = v12Sig(keep.set)
+      list.forEach(function (x) {
+        if (x === keep) return
+        var name
+        if (v12Sig(x.set) === keepSig) { name = '_duplicate-' + base2; var k = 2; while (taken[name]) name = '_duplicate-' + base2 + '-' + k++; R.duplicates.push({ name: x.from, kind: 'same drawing', to: name }) }
+        else { var n2 = 2; while (taken[base2 + '-' + n2]) n2++; name = base2 + '-' + n2; R.duplicates.push({ name: x.from, kind: 'different drawing', to: name }) }
+        taken[name] = true
+        plan.push({ set: x.set, from: x.from, to: name })
+      })
+    }
+    if (g % 100 === 0) { progress('Planning names ' + g + ' / ' + order.length, 6 + Math.round(14 * g / order.length)); await tick() }
+  }
+
+  // apply per set
+  for (var j = 0; j < plan.length; j++) {
+    var P = plan[j], set = P.set
+    try {
+      if (P.from !== P.to) { note('Renamed', P.from, P.to); R.renames.push({ from: P.from, to: P.to }); if (apply) set.name = P.to }
+      // 3. variants: keep only Style, capitalise its value
+      var seen = {}
+      set.children.forEach(function (v) {
+        var m = /style\s*=\s*([^,]+)/i.exec(v.name); if (!m) return
+        var want = 'Style=' + v12Cap(m[1].trim())
+        if (seen[want]) return; seen[want] = 1
+        if (v.name !== want) { note('Variant name', P.to + ' · ' + v.name, want); if (apply) v.name = want }
+      })
+      // 4. colour → token
+      var shapes = set.findAll(function (n) { return V12_SHAPES[n.type] && n.opacity !== 0 })
+      var bound = 0
+      shapes.forEach(function (n) {
+        ['strokes', 'fills'].forEach(function (field) {
+          var list = n[field]; if (!Array.isArray(list) || !list.length) return
+          var changed = false
+          var next = list.map(function (p) {
+            if (p.type !== 'SOLID' || p.visible === false || p.opacity === 0) return p
+            if (p.boundVariables && p.boundVariables.color && p.boundVariables.color.id === iconVar.id) return p
+            changed = true
+            return apply ? figma.variables.setBoundVariableForPaint(p, 'color', iconVar) : p
+          })
+          if (changed) { bound++; if (apply) n[field] = next }
+        })
+      })
+      if (bound) note('Colour linked', P.to, bound + ' layer(s)')
+      // 5. description
+      var d = v12Desc(P.to.replace(/^_duplicate-/, ''))
+      if (P.to.charAt(0) !== '_' && set.description !== d) { note('Description', P.to, ''); if (apply) set.description = d }
+    } catch (e) { fail(P.from + ': ' + ((e && e.message) || e)) }
+    if (j % 25 === 0) { progress((apply ? 'Updating ' : 'Checking ') + j + ' / ' + plan.length + ' icons', 20 + Math.round(75 * j / plan.length)); await tick() }
+  }
+
+  // page names
+  if (page.name.trim() !== '❖ Icons') { note('Page renamed', page.name.trim(), '❖ Icons'); if (apply) page.name = '❖ Icons' }
+  var old = v12OldPage()
+  if (old && !/old icons/i.test(old.name)) { note('Page renamed', old.name.trim(), '〰️ Old icons (remove in cleanup)'); if (apply) old.name = '〰️ Old icons (remove in cleanup)' }
+  R.icons = plan.length
+  progress(apply ? 'Applied' : 'Preview ready', 100)
+  return R
+}
+// ==V12I-END==
+
 
 
 
@@ -3613,7 +3737,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '11.2 · 19 Nov'
+var OBLIVION_PLUGIN_VERSION = '12.0 · 20 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : 'v9Ack', of: msg.type }) }
@@ -3697,6 +3821,13 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v12Run') {
+      try {
+        if (msg.apply) { try { await figma.saveVersionHistoryAsync('Before Oblivion icon cleanup', 'Saved by the Oblivion plugin before renaming icons and linking their colour.') } catch (e) {} }
+        var r12 = await v12Icons(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v12Step', text: t, pct: pct }) })
+        if (msg.apply) figma.notify('Oblivion icons: ' + (r12.failed.length ? 'done with ' + r12.failed.length + ' issue(s)' : 'done ✓'))
+        figma.ui.postMessage({ type: 'v12Done', data: r12 })
+      } catch (e) { figma.ui.postMessage({ type: 'v12Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v11Init') {
       try { figma.ui.postMessage({ type: 'v11Ready', data: await v11Init() }) } catch (e) { figma.ui.postMessage({ type: 'v11Error', id: 'init', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v11Checkpoint') {
