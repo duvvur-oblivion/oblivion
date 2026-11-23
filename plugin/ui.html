@@ -711,7 +711,7 @@
         $('sTotals').innerHTML = '<div>' + (S.verify ? 'Old icons left' : S.apply ? 'Icons swapped' : 'Icons to swap') + ': <b>' + S.sum.direct + '</b></div><div>Swap defaults: <b>' + S.sum.defaults + '</b></div><div>Overrides: <b>' + S.sum.overrides + '</b></div>' + (S.sum.failed ? '<div style="color:#ff6b5b">Problems: <b>' + S.sum.failed + '</b></div>' : '') + (S.sum.partial ? '<div>Unfinished pages: <b>' + S.sum.partial + '</b></div>' : '')
       }
     }
-    function start(apply, verify) { S.apply = apply; S.verify = verify; S.busy = true; S.stop = false; S.times = []; S.sum = { direct: 0, defaults: 0, overrides: 0, failed: 0, partial: 0 }; $('sMsg').textContent = ''; $('sMsg').className = 'msg'; $('sNow').className = 'now'; $('sNow').textContent = 'Getting the page list…'; render(); post(verify || !apply ? { type: 'v11Reset', scope: 'preview' } : { type: 'v11Init' }) }
+    function start(apply, verify) { S.apply = apply; S.verify = verify; S.busy = true; S.retries = {}; S.stop = false; S.times = []; S.sum = { direct: 0, defaults: 0, overrides: 0, failed: 0, partial: 0 }; $('sMsg').textContent = ''; $('sMsg').className = 'msg'; $('sNow').className = 'now'; $('sNow').textContent = 'Getting the page list…'; render(); post(verify || !apply ? { type: 'v11Reset', scope: 'preview' } : { type: 'v11Init' }) }
     function next() {
       if (!S.queue.length) {
         S.busy = false; render()
@@ -879,8 +879,8 @@
       if (!S.queue.length) {
         S.busy = false; render()
         if (S.apply && !S.verify) { $('kNow').textContent = 'Applied. Now checking that nothing is left…'; post({ type: 'v14Report', apply: true }); setTimeout(function () { start(false, true) }, 300); return }
-        $('kNow').textContent = S.verify ? (S.sum.renames + S.sum.links === 0 ? 'Check passed: all renamed, no old token links left.' : 'Check finished: some items are left (see the report).') : 'Preview finished. Nothing has changed yet.'
-        if (!S.apply && !S.verify) S.previewed = true
+        $('kNow').textContent = S.verify ? (S.sum.renames + S.sum.links === 0 ? 'Check passed: all renamed, no old token links left.' : 'Check finished: some items are left. Press Apply to finish them.') : 'Preview finished. Nothing has changed yet.'
+        S.previewed = true
         render(); post({ type: 'v14Report', apply: false }); return
       }
       if (S.stop) { S.busy = false; $('kNow').textContent = 'Stopped. Press the same button to carry on.'; render(); return }
@@ -912,8 +912,13 @@
         render(); if (S.busy) next()
       } else if (m.type === 'v14Step') { var p = S.pages.find(function (x) { return x.id === m.id }); $('kNow').innerHTML = '<b>' + esc(p ? p.name : '') + '</b> · ' + esc(m.text) }
       else if (m.type === 'v14PageDone') {
-        var r = m.data; S.sum.renames += r.renames; S.sum.descriptions += r.descriptions; S.sum.links += r.links; S.sum.rounded += r.rounded; S.sum.unmapped += r.unmapped; S.sum.failed += r.failed; if (r.partial) S.sum.partial++
-        S.times.push(m.secs); S.queue.shift(); render(); next()
+        var r = m.data; S.sum.renames += r.renames; S.sum.descriptions += r.descriptions; S.sum.links += r.links; S.sum.rounded += r.rounded; S.sum.unmapped += r.unmapped; S.sum.failed += r.failed
+        S.times.push(m.secs); S.queue.shift()
+        // a big page that hit the time limit is run again straight away (it continues where it stopped)
+        S.retries = S.retries || {}
+        if (r.partial && S.apply && !S.verify && (S.retries[m.id] || 0) < 8) { S.retries[m.id] = (S.retries[m.id] || 0) + 1; S.queue.unshift(m.id); $('kNow').innerHTML = '<b>' + esc(r.page) + '</b> · big page, continuing (round ' + (S.retries[m.id] + 1) + ')…' }
+        else if (r.partial) S.sum.partial++
+        render(); next()
       } else if (m.type === 'v14ReportData') {
         try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-components-' + (m.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
       } else if (m.type === 'v14Error') {
