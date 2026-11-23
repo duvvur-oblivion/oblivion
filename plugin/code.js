@@ -4214,6 +4214,18 @@ async function v14EnsureSpace(T, apply, note) {
   })
 }
 
+// a missing size primitive (e.g. 112, 192, 384px) is created once in Oblivion 1 · Primitives
+function v14Dimension(T, px, apply, note) {
+  var name = 'dimension/' + px
+  if (T.NEW[name]) return T.NEW[name]
+  if (!apply) { if (!T.__planned) T.__planned = {}; if (!T.__planned[name]) { T.__planned[name] = true; note('New token', name, px + 'px') } return { id: 'planned' } }
+  var prim = T.cols.find(function (c) { return c.name === 'Oblivion 1 · Primitives' }); if (!prim) return null
+  var v = figma.variables.createVariable(name, prim, 'FLOAT')
+  v.setValueForMode(prim.modes[0].modeId, px); v.scopes = []
+  v.setVariableCodeSyntax('WEB', 'var(--ob-dimension-' + px + ')'); v.description = px + 'px. Primitive; use space, size or radius tokens instead.'
+  T.NEW[name] = v; note('New token', name, px + 'px')
+  return v
+}
 async function v14State() { return (await figma.clientStorage.getAsync(V14_STORE + ':' + figma.root.id)) || { preview: {}, apply: {} } }
 async function v14Init() {
   var s = await v9Timeout(v14State().catch(function () { return null }), 4000, null) || { preview: {}, apply: {} }
@@ -4357,6 +4369,8 @@ async function v14Page(pageId, apply, progress) {
         if (px === null) continue
         if (!(V14_PAD[field] || V14_GAP[field] || V14_SIZE[field] || V14_RAD[field] || V14_STROKE[field])) { var uk = ov2.name + ' (' + field + ')'; R.unmapped[uk] = (R.unmapped[uk] || 0) + 1; continue } // type, opacity…: later steps
         var ft = v14FloatTarget(ov2, field, px), nv2 = T.NEW[ft.target]
+        if (!nv2 && /^space\/(inset|gap)\/(2x|3x)-large$/.test(ft.target) && !apply) nv2 = { id: 'planned' } // created at the start of Apply
+        if (!nv2 && /^dimension\/\d+$/.test(ft.target)) nv2 = v14Dimension(T, +ft.target.split('/')[1], apply, function (k, n, t) { ex(k, n, t) })
         if (!nv2) { R.unmapped[ov2.name + ' (' + field + ', ' + px + 'px)'] = (R.unmapped[ov2.name + ' (' + field + ', ' + px + 'px)'] || 0) + 1; continue }
         tok(ov2.name + (ft.rounded ? ' (' + px + '→' + ft.px + 'px)' : ''), ft.target)
         if (ft.rounded) R.rounded++
@@ -4400,7 +4414,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '14.0 · 20 Nov'
+var OBLIVION_PLUGIN_VERSION = '14.1 · 23 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : 'v9Ack', of: msg.type }) }
