@@ -1113,7 +1113,7 @@
         render(); next()
       } else if (m.type === 'v17FinalDone') {
         S.fin = m.data; S.sum.failed += m.data.failed
-        if (m.data.partial && S.apply && !S.verify && S.finRetries < 5) { S.finRetries++; S.finalDone = false; $('zNow').textContent = 'Many text layers, continuing (round ' + (S.finRetries + 1) + ')…' }
+        if (m.data.partial && S.apply && !S.verify && S.finRetries < 12) { S.finRetries++; S.finalDone = false; $('zNow').textContent = 'Many text layers, continuing (round ' + (S.finRetries + 1) + ')…' }
         render(); next()
       } else if (m.type === 'v17ReportData') {
         try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-final-' + (m.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}

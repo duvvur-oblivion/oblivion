@@ -4983,7 +4983,7 @@ async function v17Ctx(fresh) {
   C.av.ids[C.kit.avatar.id] = true
   C.av.list = Object.keys(C.av.px).map(function (k) { return [k, C.av.px[k]] }).sort(function (a, b) { return a[1] - b[1] })
   C.grp = {}; if (C.kit.group) C.kit.group.children.forEach(function (v) { C.grp[v17Canon(v17VP(v).size)] = v })
-  C.usr = {}; if (C.kit.user) C.kit.user.children.forEach(function (v) { var vp = v17VP(v); C.usr[v17Canon(vp.size) + '|' + String(vp.orientation || '').toLowerCase() + '|' + String(vp.chip || vp.showstatus || 'false').toLowerCase()] = v })
+  C.usr = {}; if (C.kit.user) C.kit.user.children.forEach(function (v) { var vp = v17VP(v); C.usr[v17Canon(vp.size) + '|' + String(vp.orientation || '').toLowerCase() + '|' + String(vp.chip || vp.showchip || vp.showstatus || 'false').toLowerCase()] = v })
   C.v13ids = {}
   ;['avatar', 'group', 'identity'].forEach(function (k) { var s = C.v13[k]; if (s) { C.v13ids[s.id] = k; s.children.forEach(function (v) { C.v13ids[v.id] = k }) } })
   C.v13setIds = {}; ['avatar', 'group', 'identity'].forEach(function (k) { if (C.v13[k]) C.v13setIds[C.v13[k].id] = true })
@@ -5089,15 +5089,20 @@ function v17NewName(kind, raw) {
     if (/^size$/i.test(k)) { nk = 'Size'; nv = V14_VALUE[val] || val }
     else if (/^(variant|appearance)$/i.test(k)) { nk = 'Appearance'; nv = /^image$/i.test(val) ? 'Photo' : /^alt$/i.test(val) ? 'Initials' : val }
     else if (/^(chip ?position|status)$/i.test(k)) { nk = 'Status'; nv = val.replace(/-/g, ' ').toLowerCase(); nv = nv.charAt(0).toUpperCase() + nv.slice(1) }
-    else if (/^(chip|show status)$/i.test(k)) { nk = 'Show status' }
+    else if (/^(chip|show chip|show status)$/i.test(k)) { nk = 'Show status' }
     else if (/^orientation$/i.test(k)) { nk = 'Orientation' }
     else nk = v14PropName(kv[0].trim(), 'VARIANT')
     return nk + '=' + nv
   }).join(', ')
 }
 async function v17Labels(set, apply, R) {
-  var top = v17TopOf(set); if (top === set) return
-  var texts = top.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) { return V17_LABELS[t.characters.trim()] && !v17Inside(t, (function () { var o = {}; o[set.id] = 1; return o })()) && !v17InInstance(t, top) && t.parent !== set })
+  var page = v17PageOf(set), box = set.absoluteBoundingBox
+  if (!page || !box) return
+  var x0 = box.x - 800, y0 = box.y - 300, x1 = box.x + box.width + 100, y1 = box.y + box.height + 100, inSet = {}; inSet[set.id] = 1
+  var texts = page.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) {
+    if (typeof t.characters !== 'string' || V17_LABELS[t.characters.trim()] === undefined || v17Inside(t, inSet)) return false
+    var b = t.absoluteBoundingBox; return b && b.x >= x0 && b.x <= x1 && b.y >= y0 && b.y <= y1
+  })
   for (var i = 0; i < texts.length; i++) {
     var t = texts[i]
     if (t.hasMissingFont) continue
@@ -5226,7 +5231,7 @@ async function v17Page(pageId, apply, progress) {
   while (stack.length) {
     var n = stack.pop()
     if (n.type === 'INSTANCE') { insts.push(n); continue }
-    if (n.type === 'TEXT') { if (n.hasMissingFont) texts.push(n); continue }
+    if (n.type === 'TEXT') { if (n.hasMissingFont) { var f0 = n.fontName === figma.mixed ? n.getRangeFontName(0, 1) : n.fontName, s0 = n.fontSize === figma.mixed ? n.getRangeFontSize(0, 1) : n.fontSize; if (s0 >= 10 && !/^SF Pro/i.test(f0.family)) texts.push(n) } continue }
     if ('children' in n) for (var c = n.children.length - 1; c >= 0; c--) stack.push(n.children[c])
   }
   insts.reverse()
@@ -5251,7 +5256,7 @@ async function v17Page(pageId, apply, progress) {
           if (ct && Array.isArray(ct.fills)) { var im = ct.fills.find(function (q) { return q.type === 'IMAGE' }); if (im) hash = im.imageHash }
           var fi = hash !== null && C.photoIdx[hash] ? C.photoIdx[hash] : v17Seed(inst.id)
           if (/Rounded square/.test(m.name)) add(R.notes, 'rounded-square avatar became a circle')
-          pl = { kind: 'Avatar', target: target, label: 'Avatar ' + app + ' ' + px + 'px → ' + (target ? target.name : '?'), initials: app === 'Initials' ? (v17Prop(props, /^Initials$/i, 'TEXT') || {}).value : null, face: app === 'Photo' ? fi : null, fit: true }
+          pl = { kind: 'Avatar', target: target, label: 'Avatar ' + app + ' ' + px + 'px → ' + (target ? target.name : '?') + (target && Math.abs(target.width - px) > 0.5 ? ' (kept at ' + px + 'px)' : ''), initials: app === 'Initials' ? (v17Prop(props, /^Initials$/i, 'TEXT') || {}).value : null, face: app === 'Photo' ? fi : null, fit: true }
         } else if (kind === 'group') {
           var gs = String((v17Prop(props, /^Size$/i) || {}).value || 'Medium')
           var gk = /small/i.test(gs) ? 'xs' : /large/i.test(gs) ? 'xl' : 'md'
@@ -5284,8 +5289,9 @@ async function v17Page(pageId, apply, progress) {
     var it = todo[t].inst, p = todo[t].pl
     try {
       var now = await it.getMainComponentAsync(); if (!now || !C.v13ids[now.id]) continue
+      var w0 = it.width, h0 = it.height
       it.swapComponent(p.target)
-      if (Math.abs(it.width - p.target.width) > 0.5 || Math.abs(it.height - p.target.height) > 0.5) it.resize(p.target.width, p.target.height)
+      if (p.kind === 'Avatar' && (Math.abs(it.width - w0) > 0.5 || Math.abs(it.height - h0) > 0.5)) it.resize(w0, h0) // the size the layout had before (exact kit size almost always)
       var set = {}, pr = {}; try { pr = it.componentProperties } catch (e) {}
       if (p.kind === 'Avatar') {
         var ki = v17Prop(pr, /^Initials$/i, 'TEXT'); if (ki && typeof p.initials === 'string' && p.initials) set[ki.key] = p.initials
@@ -5445,10 +5451,12 @@ async function v17Final(apply, progress) {
       for (var u = 0; u < texts.length; u++) {
         var node = texts[u]
         if (pass === 1 && v17InInstance(node)) continue
+        if (Date.now() > deadline) { R.partial = true; break }
         try { if (!(await restyle(node, os, target))) fail('Text "' + node.name + '": font not available') } catch (e) { fail('Text "' + node.name + '": ' + ((e && e.message) || e)) }
-        if (u % 200 === 199) await tick()
+        if (u % 200 === 199) { progress('Text styles ' + (si + 1) + ' / ' + olds.length + ' · ' + os.name + ' ' + (u + 1) + ' / ' + texts.length, 40 + Math.round(55 * si / Math.max(1, olds.length))); await tick() }
       }
     }
+    if (R.partial) { R.styles.kept.push(os.name + ' (continuing next round)'); continue }
     var still = []; try { still = await os.getStyleConsumersAsync() } catch (e) { still = [1] }
     if (still.length === 0) { try { var sn = os.name; os.remove(); R.styles.deleted.push(sn) } catch (e) { R.styles.kept.push(os.name) } }
     else R.styles.kept.push(os.name + ' (' + still.length + ' still use it)')
@@ -5488,7 +5496,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '17.0 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '17.1 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : 'v9Ack', of: msg.type }) }
