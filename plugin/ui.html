@@ -1146,7 +1146,7 @@
       if (m.type === 'v19Ack') return
       if (m.type === 'v19Checkpointed') { $('wMsg').textContent = m.ok ? 'Version saved: "Before Oblivion icon fix".' : 'Could not save a version automatically; your own saved version is the backup.'; begin(true) }
       else if (m.type === 'v19Ready') {
-        if (!S.busy) { var pv = (m.data.state && m.data.state.preview) || {}; if (Object.keys(pv).length) { S.previewed = true; render() } return }
+        if (!S.busy) { var st0 = m.data.state || {}; if (Object.keys(st0.preview || {}).length || Object.keys(st0.record || {}).length) { S.previewed = true; render() } return }
         S.pages = m.data.pages; S.state = m.data.state
         var key = S.phase === 'verify' ? 'preview' : S.phase, done = (m.data.state && m.data.state[key]) || {}
         S.queue = S.pages.filter(function (p) { return done[p.id] !== true }).map(function (p) { return p.id })
