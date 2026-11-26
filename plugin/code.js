@@ -5486,6 +5486,285 @@ async function v17Report(apply) {
   return { tool: 'Oblivion final run: avatars + text v17', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), totals: tot, prep: prep, swaps: swaps, fonts: fonts, notes: notes, final: fin, pages: pages }
 }
 // ==V17F-END==
+// ==V18Q-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// COMPONENT AUDIT (read-only: nothing in the file changes)
+//  For every component on every page: properties and variants, interaction states, token links
+//  (colour, radius, spacing, type), structure (auto layout, default layer names), descriptions,
+//  naming leftovers, and how each nested icon gets its colour — the cause of icons turning the wrong
+//  colour when their Style or icon is changed. Plus: the icon library, the last temporary avatars and
+//  the old text styles still in use, with where they are.
+// ═════════════════════════════════════════════════════════════
+var V18_STORE = 'ob-audit18-v1'
+var V18_SHAPES = { VECTOR: 1, BOOLEAN_OPERATION: 1, ELLIPSE: 1, RECTANGLE: 1, LINE: 1, POLYGON: 1, STAR: 1 }
+var V18_INTERACTIVE = /^(Button|Link|Text field|Text area|Number field|Tag field|Select|Combobox|Code field|Checkbox|Radio|Switch|Slider|Tabs|Pagination|Breadcrumb|Dropdown menu|Navigation menu|Accordion|Collapsible|Color picker|Calendar|File upload|Chat composer|Search button|Docs search button|Theme switcher|Language select|Keyboard key|Stepper|Tree|Button group|Command palette|Previous and next links|Table of contents|Docs navigation)\b/i
+var V18_FIELD = /^(Text field|Text area|Number field|Tag field|Select|Combobox|Code field|Checkbox|Radio|Switch|Slider|Color picker|File upload|Chat composer|Language select|Form field)\b/i
+var V18_STATES = [['Default', /^(default|rest|normal|idle)$/i], ['Hover', /hover/i], ['Focused', /focus/i], ['Pressed', /press|active/i], ['Disabled', /disab/i]]
+var V18_DEFAULT_NAME = /^(Frame|Group|Rectangle|Ellipse|Vector|Line|Polygon|Star|Union|Subtract|Intersect|Exclude|Text|Component|Instance)( \d+)?$/
+var V18_LEGACY_NAME = /[^\x00-\x7FÀ-ɏ·–—]|^(IconLeadingName|IconTrailingName|LabelSlot|IconName|.*Slot)$|^Property \d/
+
+async function v18Ctx() {
+  if (V18_CTX) return V18_CTX
+  var cols = await figma.variables.getLocalVariableCollectionsAsync(), ob = {}
+  cols.forEach(function (c) { if (/^Oblivion /.test(c.name)) ob[c.id] = c.name })
+  var vars = await figma.variables.getLocalVariablesAsync(), V = {}
+  vars.forEach(function (v) { V[v.id] = { name: v.name, ob: !!ob[v.variableCollectionId], col: v.variableCollectionId } })
+  var styles = await figma.getLocalTextStylesAsync(), TS = {}
+  styles.forEach(function (s) { TS[s.id] = { name: s.name, ob: /^Oblivion\//.test(s.name) } })
+  var iconPage = figma.root.children.find(function (p) { return /^\s*❖\s*icons\s*$/i.test(p.name) || /^\s*icon\s*2\s*$/i.test(p.name) })
+  var iconSets = {}
+  if (iconPage) { await iconPage.loadAsync(); iconPage.findAllWithCriteria({ types: ['COMPONENT_SET'] }).forEach(function (s) { iconSets[s.id] = s }) }
+  V18_CTX = { obCols: ob, masters: {}, V: V, TS: TS, iconPage: iconPage, iconSets: iconSets, varName: function (id) { return V[id] ? V[id].name : '(missing variable)' }, isOb: function (id) { return !!(V[id] && V[id].ob) } }
+  return V18_CTX
+}
+var V18_CTX = null
+function v18PaintVars(n, field) {
+  var out = { bound: [], raw: 0 }, list = n[field]
+  if (!Array.isArray(list)) return out
+  list.forEach(function (p) {
+    if (p.visible === false || (p.opacity !== undefined && p.opacity === 0)) return
+    var b = p.boundVariables && p.boundVariables.color
+    if (b) out.bound.push(b.id); else if (p.type === 'SOLID') out.raw++
+  })
+  return out
+}
+function v18IconColour(node) {
+  // every visible shape's colour inside an icon instance or icon master: stroke or fill, token or raw
+  var prev = figma.skipInvisibleInstanceChildren; figma.skipInvisibleInstanceChildren = false
+  var shapes = []
+  try { shapes = node.findAll(function (n) { return V18_SHAPES[n.type] && n.visible !== false && n.opacity !== 0 }) } finally { figma.skipInvisibleInstanceChildren = prev }
+  var r = { shapes: shapes.length, strokeVars: {}, fillVars: {}, raw: 0, onStroke: 0, onFill: 0 }
+  shapes.forEach(function (s) {
+    var st = v18PaintVars(s, 'strokes'), fi = v18PaintVars(s, 'fills')
+    if (st.bound.length || st.raw) r.onStroke++
+    if (fi.bound.length || fi.raw) r.onFill++
+    st.bound.forEach(function (id) { r.strokeVars[id] = 1 }); fi.bound.forEach(function (id) { r.fillVars[id] = 1 })
+    r.raw += st.raw + fi.raw
+  })
+  return r
+}
+function v18Keys(o) { return Object.keys(o).sort().join(',') }
+function v18Inside(n, stop) { var p = n.parent; while (p && p !== stop && p.type !== 'PAGE') { if (p.type === 'INSTANCE') return true; p = p.parent } return false }
+
+async function v18Component(C, d, R, deadline) {
+  var set = d.type === 'COMPONENT_SET', variants = set ? d.children.filter(function (c) { return c.type === 'COMPONENT' }) : [d]
+  var pd = {}; try { pd = d.componentPropertyDefinitions || {} } catch (e) {}
+  var props = Object.keys(pd).map(function (k) { var p = pd[k]; return { name: k.replace(/#[^#]*$/, ''), type: p.type, options: p.variantOptions || null } })
+  var name = d.name.trim()
+  var A = { name: name, page: R.page, kind: set ? 'set' : 'component', variants: variants.length, props: props.map(function (p) { return p.name + ' (' + p.type.toLowerCase().replace('instance_swap', 'swap') + (p.options ? ': ' + p.options.join(' / ') : '') + ')' }),
+    description: !!(d.description && d.description.trim()), issues: [], tokens: { colourOb: 0, colourOld: 0, colourRaw: 0, radiusOb: 0, radiusRaw: 0, spaceOb: 0, spaceRaw: 0, effectsRaw: 0, textOb: 0, textOld: 0, textNone: 0 },
+    structure: { noAutoLayout: 0, defaultNames: 0, groups: 0, hiddenLayers: 0 }, icons: { total: 0, followMaster: 0, override: 0, overrideStrokeOnly: 0, raw: 0, swapBound: 0, tokens: {} }, states: null, missingCombos: 0, legacyNames: [] }
+  // naming
+  props.forEach(function (p) { if (V18_LEGACY_NAME.test(p.name)) A.legacyNames.push('property "' + p.name + '"'); (p.options || []).forEach(function (o) { if (/^(xs|sm|md|lg|xl|2xl|3xl|2xs|3xs|Focus|Solid|Outline|Primary|Error)$/.test(o)) A.legacyNames.push('option "' + o + '" on ' + p.name) }) })
+  if (/\(old\)|^_duplicate|[A-Z][a-z]+[A-Z][a-z]+$/.test(name)) A.legacyNames.push('component name "' + name + '"')
+  // states and the variant matrix
+  var vprops = props.filter(function (p) { return p.type === 'VARIANT' })
+  var stateProp = vprops.find(function (p) { return /^(state|status|interaction)$/i.test(p.name.replace(/^[^A-Za-z]+/, '')) })
+  if (V18_INTERACTIVE.test(name)) {
+    var opts = stateProp ? stateProp.options : []
+    A.states = { property: stateProp ? stateProp.name : null, has: [], missing: [] }
+    V18_STATES.forEach(function (s) { (opts.some(function (o) { return s[1].test(o) }) ? A.states.has : A.states.missing).push(s[0]) })
+    if (V18_FIELD.test(name)) { if (opts.some(function (o) { return /error|danger|invalid/i.test(o) }) || vprops.some(function (p) { return /intent|color|status/i.test(p.name) && (p.options || []).some(function (o) { return /danger|error/i.test(o) }) })) A.states.has.push('Error'); else A.states.missing.push('Error') }
+    if (!stateProp && !/Link|Breadcrumb|Docs navigation|Table of contents|Keyboard key/i.test(name)) A.issues.push('no State property')
+  }
+  if (set && vprops.length) { var full = vprops.reduce(function (a, p) { return a * Math.max(1, (p.options || []).length) }, 1); A.missingCombos = Math.max(0, full - variants.length) }
+  // walk the variants (nested instances are not opened, except to read icon colour)
+  var iconNodes = []
+  for (var vi = 0; vi < variants.length; vi++) {
+    if (Date.now() > deadline) return null
+    var stack = [variants[vi]]
+    while (stack.length) {
+      var n = stack.pop()
+      if (n.visible === false && n !== variants[vi]) A.structure.hiddenLayers++
+      if (n !== variants[vi] && V18_DEFAULT_NAME.test(n.name)) A.structure.defaultNames++
+      if (n.type === 'GROUP') A.structure.groups++
+      if ((n.type === 'FRAME' || n.type === 'COMPONENT') && n.layoutMode === 'NONE' && n.children && n.children.length > 1) A.structure.noAutoLayout++
+      if ('fills' in n && n.type !== 'INSTANCE') ['fills', 'strokes'].forEach(function (f) { var pv = v18PaintVars(n, f); pv.bound.forEach(function (id) { if (C.isOb(id)) A.tokens.colourOb++; else A.tokens.colourOld++ }); A.tokens.colourRaw += pv.raw })
+      var bv = n.boundVariables || {}
+      if ('cornerRadius' in n && n.type !== 'TEXT' && n.type !== 'INSTANCE') { var rad = n.cornerRadius === figma.mixed ? 1 : n.cornerRadius; if (rad > 0) { if (bv.topLeftRadius || bv.cornerRadius) A.tokens.radiusOb++; else A.tokens.radiusRaw++ } }
+      if (n.layoutMode && n.layoutMode !== 'NONE') ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing'].forEach(function (f) { if (n[f] > 0 && !(f === 'itemSpacing' && n.primaryAxisAlignItems === 'SPACE_BETWEEN')) { if (bv[f]) A.tokens.spaceOb++; else A.tokens.spaceRaw++ } })
+      if (Array.isArray(n.effects) && n.effects.some(function (e) { return e.visible !== false && !(e.boundVariables && Object.keys(e.boundVariables).length) }) && !n.effectStyleId) A.tokens.effectsRaw++
+      if (n.type === 'TEXT') {
+        var sid = n.textStyleId
+        if (sid === figma.mixed) { var segs = []; try { segs = n.getStyledTextSegments(['textStyleId']) } catch (e) {} segs.forEach(function (s) { if (!s.textStyleId) A.tokens.textNone++; else if (C.TS[s.textStyleId] && C.TS[s.textStyleId].ob) A.tokens.textOb++; else A.tokens.textOld++ }) }
+        else if (!sid) A.tokens.textNone++; else if (C.TS[sid] && C.TS[sid].ob) A.tokens.textOb++; else A.tokens.textOld++
+      }
+      if (n.type === 'INSTANCE') { iconNodes.push(n); continue }
+      if ('children' in n) for (var c = 0; c < n.children.length; c++) stack.push(n.children[c])
+    }
+    if (vi % 40 === 39) await tick()
+  }
+  // nested icons: where does their colour come from?
+  for (var b = 0; b < iconNodes.length; b += 50) {
+    if (Date.now() > deadline) return null
+    var batch = iconNodes.slice(b, b + 50)
+    var mains = await Promise.all(batch.map(function (x) { return v9Timeout(x.getMainComponentAsync().catch(function () { return null }), 4000, null) }))
+    for (var j = 0; j < batch.length; j++) {
+      var m = mains[j]; if (!m || !(m.parent && C.iconSets[m.parent.id])) continue
+      var inst = batch[j], ic = A.icons
+      ic.total++
+      var mine = v18IconColour(inst), master = C.masters[m.id] || (C.masters[m.id] = v18IconColour(m))
+      var mineVars = v18Keys(Object.assign({}, mine.strokeVars, mine.fillVars)), masterVars = v18Keys(Object.assign({}, master.strokeVars, master.fillVars))
+      if (mine.raw) ic.raw++
+      if (mineVars === masterVars && !mine.raw) ic.followMaster++
+      else {
+        ic.override++
+        if (mine.onStroke && !mine.onFill) ic.overrideStrokeOnly++
+        Object.keys(Object.assign({}, mine.strokeVars, mine.fillVars)).forEach(function (id) { var k = C.varName(id); ic.tokens[k] = (ic.tokens[k] || 0) + 1 })
+      }
+      if (inst.componentPropertyReferences && inst.componentPropertyReferences.mainComponent) ic.swapBound++
+    }
+    if (b % 500 === 0) await tick()
+  }
+  // verdict
+  var t = A.tokens, s = A.structure, ic2 = A.icons
+  if (t.colourRaw) A.issues.push(t.colourRaw + ' colours without a token')
+  if (t.colourOld) A.issues.push(t.colourOld + ' colours on old (non-Oblivion) variables')
+  if (t.textOld) A.issues.push(t.textOld + ' texts on old text styles')
+  if (t.textNone) A.issues.push(t.textNone + ' texts with no text style')
+  if (t.radiusRaw) A.issues.push(t.radiusRaw + ' corner radii without a token')
+  if (t.spaceRaw) A.issues.push(t.spaceRaw + ' paddings/gaps without a token')
+  if (t.effectsRaw) A.issues.push(t.effectsRaw + ' shadows without a token or style')
+  if (ic2.override) A.issues.push(ic2.override + ' of ' + ic2.total + ' icons coloured by per-layer overrides (lost when the icon, its Style or theme-linked default changes)')
+  if (ic2.raw) A.issues.push(ic2.raw + ' icons with a raw colour')
+  if (A.states && A.states.missing.length) A.issues.push('missing states: ' + A.states.missing.join(', '))
+  if (A.missingCombos) A.issues.push(A.missingCombos + ' variant combinations missing')
+  if (s.noAutoLayout) A.issues.push(s.noAutoLayout + ' frames without auto layout')
+  if (!A.description) A.issues.push('no description')
+  if (A.legacyNames.length) A.issues.push('legacy names: ' + A.legacyNames.slice(0, 4).join('; '))
+  var hard = t.colourRaw + t.colourOld + t.textOld + ic2.override + ic2.raw + (A.states ? A.states.missing.filter(function (x) { return x !== 'Pressed' }).length : 0)
+  var soft = t.textNone + t.radiusRaw + t.spaceRaw + t.effectsRaw + A.missingCombos + s.noAutoLayout + (A.description ? 0 : 1) + A.legacyNames.length + (A.states && A.states.missing.indexOf('Pressed') >= 0 ? 1 : 0)
+  A.verdict = hard ? 'Needs work' : soft ? 'Partial' : 'Complete'
+  A.tokens.colourOld = t.colourOld
+  return A
+}
+
+async function v18State() { return (await figma.clientStorage.getAsync(V18_STORE + ':' + figma.root.id)) || { done: {} } }
+async function v18Init() {
+  V18_CTX = null
+  var s = await v9Timeout(v18State().catch(function () { return null }), 4000, null) || { done: {} }
+  var skip = /icon|Oblivion Brand|^—+$|^〰️ Presets/i
+  var pages = figma.root.children.filter(function (p) { return !skip.test(p.name.trim()) }).map(function (p) { return { id: p.id, name: p.name.trim() } })
+  return { pages: pages, done: s.done }
+}
+async function v18Reset() {
+  V18_CTX = null
+  var keys = await figma.clientStorage.keysAsync(), prefix = V18_STORE
+  for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(prefix) === 0) await figma.clientStorage.deleteAsync(keys[i])
+}
+async function v18Page(pageId, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = await figma.getNodeByIdAsync(pageId)
+  if (!page) throw new Error('Page not found')
+  progress('Loading page…', 3); await tick()
+  await page.loadAsync()
+  var C = await v18Ctx()
+  var key = V18_STORE + ':page:' + figma.root.id + ':' + pageId
+  var R = (await figma.clientStorage.getAsync(key)) || { page: page.name.trim(), components: [], next: 0, partial: false, failed: [] }
+  var defs = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter(function (d) { return !(d.type === 'COMPONENT' && d.parent && d.parent.type === 'COMPONENT_SET') && !v18Inside(d) })
+  var deadline = Date.now() + 240000
+  R.partial = false
+  for (var i = R.next; i < defs.length; i++) {
+    progress('Component ' + (i + 1) + ' / ' + defs.length + ' · ' + defs[i].name, 5 + Math.round(90 * i / Math.max(1, defs.length)))
+    try {
+      var A = await v18Component(C, defs[i], R, deadline)
+      if (!A) { R.partial = true; R.next = i; break }
+      R.components.push(A)
+    } catch (e) { if (R.failed.length < 40) R.failed.push(defs[i].name + ': ' + ((e && e.message) || e)) }
+    R.next = i + 1
+    await tick()
+  }
+  // explicit theme modes on old collections left on this page's frames
+  if (!R.partial) {
+    var oldModes = 0
+    page.findAll(function (n) { return n.explicitVariableModes && Object.keys(n.explicitVariableModes).length }).forEach(function (n) { for (var cid in n.explicitVariableModes) if (!C.obCols[cid]) oldModes++ })
+    R.oldModeFrames = oldModes
+  }
+  await figma.clientStorage.setAsync(key, R)
+  var st = await v18State(); st.done[pageId] = R.partial ? 'partial' : true
+  await figma.clientStorage.setAsync(V18_STORE + ':' + figma.root.id, st)
+  progress('Done', 100)
+  return { page: R.page, components: R.components.length, partial: R.partial, failed: R.failed.length }
+}
+
+// once: the icon library, the last temporary avatars, old text styles still in use
+function v18Path(n) { var parts = [], p = n; while (p && p.type !== 'PAGE' && parts.length < 8) { parts.unshift(p.name); p = p.parent } return (p ? p.name.trim() : '(no page)') + ' › ' + parts.join(' › ') }
+async function v18Global(progress) {
+  var C = await v18Ctx()
+  var G = { icons: null, tempAvatars: null, oldTextStyles: [], oldCollections: [] }
+  // 1. icon library: how each icon's colour is drawn and linked
+  progress('Icon library…', 10); await tick()
+  var sets = Object.keys(C.iconSets).map(function (k) { return C.iconSets[k] })
+  var I = { sets: sets.length, variants: 0, styles: {}, colour: {}, strokeVariants: 0, fillVariants: 0, mixedVariants: 0, rawVariants: 0, multiLayer: 0, layerCounts: {}, examples: [] }
+  for (var i = 0; i < sets.length; i++) {
+    sets[i].children.forEach(function (v) {
+      I.variants++
+      var style = (/Style=([^,]+)/.exec(v.name.replace(/\s/g, '')) || [0, '(none)'])[1]; I.styles[style] = (I.styles[style] || 0) + 1
+      var c = v18IconColour(v)
+      if (c.onStroke && !c.onFill) I.strokeVariants++; else if (c.onFill && !c.onStroke) I.fillVariants++; else I.mixedVariants++
+      if (c.raw) I.rawVariants++
+      if (c.shapes > 1) I.multiLayer++
+      var lc = c.shapes > 5 ? '6+' : String(c.shapes); I.layerCounts[lc] = (I.layerCounts[lc] || 0) + 1
+      Object.keys(Object.assign({}, c.strokeVars, c.fillVars)).forEach(function (id) { var k = C.varName(id); I.colour[k] = (I.colour[k] || 0) + 1 })
+      if (I.examples.length < 6 && c.shapes > 1) I.examples.push(sets[i].name + ' · ' + style + ': ' + c.shapes + ' layers, colour on ' + (c.onStroke ? 'strokes' : '') + (c.onStroke && c.onFill ? ' + ' : '') + (c.onFill ? 'fills' : ''))
+    })
+    if (i % 100 === 0) { progress('Icon library ' + i + ' / ' + sets.length, 10 + Math.round(40 * i / Math.max(1, sets.length))); await tick() }
+  }
+  G.icons = I
+  // 2. the temporary Avatar (if still there): every place it is still used
+  progress('Temporary avatars…', 55); await tick()
+  var temp = figma.root.children.find(function (p) { return p.name.trim() === '❖ Avatar · Oblivion' })
+  if (temp) {
+    await temp.loadAsync()
+    var tset = temp.findAllWithCriteria({ types: ['COMPONENT_SET'] }).find(function (s) { try { return /Shape/.test(Object.keys(s.componentPropertyDefinitions).join('|')) } catch (e) { return false } })
+    if (tset) {
+      var where = []
+      for (var v = 0; v < tset.children.length; v++) {
+        var list = await v9Timeout(tset.children[v].getInstancesAsync().catch(function () { return [] }), 30000, [])
+        list.forEach(function (ins) { if (where.length < 40) where.push({ variant: tset.children[v].name, path: v18Path(ins), insideInstance: v18Inside(ins), removed: !!ins.removed, size: Math.round(ins.width) + 'x' + Math.round(ins.height) }) })
+      }
+      G.tempAvatars = { set: tset.name, uses: where.length, where: where, otherOnPage: temp.children.filter(function (n) { return n !== tset }).map(function (n) { return n.type + ' ' + n.name }) }
+    }
+  }
+  // 3. old text styles still used: where, and why they could not move
+  progress('Old text styles…', 70); await tick()
+  var styles = await figma.getLocalTextStylesAsync()
+  for (var s = 0; s < styles.length; s++) {
+    if (/^Oblivion\//.test(styles[s].name)) continue
+    var users = []; try { users = await styles[s].getStyleConsumersAsync() } catch (e) {}
+    var nodes = users.map(function (u) { return u.node }).filter(function (n) { return n && n.type === 'TEXT' })
+    var info = { style: styles[s].name, font: styles[s].fontName.family + ' ' + styles[s].fontName.style + ' ' + styles[s].fontSize, uses: nodes.length, missingFont: 0, insideInstance: 0, pages: {}, examples: [] }
+    nodes.forEach(function (n) {
+      if (n.hasMissingFont) info.missingFont++
+      if (v18Inside(n)) info.insideInstance++
+      var pth = v18Path(n), pg = pth.split(' › ')[0]; info.pages[pg] = (info.pages[pg] || 0) + 1
+      if (info.examples.length < 6) info.examples.push(pth + (n.hasMissingFont ? ' (missing font)' : ''))
+    })
+    G.oldTextStyles.push(info)
+  }
+  // 4. variable collections that are not Oblivion's
+  var cols = await figma.variables.getLocalVariableCollectionsAsync()
+  cols.forEach(function (c) { if (!/^Oblivion /.test(c.name)) G.oldCollections.push({ name: c.name, variables: c.variableIds.length, modes: c.modes.map(function (m) { return m.name }) }) })
+  await figma.clientStorage.setAsync(V18_STORE + ':global:' + figma.root.id, G)
+  progress('Done', 100)
+  return { iconSets: I.sets, iconVariants: I.variants, tempAvatarUses: G.tempAvatars ? G.tempAvatars.uses : 0, oldStylesInUse: G.oldTextStyles.filter(function (x) { return x.uses }).length }
+}
+async function v18Report() {
+  var comps = [], pages = []
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var r = await figma.clientStorage.getAsync(V18_STORE + ':page:' + figma.root.id + ':' + figma.root.children[i].id)
+    if (!r) continue
+    pages.push({ page: r.page, components: r.components.length, partial: r.partial, failed: r.failed, oldModeFrames: r.oldModeFrames || 0 })
+    r.components.forEach(function (c) { comps.push(c) })
+  }
+  var by = { 'Complete': 0, 'Partial': 0, 'Needs work': 0 }; comps.forEach(function (c) { by[c.verdict]++ })
+  var iconTot = { total: 0, followMaster: 0, override: 0, overrideStrokeOnly: 0, raw: 0, swapBound: 0 }
+  comps.forEach(function (c) { for (var k in iconTot) iconTot[k] += c.icons[k] })
+  var g = await figma.clientStorage.getAsync(V18_STORE + ':global:' + figma.root.id)
+  return { tool: 'Oblivion component audit v18 (read-only)', file: figma.root.name, date: new Date().toISOString(), summary: { components: comps.length, verdicts: by, icons: iconTot }, global: g, pages: pages,
+    components: comps.sort(function (a, b) { var o = { 'Needs work': 0, 'Partial': 1, 'Complete': 2 }; return o[a.verdict] - o[b.verdict] || a.page.localeCompare(b.page) }) }
+}
+// ==V18Q-END==
 
 
 
@@ -5496,10 +5775,10 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '17.1 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '18.0 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
-  if (msg && /^v(9|11|14|15|16|17)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : 'v9Ack', of: msg.type }) }
+  if (msg && /^v(9|11|14|15|16|17|18)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : 'v9Ack', of: msg.type }) }
   var progress = function (text) { figma.ui.postMessage({ type: 'progress', text: text }) }
   try {
     if (msg.type === 'v5Init') {
@@ -5580,6 +5859,19 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v18Init') {
+      try { figma.ui.postMessage({ type: 'v18Ready', data: await v18Init() }) } catch (e) { figma.ui.postMessage({ type: 'v18Error', id: 'init', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v18Reset') {
+      await v18Reset(); figma.ui.postMessage({ type: 'v18Ready', data: await v18Init() })
+    } else if (msg.type === 'v18Page') {
+      var t18 = Date.now()
+      try { var r18 = await v18Page(msg.id, function (t, pct) { figma.ui.postMessage({ type: 'v18Step', id: msg.id, text: t, pct: pct }) }); figma.ui.postMessage({ type: 'v18PageDone', id: msg.id, data: r18, secs: Math.round((Date.now() - t18) / 1000) }) }
+      catch (e) { figma.ui.postMessage({ type: 'v18Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v18Global') {
+      try { figma.ui.postMessage({ type: 'v18GlobalDone', data: await v18Global(function (t, pct) { figma.ui.postMessage({ type: 'v18Step', id: 'global', text: t, pct: pct }) }) }) }
+      catch (e) { figma.ui.postMessage({ type: 'v18Error', id: 'global', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v18Report') {
+      try { figma.ui.postMessage({ type: 'v18ReportData', data: await v18Report() }) } catch (e) { figma.ui.postMessage({ type: 'v18Error', id: 'report', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v17Init') {
       try { figma.ui.postMessage({ type: 'v17Ready', data: await v17Init() }) } catch (e) { figma.ui.postMessage({ type: 'v17Error', id: 'init', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v17Reset') {

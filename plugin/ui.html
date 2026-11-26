@@ -89,6 +89,16 @@
   <div class="row2" style="margin-top:8px"><button id="dSave" class="ghost">Download dependency report</button><button id="dReset" class="ghost">Start over</button></div>
   <div class="msg" id="dMsg"></div>
 
+  <div class="title" style="margin-top:18px">Component audit (read-only)</div>
+  <div class="sub">Checks every component page by page: properties, variants, interaction states, token links (colour, radius, spacing, text), auto layout, layer names, descriptions, and where each icon gets its colour. Then the icon library, the last temporary avatars and the old text styles still in use. <b>Nothing in the file changes.</b> Progress is saved, so you can stop and carry on.</div>
+  <div class="row2" style="margin-top:10px"><button id="yRun">Run audit</button><button id="yStop" class="ghost" disabled>Stop after this page</button></div>
+  <div class="row2" style="margin-top:8px"><button id="yReset" class="ghost">Start over</button><button id="ySave" class="ghost">Download report</button></div>
+  <div class="bar"><i id="yBar"></i></div>
+  <div class="meta"><span id="yCount">–</span><span id="yEta"></span></div>
+  <div class="now hidden" id="yNow"></div>
+  <div class="checks hidden" id="yTotals"></div>
+  <div class="msg" id="yMsg"></div>
+
   <div class="title" style="margin-top:18px">Final run · Avatars + text</div>
   <div class="sub"><b>Avatars:</b> 16 vector portraits become components (like the icons). The Avatar on ❖ Avatar gets them instead of the image photos, plus its Oblivion names (Avatar, Avatar group, Identity · Photo, Initials, Status…). Every temporary avatar from the last run goes back to it at its exact size, so Buttons and fields line up again. Then the temporary components, the photo images and the "❖ Avatar · Oblivion" page are removed (only when nothing uses them).<br><b>Text:</b> text on missing fonts (SF Mono, Times) is rebuilt on the Oblivion style; every layer on an old text style moves to an Oblivion style and the old styles are deleted.<br>A version is saved first. After Apply, a check runs by itself.</div>
   <label class="cb"><input type="checkbox" id="zSaved"> I've saved a version (the plugin also saves one before applying)</label>
@@ -1038,6 +1048,64 @@
         $('tMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('tMsg').className = 'msg err'
         if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
         S.sum.failed++; S.queue.shift(); render(); next()
+      }
+    })
+    render()
+  })()
+</script>
+<script>
+  // ── COMPONENT AUDIT (read-only) ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var S = { busy: false, stop: false, pages: [], queue: [], times: [], retries: {}, comps: 0, failed: 0, globalDone: false, lastBeat: 0 }
+    function render() {
+      var n = S.pages.length - S.queue.length
+      $('yCount').textContent = S.pages.length ? (S.busy ? n + ' / ' + S.pages.length + ' pages' : '') : 'Press Run audit'
+      $('yBar').style.width = (S.pages.length && S.busy ? Math.round(100 * n / S.pages.length) : 0) + '%'
+      if (S.times.length && S.busy) { var avg = S.times.reduce(function (a, b) { return a + b }, 0) / S.times.length, left = Math.round(avg * S.queue.length / 60); $('yEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left' } else $('yEta').textContent = ''
+      $('yRun').disabled = S.busy; $('yStop').disabled = !S.busy; $('yReset').disabled = S.busy; $('ySave').disabled = S.busy
+      if (S.comps || S.failed) { $('yTotals').className = 'checks'; $('yTotals').innerHTML = '<div><span>Components checked</span><b>' + S.comps + '</b></div>' + (S.failed ? '<div><span>Could not check (see report)</span><b>' + S.failed + '</b></div>' : '') }
+    }
+    function next() {
+      if (S.stop) { S.busy = false; $('yNow').textContent = 'Stopped. Press Run audit to carry on.'; render(); return }
+      if (S.queue.length) { post({ type: 'v18Page', id: S.queue[0] }); return }
+      if (!S.globalDone) { S.globalDone = true; $('yNow').textContent = 'Icon library, temporary avatars, old text styles…'; post({ type: 'v18Global' }); return }
+      S.busy = false; $('yNow').textContent = 'Audit finished. The report is downloading — send it to me.'; render(); post({ type: 'v18Report' })
+    }
+    $('yRun').onclick = function () { S.busy = true; S.stop = false; S.times = []; S.retries = {}; S.globalDone = false; $('yMsg').textContent = ''; $('yMsg').className = 'msg'; $('yNow').className = 'now'; $('yNow').textContent = 'Getting the page list…'; render(); post({ type: 'v18Init' }) }
+    $('yStop').onclick = function () { S.stop = true; $('yStop').disabled = true }
+    $('yReset').onclick = function () { post({ type: 'v18Reset' }); S.comps = 0; S.failed = 0; $('yTotals').className = 'checks hidden'; $('yMsg').textContent = 'Saved progress cleared.'; render() }
+    $('ySave').onclick = function () { post({ type: 'v18Report' }) }
+    setInterval(function () {
+      if (!S.busy || !S.lastBeat) return
+      var secs = Math.round((Date.now() - S.lastBeat) / 1000)
+      if (secs >= 300 && !document.getElementById('ySkip') && S.queue.length) {
+        $('yMsg').innerHTML = 'No progress for ' + secs + 's. <a href="#" id="ySkip" style="color:#86ee92">Skip this page</a>.'; $('yMsg').className = 'msg err'
+        document.getElementById('ySkip').onclick = function (e) { e.preventDefault(); $('yMsg').textContent = 'Skipped.'; S.queue.shift(); S.lastBeat = Date.now(); next() }
+      }
+    }, 3000)
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v18/.test(m.type)) return
+      S.lastBeat = Date.now()
+      if (m.type === 'v18Ack') return
+      if (m.type === 'v18Ready') { S.pages = m.data.pages; var done = m.data.done || {}; S.queue = S.pages.filter(function (p) { return done[p.id] !== true }).map(function (p) { return p.id }); render(); if (S.busy) next() }
+      else if (m.type === 'v18Step') { var p = S.pages.find(function (x) { return x.id === m.id }); $('yNow').innerHTML = '<b>' + esc(p ? p.name : m.id === 'global' ? 'Whole file' : '') + '</b> · ' + esc(m.text) }
+      else if (m.type === 'v18PageDone') {
+        var r = m.data; S.times.push(m.secs); S.queue.shift(); S.failed += r.failed
+        if (r.partial && (S.retries[m.id] || 0) < 10) { S.retries[m.id] = (S.retries[m.id] || 0) + 1; S.queue.unshift(m.id); $('yNow').innerHTML = '<b>' + esc(r.page) + '</b> · big page, continuing (round ' + (S.retries[m.id] + 1) + ')…' }
+        else S.comps += r.components
+        render(); next()
+      } else if (m.type === 'v18GlobalDone') { render(); next() }
+      else if (m.type === 'v18ReportData') {
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-audit-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      } else if (m.type === 'v18Error') {
+        $('yMsg').textContent = (m.id === 'init' || m.id === 'report' || m.id === 'global' ? '' : 'Page skipped: ') + m.message; $('yMsg').className = 'msg err'
+        if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
+        if (m.id !== 'global') { S.failed++; S.queue.shift() }
+        render(); next()
       }
     })
     render()
