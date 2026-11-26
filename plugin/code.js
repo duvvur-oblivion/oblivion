@@ -6666,8 +6666,12 @@ async function v21Styles(apply, progress) {
     if (!target) { R.kept.push(os.name + ' (no ' + role + ')'); continue }
     if (!(await font(target.fontName))) { R.kept.push(os.name + ' (font of ' + role + ' not available)'); continue }
     var texts = users.filter(function (n) { return n.type === 'TEXT' })
+    if (!R.samples) R.samples = []
+    users.slice(0, 3).forEach(function (n) { var smp = { style: os.name, styleId: os.id, type: n.type, name: n.name, inInstance: v17InInstance(n), path: v18Path(n) }; try { smp.nodeStyleId = n.textStyleId === figma.mixed ? 'mixed' : n.textStyleId; smp.segments = n.getStyledTextSegments(['textStyleId']).slice(0, 4).map(function (g) { return g.textStyleId }) } catch (e) { smp.error = e.message } if (R.samples.length < 30) R.samples.push(smp) })
     // main layers first, then instance overrides
     texts.sort(function (a, b) { return (v17InInstance(a) ? 1 : 0) - (v17InInstance(b) ? 1 : 0) })
+    var changed = 0
+    if (texts.length < users.length && R.failed.length < 60) R.failed.push(os.name + ': ' + (users.length - texts.length) + ' users are not text layers (' + users.filter(function (n) { return n.type !== 'TEXT' }).slice(0, 3).map(function (n) { return n.type }).join(', ') + ')')
     for (var u = 0; u < texts.length; u++) {
       if (Date.now() > deadline) { R.partial = true; break }
       var t = texts[u]
@@ -6675,25 +6679,35 @@ async function v21Styles(apply, progress) {
         var names = t.getRangeAllFontNames(0, t.characters.length), ok = true
         for (var f = 0; f < names.length; f++) if (!(await font(names[f]))) ok = false
         if (!ok) { if (R.failed.length < 60) R.failed.push('"' + t.characters.slice(0, 30) + '" on ' + os.name + ': its font is not installed'); continue }
-        var segs = t.getStyledTextSegments(['textStyleId', 'textDecoration'])
-        for (var g = 0; g < segs.length; g++) if (segs[g].textStyleId === os.id) {
+        var base = function (id) { return String(id || '').split(',')[0] }
+        if (t.textStyleId !== figma.mixed && base(t.textStyleId) === base(os.id)) { await t.setTextStyleIdAsync(target.id); if (/^line-through/.test(os.name)) t.textDecoration = 'STRIKETHROUGH'; changed++; continue }
+        var segs = t.getStyledTextSegments(['textStyleId', 'textDecoration']), hit = false
+        for (var g = 0; g < segs.length; g++) if (base(segs[g].textStyleId) === base(os.id)) {
+          hit = true
           if (segs[g].start === 0 && segs[g].end === t.characters.length) await t.setTextStyleIdAsync(target.id)
           else await t.setRangeTextStyleIdAsync(segs[g].start, segs[g].end, target.id)
           if (/^line-through/.test(os.name)) t.setRangeTextDecoration(segs[g].start, segs[g].end, 'STRIKETHROUGH')
         }
+        if (hit) changed++; else R.followedMain = (R.followedMain || 0) + 1
       } catch (e) { if (R.failed.length < 60) R.failed.push('"' + t.name + '" on ' + os.name + ': ' + ((e && e.message) || e)) }
       if (u % 100 === 99) { progress('Text styles: ' + os.name + ' ' + (u + 1) + ' / ' + texts.length, 10 + Math.round(85 * i / olds.length)); await tick() }
     }
     if (R.partial) { R.kept.push(os.name + ' (continuing next round)'); break }
     var still = []; try { still = await os.getStyleConsumersAsync() } catch (e) { still = [1] }
     if (!still.length) { var nm = os.name; try { os.remove(); R.deleted.push(nm) } catch (e) { R.kept.push(nm) } }
-    else R.kept.push(os.name + ' (' + still.length + ' still use it)')
+    else R.kept.push(os.name + ' (' + still.length + ' still use it, ' + changed + ' changed this round)')
     await tick()
   }
   R.total = olds.length
   return R
 }
 
+async function v21StylesOnly(apply, progress) {
+  var out = { tool: 'Oblivion old text styles v21.1 (' + (apply ? 'after apply' : 'preview, nothing changed') + ')', file: figma.root.name, date: new Date().toISOString() }
+  out.textStyles = await v21Styles(apply, progress)
+  out.icons = { found: true, columns: '-', removed: [], failed: [] }; out.avatar = { page: 'already gone', sets: [], failed: [] }
+  return out
+}
 async function v21Run(apply, progress) {
   var key = V21_STORE + ':' + figma.root.id + ':' + (apply ? 'apply' : 'preview')
   var out = { tool: 'Oblivion final tidy v21 (' + (apply ? 'after apply' : 'preview, nothing changed') + ')', file: figma.root.name, date: new Date().toISOString() }
@@ -6714,7 +6728,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '21.0 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '21.1 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
@@ -6800,7 +6814,7 @@ figma.ui.onmessage = async function (msg) {
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v21Run') {
       if (msg.apply && msg.first) { try { await figma.saveVersionHistoryAsync('Before Oblivion final tidy', 'Saved by the Oblivion plugin.') } catch (e) {} }
-      try { figma.ui.postMessage({ type: 'v21Done', data: await v21Run(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v21Step', text: t, pct: pct }) }), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v21Error', message: (e && e.message) || String(e) }) }
+      try { figma.ui.postMessage({ type: 'v21Done', data: await (msg.stylesOnly ? v21StylesOnly : v21Run)(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v21Step', text: t, pct: pct }) }), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v21Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v20Plan') {
       try { figma.ui.postMessage({ type: 'v20Planned', data: await v20Plan(function (t, pct) { figma.ui.postMessage({ type: 'v20Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v20Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v20Checkpoint') {

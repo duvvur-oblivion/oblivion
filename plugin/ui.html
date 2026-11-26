@@ -93,6 +93,7 @@
   <div class="sub"><b>❖ Icons</b>: dark Oblivion theme like every other page, sections arranged in side-by-side columns (each a stack of sections), and the old empty Iconsax frames removed.<br><b>Temporary avatar</b>: the "❖ Avatar · Oblivion" page and its set are deleted only if nothing on any page still uses them.<br><b>Old text styles</b> (text-*, line-through/*): remaining users move to their Oblivion style; a style is deleted only when nothing uses it.<br><b>Preview</b> changes nothing and downloads a report. <b>Apply</b> saves a version first. Hidden layers are never read.</div>
   <label class="cb"><input type="checkbox" id="ySaved"> I've saved a version (the plugin also saves one before applying)</label>
   <div class="row2" style="margin-top:10px"><button id="yPrev" class="ghost">Preview</button><button id="yApply" disabled>Apply</button></div>
+  <button id="yStyles">Fix old text styles only</button>
   <div class="bar"><i id="yBar"></i></div>
   <div class="now hidden" id="yNow"></div>
   <div class="checks hidden" id="yTotals"></div>
@@ -1111,12 +1112,13 @@
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
     var S = { busy: false, previewed: false, rounds: 0 }
     function row(a, b, cls) { return '<div><span>' + esc(a) + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(b) + '</b></div>' }
-    function render() { $('yPrev').disabled = S.busy; $('yApply').disabled = S.busy || !S.previewed || !$('ySaved').checked }
+    function render() { $('yStyles').disabled = S.busy; $('yPrev').disabled = S.busy; $('yApply').disabled = S.busy || !S.previewed || !$('ySaved').checked }
     function download(d, kind) { try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' })); a.download = 'oblivion-final-tidy-' + kind + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {} }
     function say(t) { $('yNow').className = 'now'; $('yNow').textContent = t }
     $('ySaved').onchange = render
     $('yPrev').onclick = function () { S.busy = true; $('yMsg').textContent = ''; render(); say('Checking…'); post({ type: 'v21Run', apply: false }) }
-    $('yApply').onclick = function () { S.busy = true; S.rounds = 0; $('yMsg').textContent = ''; render(); say('Saving a version, then tidying…'); post({ type: 'v21Run', apply: true, first: true }) }
+    $('yStyles').onclick = function () { S.busy = true; S.rounds = 0; S.only = true; $('yMsg').textContent = ''; render(); say('Saving a version, then moving texts to Oblivion styles…'); post({ type: 'v21Run', apply: true, first: true, stylesOnly: true }) }
+    $('yApply').onclick = function () { S.busy = true; S.rounds = 0; S.only = false; $('yMsg').textContent = ''; render(); say('Saving a version, then tidying…'); post({ type: 'v21Run', apply: true, first: true }) }
     window.addEventListener('message', function (event) {
       var m = event.data && event.data.pluginMessage
       if (!m || !/^v21/.test(m.type)) return
@@ -1133,7 +1135,7 @@
         var fails = (d.icons.failed || []).length + (d.avatar.failed || []).length + (st.failed || []).length
         if (fails) h += row('Problems (see report)', fails, 'bad')
         $('yTotals').className = 'checks'; $('yTotals').innerHTML = h
-        if (m.apply && st.partial && S.rounds < 10) { S.rounds++; say('Text styles: continuing (round ' + (S.rounds + 1) + ')…'); post({ type: 'v21Run', apply: true }); return }
+        if (m.apply && st.partial && S.rounds < 10) { S.rounds++; say('Text styles: continuing (round ' + (S.rounds + 1) + ')…'); post({ type: 'v21Run', apply: true, stylesOnly: !!S.only }); return }
         S.busy = false; S.previewed = true
         say(m.apply ? 'Done. The report is downloading.' : 'Preview finished. Nothing has changed. The report is downloading — tick the box and press Apply, or send it to me.')
         download(d, m.apply ? 'after-apply' : 'preview'); render()
