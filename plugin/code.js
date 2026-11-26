@@ -6060,12 +6060,17 @@ async function v19Library(apply, progress) {
   if (apply && !S.lib.started) { S.lib.started = true; await v19SetState(S) }
   for (var i = start; i < end; i++) {
     var set = sets[i]
+    // only one-colour Iconsax icons: flags, payment and brand logos keep their own colours
+    if (/^(flags?|payment icons?|snow|logos?|brands?)$/i.test(set.name.trim()) || !set.children.some(function (c) { return /Style\s*=/i.test(c.name) })) { if (L.skipped.length < 60) L.skipped.push(set.name + ' (not a one-colour icon set)'); continue }
     for (var v = 0; v < set.children.length; v++) {
       var comp = set.children[v]; if (comp.type !== 'COMPONENT') continue
       L.variants++
       var shapes = comp.findAll(function (n) { return V19_SHAPES[n.type] && n.visible !== false && n.opacity > 0 && (v19Visible(n.strokes).length || v19Visible(n.fills).length) })
       if (!shapes.length) continue
       if (shapes.every(function (n) { return /^Icon( secondary)?$/.test(n.name) && n.type === 'VECTOR' && !v19Visible(n.strokes).length })) { L.already++; continue }
+      var hues = {}
+      shapes.forEach(function (n) { v19Visible(n.fills).concat(v19Visible(n.strokes)).forEach(function (p) { var b = p.boundVariables && p.boundVariables.color; hues[b ? b.id : p.type === 'SOLID' ? [p.color.r, p.color.g, p.color.b].map(function (x) { return Math.round(x * 255) }).join(',') : p.type] = 1 }) })
+      if (Object.keys(hues).length > 1) { if (L.skipped.length < 60) L.skipped.push(set.name + ' · ' + comp.name + ' (several colours)'); continue }
       // group the drawing by tone: full strength → "Icon", see-through (Bulk / Twotone) → "Icon secondary"
       var tones = {}
       shapes.forEach(function (n) { var ps = v19Visible(n.fills).concat(v19Visible(n.strokes)), po = ps.length ? Math.min.apply(null, ps.map(function (p) { return p.opacity === undefined ? 1 : p.opacity })) : 1; var k = String(Math.round(n.opacity * po * 100) / 100); (tones[k] = tones[k] || []).push(n) })
@@ -6124,7 +6129,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '19.1 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '19.2 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }

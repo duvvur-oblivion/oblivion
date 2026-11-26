@@ -1099,7 +1099,7 @@
       if (s.components) h += row('Components checked', s.components) + row('Fully linked', s.components - s.needsWork, 'ok') + row('Need work', s.needsWork, s.needsWork ? 'bad' : 'ok')
       if (s.icons) h += row('Icons found', s.icons) + row(S.phase === 'verify' ? 'Icons still to fix' : 'Icons to fix', s.toFix, s.toFix ? 'bad' : 'ok')
       if (s.recorded) h += row('Icon tokens recorded', s.recorded)
-      if (S.lib) h += row('Icon drawings to rebuild / rebuilt', (S.lib.toRebuild || 0) + ' / ' + (S.lib.rebuilt || 0)) + (S.lib.skipped ? row('Icons left as they are (3+ tones)', S.lib.skipped) : '')
+      if (S.lib) h += row('Icon drawings to rebuild / rebuilt', (S.lib.toRebuild || 0) + ' / ' + (S.lib.rebuilt || 0)) + (S.lib.skipped ? row('Icons left as they are (flags, logos, 3+ tones)', S.lib.skipped) : '')
       if (s.applied) h += row('Icons recoloured', s.applied)
       if (s.missing) h += row('Icons without the new layer', s.missing, 'bad')
       if (s.failed) h += row('Problems (see report)', s.failed, 'bad')
@@ -1146,7 +1146,7 @@
       if (m.type === 'v19Ack') return
       if (m.type === 'v19Checkpointed') { $('wMsg').textContent = m.ok ? 'Version saved: "Before Oblivion icon fix".' : 'Could not save a version automatically; your own saved version is the backup.'; begin(true) }
       else if (m.type === 'v19Ready') {
-        if (!S.busy) return
+        if (!S.busy) { var pv = (m.data.state && m.data.state.preview) || {}; if (Object.keys(pv).length) { S.previewed = true; render() } return }
         S.pages = m.data.pages; S.state = m.data.state
         var key = S.phase === 'verify' ? 'preview' : S.phase, done = (m.data.state && m.data.state[key]) || {}
         S.queue = S.pages.filter(function (p) { return done[p.id] !== true }).map(function (p) { return p.id })
@@ -1173,7 +1173,7 @@
         S.sum.failed++; S.queue.shift(); render(); next()
       }
     })
-    render()
+    render(); post({ type: 'v19Init' })
   })()
 </script>
 <script>
