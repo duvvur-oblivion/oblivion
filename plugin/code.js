@@ -5941,7 +5941,7 @@ async function v19Reset(scope) {
 async function v19Page(pageId, mode, progress) {
   // hidden icons (e.g. a trailing icon that is switched off) must be reached too; the page walk itself never
   // opens instances, so this only lets us read the 1–2 layers inside each icon
-  figma.skipInvisibleInstanceChildren = false
+  figma.skipInvisibleInstanceChildren = true // v20: hidden layers are never read again (v19.7 ran out of memory)
   var page = await figma.getNodeByIdAsync(pageId)
   if (!page) throw new Error('Page not found')
   progress('Opening page…', 3); await tick()
@@ -6180,6 +6180,320 @@ async function v19Report(kind) {
     components: comps.sort(function (a, b) { return (a.verdict === b.verdict ? 0 : a.verdict === 'Needs work' ? -1 : 1) || a.page.localeCompare(b.page) }) }
 }
 // ==V19I-END==
+// ==V20-BEGIN==
+var V20_CATS = ["Essential", "Arrows", "Users", "Emails & messages", "Notifications", "Call", "Search", "Settings", "Security", "Files", "Archive & saved", "Content & editing", "Text & typography", "Design tools", "Grid & layout", "Video, audio & image", "Computers & devices", "Programming", "AI", "Business", "Money", "Shop", "Delivery", "Crypto & companies", "Location", "Buildings", "Car & transport", "Time", "Weather", "School & learning", "Support & feedback", "Astrology", "Christmas"]
+var V20_MAP = {"archive-add":10,"archive-minus":10,"archive-slash":10,"archive-tick":10,"archive":10,"book-saved":10,"book-square":10,"receipt-square":10,"save-2":10,"save-add":10,"save-minus":10,"save-remove":10,"arrange-horizontal-circle":1,"arrange-horizontal-square":1,"arrange-horizontal":1,"arrange-vertical-circle":1,"arrange-vertical-square":1,"arrange-vertical":1,"arrow-circle-down-2":1,"arrow-circle-down":1,"arrow-circle-left-2":1,"arrow-circle-left":1,"arrow-circle-right-2":1,"arrow-circle-right":1,"arrow-circle-up-2":1,"arrow-circle-up":1,"arrow-down-2":1,"arrow-down-3":1,"arrow-down":1,"arrow-forward-square":1,"arrow-forward":1,"arrow-left-2":1,"arrow-left-3":1,"arrow-left":1,"arrow-right-2":1,"arrow-right-3":1,"arrow-right":1,"arrow-rotate-left":1,"arrow-rotate-right":1,"arrow-square-down":1,"arrow-square-left":1,"arrow-square-right":1,"arrow-square-up":1,"arrow-swap-horizontal":1,"arrow-swap-vertical":1,"arrow-up-2":1,"arrow-up-3":1,"arrow-up":1,"back-square":1,"back":1,"convert":1,"export-circle":1,"export-curve":1,"export-square":1,"export":1,"import-circle":1,"import-curve":1,"import-square":1,"import":1,"login-curve":1,"login":1,"logout-curve":1,"logout":1,"receive-square-2":1,"receive-square":1,"receive":1,"refresh-2":1,"refresh-circle":1,"refresh-left-square":1,"refresh-right-square":1,"refresh-square":1,"refresh":1,"repeat-circle":1,"repeat":1,"transmit-sqaure-2":1,"transmit-square":1,"transmit":1,"aquarius":31,"gemini-2":31,"gemini":31,"man":31,"sagittarius":31,"woman":31,"bank":25,"building-3":25,"building-4":25,"building":25,"buildings-2":25,"buildings":25,"buliding":25,"courthouse":25,"hospital":25,"house-2":25,"house":25,"activity":19,"chart-1":19,"chart-2":19,"chart-21":19,"chart-fail":19,"chart-success":19,"chart":19,"diagram":19,"favorite-chart":19,"graph":19,"hashtag-square":19,"health":19,"home-hashtag":19,"home-trend-down":19,"home-trend-up":19,"personalcard":19,"presention-chart":19,"status-up":19,"trend-down":19,"trend-up":19,"call-add":5,"call-calling":5,"call-incoming":5,"call-minus":5,"call-outgoing":5,"call-received":5,"call-remove":5,"call-slash":5,"call":5,"airplane-square":26,"airplane":26,"bus":26,"car":26,"driving":26,"gas-station":26,"ship":26,"smart-car":26,"airdrop":16,"airpod":16,"airpods":16,"bluetooth-2":16,"bluetooth-circle":16,"bluetooth-rectangle":16,"bluetooth":16,"cloud-add":16,"cloud-change":16,"cloud-connection":16,"cloud-remove":16,"cpu-charge":16,"cpu-setting":16,"cpu":16,"devices":16,"driver-2":16,"driver-refresh":16,"driver":16,"electricity":16,"external-drive":16,"folder-connection":16,"game":16,"gameboy":16,"headphone":16,"headphones":16,"keyboard-open":16,"keyboard":16,"microscope":16,"mirroring-screen":16,"mobile":16,"monitor-mobbile":16,"monitor-recorder":16,"monitor":16,"mouse":16,"music-play":16,"printer-slash":16,"printer":16,"ram-2":16,"ram":16,"simcard-1":16,"simcard-2":16,"simcard":16,"speaker":16,"table-lamp":16,"watch-status":16,"watch":16,"weight-meter":16,"wrist-clock":16,"archive-book":11,"bill":11,"clipboard-close":11,"clipboard-export":11,"clipboard-import":11,"clipboard-text":11,"clipboard-tick":11,"copyright":11,"creative-commons":11,"document-cloud":11,"document-copy":11,"document-download":11,"document-favorite":11,"document-filter":11,"document-forward":11,"document-like":11,"document-previous":11,"document-sketch":11,"document-text-1":11,"document-text":11,"document-upload":11,"document":11,"edit-2":11,"edit":11,"menu-board":11,"note-1":11,"note-add":11,"note-favorite":11,"note-remove":11,"note-text":11,"note":11,"stickynote":11,"task-square":11,"task":11,"aave":23,"android":23,"ankr":23,"apple":23,"augur":23,"autonio":23,"avalanche":23,"be":23,"binance-coin":23,"binance-usd":23,"bitcoin":23,"blogger":23,"bootstrap":23,"cardano":23,"celo":23,"celsius":23,"chainlink":23,"civic":23,"dai":23,"dash":23,"decred":23,"dent":23,"dribbble":23,"dropbox":23,"educare":23,"emercoin":23,"enjin-coin":23,"eos":23,"ethereum-classic":23,"ethereum":23,"facebook":23,"figma-1":23,"figma":23,"framer":23,"ftx-token":23,"google-drive":23,"google-play":23,"google":23,"harmony":23,"hedera-hashgraph":23,"hex":23,"html-3":23,"html-5":23,"huobi-token":23,"icon":23,"illustrator":23,"iost":23,"java-script":23,"js":23,"kyber-network":23,"litecoin":23,"maker":23,"messenger":23,"monero":23,"nebulas":23,"nem":23,"nexo":23,"ocean-protocol":23,"okb":23,"okru":23,"ontology":23,"paypal":23,"photoshop":23,"polkadot":23,"polygon":23,"polyswarm":23,"python":23,"quant":23,"shutterstock":23,"siacoin":23,"slack":23,"snapchat":23,"solana":23,"spotify":23,"stacks":23,"stellar":23,"tenx":23,"tether":23,"the-graph":23,"theta":23,"thorchain":23,"trello":23,"triangle-logo":23,"trontron":23,"twitch":23,"ui-8":23,"usd-coin":23,"velas":23,"vibe":23,"wanchain-1":23,"wanchain":23,"whatsapp":23,"windows":23,"wing":23,"xd":23,"xiaomi":23,"xrp":23,"youtube":23,"zel":23,"zoom":23,"bitcoin-card":23,"bitcoin-convert":23,"bitcoin-refresh":23,"buy-crypto":23,"card-coin":23,"trade":23,"i-3-dcube-scan":22,"i-3-drotate":22,"i-3-dsquare":22,"box-1":22,"box-add":22,"box-remove":22,"box-search":22,"box-tick":22,"box-time":22,"box":22,"convert-3-dcube":22,"truck-fast":22,"truck-remove":22,"truck-tick":22,"truck-time":22,"truck":22,"additem":13,"backward-item":13,"bezier":13,"blend-2":13,"blend":13,"blur":13,"brush-2":13,"brush-3":13,"brush-big":13,"brush-square":13,"brush":13,"bucket-circle":13,"bucket-square":13,"bucket":13,"chemical-glass":13,"color-swatch":13,"colorfilter":13,"colors-square":13,"component":13,"copy-success":13,"copy":13,"designtools":13,"eraser":13,"forward-item":13,"layer":13,"lifebuoy":13,"magicpen":13,"main-component":13,"mask-left":13,"mask-right":13,"mask":13,"omega-circle":13,"omega-square":13,"paintbucket":13,"path-tool-2":13,"path-tool-square":13,"path-tool":13,"pen-add":13,"pen-close":13,"pen-remove":13,"pen-tool-2":13,"pen-tool":13,"recovery-convert":13,"ruler-pen":13,"ruler":13,"scissor":13,"shapes-1":13,"shapes":13,"size":13,"device-message":3,"direct-inbox":3,"direct-normal":3,"direct-notification":3,"direct-send":3,"direct":3,"directbox-default":3,"directbox-notif":3,"directbox-receive":3,"directbox-send":3,"message-2":3,"message-add-1":3,"message-add":3,"message-circle":3,"message-edit":3,"message-favorite":3,"message-minus":3,"message-notif":3,"message-remove":3,"message-search":3,"message-square":3,"message-text-1":3,"message-text":3,"message-tick":3,"message-time":3,"message":3,"messages-1":3,"messages-2":3,"messages-3":3,"messages":3,"sms-edit":3,"sms-notification":3,"sms-search":3,"sms-star":3,"sms-tracking":3,"sms":3,"i-3-dcube":0,"add-circle":0,"add-square":0,"add":0,"archive-box":0,"autobrightness":0,"battery-charging":0,"battery-disable":0,"battery-empty-1":0,"battery-empty":0,"battery-full":0,"box-2":0,"broom":0,"bubble":0,"cake":0,"cd":0,"chart-circle":0,"chrome":0,"close-circle":0,"close-square":0,"coffee":0,"computing":0,"crown-1":0,"crown":0,"cup":0,"danger":0,"diamonds":0,"discover":0,"emoji-happy":0,"emoji-normal":0,"emoji-sad":0,"filter-add":0,"filter-edit":0,"filter-remove":0,"filter-search":0,"filter-square":0,"filter-tick":0,"filter":0,"flag-2":0,"flag":0,"flash-circle":0,"flash-slash":0,"flash":0,"forbidden-2":0,"forbidden":0,"ghost":0,"glass":0,"grammerly":0,"hamberger-menu":0,"happyemoji":0,"home-2":0,"home-3":0,"home-wifi":0,"home":0,"info-circle":0,"information":0,"instagram":0,"judge":0,"lamp":0,"level":0,"milk":0,"minus-cirlce":0,"minus-square":0,"minus":0,"mirror":0,"more-circle":0,"more-square":0,"mouse-circle":0,"mouse-square":0,"pet":0,"pointer":0,"rank":0,"reserve":0,"safe-home":0,"send-2":0,"send":0,"share":0,"signpost":0,"slash":0,"slider":0,"smart-home":0,"sort":0,"sound":0,"speedometer":0,"status":0,"sticker":0,"story":0,"tag-cross":0,"tag-right":0,"tick-circle":0,"tick-square":0,"trash":0,"tree":0,"triangle":0,"trush-square":0,"verify":0,"warning-2":0,"weight":0,"wifi-square":0,"wifi":0,"folder-2":9,"folder-add":9,"folder-cloud":9,"folder-cross":9,"folder-favorite":9,"folder-minus":9,"folder-open":9,"folder":9,"i-3-square":14,"align-bottom":14,"align-horizontally":14,"align-left":14,"align-right":14,"align-top":14,"align-vertically":14,"convertshape-2":14,"convertshape":14,"crop":14,"element-2":14,"element-3":14,"element-4":14,"element-equal":14,"element-plus":14,"element":14,"fatrows":14,"format-circle":14,"format-square":14,"grid-1":14,"grid-2":14,"grid-3":14,"grid-4":14,"grid-5":14,"grid-6":14,"grid-7":14,"grid-8":14,"grid-9":14,"grid-edit":14,"grid-eraser":14,"grid-lock":14,"kanban":14,"maximize-1":14,"maximize-2":14,"maximize-3":14,"maximize-4":14,"maximize":14,"rotate-left":14,"rotate-right":14,"row-horizontal":14,"row-vertical":14,"slider-horizontal-1":14,"slider-horizontal":14,"slider-vertical-1":14,"slider-vertical":14,"arrow-square":24,"arrow":24,"direct-down":24,"direct-left":24,"direct-right":24,"direct-up":24,"global-edit":24,"global-refresh":24,"global-search":24,"global":24,"gps-slash":24,"gps":24,"location-add":24,"location-cross":24,"location-discover":24,"location-minus":24,"location-slash":24,"location-tick":24,"location":24,"map-1":24,"map":24,"picture-frame":24,"radar-2":24,"radar":24,"route-square":24,"routing-2":24,"routing":24,"card-add":20,"card-edit":20,"card-pos":20,"card-receive":20,"card-remove-1":20,"card-remove":20,"card-send":20,"card-slash":20,"card-tick-1":20,"card-tick":20,"card":20,"cards":20,"chart-square":20,"coin-1":20,"coin":20,"convert-card":20,"discount-circle":20,"discount-shape":20,"dollar-circle":20,"dollar-square":20,"empty-wallet-add":20,"empty-wallet-change":20,"empty-wallet-remove":20,"empty-wallet-tick":20,"empty-wallet-time":20,"empty-wallet":20,"math":20,"money-2":20,"money-3":20,"money-4":20,"money-add":20,"money-archive":20,"money-change":20,"money-forbidden":20,"money-recive":20,"money-remove":20,"money-send":20,"money-tick":20,"money-time":20,"money":20,"moneys":20,"percentage-circle":20,"percentage-square":20,"receipt-1":20,"receipt-21":20,"receipt-2":20,"receipt-add":20,"receipt-discount":20,"receipt-disscount":20,"receipt-edit":20,"receipt-item":20,"receipt-minus":20,"receipt-search":20,"receipt-text":20,"receipt":20,"security-card":20,"strongbox-2":20,"strongbox":20,"table-document":20,"tag-2":20,"tag":20,"ticket-2":20,"ticket-discount":20,"ticket-expired":20,"ticket-star":20,"ticket":20,"transaction-minus":20,"wallet-1":20,"wallet-2":20,"wallet-3":20,"wallet-add-1":20,"wallet-add":20,"wallet-check":20,"wallet-minus":20,"wallet-money":20,"wallet-remove":20,"wallet-search":20,"wallet":20,"lamp-charge":4,"lamp-on":4,"lamp-slash":4,"notification-1":4,"notification-bing":4,"notification-circle":4,"notification-favorite":4,"notification-status":4,"notification":4,"code-1":17,"code-circle":17,"code":17,"command-square":17,"command":17,"data-2":17,"data":17,"document-code-2":17,"document-code":17,"hashtag-down":17,"hashtag-up":17,"hashtag":17,"hierarchy-2":17,"hierarchy-3":17,"hierarchy-square-2":17,"hierarchy-square-3":17,"hierarchy-square":17,"hierarchy":17,"message-programming":17,"mobile-programming":17,"programming-arrow":17,"programming-arrows":17,"scroll":17,"sidebar-bottom":17,"sidebar-left":17,"sidebar-right":17,"sidebar-top":17,"award":29,"book-1":29,"book":29,"bookmark-2":29,"bookmark":29,"briefcase":29,"brifecase-cross":29,"brifecase-tick":29,"brifecase-timer":29,"calculator":29,"clipboard":29,"gift":29,"notepad-2":29,"notepad":29,"teacher":29,"search-favorite-1":6,"search-favorite":6,"search-normal-1":6,"search-normal":6,"search-status-1":6,"search-status":6,"search-zoom-in-1":6,"search-zoom-in":6,"search-zoom-out-1":6,"search-zoom-out":6,"alarm":8,"brodcast":8,"check":8,"eye-slash":8,"eye":8,"finger-cricle":8,"finger-scan":8,"key-square":8,"key":8,"lock-1":8,"lock-circle":8,"lock-slash":8,"lock":8,"password-check":8,"scan-barcode":8,"scan":8,"scanner":8,"scanning":8,"security-safe":8,"security-user":8,"security":8,"shield-cross":8,"shield-search":8,"shield-security":8,"shield-slash":8,"shield-tick":8,"shield":8,"unlock":8,"candle-2":7,"candle":7,"category-2":7,"category":7,"menu":7,"more-2":7,"more":7,"setting-2":7,"setting-3":7,"setting-4":7,"setting-5":7,"setting":7,"settings":7,"toggle-off-circle":7,"toggle-off":7,"toggle-on-circle":7,"toggle-on":7,"bag-2":21,"bag-cross-1":21,"bag-cross":21,"bag-happy":21,"bag-tick-2":21,"bag-tick":21,"bag-timer":21,"bag":21,"barcode":21,"shop-add":21,"shop-remove":21,"shop":21,"shopping-bag":21,"shopping-cart":21,"i-24-support":30,"dislike":30,"heart-add":30,"heart-circle":30,"heart-edit":30,"heart-remove":30,"heart-search":30,"heart-slash":30,"heart-tick":30,"heart":30,"like-1":30,"like-dislike":30,"like-shapes":30,"like-tag":30,"like":30,"lovely":30,"magic-star":30,"medal-star":30,"medal":30,"message-question":30,"ranking":30,"smileys":30,"star-1":30,"star-slash":30,"star":30,"unlimited":30,"calendar-1":27,"calendar-2":27,"calendar-add":27,"calendar-circle":27,"calendar-edit":27,"calendar-remove":27,"calendar-search":27,"calendar-tick":27,"calendar":27,"clock":27,"security-time":27,"timer-1":27,"timer-pause":27,"timer-start":27,"timer":27,"attach-circle":12,"attach-square":12,"eraser-square":12,"firstline":12,"language-circle":12,"language-square":12,"layout-maximize":12,"link-1":12,"link-2":12,"link-21":12,"link-circle":12,"link-square":12,"link":12,"paperclip-2":12,"paperclip":12,"pharagraphspacing":12,"quote-down-circle":12,"quote-down-square":12,"quote-down":12,"quote-up-circle":12,"quote-up-square":12,"quote-up":12,"smallcaps":12,"text-block":12,"text-bold":12,"text-italic":12,"text-underline":12,"text":12,"textalign-center":12,"textalign-justifycenter":12,"textalign-justifyleft":12,"textalign-justifyright":12,"textalign-left":12,"textalign-right":12,"translate":12,"people":2,"profile-2-user":2,"profile-add":2,"profile-circle":2,"profile-delete":2,"profile-remove":2,"profile-tick":2,"profile":2,"tag-user":2,"user-add":2,"user-cirlce-add":2,"user-edit":2,"user-minus":2,"user-octagon":2,"user-remove":2,"user-search":2,"user-square":2,"user-tag":2,"user-tick":2,"user":2,"audio-square":15,"backward-10-seconds":15,"backward-15-seconds":15,"backward-5-seconds":15,"backward":15,"camera-slash":15,"camera":15,"cut":15,"forward-10-seconds":15,"forward-15-seconds":15,"forward-5-seconds":15,"forward":15,"gallery-add":15,"gallery-edit":15,"gallery-export":15,"gallery-favorite":15,"gallery-import":15,"gallery-remove":15,"gallery-slash":15,"gallery-tick":15,"gallery":15,"image":15,"maximize-circle":15,"microphone-2":15,"microphone-slash-1":15,"microphone-slash":15,"microphone":15,"mini-music-sqaure":15,"music-circle":15,"music-dashboard":15,"music-filter":15,"music-library-2":15,"music-playlist":15,"music-square-add":15,"music-square-remove":15,"music-square-search":15,"music-square":15,"music":15,"musicnote":15,"next":15,"note-square":15,"pause-circle":15,"pause":15,"play-add":15,"play-circle":15,"play-cricle":15,"play-remove":15,"play":15,"previous":15,"radio":15,"record-circle":15,"record":15,"repeate-music":15,"repeate-one":15,"screenmirroring":15,"shuffle":15,"stop-circle":15,"stop":15,"subtitle":15,"video-add":15,"video-circle":15,"video-horizontal":15,"video-octagon":15,"video-play":15,"video-remove":15,"video-slash":15,"video-square":15,"video-tick":15,"video-time":15,"video-vertical":15,"video":15,"voice-cricle":15,"voice-square":15,"volume-cross":15,"volume-high":15,"volume-low-1":15,"volume-low":15,"volume-mute":15,"volume-slash":15,"volume-up":15,"volume":15,"cloud-cross":28,"cloud-drizzle":28,"cloud-fog":28,"cloud-lightning":28,"cloud-minus":28,"cloud-notif":28,"cloud-plus":28,"cloud-snow":28,"cloud-sunny":28,"cloud":28,"drop":28,"flashy":28,"moon":28,"sun-1":28,"sun-fog":28,"sun":28,"wind-2":28,"wind":28,"ai-ac":18,"ai-add":18,"ai-antenna":18,"ai-commentary":18,"ai-fuel-tank":18,"ai-heart-square":18,"ai-homepage":18,"ai-hospital":18,"ai-housing":18,"ai-landscape":18,"ai-loveletter":18,"ai-record-video":18,"ai-sand-timer":18,"ai-send-message":18,"ai-shape-triangle":18,"ai-syringe":18,"ai-tag-price":18,"ai-tools":18,"ai-users":18,"ai-water-cycle":18,"ai-weight":18,"enhance-prize":18,"enhance-user-ai":18,"musical-note-ai":18,"smart-bag":18,"smart-cursor":18,"smart-lock-ai":18,"arrow-back":1,"arrow-down-01":1,"arrow-down-02":1,"arrow-down-03":1,"arrow-down-04":1,"arrow-left-01":1,"arrow-left-02":1,"arrow-left-03":1,"arrow-left-04":1,"arrow-right-01":1,"arrow-right-02":1,"arrow-right-03":1,"arrow-right-04":1,"arrow-swap-01":1,"arrow-swap-02":1,"arrow-swap-03":1,"arrow-transfer-01":1,"arrow-transfer-02":1,"arrow-up-01":1,"arrow-up-02":1,"arrow-up-03":1,"arrow-up-04":1,"convert-arrow":1,"export-arrow-01":1,"export-arrow-02":1,"export-circle-01":1,"export-circle-02":1,"import-arrow-01":1,"import-arrow-02":1,"import-circle-01":1,"import-circle-02":1,"login-01":1,"login-02":1,"logout-01":1,"logout-02":1,"receive-square-01":1,"receive-square-02":1,"received":1,"redo-arrow":1,"refresh-arrow-01":1,"refresh-arrow-02":1,"refresh-left":1,"refresh-right":1,"repeat-arrow":1,"send-square-01":1,"send-square-02":1,"swap-horizontal-01":1,"swap-horizontal-02":1,"swap-horizontal-03":1,"undo-arrow":1,"building-5":25,"chart-3":19,"presentation-chart":19,"angel-1":32,"angel-2":32,"ball-10":32,"ball-11":32,"ball-12":32,"ball-13":32,"ball-14":32,"ball-16":32,"ball-19":32,"ball-20":32,"ball-21":32,"ball-22":32,"ball-23":32,"ball-25":32,"ball-26":32,"ball-27":32,"ball-28":32,"ball-29":32,"ball-2":32,"ball-3":32,"ball-4":32,"ball-5":32,"ball-6":32,"ball-7":32,"ball-8":32,"ball-9":32,"balll-24":32,"baloons-1":32,"bell-2":32,"bell":32,"birds":32,"booking-snow":32,"cake-4":32,"calendar-3":32,"calendar-4":32,"calendar-christmas":32,"calendar-tree":32,"candy-1":32,"candy-2":32,"candy-3":32,"candy-cane-3":32,"candy-cane-6":32,"candy-cane-7":32,"candy-cane":32,"candy":32,"christmas-bell":32,"christmas-bow":32,"christmas-card":32,"christmas-house":32,"christmas-shoes":32,"christmas-sweater":32,"christmas-tree":32,"christmas-wreath":32,"clock-2":32,"decor":32,"deer":32,"email-snow":32,"fire-11":32,"fire-9":32,"fire":32,"fireworks-2":32,"fireworks-3":32,"fireworks-7":32,"fireworks":32,"gift-11":32,"gift-13":32,"gift-14":32,"gift-15":32,"gift-16":32,"gift-17":32,"gift-18":32,"gift-20":32,"gift-21":32,"gift-3":32,"gift-4":32,"gift-5":32,"gift-6":32,"gift-7":32,"gift-9":32,"gift-bag":32,"gift-cupcake":32,"hanging-ornament":32,"hat-3":32,"hat":32,"ho-ho-ho":32,"holiday-icons":32,"horseshoe":32,"lamp-christmas":32,"lantern-star":32,"lollipop":32,"magic-wand":32,"magic":32,"mistletoe":32,"mitten":32,"paper-1":32,"paper-3":32,"party-hat":32,"party-popper":32,"reindeer-antlers":32,"reindeer-arch":32,"reindeer-face":32,"santa-2":32,"santa-face":32,"santa-hat":32,"santa-mouth":32,"santa":32,"serving-dome":32,"shop-gift":32,"shop-snow":32,"ski":32,"sleigh-2":32,"sleigh-3":32,"snow-10":32,"snow-11":32,"snow-12":32,"snow-13":32,"snow-14":32,"snow-15":32,"snow-16":32,"snow-2":32,"snow-3":32,"snow-4":32,"snow-5":32,"snow-8":32,"snow-9":32,"snow":32,"snowman-2":32,"snowman-3":32,"snowman-5":32,"snowman-6":32,"snowman-7":32,"snowman":32,"socks-2":32,"socks":32,"sparkler":32,"star-2":32,"star-3":32,"star-4":32,"star-6":32,"star-garland":32,"stars":32,"stick-2":32,"stick-3":32,"stick":32,"toy-2":32,"toy-3":32,"toy-4":32,"toy-5":32,"toy-6":32,"toy-9":32,"tree-2":32,"tree-3":32,"winter-boots":32,"winter-mitten":32,"winter-pattern":32,"zipline":32,"gift-10":32,"gift-2":32,"hat-2":32,"socks-3":32,"ball-15":32,"christmas-ball-05":32,"fire-10":32,"snowman-1":32,"candy-cane-8":32,"fireworks-7celebration-festivity-event-party-display-explosions":32,"mitten-2":32,"monitor-mobile":16,"telescope":16,"document-normal":11,"document-text-2":11,"aave-(aave)":23,"ankr-(ankr)":23,"augur-(rep)":23,"autonio-(niox)":23,"avalanche-avax":23,"behance":23,"binance-coin-(bnb)":23,"binance-usd-busd":23,"bitcoin-(btc)":23,"cardano-(ada)":23,"celo-celo":23,"celsius-(cel)-":23,"chainlink-(link)":23,"civic-cvc":23,"dai-(dai)":23,"dash-dash-navigation-control-speed-transportation-route":23,"decred-(dcr)":23,"dent-dental-care-toothbrush-oral-hygiene-checkup-smile":23,"educare-(ekt)":23,"emercoin-(emc)":23,"enjin-coin-(enj)":23,"eos-(eos)":23,"ethereum-(eth)":23,"ethereum-classic-(etc)":23,"figma-circle":23,"ftx-token-(ftt)":23,"harmony-(one)":23,"hedera-hashgraph-(hbar)":23,"hex-(hex)":23,"huobi-token-(ht)":23,"icon-(icx)":23,"iost-iost":23,"javascript":23,"kyber-network-(knc)":23,"litecoin(ltc)":23,"maker-(mkr)":23,"monero-(xmr)":23,"nebulas-(nas)":23,"nem-(xem)":23,"nexo-nexo":23,"ocean-protocol-ocean":23,"ok-app":23,"okb-(okb)":23,"ontology-knowledge-structure-concept-map-semantics-information":23,"polkadot-(dot)":23,"polygon-(matic)":23,"polyswarm-(nct)":23,"quant-(qnt)":23,"siacoin-(sc)":23,"solana-(sol)":23,"stacks-stx":23,"stellar-(xlm)":23,"tenx-(pay)":23,"tether-usdt":23,"the-graph-(grt)":23,"theta-(theta)":23,"thorchain-(rune)":23,"trontron-(trx)":23,"ui8":23,"usd-coin-(usdc)":23,"velas-(vlx)":23,"vibe-(vibe)":23,"vuesax":23,"wanchain-(wan)-1":23,"wanchain-(wan)":23,"wing-wing-fly-flight-aircraft-aerodynamics-wingspan":23,"xrp-(xrp)":23,"zel-(zel)":23,"avalanche-(avax)":23,"binance-usd-(busd)":23,"celo-(celo)":23,"civic-(cvc)":23,"dash-(dash)":23,"dent-(dent)":23,"icon-icx":23,"iost-(iost)":23,"monero-xmr":23,"ocean-protocol-(ocean)":23,"ontology-ontology-knowledge-structure-concept-map-data-relationships":23,"polkadot-dot":23,"tether-(usdt)":23,"vibe-vibe":23,"wing-(wing)":23,"xrp-xrp-cryptocurrency-digital-asset-blockchain-payment-transactions":23,"ankr-ankr":23,"dash-dash":23,"dent-dental-care-oral-health-toothbrush-teeth-cleaning":23,"hex-hex":23,"huobi-token-ht":23,"maker-mkr":23,"nexo-(nexo)":23,"ontology-(ont)":23,"solana-sol":23,"trontron-trx":23,"wing-wing-flight-aviation-aircraft-freedom-soar":23,"xrp-xrp":23,"celsius-(cel)":23,"dent-dental-care-tooth-health-hygiene-checkup":23,"emercoin-emc":23,"ethereum-eth":23,"tenx-pay":23,"wing-wing":23,"ontology-knowledge-structure-concept-map-relationship-data-model":23,"stellar-xlm":23,"dent-dental-care-tooth-hygiene-oral-health-cleaning":23,"ontology-knowledge-structure-concept-mapping-semantic-relation-data-model":23,"wing-wing-flight-aerodynamics-transportation-freedom-aviation":23,"3d-cube-scan":22,"3d-rotate":22,"3d-square":22,"convert-3d-cube":22,"add-item":13,"mask-1":13,"mask-2":13,"paint-brush-2":13,"paint-brush":13,"paint-roller":13,"path-2":13,"path-square":13,"path":13,"chatbox":3,"conversation-box":3,"message-bubble":3,"messages-bubbles-2":3,"3dcube":0,"battery-2bars":0,"happy":0,"minus-circle":0,"trash-square":0,"3square":14,"align-left-2":14,"align-top-2":14,"grid-add":14,"grid-equal":14,"grids-4":14,"layout-adjust":14,"left-bar-grid":14,"left-sidebar-grid":14,"top-bottom-grid":14,"receipt-2-1":20,"notification-2":4,"book-open":29,"note-2":29,"search":6,"finger-circle":8,"padlock":8,"3-dots-more":7,"24-support":30,"ranking-2":30,"calendar-date":27,"hourglass":27,"link-3":12,"link-4":12,"paragraphspacing":12,"profile-2user":2,"user-circle-add":2,"user-hexagon":2,"mini-music-square":15,"play-circle-1":15,"voice-circle":15,"repeat-music":15,"snowflake":28}
+// ═════════════════════════════════════════════════════════════
+// ICONS PAGE LAYOUT (v20)
+//  Gives ❖ Icons the same look as the other component pages: the page frame, the
+//  structural-component-header (title "Icons" + description) and one section per Iconsax
+//  category, each icon set in a tile with its name under it. Brands, flags, payment and other
+//  multi-colour sets go in their own section at the end.
+//  Only moves the icon sets into the new frame: nothing is redrawn, renamed or deleted, and
+//  instances elsewhere keep working. Layout and tokens are copied from a real page (Button).
+//  Low memory: one page loaded for reference, small batches, no walk into instances.
+// ═════════════════════════════════════════════════════════════
+var V20_STORE = 'ob-iconpage20-v1'
+var V20_SPECIAL = /^(flags?|payment icons?|snow|logos?|brands?)$/i
+var V20_SPECIAL_LABEL = 'Brands, flags & payment'
+var V20_OTHER_LABEL = 'Other icons'
+function v20Key() { return V20_STORE + ':' + figma.root.id }
+async function v20State() { return (await figma.clientStorage.getAsync(v20Key())) || null }
+async function v20SetState(s) { await figma.clientStorage.setAsync(v20Key(), s) }
+async function v20Reset() { await figma.clientStorage.deleteAsync(v20Key()) }
+function v20IconsPage() { return figma.root.children.find(function (p) { return /^\s*❖\s*icons\s*$/i.test(p.name) || /^\s*icon\s*2\s*$/i.test(p.name) }) }
+var V20_TOK = null
+function v20Cat(name) {
+  var n = String(name).trim().toLowerCase().replace(/[\s_]+/g, '-')
+  if (V20_MAP[n] !== undefined) return V20_CATS[V20_MAP[n]]
+  var m = n.replace(/-?\d+$/, '')
+  if (V20_MAP[m] !== undefined) return V20_CATS[V20_MAP[m]]
+  if (!V20_TOK) {
+    var cnt = {}
+    Object.keys(V20_MAP).forEach(function (k) { var t = k.split('-')[0]; cnt[t] = cnt[t] || {}; cnt[t][V20_MAP[k]] = (cnt[t][V20_MAP[k]] || 0) + 1 })
+    V20_TOK = {}
+    Object.keys(cnt).forEach(function (t) { var best = null, tot = 0; for (var c in cnt[t]) { tot += cnt[t][c]; if (best === null || cnt[t][c] > cnt[t][best]) best = c } if (tot >= 2 && cnt[t][best] / tot >= 0.6) V20_TOK[t] = V20_CATS[best] })
+  }
+  var t0 = m.split('-')[0]
+  if (V20_TOK[t0]) return V20_TOK[t0]
+  return V20_OTHER_LABEL
+}
+function v20IsSpecial(set) { return V20_SPECIAL.test(set.name.trim()) || !set.children.some(function (c) { return /Style\s*=/i.test(c.name) }) }
+function v20Texts(root, depth) {
+  var out = [], stack = [[root, 0]]
+  while (stack.length) {
+    var it = stack.pop(), n = it[0]
+    if (n.type === 'TEXT') { out.push(n); continue }
+    if (n.type === 'INSTANCE' && n !== root) continue
+    if (it[1] < depth && n.children) for (var i = 0; i < n.children.length; i++) stack.push([n.children[i], it[1] + 1])
+  }
+  return out
+}
+function v20Size(t) { return t.fontSize === figma.mixed ? 0 : t.fontSize }
+// finds a real component page with the standard header, its page frame and a section to copy
+async function v20FindRef(iconsPage) {
+  var pages = figma.root.children.filter(function (p) { return p !== iconsPage && /^\s*❖/.test(p.name) })
+  pages.sort(function (a, b) { return (/^\s*❖\s*button\s*$/i.test(b.name) ? 1 : 0) - (/^\s*❖\s*button\s*$/i.test(a.name) ? 1 : 0) })
+  for (var pi = 0; pi < pages.length && pi < 8; pi++) {
+    var p = pages[pi]
+    await p.loadAsync()
+    var level = p.children.slice(), header = null, mainChecks = 0
+    for (var d = 0; d < 3 && !header && level.length; d++) {
+      var nextLevel = []
+      for (var i = 0; i < level.length && !header && i < 600; i++) {
+        var n = level[i]
+        if (n.type === 'INSTANCE') {
+          if (/structural-component-header/i.test(n.name)) header = n
+          else if (mainChecks < 30) { mainChecks++; var mc = null; try { mc = await v9Timeout(n.getMainComponentAsync(), 3000, null) } catch (e) {} if (mc && (/structural-component-header/i.test(mc.name) || (mc.parent && mc.parent.type === 'COMPONENT_SET' && /structural-component-header/i.test(mc.parent.name)))) header = n }
+          continue
+        }
+        if (n.type === 'COMPONENT_SET' || n.type === 'COMPONENT') continue
+        if (n.children) for (var c = 0; c < n.children.length; c++) nextLevel.push(n.children[c])
+      }
+      level = nextLevel
+    }
+    if (!header) continue
+    var frame = header; while (frame.parent && frame.parent.type !== 'PAGE') frame = frame.parent
+    if (frame === header) frame = null
+    // the header's own parent is the column the sections sit in
+    var column = header.parent && header.parent.type !== 'PAGE' ? header.parent : null
+    var section = null, title = null, desc = null
+    if (column && column.children) {
+      for (var s = 0; s < column.children.length && !section; s++) {
+        var cand = column.children[s]
+        if (cand === header || cand.type !== 'FRAME' || !cand.layoutMode || cand.layoutMode === 'NONE') continue
+        var ts = v20Texts(cand, 3)
+        if (!ts.length) continue
+        section = cand
+        ts.sort(function (a, b) { return v20Size(b) - v20Size(a) })
+        title = ts[0]
+        var rest = ts.slice(1).filter(function (t) { return t.characters.length > 20 }).sort(function (a, b) { return b.characters.length - a.characters.length })
+        desc = rest[0] || null
+      }
+    }
+    return { page: p, header: header, frame: frame, column: column, section: section, title: title, desc: desc }
+  }
+  return null
+}
+function v20Describe(n) {
+  if (!n) return null
+  var o = { name: n.name, type: n.type, w: Math.round(n.width), h: Math.round(n.height) }
+  if ('layoutMode' in n) { o.layout = n.layoutMode; o.padding = [n.paddingTop, n.paddingRight, n.paddingBottom, n.paddingLeft]; o.gap = n.itemSpacing; o.tokens = Object.keys(n.boundVariables || {}) }
+  if (n.type === 'TEXT') { o.text = n.characters.slice(0, 80); o.size = v20Size(n); o.styled = !!n.textStyleId }
+  return o
+}
+var V20_FIELDS = ['layoutMode', 'layoutWrap', 'primaryAxisAlignItems', 'counterAxisAlignItems', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', 'counterAxisSpacing', 'cornerRadius', 'clipsContent', 'strokeWeight', 'strokeAlign']
+var V20_BIND = ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', 'counterAxisSpacing', 'topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius', 'width', 'minWidth', 'maxWidth']
+async function v20CopyLook(from, to) {
+  V20_FIELDS.forEach(function (f) { try { if (f in from && from[f] !== figma.mixed && !(f === 'layoutWrap' && from.layoutMode !== 'HORIZONTAL')) to[f] = from[f] } catch (e) {} })
+  try { to.fills = from.fills } catch (e) {}
+  try { to.strokes = from.strokes } catch (e) {}
+  try { if (from.effectStyleId) await to.setEffectStyleIdAsync(from.effectStyleId); else to.effects = from.effects } catch (e) {}
+  var bv = from.boundVariables || {}
+  for (var i = 0; i < V20_BIND.length; i++) {
+    var f = V20_BIND[i]; if (!bv[f] || f === 'width') continue
+    try { var v = await figma.variables.getVariableByIdAsync(bv[f].id); if (v) to.setBoundVariable(f, v) } catch (e) {}
+  }
+  var modes = from.explicitVariableModes || {}
+  for (var cid in modes) { try { var col = await figma.variables.getVariableCollectionByIdAsync(cid); if (col) to.setExplicitVariableModeForCollection(col, modes[cid]) } catch (e) {} }
+}
+async function v20LoadFonts(t) { var fs = []; try { fs = t.characters.length ? t.getRangeAllFontNames(0, t.characters.length) : [t.fontName] } catch (e) {} for (var i = 0; i < fs.length; i++) { try { await figma.loadFontAsync(fs[i]) } catch (e) {} } }
+async function v20SetText(t, s) { await v20LoadFonts(t); t.characters = s }
+function v20Var(T, names) { for (var i = 0; i < names.length; i++) if (T.NEW[names[i]]) return T.NEW[names[i]]; return null }
+function v20Bind(node, field, v, fallback) { try { node[field] = fallback; if (v) node.setBoundVariable(field, v) } catch (e) {} }
+
+// read-only: what the page will look like
+async function v20Plan(progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = v20IconsPage(); if (!page) throw new Error('The ❖ Icons page was not found.')
+  progress('Looking at a normal component page (Button) to copy its layout…', 10); await tick()
+  var ref = await v20FindRef(page)
+  progress('Reading ❖ Icons…', 50); await tick()
+  await page.loadAsync()
+  var sets = page.findAllWithCriteria({ types: ['COMPONENT_SET'] })
+  var groups = {}, other = [], special = []
+  sets.forEach(function (s) {
+    var label = v20IsSpecial(s) ? V20_SPECIAL_LABEL : v20Cat(s.name)
+    groups[label] = (groups[label] || 0) + 1
+    if (label === V20_OTHER_LABEL) other.push(s.name)
+    if (label === V20_SPECIAL_LABEL) special.push(s.name)
+  })
+  var loose = page.findAllWithCriteria({ types: ['COMPONENT'] }).filter(function (c) { return !(c.parent && c.parent.type === 'COMPONENT_SET') })
+  var st = await v20State(), existing = st && st.frameId ? await figma.getNodeByIdAsync(st.frameId) : null
+  var order = V20_CATS.concat([V20_OTHER_LABEL, V20_SPECIAL_LABEL]).filter(function (l) { return groups[l] })
+  return {
+    tool: 'Oblivion icons page layout v20 (preview, nothing changed)', file: figma.root.name, date: new Date().toISOString(),
+    reference: ref ? { page: ref.page.name.trim(), header: v20Describe(ref.header), pageFrame: v20Describe(ref.frame), column: v20Describe(ref.column), section: v20Describe(ref.section), sectionTitle: v20Describe(ref.title), sectionDescription: v20Describe(ref.desc) } : null,
+    iconsPage: { name: page.name.trim(), topLevel: page.children.slice(0, 60).map(function (n) { return n.type + ' · ' + n.name + ' (' + Math.round(n.width) + '×' + Math.round(n.height) + ')' }), topLevelCount: page.children.length, iconSets: sets.length, looseComponents: loose.length, looseExamples: loose.slice(0, 20).map(function (c) { return c.name }) },
+    sections: order.map(function (l) { return { label: l, sets: groups[l] } }),
+    otherIcons: other, specialSets: special,
+    alreadyStarted: !!existing, ready: !!ref && sets.length > 0
+  }
+}
+
+// apply step 1: build the empty page frame, header and sections
+async function v20Setup(progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = v20IconsPage(); if (!page) throw new Error('The ❖ Icons page was not found.')
+  var st = await v20State()
+  if (st && st.frameId && await figma.getNodeByIdAsync(st.frameId)) return { resumed: true, next: st.next, total: st.total }
+  var T = await v14Tokens()
+  progress('Reading the Button page layout…', 5); await tick()
+  var ref = await v20FindRef(page)
+  if (!ref) throw new Error('Could not find a component page with the standard header to copy. Nothing was changed.')
+  await page.loadAsync()
+  var sets = page.findAllWithCriteria({ types: ['COMPONENT_SET'] })
+  if (!sets.length) throw new Error('No icon sets found on ❖ Icons. Nothing was changed.')
+  // where the old content starts: the new page frame goes there, the rest moves right at the end
+  var minX = Infinity, minY = Infinity
+  page.children.forEach(function (n) { minX = Math.min(minX, n.x); minY = Math.min(minY, n.y) })
+  if (!isFinite(minX)) { minX = 0; minY = 0 }
+  try { await figma.setCurrentPageAsync(page) } catch (e) {}
+  progress('Building the page frame and header…', 15); await tick()
+  // page frame (outer) and column (where the header and sections sit) — same as the reference
+  var outer = figma.createFrame(); page.appendChild(outer)
+  outer.name = ref.frame ? ref.frame.name.replace(/button/ig, 'Icons') : 'Icons'
+  outer.setPluginData('oblivionIconsPage', '1')
+  var src = ref.frame || ref.column
+  if (src) await v20CopyLook(src, outer)
+  if (!ref.column || ref.column === ref.frame || !ref.frame) { try { outer.layoutWrap = 'NO_WRAP' } catch (e) {} outer.layoutMode = 'VERTICAL' }
+  if (!outer.layoutMode || outer.layoutMode === 'NONE') { outer.layoutMode = 'VERTICAL'; v20Bind(outer, 'itemSpacing', v20Var(T, ['space/layout/section']), 48); ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom'].forEach(function (f) { v20Bind(outer, f, v20Var(T, ['space/layout/page-margin']), 64) }); if (!outer.fills.length) { var cv = v20Var(T, ['color/surface/canvas']); if (cv) outer.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', cv)] } }
+  outer.resize(src ? src.width : Math.max(1200, ref.header.width + 128), 400)
+  try { outer.primaryAxisSizingMode = outer.layoutMode === 'VERTICAL' ? 'AUTO' : 'FIXED'; outer.counterAxisSizingMode = outer.layoutMode === 'VERTICAL' ? 'FIXED' : 'AUTO' } catch (e) {}
+  outer.x = minX; outer.y = minY
+  var column = outer
+  if (ref.frame && ref.column && ref.column !== ref.frame) {
+    column = figma.createFrame(); outer.appendChild(column); column.name = ref.column.name
+    await v20CopyLook(ref.column, column)
+    try { column.layoutWrap = 'NO_WRAP' } catch (e) {} column.layoutMode = 'VERTICAL'
+    column.resize(ref.column.width, 400)
+    try { column.primaryAxisSizingMode = 'AUTO'; column.layoutSizingHorizontal = ref.column.layoutSizingHorizontal || 'FIXED'; column.layoutSizingVertical = 'HUG' } catch (e) {}
+  }
+  // header: a copy of the real header instance, with the page name and description changed
+  var refName = ref.page.name.replace(/[❖☐]/g, '').trim()
+  var header = ref.header.clone(); column.appendChild(header)
+  try { header.layoutSizingHorizontal = ref.header.layoutSizingHorizontal || 'FILL' } catch (e) {}
+  var hts = header.findAll(function (n) { return n.type === 'TEXT' })
+  var nIcons = sets.filter(function (s) { return !v20IsSpecial(s) }).length
+  var descText = nIcons + ' Iconsax icons, each in 6 styles (Linear, Outline, Bold, Bulk, Broken, Twotone), grouped by category. Every one-colour icon is one shape named "Icon", coloured by color/icon/primary; components override it with their own icon token. Brands, flags and payment logos keep their own colours.'
+  var longest = null
+  hts.forEach(function (t) { if (t.characters.length > 40 && (!longest || t.characters.length > longest.characters.length)) longest = t })
+  var esc = refName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), word = new RegExp('\\b' + esc + '\\b', 'g')
+  for (var h = 0; h < hts.length; h++) {
+    var t = hts[h], ch = t.characters
+    try {
+      if (t === longest) await v20SetText(t, descText)
+      else if (ch.trim().toLowerCase() === refName.toLowerCase()) await v20SetText(t, 'Icons')
+      else if (ch.length < 80 && word.test(ch)) { word.lastIndex = 0; await v20SetText(t, ch.replace(word, 'Icons')) }
+      word.lastIndex = 0
+    } catch (e) {}
+  }
+  // sections
+  var groups = {}
+  sets.forEach(function (s) { var l = v20IsSpecial(s) ? V20_SPECIAL_LABEL : v20Cat(s.name); (groups[l] = groups[l] || []).push(s) })
+  var order = V20_CATS.concat([V20_OTHER_LABEL, V20_SPECIAL_LABEL]).filter(function (l) { return groups[l] })
+  var gapVar = v20Var(T, ['space/gap/2x-large', 'space/layout/gutter']), smallVar = v20Var(T, ['space/gap/small'])
+  var styles = await figma.getLocalTextStylesAsync()
+  var hStyle = styles.find(function (s) { return s.name === 'Oblivion/Heading/Medium' }), bStyle = styles.find(function (s) { return s.name === 'Oblivion/Body/Medium' })
+  var txtPrimary = v20Var(T, ['color/text/primary']), txtSecondary = v20Var(T, ['color/text/secondary'])
+  async function newText(style, colour, s) {
+    try { await figma.loadFontAsync({ family: 'Inter', style: 'Regular' }) } catch (e) {}
+    var t = figma.createText()
+    if (style) { try { await figma.loadFontAsync(style.fontName); await t.setTextStyleIdAsync(style.id) } catch (e) {} }
+    t.characters = s
+    if (colour) t.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }, 'color', colour)]
+    return t
+  }
+  var S = { frameId: outer.id, pageId: page.id, sections: [], next: { s: 0, i: 0 }, total: sets.length, moved: 0, ref: ref.page.name.trim(), started: new Date().toISOString() }
+  for (var g = 0; g < order.length; g++) {
+    var label = order[g], list = groups[label]
+    progress('Section ' + (g + 1) + ' / ' + order.length + ': ' + label, 20 + Math.round(70 * g / order.length)); await tick()
+    var sec = figma.createFrame(); column.appendChild(sec); sec.name = label
+    if (ref.section) await v20CopyLook(ref.section, sec)
+    if (!sec.layoutMode || sec.layoutMode === 'NONE') { sec.fills = []; v20Bind(sec, 'itemSpacing', v20Var(T, ['space/gap/large', 'space/gap/medium']), 16) }
+    try { sec.layoutWrap = 'NO_WRAP' } catch (e) {} sec.layoutMode = 'VERTICAL'; sec.counterAxisAlignItems = 'MIN'
+    try { sec.layoutSizingHorizontal = 'FILL'; sec.layoutSizingVertical = 'HUG' } catch (e) {}
+    var title = null
+    if (ref.title) { title = ref.title.clone(); sec.appendChild(title); try { await v20SetText(title, label) } catch (e) {} }
+    else { title = await newText(hStyle, txtPrimary, label); sec.appendChild(title) }
+    var dtext = label === V20_SPECIAL_LABEL ? list.length + ' multi-colour sets. These keep their own colours and are not linked to color/icon/primary.' : label === V20_OTHER_LABEL ? list.length + ' icons without an Iconsax category.' : list.length + ' icons · Iconsax category "' + label + '".'
+    if (ref.desc) { var dd = ref.desc.clone(); sec.appendChild(dd); try { await v20SetText(dd, dtext) } catch (e) {} }
+    else { var dn = await newText(bStyle, txtSecondary, dtext); sec.appendChild(dn) }
+    var grid = figma.createFrame(); sec.appendChild(grid); grid.name = 'Icons · ' + label; grid.fills = []; grid.clipsContent = false
+    grid.layoutMode = 'HORIZONTAL'; grid.layoutWrap = 'WRAP'
+    v20Bind(grid, 'itemSpacing', gapVar, 32); v20Bind(grid, 'counterAxisSpacing', gapVar, 32)
+    try { grid.layoutSizingHorizontal = 'FILL'; grid.layoutSizingVertical = 'HUG' } catch (e) {}
+    list.sort(function (a, b) { return a.name.localeCompare(b.name) })
+    S.sections.push({ label: label, gridId: grid.id, ids: list.map(function (s) { return s.id }) })
+    await tick()
+  }
+  await v20SetState(S)
+  try { figma.viewport.scrollAndZoomIntoView([header]) } catch (e) {}
+  progress('Header and sections ready', 100)
+  return { resumed: false, sections: S.sections.length, total: S.total, next: S.next }
+}
+
+// apply step 2 (repeated): move up to 60 icon sets into their section, each in a small tile with its name
+async function v20Move(progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var S = await v20State(); if (!S) throw new Error('Press Apply again: the layout was not set up yet.')
+  var page = await figma.getNodeByIdAsync(S.pageId); await page.loadAsync()
+  var T = await v14Tokens(), smallVar = v20Var(T, ['space/gap/small']), cap = v20Var(T, ['color/text/secondary'])
+  var styles = await figma.getLocalTextStylesAsync(), cs = styles.find(function (s) { return s.name === 'Oblivion/Caption/Medium' }) || styles.find(function (s) { return s.name === 'Oblivion/Body/Small' })
+  try { await figma.loadFontAsync({ family: 'Inter', style: 'Regular' }) } catch (e) {}
+  if (cs) { try { await figma.loadFontAsync(cs.fontName) } catch (e) {} }
+  var done = 0, failed = []
+  while (done < 60 && S.next.s < S.sections.length) {
+    var sec = S.sections[S.next.s]
+    if (S.next.i >= sec.ids.length) { S.next = { s: S.next.s + 1, i: 0 }; continue }
+    var grid = await figma.getNodeByIdAsync(sec.gridId), set = await figma.getNodeByIdAsync(sec.ids[S.next.i])
+    S.next.i++
+    if (!grid) throw new Error('The section "' + sec.label + '" was deleted. Press Start over, restore the version "Before Oblivion icons page layout" and run again.')
+    if (!set || set.type !== 'COMPONENT_SET') { failed.push(sec.ids[S.next.i - 1] + ' (not found)'); continue }
+    if (set.parent && set.parent.getPluginData && set.parent.getPluginData('oblivionIconTile') === '1') { done++; S.moved++; continue }
+    try {
+      var tile = figma.createFrame(); grid.appendChild(tile)
+      tile.name = set.name; tile.setPluginData('oblivionIconTile', '1'); tile.fills = []; tile.clipsContent = false
+      tile.layoutMode = 'VERTICAL'; tile.primaryAxisSizingMode = 'AUTO'; tile.counterAxisSizingMode = 'AUTO'; tile.counterAxisAlignItems = 'MIN'
+      v20Bind(tile, 'itemSpacing', smallVar, 8)
+      tile.appendChild(set)
+      var t = figma.createText(); tile.appendChild(t)
+      try {
+        if (cs) { try { await t.setTextStyleIdAsync(cs.id) } catch (e) {} }
+        t.characters = set.name
+        if (cap) t.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0.6, g: 0.6, b: 0.6 } }, 'color', cap)]
+      } catch (e) { try { t.remove() } catch (e2) {} failed.push(set.name + ' (name label only): ' + ((e && e.message) || e)) }
+      done++; S.moved++
+    } catch (e) { failed.push(set.name + ': ' + ((e && e.message) || e)) }
+    if (done % 10 === 0) { progress('Moving icons… ' + S.moved + ' / ' + S.total + ' (' + sec.label + ')', Math.round(100 * S.moved / S.total)); await tick() }
+  }
+  S.failed = (S.failed || []).concat(failed).slice(0, 80)
+  var finished = S.next.s >= S.sections.length
+  await v20SetState(S)
+  return { moved: S.moved, total: S.total, failed: failed.length, done: finished }
+}
+
+// apply step 3: tidy the canvas and check
+async function v20Finish(progress) {
+  var S = await v20State(); if (!S) throw new Error('Nothing to finish.')
+  var page = await figma.getNodeByIdAsync(S.pageId), outer = await figma.getNodeByIdAsync(S.frameId)
+  await page.loadAsync()
+  progress('Checking…', 40); await tick()
+  var all = page.findAllWithCriteria({ types: ['COMPONENT_SET'] }).length
+  var inside = outer.findAllWithCriteria({ types: ['COMPONENT_SET'] }).length
+  // old content moves to the right of the new page frame, keeping its own arrangement
+  var others = page.children.filter(function (n) { return n !== outer })
+  var minX = Infinity; others.forEach(function (n) { minX = Math.min(minX, n.x) })
+  var wantX = outer.x + outer.width + 800
+  if (others.length && minX < wantX) { var dx = wantX - minX; others.forEach(function (n) { try { n.x += dx } catch (e) {} }) }
+  var leftovers = others.map(function (n) { var hasComp = n.type === 'COMPONENT' || n.type === 'COMPONENT_SET' || (n.findOne ? !!n.findOne(function (c) { return c.type === 'COMPONENT' || c.type === 'COMPONENT_SET' }) : false); return { name: n.name, type: n.type, hasComponents: hasComp } })
+  try { figma.viewport.scrollAndZoomIntoView([outer]) } catch (e) {}
+  var R = { tool: 'Oblivion icons page layout v20 (after apply)', file: figma.root.name, date: new Date().toISOString(), referencePage: S.ref, iconSetsOnPage: all, iconSetsInNewLayout: inside, notMoved: all - inside, sections: S.sections.map(function (s) { return { label: s.label, sets: s.ids.length } }), problems: S.failed || [], oldItemsMovedRight: leftovers, note: 'Old items were only moved to the right, never deleted. Those with hasComponents=false are empty and can be deleted by hand after you check them.' }
+  S.finished = true; S.result = R; await v20SetState(S)
+  progress('Done', 100)
+  return R
+}
+// ==V20-END==
 
 
 
@@ -6190,7 +6504,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '19.7 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '20.0 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
@@ -6274,6 +6588,19 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v20Plan') {
+      try { figma.ui.postMessage({ type: 'v20Planned', data: await v20Plan(function (t, pct) { figma.ui.postMessage({ type: 'v20Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v20Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v20Checkpoint') {
+      var ok20 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion icons page layout', 'Saved by the Oblivion plugin.') } catch (e) { ok20 = false }
+      figma.ui.postMessage({ type: 'v20Checkpointed', ok: ok20 })
+    } else if (msg.type === 'v20Setup') {
+      try { figma.ui.postMessage({ type: 'v20SetupDone', data: await v20Setup(function (t, pct) { figma.ui.postMessage({ type: 'v20Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v20Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v20Move') {
+      try { figma.ui.postMessage({ type: 'v20MoveDone', data: await v20Move(function (t, pct) { figma.ui.postMessage({ type: 'v20Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v20Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v20Finish') {
+      try { figma.ui.postMessage({ type: 'v20Finished', data: await v20Finish(function (t, pct) { figma.ui.postMessage({ type: 'v20Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v20Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v20Reset') {
+      try { await v20Reset(); figma.ui.postMessage({ type: 'v20WasReset' }) } catch (e) { figma.ui.postMessage({ type: 'v20Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v19Init') {
       try { figma.ui.postMessage({ type: 'v19Ready', data: await v19Init() }) } catch (e) { figma.ui.postMessage({ type: 'v19Error', id: 'init', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v19Reset') {

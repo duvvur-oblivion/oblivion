@@ -89,6 +89,18 @@
   <div class="row2" style="margin-top:8px"><button id="dSave" class="ghost">Download dependency report</button><button id="dReset" class="ghost">Start over</button></div>
   <div class="msg" id="dMsg"></div>
 
+  <div class="title" style="margin-top:18px">Icons page layout</div>
+  <div class="sub">Makes <b>❖ Icons</b> look like the other component pages: the same page frame and header (title "Icons" + description), then one section per Iconsax category with every icon set in a tile with its name. Brands, flags and payment logos get their own section at the end.<br><b>Preview</b> changes nothing and downloads a short report. <b>Apply</b> saves a version first, then only <i>moves</i> the icon sets: nothing is redrawn, renamed or deleted, and every component using an icon keeps working. Small batches, low memory.</div>
+  <label class="cb"><input type="checkbox" id="xSaved"> I've saved a version (the plugin also saves one before applying)</label>
+  <div class="row2" style="margin-top:10px"><button id="xPrev" class="ghost">Preview</button><button id="xApply" disabled>Apply</button></div>
+  <div class="row2" style="margin-top:8px"><button id="xStop" class="ghost" disabled>Stop after this batch</button><button id="xReset" class="ghost">Start over</button></div>
+  <div class="bar"><i id="xBar"></i></div>
+  <div class="meta"><span id="xCount">Press Preview</span><span></span></div>
+  <div class="now hidden" id="xNow"></div>
+  <div class="checks hidden" id="xTotals"></div>
+  <div class="msg" id="xMsg"></div>
+
+  <div class="hidden"><!-- icon fix (v19), finished: 9,663 of 9,663 icons follow Oblivion tokens -->
   <div class="title" style="margin-top:18px">Icons + token links · whole file</div>
   <div class="sub"><b>Preview</b> (changes nothing): goes through every page by itself and checks each component's colours, radius, spacing, shadows and text against Oblivion tokens, and where every icon gets its colour. One report at the end.<br><b>Apply</b>: records each icon's correct Oblivion token (the same as its label, or the Oblivion version of its old variable), rebuilds every icon in ❖ Icons as one filled layer "Icon" so the colour survives icon swaps and Style changes, puts the tokens back, then checks again. No new tokens. A version is saved first.<br>Low memory: one page at a time, hidden layers skipped, never opens instances. Reopen the file before starting.</div>
   <label class="cb"><input type="checkbox" id="wSaved"> I've saved a version (the plugin also saves one before applying)</label>
@@ -100,6 +112,7 @@
   <div class="checks hidden" id="wTotals"></div>
   <div class="row2" style="margin-top:8px"><button id="wReset" class="ghost">Start over</button></div>
   <div class="msg" id="wMsg"></div>
+  </div>
 
   <div class="hidden"><!-- one-page light check (v18.1), replaced by the whole-file run -->
   <div class="title" style="margin-top:18px">Light check · one page at a time (read-only)</div>
@@ -1075,6 +1088,54 @@
         if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
         S.sum.failed++; S.queue.shift(); render(); next()
       }
+    })
+    render()
+  })()
+</script>
+<script>
+  // ── ICONS PAGE LAYOUT (v20) ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var S = { busy: false, stop: false, plan: null }
+    function row(a, b, cls) { return '<div><span>' + esc(a) + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(b) + '</b></div>' }
+    function render() { $('xPrev').disabled = S.busy; $('xApply').disabled = S.busy || !S.plan || !S.plan.ready || !$('xSaved').checked; $('xStop').disabled = !S.busy; $('xReset').disabled = S.busy }
+    function download(data, kind) { try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-icons-page-' + kind + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {} }
+    function say(t) { $('xNow').className = 'now'; $('xNow').innerHTML = t }
+    function fail(t) { S.busy = false; $('xMsg').textContent = t; $('xMsg').className = 'msg err'; render() }
+    $('xSaved').onchange = render
+    $('xPrev').onclick = function () { S.busy = true; $('xMsg').textContent = ''; render(); say('Reading the Button page and ❖ Icons…'); post({ type: 'v20Plan' }) }
+    $('xApply').onclick = function () { S.busy = true; S.stop = false; $('xMsg').textContent = ''; render(); say('Saving a version first…'); post({ type: 'v20Checkpoint' }) }
+    $('xStop').onclick = function () { S.stop = true; $('xStop').disabled = true }
+    $('xReset').onclick = function () { post({ type: 'v20Reset' }) }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v20/.test(m.type)) return
+      if (m.type === 'v20Step') { $('xNow').className = 'now'; $('xNow').textContent = m.text; if (m.pct !== undefined) $('xBar').style.width = m.pct + '%' }
+      else if (m.type === 'v20Planned') {
+        S.busy = false; S.plan = m.data; var d = m.data, h = ''
+        h += row('Layout copied from', d.reference ? d.reference.page : 'not found', d.reference ? 'ok' : 'bad')
+        h += row('Icon sets on ❖ Icons', d.iconsPage.iconSets)
+        d.sections.forEach(function (s) { h += row(s.label, s.sets) })
+        if (d.alreadyStarted) h += row('Already started', 'Apply will carry on')
+        $('xTotals').className = 'checks'; $('xTotals').innerHTML = h
+        $('xCount').textContent = d.sections.length + ' sections'
+        say(d.ready ? 'Preview finished. Nothing has changed. The report is downloading — send it to me, or tick the box and press Apply.' : 'Could not find a page to copy the layout from. Nothing was changed. Send me the report.')
+        download(d, 'preview'); render()
+      } else if (m.type === 'v20Checkpointed') { $('xMsg').textContent = m.ok ? 'Version saved: "Before Oblivion icons page layout".' : 'Could not save a version automatically; your own saved version is the backup.'; say('Building the page frame, header and sections…'); post({ type: 'v20Setup' }) }
+      else if (m.type === 'v20SetupDone') { say('Moving the icon sets into their sections…'); post({ type: 'v20Move' }) }
+      else if (m.type === 'v20MoveDone') {
+        var r = m.data; $('xCount').textContent = r.moved + ' / ' + r.total + ' icon sets'; $('xBar').style.width = Math.round(100 * r.moved / Math.max(1, r.total)) + '%'
+        if (r.done) { say('Tidying the canvas and checking…'); post({ type: 'v20Finish' }); return }
+        if (S.stop) { S.busy = false; say('Stopped. Press Apply to carry on from here.'); render(); return }
+        setTimeout(function () { post({ type: 'v20Move' }) }, 60)
+      } else if (m.type === 'v20Finished') {
+        S.busy = false; var d2 = m.data
+        say(d2.notMoved === 0 ? 'Done. All ' + d2.iconSetsInNewLayout + ' icon sets are in the new layout. The report is downloading.' : 'Done, but ' + d2.notMoved + ' sets were not moved. The report is downloading — send it to me.')
+        download(d2, 'after-apply'); render()
+      } else if (m.type === 'v20WasReset') { S.plan = null; $('xTotals').className = 'checks hidden'; $('xMsg').textContent = 'Saved progress cleared.'; render() }
+      else if (m.type === 'v20Error') fail(m.message)
     })
     render()
   })()
