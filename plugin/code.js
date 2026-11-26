@@ -6071,7 +6071,8 @@ async function v19Library(apply, progress) {
     if (/^(flags?|payment icons?|snow|logos?|brands?)$/i.test(sets[e0].name.trim())) continue
     sets[e0].children.forEach(function (c) { if (c.type === 'COMPONENT' && /Style\s*=/i.test(c.name) && !c.findOne(function (n) { return V19_SHAPES[n.type] && n.visible !== false && n.opacity > 0 && (v19Visible(n.strokes).length || v19Visible(n.fills).length) })) { L.empty++; if (L.emptyList.length < 10) L.emptyList.push(sets[e0].name + ' · ' + c.name) } })
   }
-  if (L.empty && apply) throw new Error(L.empty + ' icons in ❖ Icons are empty (e.g. ' + L.emptyList.slice(0, 3).join(', ') + '). Restore the version "Before Oblivion icon fix" first (File → Show version history), then press Apply again.')
+  // a handful of empty drawings were already in the library (e.g. game · Twotone); only hundreds mean a damaged file
+  if (L.empty > 25 && apply) throw new Error(L.empty + ' icons in ❖ Icons are empty (e.g. ' + L.emptyList.slice(0, 3).join(', ') + '). Restore the version "Before Oblivion icon fix" first (File → Show version history), then press Apply again.')
   if (apply) { try { await figma.setCurrentPageAsync(page) } catch (e) {} }
   if (apply && !S.lib.started) { S.lib.started = true; await v19SetState(S) }
   for (var i = start; i < end; i++) {
@@ -6155,7 +6156,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '19.3 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '19.4 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
