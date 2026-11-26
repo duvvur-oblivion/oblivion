@@ -4405,6 +4405,206 @@ async function v14Report(apply) {
 }
 // ==V14C-END==
 
+// ==V15T-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// PHASE 2 · STEPS 5+6+7 · LEFTOVERS, TEXT STYLES, PAGE MODES (one pass, page by page)
+//  1. Leftover links: raw palette colours (neutral-400, White, UIColors/…) → nearest Oblivion colour;
+//     old font-size / line-height links are removed (the text style takes over).
+//  2. Text: every text on an old style (text-sm/medium…) or with no style → one of the 12 Oblivion
+//     role styles (decided 20–26 Nov: merge). Strikethrough is kept.
+//  3. Page modes: a frame or page set to Light/Dark on the old colour collection gets the same mode
+//     on "Oblivion 2 · Theme" (this is why pages looked white after the token switch).
+// Inside instances nothing is touched; instances follow their main component.
+// ═════════════════════════════════════════════════════════════
+var V15_STORE = 'ob-text-v1'
+var V15_TYPO = { fontSize: 1, lineHeight: 1, letterSpacing: 1, paragraphSpacing: 1, paragraphIndent: 1, fontFamily: 1, fontStyle: 1, fontWeight: 1 }
+function v15Weight(style) {
+  var s = (style || '').toLowerCase().replace(/\s/g, '')
+  if (/black|heavy|extrabold/.test(s)) return 800
+  if (/semibold|demibold/.test(s)) return 600
+  if (/bold/.test(s)) return 700
+  if (/medium/.test(s)) return 500
+  return 400
+}
+// size + weight → role style (merge rule: nearest size first, then weight)
+function v15Role(size, weight, family) {
+  if (/mono|code/i.test(family || '')) return 'Oblivion/Code/Medium'
+  var strong = weight >= 500
+  if (size <= 13) return strong ? 'Oblivion/Label/Medium' : 'Oblivion/Body/Small'
+  if (size <= 15) return strong ? 'Oblivion/Label/Large' : 'Oblivion/Body/Medium'
+  if (size <= 17) return 'Oblivion/Body/Large'
+  if (size <= 19) return strong ? 'Oblivion/Heading/Small' : 'Oblivion/Body/Large'
+  if (size <= 22) return 'Oblivion/Heading/Small'
+  if (size <= 27) return 'Oblivion/Heading/Medium'
+  if (size <= 39) return 'Oblivion/Heading/Large'
+  if (size <= 54) return 'Oblivion/Display/Medium'
+  return 'Oblivion/Display/Large'
+}
+function v15Rgb(c) { return [Math.round(c.r * 255), Math.round(c.g * 255), Math.round(c.b * 255)] }
+
+async function v15Ctx() {
+  var T = await v14Tokens()
+  var styles = await figma.getLocalTextStylesAsync()
+  var S = {}, OLDS = {}
+  styles.forEach(function (s) { if (/^Oblivion\//.test(s.name)) S[s.name] = s; else OLDS[s.id] = s })
+  if (!S['Oblivion/Body/Medium']) throw new Error('Oblivion text styles not found. Run Phase 1 first.')
+  // palette primitives with their colours, for raw colour leftovers
+  var pal = []
+  for (var n in T.NEW) if (/^palette\//.test(n)) { var v = T.NEW[n], val = v.valuesByMode[Object.keys(v.valuesByMode)[0]]; if (val && 'r' in val) pal.push({ v: v, rgb: v15Rgb(val) }) }
+  var cols = await figma.variables.getLocalVariableCollectionsAsync()
+  var theme = cols.find(function (c) { return c.name === 'Oblivion 2 · Theme' })
+  return { T: T, S: S, OLDS: OLDS, pal: pal, theme: theme, cols: cols, resolved: {}, fonts: {} }
+}
+async function v15Resolve(C, v) {
+  if (C.resolved[v.id] !== undefined) return C.resolved[v.id]
+  var cur = v, val = null, guard = 0
+  while (cur && guard++ < 8) {
+    val = cur.valuesByMode[Object.keys(cur.valuesByMode)[0]]
+    if (val && val.type === 'VARIABLE_ALIAS') cur = await figma.variables.getVariableByIdAsync(val.id); else break
+  }
+  C.resolved[v.id] = val && 'r' in val ? val : null
+  return C.resolved[v.id]
+}
+function v15Nearest(C, rgba) {
+  var rgb = v15Rgb(rgba), best = null, bd = 1e9
+  C.pal.forEach(function (p) { var d = Math.pow(p.rgb[0] - rgb[0], 2) + Math.pow(p.rgb[1] - rgb[1], 2) + Math.pow(p.rgb[2] - rgb[2], 2); if (d < bd) { bd = d; best = p } })
+  return best ? { v: best.v, dist: Math.round(Math.sqrt(bd)) } : null
+}
+async function v15LoadFonts(C, node) {
+  var names = []; try { names = node.getRangeAllFontNames(0, node.characters.length) } catch (e) { names = node.fontName === figma.mixed ? [] : [node.fontName] }
+  for (var i = 0; i < names.length; i++) { var k = names[i].family + '|' + names[i].style; if (C.fonts[k] === undefined) C.fonts[k] = await fLoad(names[i]); if (!C.fonts[k]) return false }
+  return true
+}
+async function v15StyleFont(C, style) { var k = style.fontName.family + '|' + style.fontName.style; if (C.fonts[k] === undefined) C.fonts[k] = await fLoad(style.fontName); return C.fonts[k] }
+
+async function v15State() { return (await figma.clientStorage.getAsync(V15_STORE + ':' + figma.root.id)) || { preview: {}, apply: {} } }
+async function v15Init() {
+  var s = await v9Timeout(v15State().catch(function () { return null }), 4000, null) || { preview: {}, apply: {} }
+  var skip = /icon|^〰️ Old|Oblivion Brand|^—+$|COMPONENTS|^〰️ Presets/i
+  var pages = figma.root.children.filter(function (p) { return !skip.test(p.name.trim()) }).map(function (p) { return { id: p.id, name: p.name.trim() } })
+  return { pages: pages, done: s }
+}
+async function v15Reset(scope) {
+  var st = await v15State()
+  await figma.clientStorage.setAsync(V15_STORE + ':' + figma.root.id, { preview: {}, apply: scope === 'all' ? {} : st.apply })
+  var keys = await figma.clientStorage.keysAsync(), prefix = V15_STORE + ':page:' + figma.root.id + ':' + (scope === 'all' ? '' : 'preview:')
+  for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(prefix) === 0) await figma.clientStorage.deleteAsync(keys[i])
+}
+
+async function v15Page(pageId, apply, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = await figma.getNodeByIdAsync(pageId)
+  if (!page) throw new Error('Page not found')
+  progress('Loading page…', 3); await tick()
+  await page.loadAsync()
+  var C = await v15Ctx()
+  var R = { page: page.name.trim(), apply: !!apply, colours: {}, text: {}, modes: 0, unlinked: 0, unmapped: {}, failed: [], partial: false }
+  function add(map, k, n) { map[k] = (map[k] || 0) + (n || 1) }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  var deadline = Date.now() + 240000
+
+  // the old colour collection(s) with Light/Dark modes, and how their modes map onto Oblivion 2 · Theme
+  var themeModes = {}; if (C.theme) C.theme.modes.forEach(function (m) { themeModes[m.name.toLowerCase()] = m.modeId })
+  var oldModeName = {}
+  C.cols.forEach(function (c) { if (!/^Oblivion /.test(c.name)) c.modes.forEach(function (m) { oldModeName[c.id + '|' + m.modeId] = m.name.toLowerCase() }) })
+  async function fixModes(n) {
+    var em = n.explicitVariableModes; if (!em || !C.theme) return
+    if (em[C.theme.id]) return
+    for (var cid in em) {
+      var nm = oldModeName[cid + '|' + em[cid]]
+      if (nm && themeModes[nm]) { R.modes++; if (apply) { try { n.setExplicitVariableModeForCollection(C.theme, themeModes[nm]) } catch (e) { fail('Mode on ' + n.name + ': ' + ((e && e.message) || e)) } } return }
+    }
+  }
+  await fixModes(page)
+
+  async function fixPaints(n, field) {
+    var list = n[field]; if (!Array.isArray(list) || !list.length) return
+    var changed = false, next = []
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i], b = p.boundVariables && p.boundVariables.color, ov = b && C.T.OLD[b.id]
+      if (!ov) { next.push(p); continue }
+      var rgba = await v15Resolve(C, ov), near = rgba && v15Nearest(C, rgba)
+      if (!near) { add(R.unmapped, ov.name); next.push(p); continue }
+      add(R.colours, ov.name + ' → ' + near.v.name + (near.dist ? ' (≈' + near.dist + ')' : ''))
+      changed = true
+      if (apply) {
+        var np = figma.variables.setBoundVariableForPaint(p, 'color', near.v)
+        if (rgba.a !== undefined && rgba.a < 1) np = Object.assign({}, np, { opacity: (p.opacity === undefined ? 1 : p.opacity) * rgba.a })
+        next.push(np)
+      } else next.push(p)
+    }
+    if (changed && apply) n[field] = next
+  }
+
+  async function fixText(n) {
+    var segs = []
+    try { segs = n.getStyledTextSegments(['textStyleId', 'fontSize', 'fontName', 'textDecoration']) } catch (e) { return }
+    var plan = []
+    for (var i = 0; i < segs.length; i++) {
+      var sg = segs[i], cur = sg.textStyleId && sg.textStyleId !== '' ? (C.OLDS[sg.textStyleId] ? C.OLDS[sg.textStyleId] : null) : null
+      var onOblivion = sg.textStyleId && !cur
+      if (onOblivion) continue
+      var size = cur ? cur.fontSize : sg.fontSize, fn = cur ? cur.fontName : sg.fontName
+      var role = v15Role(size, v15Weight(fn.style), fn.family), target = C.S[role]
+      if (!target) { add(R.unmapped, 'style ' + role); continue }
+      add(R.text, (cur ? cur.name : 'no style ' + fn.family + ' ' + size + ' ' + fn.style) + ' → ' + role)
+      plan.push({ start: sg.start, end: sg.end, style: target, strike: sg.textDecoration === 'STRIKETHROUGH' })
+    }
+    // typography links to old variables go (the style sets them)
+    var bv = n.boundVariables || {}, drop = []
+    for (var f in bv) if (V15_TYPO[f] && bv[f] && bv[f].id && C.T.OLD[bv[f].id]) drop.push(f)
+    if (drop.length) R.unlinked += drop.length
+    if (!apply || (!plan.length && !drop.length)) return
+    if (!(await v15LoadFonts(C, n))) { fail('Font missing in "' + n.name + '"'); return }
+    for (var j = 0; j < plan.length; j++) {
+      var pl = plan[j]
+      if (!(await v15StyleFont(C, pl.style))) { fail('Font of ' + pl.style.name + ' not available'); continue }
+      try {
+        if (pl.start === 0 && pl.end === n.characters.length) await n.setTextStyleIdAsync(pl.style.id)
+        else await n.setRangeTextStyleIdAsync(pl.start, pl.end, pl.style.id)
+        if (pl.strike) n.setRangeTextDecoration(pl.start, pl.end, 'STRIKETHROUGH')
+      } catch (e) { fail('Text "' + n.name + '": ' + ((e && e.message) || e)) }
+    }
+    drop.forEach(function (f) { try { n.setBoundVariable(f, null) } catch (e) {} })
+  }
+
+  var stack = page.children.slice(), seen = 0
+  while (stack.length) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var n = stack.pop()
+    try {
+      await fixModes(n)
+      if ('fills' in n && n.fills !== figma.mixed) await fixPaints(n, 'fills')
+      if ('strokes' in n) await fixPaints(n, 'strokes')
+      if (n.type === 'TEXT') await fixText(n)
+    } catch (e) { fail((n.name || n.type) + ': ' + ((e && e.message) || e)) }
+    if (n.type !== 'INSTANCE' && 'children' in n) for (var c = n.children.length - 1; c >= 0; c--) stack.push(n.children[c])
+    if (++seen % 1000 === 0) { progress('Layers ' + seen, Math.min(95, 5 + Math.round(seen / 250))); await tick() }
+  }
+  R.layers = seen
+  await figma.clientStorage.setAsync(V15_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + pageId, R)
+  var st = await v15State(); st[apply ? 'apply' : 'preview'][pageId] = R.partial ? 'partial' : true
+  await figma.clientStorage.setAsync(V15_STORE + ':' + figma.root.id, st)
+  progress('Done', 100)
+  var sum = function (m) { var t = 0; for (var k in m) t += m[k]; return t }
+  return { page: R.page, colours: sum(R.colours), text: sum(R.text), modes: R.modes, unlinked: R.unlinked, unmapped: sum(R.unmapped), failed: R.failed.length, partial: R.partial }
+}
+
+async function v15Report(apply) {
+  var pages = [], tot = { colours: 0, text: 0, modes: 0, unlinked: 0, unmapped: 0, failed: 0 }, colours = {}, text = {}, un = {}
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var r = await figma.clientStorage.getAsync(V15_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + figma.root.children[i].id)
+    if (!r) continue
+    pages.push({ page: r.page, modes: r.modes, unlinked: r.unlinked, colours: r.colours, text: r.text, unmapped: r.unmapped, failed: r.failed, partial: r.partial })
+    for (var k in r.colours) { colours[k] = (colours[k] || 0) + r.colours[k]; tot.colours += r.colours[k] }
+    for (var t in r.text) { text[t] = (text[t] || 0) + r.text[t]; tot.text += r.text[t] }
+    for (var u in r.unmapped) { un[u] = (un[u] || 0) + r.unmapped[u]; tot.unmapped += r.unmapped[u] }
+    tot.modes += r.modes; tot.unlinked += r.unlinked; tot.failed += r.failed.length
+  }
+  return { tool: 'Oblivion leftovers + text styles + page modes v15', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), totals: tot, textMap: text, colourMap: colours, unmapped: un, pages: pages }
+}
+// ==V15T-END==
+
 
 
 
@@ -4414,10 +4614,10 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '14.2 · 23 Nov'
+var OBLIVION_PLUGIN_VERSION = '15.0 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
-  if (msg && /^v(9|11|14)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : 'v9Ack', of: msg.type }) }
+  if (msg && /^v(9|11|14|15)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : 'v9Ack', of: msg.type }) }
   var progress = function (text) { figma.ui.postMessage({ type: 'progress', text: text }) }
   try {
     if (msg.type === 'v5Init') {
@@ -4498,6 +4698,21 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v15Init') {
+      try { figma.ui.postMessage({ type: 'v15Ready', data: await v15Init() }) } catch (e) { figma.ui.postMessage({ type: 'v15Error', id: 'init', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v15Reset') {
+      await v15Reset(msg.scope); figma.ui.postMessage({ type: 'v15Ready', data: await v15Init() })
+    } else if (msg.type === 'v15Checkpoint') {
+      var ok15 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion text styles and page modes', 'Saved by the Oblivion plugin.') } catch (e) { ok15 = false }
+      figma.ui.postMessage({ type: 'v15Checkpointed', ok: ok15 })
+    } else if (msg.type === 'v15Page') {
+      var t15 = Date.now()
+      try {
+        var r15 = await v15Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v15Step', id: msg.id, text: t, pct: pct }) })
+        figma.ui.postMessage({ type: 'v15PageDone', id: msg.id, data: r15, secs: Math.round((Date.now() - t15) / 1000) })
+      } catch (e) { figma.ui.postMessage({ type: 'v15Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v15Report') {
+      try { figma.ui.postMessage({ type: 'v15ReportData', data: await v15Report(!!msg.apply), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v15Error', id: 'report', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v14Init') {
       try { figma.ui.postMessage({ type: 'v14Ready', data: await v14Init() }) } catch (e) { figma.ui.postMessage({ type: 'v14Error', id: 'init', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v14Reset') {

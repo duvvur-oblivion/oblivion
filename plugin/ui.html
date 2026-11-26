@@ -89,6 +89,18 @@
   <div class="row2" style="margin-top:8px"><button id="dSave" class="ghost">Download dependency report</button><button id="dReset" class="ghost">Start over</button></div>
   <div class="msg" id="dMsg"></div>
 
+  <div class="title" style="margin-top:18px">Phase 2 · Steps 5–7 · Leftovers, text styles, page modes</div>
+  <div class="sub"><b>1 · Leftovers:</b> raw palette colours → nearest Oblivion colour; old font-size links removed.<br><b>2 · Text:</b> every text → one of the 12 Oblivion role styles (Body, Label, Heading, Display, Caption, Code). Strikethrough kept. Some weights and sizes change (see the report).<br><b>3 · Page modes:</b> frames set to Light/Dark on the old colours get the same mode on the Oblivion colours (fixes the white pages).<br>Nothing is deleted.</div>
+  <label class="cb"><input type="checkbox" id="tSaved"> I've saved a version (the plugin also saves one before applying)</label>
+  <div class="row2" style="margin-top:10px"><button id="tPrev" class="ghost">Preview</button><button id="tApply" disabled>Apply</button></div>
+  <div class="row2" style="margin-top:8px"><button id="tStop" class="ghost" disabled>Stop after this page</button><button id="tReset" class="ghost">Start over</button></div>
+  <div class="bar"><i id="tBar"></i></div>
+  <div class="meta"><span id="tCount">–</span><span id="tEta"></span></div>
+  <div class="now hidden" id="tNow"></div>
+  <div class="checks hidden" id="tTotals"></div>
+  <div class="row2" style="margin-top:8px"><button id="tSave" class="ghost">Download report</button></div>
+  <div class="msg" id="tMsg"></div>
+
   <div class="title" style="margin-top:18px">Phase 2 · Steps 3+4 · Components: renames + token switch</div>
   <div class="sub"><b>A · Renames:</b> component and page names (Input → Text field, Modal → Dialog…), property names without emoji (🙂 IconLeadingName → Leading icon, 👁️ Badge → Show badge), option names (xs → Extra small, Focus → Focused, Primary → Accent, Error → Danger), descriptions where missing.<br><b>B · Token switch:</b> every link to an old variable becomes an Oblivion token. Spacing rounds up to the 4px grid; 6px and 9px radius → 8px.<br>Page by page in one run. Nothing is deleted; instances keep their choices.</div>
   <label class="cb"><input type="checkbox" id="kSaved"> I've saved a version (the plugin also saves one before applying)</label>
@@ -923,6 +935,81 @@
         try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-components-' + (m.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
       } else if (m.type === 'v14Error') {
         $('kMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('kMsg').className = 'msg err'
+        if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
+        S.sum.failed++; S.queue.shift(); render(); next()
+      }
+    })
+    render()
+  })()
+</script>
+<script>
+  // ── PHASE 2 · STEPS 5–7 · TEXT ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var S = { busy: false, stop: false, apply: false, verify: false, pages: [], queue: [], times: [], previewed: false, sum: null, lastBeat: 0 }
+    function render() {
+      var n = S.pages.length - S.queue.length
+      $('tCount').textContent = S.pages.length ? (S.busy ? n + ' / ' + S.pages.length + ' pages' : '') : 'Press Preview'
+      $('tBar').style.width = (S.pages.length && S.busy ? Math.round(100 * n / S.pages.length) : 0) + '%'
+      if (S.times.length && S.busy) { var avg = S.times.reduce(function (a, b) { return a + b }, 0) / S.times.length, left = Math.round(avg * S.queue.length / 60); $('tEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left' } else $('tEta').textContent = ''
+      $('tPrev').disabled = S.busy; $('tApply').disabled = S.busy || !S.previewed || !$('tSaved').checked; $('tStop').disabled = !S.busy; $('tReset').disabled = S.busy; $('tSave').disabled = S.busy
+      if (S.sum) {
+        $('tTotals').className = 'checks'
+        var s = S.sum, verb = S.verify ? ' left' : S.apply ? ' done' : ' to do'
+        $('tTotals').innerHTML = '<div>Leftover colours' + verb + ': <b>' + s.colours + '</b></div><div>Old font links' + verb + ': <b>' + s.unlinked + '</b></div><div>Texts to Oblivion styles' + verb + ': <b>' + s.text + '</b></div><div>Light/Dark modes' + verb + ': <b>' + s.modes + '</b></div>' + (s.unmapped ? '<div>Not matched: <b>' + s.unmapped + '</b></div>' : '') + (s.failed ? '<div style="color:#ff6b5b">Problems: <b>' + s.failed + '</b></div>' : '') + (s.partial ? '<div>Unfinished pages: <b>' + s.partial + '</b></div>' : '')
+      }
+    }
+    function start(apply, verify) { S.apply = apply; S.verify = verify; S.busy = true; S.stop = false; S.times = []; S.sum = { colours: 0, text: 0, modes: 0, unlinked: 0, unmapped: 0, failed: 0, partial: 0 }; $('tMsg').textContent = ''; $('tMsg').className = 'msg'; $('tNow').className = 'now'; $('tNow').textContent = 'Getting the page list…'; render(); post(verify || !apply ? { type: 'v15Reset', scope: 'preview' } : { type: 'v15Init' }) }
+    function next() {
+      if (!S.queue.length) {
+        S.busy = false; render()
+        if (S.apply && !S.verify) { $('tNow').textContent = 'Applied. Now checking that nothing is left…'; post({ type: 'v15Report', apply: true }); setTimeout(function () { start(false, true) }, 300); return }
+        $('tNow').textContent = S.verify ? (S.sum.colours + S.sum.text + S.sum.modes + S.sum.unlinked === 0 ? 'Check passed: all text on Oblivion styles, modes set, no leftovers.' : 'Check finished: some items are left. Press Apply to finish them.') : 'Preview finished. Nothing has changed yet.'
+        S.previewed = true
+        render(); post({ type: 'v15Report', apply: false }); return
+      }
+      if (S.stop) { S.busy = false; $('tNow').textContent = 'Stopped. Press the same button to carry on.'; render(); return }
+      post({ type: 'v15Page', id: S.queue[0], apply: S.apply })
+    }
+    setInterval(function () {
+      if (!S.busy || !S.lastBeat) return
+      var secs = Math.round((Date.now() - S.lastBeat) / 1000)
+      if (secs >= 300 && !document.getElementById('tSkip')) {
+        $('tMsg').innerHTML = 'No progress for ' + secs + 's. <a href="#" id="tSkip" style="color:#86ee92">Skip this page</a> (run again later to finish it).'; $('tMsg').className = 'msg err'
+        document.getElementById('tSkip').onclick = function (e) { e.preventDefault(); $('tMsg').textContent = 'Skipped.'; S.queue.shift(); S.lastBeat = Date.now(); next() }
+      }
+    }, 3000)
+    $('tSaved').onchange = render
+    $('tPrev').onclick = function () { start(false, false) }
+    $('tApply').onclick = function () { S.apply = true; S.busy = true; render(); $('tNow').className = 'now'; $('tNow').textContent = 'Saving a version first…'; post({ type: 'v15Checkpoint' }) }
+    $('tStop').onclick = function () { S.stop = true; $('tStop').disabled = true }
+    $('tReset').onclick = function () { post({ type: 'v15Reset', scope: 'all' }); S.previewed = false; S.sum = null; $('tTotals').className = 'checks hidden'; $('tMsg').textContent = 'Saved progress cleared.'; render() }
+    $('tSave').onclick = function () { post({ type: 'v15Report', apply: S.apply && !S.verify }) }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v15/.test(m.type)) return
+      S.lastBeat = Date.now()
+      if (m.type === 'v15Ack') return
+      if (m.type === 'v15Checkpointed') { $('tMsg').textContent = m.ok ? 'Version saved: "Before Oblivion component renames and token switch".' : 'Could not save a version automatically; your own saved version is the backup.'; start(true, false) }
+      else if (m.type === 'v15Ready') {
+        S.pages = m.data.pages; var done = (S.apply && !S.verify ? m.data.done.apply : m.data.done.preview) || {}
+        S.queue = S.pages.filter(function (p) { return done[p.id] !== true }).map(function (p) { return p.id })
+        render(); if (S.busy) next()
+      } else if (m.type === 'v15Step') { var p = S.pages.find(function (x) { return x.id === m.id }); $('tNow').innerHTML = '<b>' + esc(p ? p.name : '') + '</b> · ' + esc(m.text) }
+      else if (m.type === 'v15PageDone') {
+        var r = m.data; S.sum.colours += r.colours; S.sum.text += r.text; S.sum.modes += r.modes; S.sum.unlinked += r.unlinked; S.sum.unmapped += r.unmapped; S.sum.failed += r.failed
+        S.times.push(m.secs); S.queue.shift()
+        // a big page that hit the time limit is run again straight away (it continues where it stopped)
+        S.retries = S.retries || {}
+        if (r.partial && S.apply && !S.verify && (S.retries[m.id] || 0) < 8) { S.retries[m.id] = (S.retries[m.id] || 0) + 1; S.queue.unshift(m.id); $('tNow').innerHTML = '<b>' + esc(r.page) + '</b> · big page, continuing (round ' + (S.retries[m.id] + 1) + ')…' }
+        else if (r.partial) S.sum.partial++
+        render(); next()
+      } else if (m.type === 'v15ReportData') {
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-text-' + (m.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      } else if (m.type === 'v15Error') {
+        $('tMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('tMsg').className = 'msg err'
         if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
         S.sum.failed++; S.queue.shift(); render(); next()
       }

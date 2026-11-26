@@ -129,3 +129,11 @@ Decisions (20 Nov): spacing rounds **up** to the 4px grid (2→4, 6→8, 10→12
 - v14.1: missing size primitives (e.g. dimension/112, 192, 384) are created automatically; the preview counts the 32/48px steps as mapped.
 - Apply (23 Nov, v14.1): 0 problems; 103 component, 60 page, 694 property, 9,318 option renames; 61 descriptions; 242,897 links switched; 33,983 spacings rounded. ❖ Button and ❖ Input (now Text field) hit the 4-minute page limit. Check afterwards: all renames done; 30,306 links left (Button 20,450, Text field 9,856); 902 left for later steps.
 - v14.2: a page that hits the time limit during Apply is run again straight away (up to 8 rounds); Apply is available right after a check, to finish unfinished pages.
+- 26 Nov: Apply finished ❖ Button and ❖ Text field. **Check passed: all renamed, no old token links left.** 902 left for the text step.
+
+## Phase 2 · Steps 5–7 · Leftovers, text styles, page modes (plugin v15.0, 26 Nov 2026)
+
+Decision (26 Nov): **merge all text into the 12 Oblivion role styles** (accepting weight/size changes).
+- Leftovers: raw palette colours (neutral-400, White, UIColors/…, alpha/…) → nearest `palette/*` primitive (distance shown in the report; transparency kept as paint opacity). Old font-size/line-height links removed (the style sets them). `〰️ Presets` (old palette documentation) skipped: to be replaced or removed in cleanup.
+- Text: ≤13px → Body/Small or Label/Medium (500+); 14–15 → Body/Medium or Label/Large; 16–17 → Body/Large; 18–19 → Body/Large or Heading/Small; 20–22 → Heading/Small; 23–27 → Heading/Medium; 28–39 → Heading/Large; 40–54 → Display/Medium; 55+ → Display/Large; mono fonts → Code/Medium. Strikethrough kept. Applies to old-style and unstyled text; text already on Oblivion styles untouched.
+- Page modes: frames/pages/instances with Light or Dark set on the old colour collection get the same mode on `Oblivion 2 · Theme` (cause of the white pages after the token switch).
