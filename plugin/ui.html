@@ -89,6 +89,19 @@
   <div class="row2" style="margin-top:8px"><button id="dSave" class="ghost">Download dependency report</button><button id="dReset" class="ghost">Start over</button></div>
   <div class="msg" id="dMsg"></div>
 
+  <div class="title" style="margin-top:18px">Icons + token links · whole file</div>
+  <div class="sub"><b>Preview</b> (changes nothing): goes through every page by itself and checks each component's colours, radius, spacing, shadows and text against Oblivion tokens, and where every icon gets its colour. One report at the end.<br><b>Apply</b>: records each icon's correct Oblivion token (the same as its label, or the Oblivion version of its old variable), rebuilds every icon in ❖ Icons as one filled layer "Icon" so the colour survives icon swaps and Style changes, puts the tokens back, then checks again. No new tokens. A version is saved first.<br>Low memory: one page at a time, hidden layers skipped, never opens instances. Reopen the file before starting.</div>
+  <label class="cb"><input type="checkbox" id="wSaved"> I've saved a version (the plugin also saves one before applying)</label>
+  <div class="row2" style="margin-top:10px"><button id="wPrev" class="ghost">Preview</button><button id="wApply" disabled>Apply</button></div>
+  <div class="row2" style="margin-top:8px"><button id="wStop" class="ghost" disabled>Stop after this step</button><button id="wSave" class="ghost">Download report</button></div>
+  <div class="bar"><i id="wBar"></i></div>
+  <div class="meta"><span id="wCount">–</span><span id="wEta"></span></div>
+  <div class="now hidden" id="wNow"></div>
+  <div class="checks hidden" id="wTotals"></div>
+  <div class="row2" style="margin-top:8px"><button id="wReset" class="ghost">Start over</button></div>
+  <div class="msg" id="wMsg"></div>
+
+  <div class="hidden"><!-- one-page light check (v18.1), replaced by the whole-file run -->
   <div class="title" style="margin-top:18px">Light check · one page at a time (read-only)</div>
   <div class="sub">Opens <b>only the page you pick</b> — never the icon library, no hidden layers — and checks each component on it: where every icon gets its colour (and which token), and whether colours, radius, padding, gaps, shadows and text are linked to Oblivion tokens. Nothing in the file changes. Start with <b>❖ Button</b>. Reopen the Figma file before a session of checks so memory starts low.</div>
   <select id="xPage" style="width:100%;margin-top:10px;height:34px;border-radius:10px;background:#111;color:#ededed;border:1px solid #262626;padding:0 8px;font:inherit"></select>
@@ -98,6 +111,7 @@
   <div class="checks hidden" id="xOut"></div>
   <div class="row2" style="margin-top:8px"><button id="xReset" class="ghost">Clear saved checks</button></div>
   <div class="msg" id="xMsg"></div>
+  </div>
 
   <div class="hidden"><!-- full audit (v18.0) retired: too heavy on memory -->
   <div class="title" style="margin-top:18px">Component audit (read-only)</div>
@@ -1059,6 +1073,103 @@
       } else if (m.type === 'v15Error') {
         $('tMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('tMsg').className = 'msg err'
         if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
+        S.sum.failed++; S.queue.shift(); render(); next()
+      }
+    })
+    render()
+  })()
+</script>
+<script>
+  // ── ICONS + TOKEN LINKS · WHOLE FILE ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var S = { busy: false, stop: false, apply: false, phase: null, phases: [], pages: [], queue: [], times: [], retries: {}, sum: null, lib: null, previewed: false, lastBeat: 0, state: null }
+    var LABEL = { preview: 'Checking', record: 'Recording icon tokens', library: 'Rebuilding icons', apply: 'Colouring icons', verify: 'Checking again' }
+    function row(a, b, cls) { return '<div><span>' + a + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + b + '</b></div>' }
+    function render() {
+      var n = S.pages.length - S.queue.length
+      $('wCount').textContent = S.busy ? (LABEL[S.phase] || '') + (S.phase === 'library' ? '' : ' · ' + n + ' / ' + S.pages.length + ' pages') : (S.pages.length ? '' : 'Press Preview')
+      $('wBar').style.width = (S.busy && S.pages.length ? Math.round(100 * n / S.pages.length) : 0) + '%'
+      if (S.times.length && S.busy && S.phase !== 'library') { var avg = S.times.reduce(function (a, b) { return a + b }, 0) / S.times.length, left = Math.round(avg * S.queue.length / 60); $('wEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left' } else $('wEta').textContent = ''
+      $('wPrev').disabled = S.busy; $('wApply').disabled = S.busy || !S.previewed || !$('wSaved').checked; $('wStop').disabled = !S.busy; $('wReset').disabled = S.busy; $('wSave').disabled = S.busy
+      if (!S.sum) return
+      var s = S.sum, h = ''
+      if (s.components) h += row('Components checked', s.components) + row('Fully linked', s.components - s.needsWork, 'ok') + row('Need work', s.needsWork, s.needsWork ? 'bad' : 'ok')
+      if (s.icons) h += row('Icons found', s.icons) + row(S.phase === 'verify' ? 'Icons still to fix' : 'Icons to fix', s.toFix, s.toFix ? 'bad' : 'ok')
+      if (s.recorded) h += row('Icon tokens recorded', s.recorded)
+      if (S.lib) h += row('Icon drawings to rebuild / rebuilt', (S.lib.toRebuild || 0) + ' / ' + (S.lib.rebuilt || 0)) + (S.lib.skipped ? row('Two-tone icons left as they are', S.lib.skipped) : '')
+      if (s.applied) h += row('Icons recoloured', s.applied)
+      if (s.missing) h += row('Icons without the new layer', s.missing, 'bad')
+      if (s.failed) h += row('Problems (see report)', s.failed, 'bad')
+      $('wTotals').className = 'checks'; $('wTotals').innerHTML = h
+    }
+    function zero() { return { components: 0, needsWork: 0, icons: 0, toFix: 0, recorded: 0, applied: 0, missing: 0, failed: 0 } }
+    function startPhase() {
+      S.phase = S.phases.shift(); S.retries = {}; S.times = []
+      if (!S.phase) return finish()
+      if (S.phase === 'library') { S.lib = null; $('wNow').textContent = S.apply ? 'Rebuilding the icons in ❖ Icons, 100 at a time…' : 'Counting the icons in ❖ Icons…'; post({ type: 'v19Library', apply: S.apply }); return }
+      if (S.phase === 'verify' || S.phase === 'preview') { S.sum = zero(); post({ type: 'v19Reset', scope: 'preview' }); return }
+      post({ type: 'v19Init' })
+    }
+    function finish() {
+      S.busy = false; render()
+      var kind = S.apply ? 'after-apply' : 'preview'
+      $('wNow').textContent = S.apply ? (S.sum && S.sum.toFix === 0 ? 'Done. Check passed: every icon follows an Oblivion token. The report is downloading.' : 'Done. Some items are left; the report is downloading — send it to me.') : 'Preview finished. Nothing has changed. The report is downloading — send it to me.'
+      S.previewed = true; post({ type: 'v19Report', kind: kind })
+    }
+    function next() {
+      if (S.stop) { S.busy = false; $('wNow').textContent = 'Stopped. Press the same button to carry on.'; render(); return }
+      if (S.queue.length) { post({ type: 'v19Page', id: S.queue[0], mode: S.phase === 'verify' ? 'preview' : S.phase }); return }
+      startPhase()
+    }
+    function begin(apply) { S.apply = apply; S.busy = true; S.stop = false; S.sum = zero(); S.lib = null; $('wMsg').textContent = ''; $('wMsg').className = 'msg'; $('wNow').className = 'now'; S.phases = apply ? ['record', 'library', 'apply', 'verify'] : ['preview', 'library']; render(); startPhase() }
+    $('wSaved').onchange = render
+    $('wPrev').onclick = function () { begin(false) }
+    $('wApply').onclick = function () { S.busy = true; render(); $('wNow').className = 'now'; $('wNow').textContent = 'Saving a version first…'; post({ type: 'v19Checkpoint' }) }
+    $('wStop').onclick = function () { S.stop = true; $('wStop').disabled = true }
+    $('wSave').onclick = function () { post({ type: 'v19Report', kind: 'manual' }) }
+    $('wReset').onclick = function () { post({ type: 'v19Reset', scope: 'all' }); S.previewed = false; S.sum = null; $('wTotals').className = 'checks hidden'; $('wMsg').textContent = 'Saved progress cleared.'; render() }
+    setInterval(function () {
+      if (!S.busy || !S.lastBeat) return
+      var secs = Math.round((Date.now() - S.lastBeat) / 1000)
+      if (secs >= 300 && !document.getElementById('wSkip') && S.queue.length) {
+        $('wMsg').innerHTML = 'No progress for ' + secs + 's. <a href="#" id="wSkip" style="color:#86ee92">Skip this page</a>.'; $('wMsg').className = 'msg err'
+        document.getElementById('wSkip').onclick = function (e) { e.preventDefault(); $('wMsg').textContent = 'Skipped.'; S.queue.shift(); S.lastBeat = Date.now(); next() }
+      }
+    }, 3000)
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v19/.test(m.type)) return
+      S.lastBeat = Date.now()
+      if (m.type === 'v19Ack') return
+      if (m.type === 'v19Checkpointed') { $('wMsg').textContent = m.ok ? 'Version saved: "Before Oblivion icon fix".' : 'Could not save a version automatically; your own saved version is the backup.'; begin(true) }
+      else if (m.type === 'v19Ready') {
+        if (!S.busy) return
+        S.pages = m.data.pages; S.state = m.data.state
+        var key = S.phase === 'verify' ? 'preview' : S.phase, done = (m.data.state && m.data.state[key]) || {}
+        S.queue = S.pages.filter(function (p) { return done[p.id] !== true }).map(function (p) { return p.id })
+        if (S.phase === 'record' && m.data.state.lib && m.data.state.lib.started) S.queue = [] // tokens already recorded before the rebuild began
+        render(); next()
+      } else if (m.type === 'v19Step') { var p = S.pages.find(function (x) { return x.id === m.id }); $('wNow').innerHTML = '<b>' + esc(p ? p.name : m.id === 'library' ? '❖ Icons' : '') + '</b> · ' + esc(m.text); if (m.id === 'library') $('wBar').style.width = (m.pct || 0) + '%' }
+      else if (m.type === 'v19PageDone') {
+        var r = m.data, s = S.sum
+        s.components += r.components || 0; s.needsWork += r.needsWork || 0; s.icons += r.icons || 0; s.toFix += r.toFix || 0; s.recorded += r.recorded || 0; s.applied += r.applied || 0; s.missing += r.missingIconLayer || 0; s.failed += r.failed || 0
+        S.times.push(m.secs); S.queue.shift()
+        if (r.partial && (S.retries[m.id] || 0) < 8) { S.retries[m.id] = (S.retries[m.id] || 0) + 1; S.queue.unshift(m.id); $('wNow').innerHTML = '<b>' + esc(r.page) + '</b> · big page, continuing (round ' + (S.retries[m.id] + 1) + ')…' }
+        render(); next()
+      } else if (m.type === 'v19LibraryDone') {
+        var d = m.data; S.lib = S.lib || { toRebuild: 0, rebuilt: 0, skipped: 0 }
+        if (!S.apply) { S.lib = { toRebuild: d.toRebuild, rebuilt: 0, skipped: d.skipped } } else { S.lib.rebuilt += d.rebuilt; S.lib.toRebuild += d.toRebuild; S.lib.skipped += d.skipped; S.sum.failed += d.failed }
+        render()
+        if (!d.done && !S.stop) { $('wNow').textContent = 'Rebuilding icons… ' + d.next + ' / ' + d.total + ' sets'; post({ type: 'v19Library', apply: true }); return }
+        next()
+      } else if (m.type === 'v19ReportData') {
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-icons-tokens-' + (m.kind || 'report') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      } else if (m.type === 'v19Error') {
+        $('wMsg').textContent = (/^(init|report|library)$/.test(m.id) ? '' : 'Page skipped: ') + m.message; $('wMsg').className = 'msg err'
+        if (/^(init|report|library)$/.test(m.id)) { S.busy = false; render(); return }
         S.sum.failed++; S.queue.shift(); render(); next()
       }
     })

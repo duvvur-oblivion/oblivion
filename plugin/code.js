@@ -5887,6 +5887,223 @@ async function v18LAll() {
 }
 async function v18LReset() { var keys = await figma.clientStorage.keysAsync(); for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(V18L_STORE) === 0 || keys[i].indexOf('ob-audit18') === 0) await figma.clientStorage.deleteAsync(keys[i]) }
 // ==V18L-END==
+// ==V19I-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// ICONS + TOKEN LINKS · WHOLE FILE, ONE CLICK, LOW MEMORY
+//  Preview (nothing in the file changes): every page in turn — each component's own colours, radius,
+//  spacing, shadows and text (Oblivion token / old variable / raw), and every icon: where its colour
+//  comes from and which Oblivion token it should use. One report at the end.
+//  Apply: 1) records each icon's token, 2) rebuilds every icon drawing in ❖ Icons as one filled layer
+//  "Icon" on color/icon/primary (so a colour set on it survives icon swaps and Style changes),
+//  3) puts each recorded token on that layer, 4) checks again.
+//  Memory: one page at a time, hidden layers skipped, never walks inside instances (reads their
+//  override list instead), nothing kept between pages.
+//  Token rule for an icon: the same token as the label next to it; otherwise the Oblivion
+//  equivalent of its old variable (text roles); no new tokens or variables are created.
+// ═════════════════════════════════════════════════════════════
+var V19_STORE = 'ob-icons19-v1'
+var V19_SHAPES = { VECTOR: 1, BOOLEAN_OPERATION: 1, ELLIPSE: 1, RECTANGLE: 1, LINE: 1, POLYGON: 1, STAR: 1 }
+function v19Key(k) { return V19_STORE + ':' + k + ':' + figma.root.id }
+function v19IsIcon(m) { return !!(m && m.parent && m.parent.type === 'COMPONENT_SET' && /Style\s*=/i.test(m.name)) }
+function v19Bound(T, v) { return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0.5, g: 0.5, b: 0.5 } }, 'color', v) }
+function v19Visible(list) { return (Array.isArray(list) ? list : []).filter(function (p) { return p.visible !== false && p.opacity !== 0 }) }
+function v19LabelVar(idToNew, inst) {
+  // the label next to the icon: a text sibling (or a sibling's text one level down) on an Oblivion colour
+  var par = inst.parent; if (!par || !par.children) return null
+  var kids = par.children
+  for (var i = 0; i < kids.length; i++) {
+    var t = kids[i]
+    if (t.type === 'FRAME' && t.children && t.children.length <= 4) t = t.children.find(function (x) { return x.type === 'TEXT' }) || t
+    if (t.type !== 'TEXT' || t.visible === false) continue
+    var f = v19Visible(t.fills === figma.mixed ? [] : t.fills)[0], b = f && f.boundVariables && f.boundVariables.color
+    if (b && idToNew[b.id]) return idToNew[b.id]
+  }
+  return null
+}
+async function v19State() { return (await figma.clientStorage.getAsync(v19Key('state'))) || { preview: {}, record: {}, apply: {}, lib: { next: 0, done: false, started: false } } }
+async function v19SetState(s) { await figma.clientStorage.setAsync(v19Key('state'), s) }
+async function v19Init() {
+  var s = await v9Timeout(v19State().catch(function () { return null }), 4000, null) || { preview: {}, record: {}, apply: {}, lib: { next: 0, done: false, started: false } }
+  var skip = /icon|Oblivion Brand|^—+$|^〰️ Presets|^❖ Avatar · Oblivion$/i
+  return { pages: figma.root.children.filter(function (p) { return !skip.test(p.name.trim()) }).map(function (p) { return { id: p.id, name: p.name.trim() } }), state: s }
+}
+async function v19Reset(scope) {
+  var s = await v19State()
+  if (scope === 'all') { if (s.lib.started) throw new Error('The icon rebuild has started; the recorded tokens are still needed, so they are kept. Finish Apply first.'); var keys = await figma.clientStorage.keysAsync(); for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(V19_STORE) === 0) await figma.clientStorage.deleteAsync(keys[i]); return }
+  s.preview = {}; await v19SetState(s)
+}
+
+// one page: mode 'preview' (audit + plan), 'record' (save each icon's token), 'apply' (colour the new Icon layer)
+async function v19Page(pageId, mode, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = await figma.getNodeByIdAsync(pageId)
+  if (!page) throw new Error('Page not found')
+  progress('Opening page…', 3); await tick()
+  await page.loadAsync()
+  var T = await v14Tokens(), idToNew = {}
+  for (var nk in T.NEW) idToNew[T.NEW[nk].id] = T.NEW[nk]
+  var iconDefault = T.NEW['color/icon/primary']
+  var deadline = Date.now() + 240000
+  var S = await v19State()
+  var R = { page: page.name.trim(), mode: mode, components: [], icons: { total: 0, ok: 0, toFix: 0, oldVariable: 0, perLayer: 0, invisible: 0, rawColour: 0, unresolved: 0, labelRule: 0, applied: 0, missingIconLayer: 0, map: {} }, failed: [], partial: false }
+  function fail(t) { if (R.failed.length < 30) R.failed.push(t) }
+  if (mode === 'apply') {
+    var rec = (await figma.clientStorage.getAsync(v19Key('rec:' + pageId))) || []
+    for (var a = 0; a < rec.length; a++) {
+      if (Date.now() > deadline) { R.partial = true; break }
+      try {
+        var inst = await figma.getNodeByIdAsync(rec[a].id), v = idToNew[rec[a].v] || null
+        if (!inst || inst.type !== 'INSTANCE' || !v) continue
+        var layer = inst.children.find(function (c) { return c.name === 'Icon' })
+        if (!layer) { R.icons.missingIconLayer++; continue }
+        var cur = v19Visible(layer.fills)[0], cb = cur && cur.boundVariables && cur.boundVariables.color
+        if (!cb || cb.id !== v.id || layer.fills.length !== 1) layer.fills = [v19Bound(T, v)]
+        R.icons.applied++
+      } catch (e) { fail('Icon ' + rec[a].id + ': ' + ((e && e.message) || e)) }
+      if (a % 200 === 199) { progress('Colouring icons ' + (a + 1) + ' / ' + rec.length, 10 + Math.round(85 * a / rec.length)); await tick() }
+    }
+    S = await v19State(); S.apply[pageId] = R.partial ? 'partial' : true; await v19SetState(S)
+    progress('Done', 100)
+    return { page: R.page, applied: R.icons.applied, missingIconLayer: R.icons.missingIconLayer, failed: R.failed.length, partial: R.partial }
+  }
+  // walk the page without opening instances; component-own token counts go to the component they belong to
+  var comps = {}, order = []
+  function compOf(n) { var p = n; while (p && p.type !== 'PAGE') { if (p.type === 'COMPONENT_SET' || (p.type === 'COMPONENT' && !(p.parent && p.parent.type === 'COMPONENT_SET'))) return p; p = p.parent } return null }
+  function bucket(c) { if (!comps[c.id]) { comps[c.id] = { name: c.name, variants: c.type === 'COMPONENT_SET' ? c.children.length : 1, t: { colourOb: 0, colourOld: 0, colourRaw: 0, radiusOb: 0, radiusRaw: 0, spaceOb: 0, spaceRaw: 0, shadowRaw: 0, textOb: 0, textOld: 0, textNone: 0 }, icons: { total: 0, ok: 0, toFix: 0 }, old: {} }; order.push(c.id) } return comps[c.id] }
+  var olds = {}; (await figma.getLocalTextStylesAsync()).forEach(function (s) { olds[s.id] = !/^Oblivion\//.test(s.name) })
+  var stack = page.children.slice(), insts = [], seen = 0
+  while (stack.length) {
+    var n = stack.pop()
+    if (n.type === 'INSTANCE') { insts.push(n); continue }
+    var c = mode === 'preview' ? compOf(n) : null
+    if (c) {
+      var B = bucket(c).t
+      if ('fills' in n) [n.fills, n.strokes].forEach(function (list) { v19Visible(list === figma.mixed ? [] : list).forEach(function (p) { var b = p.boundVariables && p.boundVariables.color; if (b) { if (idToNew[b.id]) B.colourOb++; else { B.colourOld++; comps[c.id].old[(T.OLD[b.id] || {}).name || 'missing variable'] = 1 } } else if (p.type === 'SOLID') B.colourRaw++ }) })
+      var bv = n.boundVariables || {}
+      if ('cornerRadius' in n && n.type !== 'TEXT') { var r0 = n.cornerRadius === figma.mixed ? 1 : n.cornerRadius; if (r0 > 0) { if (bv.topLeftRadius || bv.cornerRadius) B.radiusOb++; else B.radiusRaw++ } }
+      if (n.layoutMode && n.layoutMode !== 'NONE') ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing'].forEach(function (f) { if (n[f] > 0 && !(f === 'itemSpacing' && n.primaryAxisAlignItems === 'SPACE_BETWEEN')) { if (bv[f]) B.spaceOb++; else B.spaceRaw++ } })
+      if (Array.isArray(n.effects) && n.effects.length && !n.effectStyleId && n.effects.some(function (e) { return e.visible !== false && !(e.boundVariables && Object.keys(e.boundVariables).length) })) B.shadowRaw++
+      if (n.type === 'TEXT') { var sid = n.textStyleId; if (sid === figma.mixed || (sid && !olds[sid])) B.textOb++; else if (!sid) B.textNone++; else B.textOld++ }
+    }
+    if (n.children) for (var k = n.children.length - 1; k >= 0; k--) stack.push(n.children[k])
+    if (++seen % 3000 === 0) { progress('Reading layers… ' + seen, 5 + Math.min(30, seen / 2000)); await tick() }
+  }
+  // icons: read each icon instance's override list (no walk into it)
+  var records = []
+  for (var b0 = 0; b0 < insts.length; b0 += 40) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var batch = insts.slice(b0, b0 + 40)
+    var mains = await Promise.all(batch.map(function (x) { return v9Timeout(x.getMainComponentAsync().catch(function () { return null }), 4000, null) }))
+    for (var j = 0; j < batch.length; j++) {
+      if (!v19IsIcon(mains[j])) continue
+      var ic = batch[j], I = R.icons, cb2 = mode === 'preview' ? compOf(ic) : null, CI = cb2 ? bucket(cb2).icons : null
+      I.total++; if (CI) CI.total++
+      var ov = []; try { ov = ic.overrides || [] } catch (e) {}
+      var colourOv = ov.filter(function (o) { return o.id !== ic.id && (o.overriddenFields || []).some(function (f) { return f === 'fills' || f === 'strokes' }) })
+      if (!colourOv.length) { I.ok++; if (CI) CI.ok++; continue }
+      // already fixed: one override on the "Icon" layer's fill, on an Oblivion token
+      var first = null; try { first = await figma.getNodeByIdAsync(colourOv[0].id) } catch (e) {}
+      if (colourOv.length === 1 && first && first.name === 'Icon' && colourOv[0].overriddenFields.indexOf('strokes') < 0) {
+        var pf = v19Visible(first.fills)[0], pb = pf && pf.boundVariables && pf.boundVariables.color
+        if (pb && idToNew[pb.id]) { I.ok++; if (CI) CI.ok++; continue }
+      }
+      I.toFix++; if (CI) CI.toFix++
+      if (colourOv.length > 1 || colourOv[0].overriddenFields.indexOf('strokes') >= 0) I.perLayer++
+      var paint = null
+      if (first) { var vs = v19Visible(first.strokes), vf = v19Visible(first.fills); paint = vs[0] || vf[0] || null }
+      var target = null, from = 'none'
+      if (!paint) I.invisible++
+      else if (paint.boundVariables && paint.boundVariables.color) {
+        var id = paint.boundVariables.color.id
+        if (idToNew[id]) { target = idToNew[id]; from = idToNew[id].name }
+        else { I.oldVariable++; var oldV = T.OLD[id]; from = oldV ? oldV.name.split('/').pop() : 'missing variable'; var tn = oldV ? v14ColorTarget(oldV.name, true) : null; target = tn ? T.NEW[tn] : null }
+      } else { I.rawColour++; from = 'raw colour' }
+      var lab = v19LabelVar(idToNew, ic)
+      if (lab && (!target || lab.id !== target.id)) { target = lab; I.labelRule++ }
+      if (!target) { I.unresolved++; target = iconDefault }
+      var mk = from + ' → ' + (target ? target.name : '?'); I.map[mk] = (I.map[mk] || 0) + 1
+      if (target) records.push({ id: ic.id, v: target.id })
+    }
+    if (b0 % 400 === 0) { progress('Icons ' + b0 + ' / ' + insts.length, 40 + Math.round(55 * b0 / Math.max(1, insts.length))); await tick() }
+  }
+  if (mode === 'record' && !R.partial && !S.lib.started) await figma.clientStorage.setAsync(v19Key('rec:' + pageId), records)
+  if (mode === 'preview') {
+    R.components = order.map(function (id) {
+      var c = comps[id], t = c.t, issues = []
+      if (t.colourRaw) issues.push(t.colourRaw + ' raw colours'); if (t.colourOld) issues.push(t.colourOld + ' colours on old variables (' + Object.keys(c.old).slice(0, 3).join(', ') + ')')
+      if (t.radiusRaw) issues.push(t.radiusRaw + ' radii without a token'); if (t.spaceRaw) issues.push(t.spaceRaw + ' paddings/gaps without a token')
+      if (t.shadowRaw) issues.push(t.shadowRaw + ' shadows without a style/token'); if (t.textOld) issues.push(t.textOld + ' texts on old styles'); if (t.textNone) issues.push(t.textNone + ' texts without a style')
+      if (c.icons.toFix) issues.push(c.icons.toFix + ' of ' + c.icons.total + ' icons need their colour fixed')
+      return { name: c.name, variants: c.variants, tokens: t, icons: c.icons, issues: issues, verdict: issues.length ? 'Needs work' : 'Linked' }
+    })
+    await figma.clientStorage.setAsync(v19Key('page:' + pageId), R)
+  }
+  S = await v19State(); S[mode][pageId] = R.partial ? 'partial' : true; await v19SetState(S)
+  progress('Done', 100)
+  return { page: R.page, components: R.components.length, needsWork: R.components.filter(function (c) { return c.issues.length }).length, icons: R.icons.total, toFix: R.icons.toFix, recorded: records.length, failed: R.failed.length, partial: R.partial }
+}
+
+// the icon library: every icon drawing → one filled layer "Icon" on color/icon/primary (100 icons per call)
+async function v19Library(apply, progress) {
+  var page = figma.root.children.find(function (p) { return /^\s*❖\s*icons\s*$/i.test(p.name) || /^\s*icon\s*2\s*$/i.test(p.name) })
+  if (!page) throw new Error('The ❖ Icons page was not found.')
+  await page.loadAsync()
+  var T = await v14Tokens(), def = T.NEW['color/icon/primary']
+  var S = await v19State()
+  var sets = page.findAllWithCriteria({ types: ['COMPONENT_SET'] })
+  var start = apply ? S.lib.next : 0, end = apply ? Math.min(sets.length, start + 100) : sets.length
+  var L = { sets: sets.length, variants: 0, toRebuild: 0, rebuilt: 0, already: 0, skipped: [], failed: [] }
+  if (apply && !S.lib.started) { S.lib.started = true; await v19SetState(S) }
+  for (var i = start; i < end; i++) {
+    var set = sets[i]
+    for (var v = 0; v < set.children.length; v++) {
+      var comp = set.children[v]; if (comp.type !== 'COMPONENT') continue
+      L.variants++
+      var shapes = comp.findAll(function (n) { return V19_SHAPES[n.type] && n.visible !== false && n.opacity > 0 && (v19Visible(n.strokes).length || v19Visible(n.fills).length) })
+      if (!shapes.length) continue
+      if (shapes.length === 1 && shapes[0].name === 'Icon' && shapes[0].type === 'VECTOR' && !v19Visible(shapes[0].strokes).length) { L.already++; continue }
+      var two = shapes.some(function (n) { return n.opacity < 1 || v19Visible(n.fills).concat(v19Visible(n.strokes)).some(function (p) { return p.opacity !== undefined && p.opacity < 1 }) })
+      if (two) { if (L.skipped.length < 60) L.skipped.push(set.name + ' · ' + comp.name + ' (two-tone)'); continue }
+      L.toRebuild++
+      if (!apply) continue
+      try {
+        var parts = []
+        shapes.forEach(function (s) {
+          if (v19Visible(s.strokes).length) { var o = s.outlineStroke(); if (o) parts.push(o); if (v19Visible(s.fills).length) { s.strokes = []; parts.push(s) } else s.remove() }
+          else parts.push(s)
+        })
+        var flat = figma.flatten(parts, comp)
+        flat.name = 'Icon'; flat.strokes = []; flat.fills = [v19Bound(T, def)]
+        flat.constraints = { horizontal: 'SCALE', vertical: 'SCALE' }
+        // invisible helper layers (bounding boxes) stay out of the way at the bottom; nothing else is left
+        L.rebuilt++
+      } catch (e) { if (L.failed.length < 40) L.failed.push(set.name + ' · ' + comp.name + ': ' + ((e && e.message) || e)) }
+    }
+    if (i % 10 === 9) { progress('Icons ' + (i + 1) + ' / ' + sets.length, Math.round(100 * (i + 1) / sets.length)); await tick() }
+  }
+  if (apply) { S = await v19State(); S.lib.next = end; S.lib.done = end >= sets.length; await v19SetState(S) }
+  var agg = (await figma.clientStorage.getAsync(v19Key('lib:' + (apply ? 'apply' : 'preview')))) || { sets: sets.length, variants: 0, toRebuild: 0, rebuilt: 0, already: 0, skipped: [], failed: [] }
+  if (!apply) agg = L; else { ['variants', 'toRebuild', 'rebuilt', 'already'].forEach(function (k) { agg[k] += L[k] }); agg.skipped = agg.skipped.concat(L.skipped).slice(0, 80); agg.failed = agg.failed.concat(L.failed).slice(0, 80) }
+  await figma.clientStorage.setAsync(v19Key('lib:' + (apply ? 'apply' : 'preview')), agg)
+  return { next: end, total: sets.length, done: !apply || end >= sets.length, toRebuild: L.toRebuild, rebuilt: L.rebuilt, skipped: L.skipped.length, failed: L.failed.length }
+}
+
+async function v19Report(kind) {
+  var pages = [], comps = [], icons = { total: 0, ok: 0, toFix: 0, oldVariable: 0, perLayer: 0, invisible: 0, rawColour: 0, unresolved: 0, labelRule: 0 }, map = {}
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var r = await figma.clientStorage.getAsync(v19Key('page:' + figma.root.children[i].id))
+    if (!r) continue
+    pages.push({ page: r.page, components: r.components.length, needsWork: r.components.filter(function (c) { return c.issues.length }).length, icons: r.icons.total, iconsToFix: r.icons.toFix, partial: r.partial, failed: r.failed })
+    r.components.forEach(function (c) { c.page = r.page; comps.push(c) })
+    for (var k in icons) icons[k] += r.icons[k] || 0
+    for (var m in r.icons.map) map[m] = (map[m] || 0) + r.icons.map[m]
+  }
+  var by = { Linked: 0, 'Needs work': 0 }; comps.forEach(function (c) { by[c.verdict]++ })
+  return { tool: 'Oblivion icons + token links v19', kind: kind, file: figma.root.name, date: new Date().toISOString(), summary: { components: comps.length, verdicts: by, icons: icons },
+    iconTokenMap: map, library: await figma.clientStorage.getAsync(v19Key('lib:preview')), libraryApplied: await figma.clientStorage.getAsync(v19Key('lib:apply')), state: await v19State(), pages: pages,
+    components: comps.sort(function (a, b) { return (a.verdict === b.verdict ? 0 : a.verdict === 'Needs work' ? -1 : 1) || a.page.localeCompare(b.page) }) }
+}
+// ==V19I-END==
 
 
 
@@ -5897,10 +6114,10 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '18.1 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '19.0 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
-  if (msg && /^v(9|11|14|15|16|17|18)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : 'v9Ack', of: msg.type }) }
+  if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
   var progress = function (text) { figma.ui.postMessage({ type: 'progress', text: text }) }
   try {
     if (msg.type === 'v5Init') {
@@ -5981,6 +6198,22 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v19Init') {
+      try { figma.ui.postMessage({ type: 'v19Ready', data: await v19Init() }) } catch (e) { figma.ui.postMessage({ type: 'v19Error', id: 'init', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v19Reset') {
+      try { await v19Reset(msg.scope); figma.ui.postMessage({ type: 'v19Ready', data: await v19Init() }) } catch (e) { figma.ui.postMessage({ type: 'v19Error', id: 'init', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v19Checkpoint') {
+      var ok19 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion icon fix', 'Saved by the Oblivion plugin.') } catch (e) { ok19 = false }
+      figma.ui.postMessage({ type: 'v19Checkpointed', ok: ok19 })
+    } else if (msg.type === 'v19Page') {
+      var t19 = Date.now()
+      try { var r19 = await v19Page(msg.id, msg.mode, function (t, pct) { figma.ui.postMessage({ type: 'v19Step', id: msg.id, text: t, pct: pct }) }); figma.ui.postMessage({ type: 'v19PageDone', id: msg.id, data: r19, secs: Math.round((Date.now() - t19) / 1000) }) }
+      catch (e) { figma.ui.postMessage({ type: 'v19Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v19Library') {
+      try { figma.ui.postMessage({ type: 'v19LibraryDone', data: await v19Library(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v19Step', id: 'library', text: t, pct: pct }) }) }) }
+      catch (e) { figma.ui.postMessage({ type: 'v19Error', id: 'library', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v19Report') {
+      try { figma.ui.postMessage({ type: 'v19ReportData', data: await v19Report(msg.kind), kind: msg.kind }) } catch (e) { figma.ui.postMessage({ type: 'v19Error', id: 'report', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v18LList') {
       try { figma.ui.postMessage({ type: 'v18LListed', data: await v18LList() }) } catch (e) { figma.ui.postMessage({ type: 'v18LError', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v18LPage') {
