@@ -4880,6 +4880,604 @@ async function v16Report(apply) {
   return { tool: 'Oblivion avatar replacement + old text styles v16', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), totals: tot, swaps: swaps, notes: notes, final: fin, pages: pages }
 }
 // ==V16A-END==
+// ==V17F-BEGIN==
+var V17_SVGS = [
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g01\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFE0EA\"/><stop offset=\"1\" stop-color=\"#9FB8C9\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g01)\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#4D6577\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#cfab8d\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ddb797\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ddb797\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#F1C7A5\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#4A3426\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g02\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F3DFC1\"/><stop offset=\"1\" stop-color=\"#E2BE8E\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g02)\"/><rect x=\"70\" y=\"66\" width=\"116\" height=\"150\" rx=\"58\" fill=\"#8A5A35\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#3F6E5B\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#4e2f20\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#533222\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#533222\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#5B3726\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#8A5A35\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g03\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#DCE8C9\"/><stop offset=\"1\" stop-color=\"#B4CC98\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g03)\"/><circle cx=\"128\" cy=\"56\" r=\"24\" fill=\"#C9A06A\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#2E4A7A\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#683f2b\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#70442e\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#70442e\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#7A4A33\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#C9A06A\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g04\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9D7F0\"/><stop offset=\"1\" stop-color=\"#C9B1DA\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g04)\"/><circle cx=\"180.0\" cy=\"106.0\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"176.8473810680637\" cy=\"88.16931401231653\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"167.7717937387934\" cy=\"72.50068026364006\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"153.87369449036981\" cy=\"60.89399226911112\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"136.83829143081255\" cy=\"54.75661404060007\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"118.73120510622641\" cy=\"54.83273076255528\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"101.74800256080744\" cy=\"61.11311293425855\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"87.94797478954003\" cy=\"72.83623548900579\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"79.00443828522978\" cy=\"88.58061619189294\" r=\"20\" fill=\"#1A1A1A\"/><circle cx=\"76.00183775949021\" cy=\"105.56282313690828\" r=\"20\" fill=\"#1A1A1A\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#B5543C\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#895a3f\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#936044\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#936044\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#A0694A\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#1A1A1A\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g05\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F5D5CF\"/><stop offset=\"1\" stop-color=\"#E6ADA3\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g05)\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#6B5CA5\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#aa7455\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#b67d5b\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#b67d5b\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#C68863\"/><path d=\"M80 112 C78 56 178 56 176 112 C170 92 152 84 128 84 C104 84 86 92 80 112Z\" fill=\"#B9B4AE\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g06\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#D6E4F2\"/><stop offset=\"1\" stop-color=\"#AFC5E0\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g06)\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#8C3B52\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#c09374\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ce9e7d\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ce9e7d\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#E0AC88\"/><path d=\"M77 128 C64 46 192 46 179 120 C174 100 166 92 158 88 C130 86 108 92 92 104 C84 110 80 118 77 128Z\" fill=\"#2B2118\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g07\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E8E8E8\"/><stop offset=\"1\" stop-color=\"#C9C9C9\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g07)\"/><rect x=\"70\" y=\"66\" width=\"116\" height=\"150\" rx=\"58\" fill=\"#4A3426\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#2F2F2F\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#cfab8d\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ddb797\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ddb797\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#F1C7A5\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#4A3426\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g08\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#D9EFE6\"/><stop offset=\"1\" stop-color=\"#A9D6C3\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g08)\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#C08A2E\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#4e2f20\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#533222\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#533222\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#5B3726\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#8A5A35\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g09\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#CFE0EA\"/><stop offset=\"1\" stop-color=\"#9FB8C9\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g09)\"/><circle cx=\"180.0\" cy=\"106.0\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"176.8473810680637\" cy=\"88.16931401231653\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"167.7717937387934\" cy=\"72.50068026364006\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"153.87369449036981\" cy=\"60.89399226911112\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"136.83829143081255\" cy=\"54.75661404060007\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"118.73120510622641\" cy=\"54.83273076255528\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"101.74800256080744\" cy=\"61.11311293425855\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"87.94797478954003\" cy=\"72.83623548900579\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"79.00443828522978\" cy=\"88.58061619189294\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"76.00183775949021\" cy=\"105.56282313690828\" r=\"20\" fill=\"#C9A06A\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#4D6577\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#683f2b\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#70442e\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#70442e\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#7A4A33\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#C9A06A\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g10\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F3DFC1\"/><stop offset=\"1\" stop-color=\"#E2BE8E\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g10)\"/><circle cx=\"128\" cy=\"56\" r=\"24\" fill=\"#1A1A1A\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#3F6E5B\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#895a3f\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#936044\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#936044\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#A0694A\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#1A1A1A\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g11\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#DCE8C9\"/><stop offset=\"1\" stop-color=\"#B4CC98\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g11)\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#2E4A7A\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#aa7455\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#b67d5b\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#b67d5b\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#C68863\"/><path d=\"M77 128 C64 46 192 46 179 120 C174 100 166 92 158 88 C130 86 108 92 92 104 C84 110 80 118 77 128Z\" fill=\"#B9B4AE\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g12\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9D7F0\"/><stop offset=\"1\" stop-color=\"#C9B1DA\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g12)\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#B5543C\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#c09374\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ce9e7d\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ce9e7d\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#E0AC88\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#2B2118\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g13\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F5D5CF\"/><stop offset=\"1\" stop-color=\"#E6ADA3\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g13)\"/><rect x=\"70\" y=\"66\" width=\"116\" height=\"150\" rx=\"58\" fill=\"#4A3426\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#6B5CA5\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#cfab8d\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ddb797\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#ddb797\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#F1C7A5\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#4A3426\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g14\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#D6E4F2\"/><stop offset=\"1\" stop-color=\"#AFC5E0\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g14)\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#8C3B52\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#4e2f20\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#533222\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#533222\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#5B3726\"/><path d=\"M80 112 C78 56 178 56 176 112 C170 92 152 84 128 84 C104 84 86 92 80 112Z\" fill=\"#8A5A35\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g15\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E8E8E8\"/><stop offset=\"1\" stop-color=\"#C9C9C9\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g15)\"/><circle cx=\"180.0\" cy=\"106.0\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"176.8473810680637\" cy=\"88.16931401231653\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"167.7717937387934\" cy=\"72.50068026364006\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"153.87369449036981\" cy=\"60.89399226911112\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"136.83829143081255\" cy=\"54.75661404060007\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"118.73120510622641\" cy=\"54.83273076255528\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"101.74800256080744\" cy=\"61.11311293425855\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"87.94797478954003\" cy=\"72.83623548900579\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"79.00443828522978\" cy=\"88.58061619189294\" r=\"20\" fill=\"#C9A06A\"/><circle cx=\"76.00183775949021\" cy=\"105.56282313690828\" r=\"20\" fill=\"#C9A06A\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#2F2F2F\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#683f2b\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#70442e\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#70442e\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#7A4A33\"/><path d=\"M77 126 C66 48 190 48 179 126 C176 104 170 94 162 90 C140 98 116 98 94 90 C86 96 80 106 77 126Z\" fill=\"#C9A06A\"/></svg>",
+"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\"><defs><linearGradient id=\"g16\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#D9EFE6\"/><stop offset=\"1\" stop-color=\"#A9D6C3\"/></linearGradient></defs><rect width=\"256\" height=\"256\" fill=\"url(#g16)\"/><path d=\"M38 256 C40 200 80 178 128 178 C176 178 216 200 218 256Z\" fill=\"#C08A2E\"/><path d=\"M108 150 h40 v30 c0 12 -40 12 -40 0Z\" fill=\"#895a3f\"/><ellipse cx=\"80\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#936044\"/><ellipse cx=\"176\" cy=\"122\" rx=\"9\" ry=\"13\" fill=\"#936044\"/><ellipse cx=\"128\" cy=\"118\" rx=\"47\" ry=\"55\" fill=\"#A0694A\"/><path d=\"M77 128 C64 46 192 46 179 120 C174 100 166 92 158 88 C130 86 108 92 92 104 C84 110 80 118 77 128Z\" fill=\"#1A1A1A\"/></svg>"
+]
+// ═════════════════════════════════════════════════════════════
+// FINAL RUN · AVATARS (vector, original pages) + TEXT
+//  Why: v16 swapped avatars to the temporary 20/24/32/40/56 Avatar and stretched them back to the
+//  old pixel size, but its inner layers are tied to size tokens, so they overflow (Buttons), and
+//  its photos are JPEGs. The old Avatar on ❖ Avatar already has every size the kit was built
+//  around (16…48), its docs, and Oblivion tokens. So:
+//  0. Prep (once): 16 vector portraits become components ("Portrait 01…16", like the icons);
+//     every Photo variant of the Avatar on ❖ Avatar gets a vector portrait instead of the image;
+//     Avatar / AvatarGroup / User get their Oblivion names (Avatar, Avatar group, Identity),
+//     property names (Appearance, Status, Show status…), Portrait + Initials properties, and the
+//     docs labels next to them are renamed to match.
+//  1. Page by page: every instance of the temporary Avatar / Avatar group / Identity goes back to
+//     Avatar / Avatar group / Identity at its exact pixel size (no stretching); initials, status,
+//     names and the chosen face are kept; swap-property defaults and overrides are fixed;
+//     photo avatars get varied faces; leftover raster photos are removed; text on missing fonts
+//     (SF Mono, Times) is rebuilt on the Oblivion style.
+//  2. Once: the temporary sets are deleted only when nothing uses them, the "Avatar photos"
+//     images and the temporary page go, ❖ User → ❖ Identity, and every layer on an old text style
+//     moves to an Oblivion style; an old style is deleted when nothing uses it.
+// ═════════════════════════════════════════════════════════════
+var V17_STORE = 'ob-final-v1'
+var V17_TEMP = '❖ Avatar · Oblivion'
+var V17_ARCHIVE = '〰️ Old components (remove in cleanup)'
+var V17_TEXT_OLD = /^(text-|line-through\/)/
+var V17_CANON = { '3x small': '3xs', '2x small': '2xs', 'extra small': 'xs', 'small': 'sm', 'medium': 'md', 'large': 'lg', 'extra large': 'xl', '2x large': '2xl', '3x large': '3xl' }
+var V17_LABELS = { 'Image': 'Photo', 'Alt': 'Initials', 'Bottom-left': 'Bottom left', 'Bottom-right': 'Bottom right', 'Top-left': 'Top left', 'Top-right': 'Top right',
+  '3xs': '3x small', '2xs': '2x small', 'xs': 'Extra small', 'sm': 'Small', 'md': 'Medium', 'lg': 'Large', 'xl': 'Extra large', '2xl': '2x large', '3xl': '3x large' }
+var V17_DESC = {
+  avatar: 'Avatar: a person as a vector portrait (Photo), Initials or an Icon. Sizes 3x small (16) to 3x large (48). Status puts a presence dot in a corner. ' +
+    'Change the face with the Portrait property (16 original Oblivion portraits), the letters with Initials. Code: <Avatar size="medium" appearance="photo" status="bottom-right" />',
+  group: 'Avatar group: overlapping avatars of one size. Change a face by selecting that avatar and picking a Portrait. Code: <AvatarGroup size="medium" max={4} />',
+  user: 'Identity: an avatar with a name and an optional description (role, email). Horizontal or vertical. Code: <Identity name="Alex Morgan" description="Product designer" size="medium" />'
+}
+function v17Canon(v) { var s = String(v || '').trim().toLowerCase(); return V17_CANON[s] || s }
+function v17Base(k) { return String(k).replace(/#[^#]*$/, '').replace(/^[^A-Za-z0-9]+/, '').trim() }
+function v17App(v) { v = String(v || '').toLowerCase(); return /icon|anonym/.test(v) ? 'Icon' : /alt|initial|text/.test(v) ? 'Initials' : 'Photo' }
+function v17Status(v) { return String(v || 'none').toLowerCase().replace(/[^a-z]/g, '') || 'none' }
+function v17VP(v) { var o = {}; try { var vp = v.variantProperties || {}; for (var k in vp) o[v17Base(k).toLowerCase().replace(/\s/g, '')] = vp[k] } catch (e) {} if (!Object.keys(o).length) String(v.name).split(',').forEach(function (p) { var kv = p.split('='); if (kv.length > 1) o[v17Base(kv[0]).toLowerCase().replace(/\s/g, '')] = kv.slice(1).join('=').trim() }); return o }
+function v17Prop(props, re, type) { for (var k in props) if ((!type || props[k].type === type) && re.test(v17Base(k))) return { key: k, value: props[k].value }; return null }
+function v17DefKey(set, re, type) { var pd = {}; try { pd = set.componentPropertyDefinitions } catch (e) {} for (var k in pd) if ((!type || pd[k].type === type) && re.test(v17Base(k))) return k; return null }
+function v17PageOf(n) { var p = n; while (p && p.type !== 'PAGE') p = p.parent; return p }
+function v17TopOf(n) { var p = n; while (p.parent && p.parent.type !== 'PAGE') p = p.parent; return p }
+function v17InInstance(n, stop) { var p = n.parent; while (p && p !== stop && p.type !== 'PAGE') { if (p.type === 'INSTANCE') return true; p = p.parent } return false }
+function v17Inside(n, ids) { var p = n.parent; while (p && p.type !== 'PAGE') { if (ids[p.id]) return true; p = p.parent } return false }
+function v17NoImage(f) { return (Array.isArray(f) ? f : []).filter(function (p) { return p.type !== 'IMAGE' }) }
+function v17HasImage(n) { return Array.isArray(n.fills) && n.fills.some(function (p) { return p.type === 'IMAGE' }) }
+function v17Pad(i) { return String(i).padStart(2, '0') }
+
+var V17_CTX = null
+function v17Classify(s, C) {
+  var nm = s.name.trim(), pd = {}
+  try { pd = s.componentPropertyDefinitions } catch (e) { return }
+  var keys = '|' + Object.keys(pd).map(v17Base).join('|') + '|'
+  if (/^Avatar( \(old\))?$/.test(nm)) { if (/\|Shape\|/.test(keys)) C.v13.avatar = s; else C.kit.avatar = s }
+  else if (/^(AvatarGroup|Avatar group)( \(old\))?$/.test(nm)) { if (/Show count/.test(keys)) C.v13.group = s; else C.kit.group = s }
+  else if (/^(User|Identity)( \(old\))?$/.test(nm)) { if (/\|Orientation\|/.test(keys)) C.kit.user = s; else C.v13.identity = s }
+}
+async function v17Ctx(fresh) {
+  if (V17_CTX && !fresh && !V17_CTX.kit.avatar.removed) return V17_CTX
+  var C = { kit: {}, v13: {}, temp: null, archive: null, photoIdx: {}, portraits: [], portraitFrame: null, photoFrames: [], pill: null, S: {} }
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var p = figma.root.children[i], nm = p.name.trim()
+    if (nm === V17_TEMP) C.temp = p
+    if (nm === V17_ARCHIVE) C.archive = p
+    if (!/Avatar|Identity|User|Old components/i.test(nm)) continue
+    await p.loadAsync()
+    p.findAllWithCriteria({ types: ['COMPONENT_SET'] }).forEach(function (s) { v17Classify(s, C) })
+    p.findAll(function (n) { return n.type === 'FRAME' && (n.name === 'Avatar photos' || n.name === 'Avatar portraits') }).forEach(function (f) {
+      if (f.name === 'Avatar portraits') C.portraitFrame = f
+      else { C.photoFrames.push(f); f.children.forEach(function (c, ci) { var im = Array.isArray(c.fills) && c.fills.find(function (q) { return q.type === 'IMAGE' }); var m = /(\d+)/.exec(c.name); if (im) C.photoIdx[im.imageHash] = m ? (+m[1] - 1) % 16 : ci % 16 }) }
+    })
+  }
+  if (!C.kit.avatar) throw new Error('The Avatar on ❖ Avatar (sizes 3xs…3xl) was not found.')
+  if (C.portraitFrame) C.portraits = C.portraitFrame.children.filter(function (c) { return c.type === 'COMPONENT' && /^Portrait \d\d$/.test(c.name) }).sort(function (a, b) { return a.name < b.name ? -1 : 1 })
+  // avatar variants by size · appearance · status
+  C.av = { byKey: {}, px: {}, app: {}, ids: {} }
+  C.kit.avatar.children.forEach(function (v) {
+    var vp = v17VP(v), size = v17Canon(vp.size), app = v17App(vp.variant || vp.appearance), st = v17Status(vp.chipposition || vp.status)
+    C.av.byKey[size + '|' + app + '|' + st] = v; C.av.app[v.id] = app; C.av.ids[v.id] = true
+    if (!C.av.px[size]) C.av.px[size] = Math.round(v.width)
+  })
+  C.av.ids[C.kit.avatar.id] = true
+  C.av.list = Object.keys(C.av.px).map(function (k) { return [k, C.av.px[k]] }).sort(function (a, b) { return a[1] - b[1] })
+  C.grp = {}; if (C.kit.group) C.kit.group.children.forEach(function (v) { C.grp[v17Canon(v17VP(v).size)] = v })
+  C.usr = {}; if (C.kit.user) C.kit.user.children.forEach(function (v) { var vp = v17VP(v); C.usr[v17Canon(vp.size) + '|' + String(vp.orientation || '').toLowerCase() + '|' + String(vp.chip || vp.showstatus || 'false').toLowerCase()] = v })
+  C.v13ids = {}
+  ;['avatar', 'group', 'identity'].forEach(function (k) { var s = C.v13[k]; if (s) { C.v13ids[s.id] = k; s.children.forEach(function (v) { C.v13ids[v.id] = k }) } })
+  C.v13setIds = {}; ['avatar', 'group', 'identity'].forEach(function (k) { if (C.v13[k]) C.v13setIds[C.v13[k].id] = true })
+  try {
+    var cols = (await figma.variables.getLocalVariableCollectionsAsync()).filter(function (c) { return /^Oblivion /.test(c.name) }), cid = {}
+    cols.forEach(function (c) { cid[c.id] = true })
+    C.pill = (await figma.variables.getLocalVariablesAsync()).find(function (v) { return cid[v.variableCollectionId] && v.name === 'radius/pill' }) || null
+  } catch (e) {}
+  ;(await figma.getLocalTextStylesAsync()).forEach(function (s) { if (/^Oblivion\//.test(s.name)) C.S[s.name] = s })
+  V17_CTX = C
+  return C
+}
+function v17Nearest(C, px) { var best = C.av.list[0]; C.av.list.forEach(function (s) { if (Math.abs(s[1] - px) < Math.abs(best[1] - px)) best = s }); return best[0] }
+function v17Target(C, size, app, st) { return C.av.byKey[size + '|' + app + '|' + st] || C.av.byKey[size + '|' + app + '|none'] || null }
+
+// ── prep: portraits, vector Photo variants, names, properties, docs labels ──
+function v17ScaleAll(n) { (n.children || []).forEach(function (c) { try { c.constraints = { horizontal: 'SCALE', vertical: 'SCALE' } } catch (e) {} v17ScaleAll(c) }) }
+async function v17BuildPortraits(C) {
+  var page = v17PageOf(C.kit.avatar)
+  var frame = C.portraitFrame
+  if (!frame) {
+    var bottom = page.children.reduce(function (a, n) { return Math.max(a, n.y + n.height) }, 0)
+    frame = figma.createFrame(); frame.name = 'Avatar portraits'; page.appendChild(frame)
+    frame.layoutMode = 'HORIZONTAL'; frame.layoutWrap = 'WRAP'; frame.primaryAxisSizingMode = 'FIXED'; frame.counterAxisSizingMode = 'AUTO'
+    frame.resize(8 * 64 + 7 * 16 + 48, 200); frame.itemSpacing = 16; frame.counterAxisSpacing = 16
+    frame.paddingLeft = frame.paddingRight = frame.paddingTop = frame.paddingBottom = 24
+    frame.fills = []; frame.x = 0; frame.y = bottom + 200
+    C.portraitFrame = frame
+  }
+  var have = {}; C.portraits.forEach(function (c) { have[c.name] = c })
+  for (var i = 0; i < V17_SVGS.length; i++) {
+    var name = 'Portrait ' + v17Pad(i + 1)
+    if (have[name]) continue
+    var svg = figma.createNodeFromSvg(V17_SVGS[i])
+    var c = figma.createComponent(); c.name = name; c.fills = []; c.clipsContent = true
+    c.resizeWithoutConstraints(svg.width, svg.height)
+    svg.children.slice().forEach(function (k) { c.appendChild(k) })
+    svg.remove()
+    v17ScaleAll(c)
+    c.rescale(64 / c.width)
+    c.description = 'Oblivion portrait ' + v17Pad(i + 1) + ': original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.'
+    frame.appendChild(c); have[name] = c
+    if (i % 4 === 3) await tick()
+  }
+  C.portraits = Object.keys(have).sort().map(function (k) { return have[k] })
+}
+function v17ImageLayers(v) {
+  var out = v17HasImage(v) ? [v] : []
+  v.findAll(function (n) { return v17HasImage(n) && !v17InInstance(n, v) }).forEach(function (n) { out.push(n) })
+  return out
+}
+function v17Pill(C, node) { if (!C.pill) return; ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius'].forEach(function (f) { try { node.setBoundVariable(f, C.pill) } catch (e) {} }) }
+function v17PlacePortrait(container, comp) {
+  var inst = comp.createInstance(); inst.name = 'Portrait'
+  container.insertChild(0, inst)
+  if (container.layoutMode && container.layoutMode !== 'NONE') inst.layoutPositioning = 'ABSOLUTE'
+  inst.x = 0; inst.y = 0; inst.resize(container.width, container.height)
+  inst.constraints = { horizontal: 'SCALE', vertical: 'SCALE' }
+  return inst
+}
+function v17ShapeFrame(C, L, parent, idx) {
+  var f = figma.createFrame(); f.name = L.name && !/^(Rectangle|Ellipse)/.test(L.name) ? L.name : 'Photo'
+  parent.insertChild(idx, f)
+  var auto = parent.layoutMode && parent.layoutMode !== 'NONE'
+  if (auto) { try { f.layoutPositioning = L.layoutPositioning || 'AUTO'; f.layoutAlign = L.layoutAlign; f.layoutGrow = L.layoutGrow } catch (e) {} }
+  f.resize(L.width, L.height)
+  if (!auto || f.layoutPositioning === 'ABSOLUTE') { f.x = L.x; f.y = L.y }
+  try { f.constraints = L.constraints } catch (e) {}
+  f.fills = v17NoImage(L.fills); f.clipsContent = true
+  try { f.strokes = L.strokes; f.strokeWeight = L.strokeWeight; f.strokeAlign = L.strokeAlign } catch (e) {}
+  try { f.effects = L.effects; f.opacity = L.opacity } catch (e) {}
+  if (L.type === 'ELLIPSE') { f.cornerRadius = Math.max(L.width, L.height); v17Pill(C, f) }
+  else { try { if (L.cornerRadius !== figma.mixed) f.cornerRadius = L.cornerRadius; else ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius'].forEach(function (k) { f[k] = L[k] }) } catch (e) {}
+    var bv = L.boundVariables || {}; if (L.type !== 'RECTANGLE' || bv.topLeftRadius || bv.cornerRadius) v17Pill(C, f) }
+  if (L.type !== 'RECTANGLE' && L.type !== 'ELLIPSE') f.cornerRadius = Math.max(L.width, L.height)
+  return f
+}
+function v17RestyleVariant(C, v, layers) {
+  var made = []
+  layers.forEach(function (L) {
+    if (L === v || L.type === 'FRAME') {
+      // a round, clipped "Photo" frame at the bottom of the layer: the status dot above it is never cut off
+      L.fills = v17NoImage(L.fills)
+      var f = figma.createFrame(); f.name = 'Photo'; L.insertChild(0, f)
+      if (L.layoutMode && L.layoutMode !== 'NONE') f.layoutPositioning = 'ABSOLUTE'
+      f.resize(L.width, L.height); f.x = 0; f.y = 0; f.fills = []; f.clipsContent = true
+      f.constraints = { horizontal: 'SCALE', vertical: 'SCALE' }
+      f.cornerRadius = Math.max(L.width, L.height); v17Pill(C, f)
+      made.push(v17PlacePortrait(f, C.portraits[0]))
+    } else {
+      var parent = L.parent, idx = parent.children.indexOf(L)
+      var fr = v17ShapeFrame(C, L, parent, idx)
+      made.push(v17PlacePortrait(fr, C.portraits[0]))
+      L.remove()
+    }
+  })
+  return made
+}
+function v17NewName(kind, raw) {
+  return raw.split(',').map(function (pair) {
+    var kv = pair.split('='); if (kv.length < 2) return pair.trim()
+    var k = v17Base(kv[0]), val = kv.slice(1).join('=').trim(), nk, nv = val
+    if (/^size$/i.test(k)) { nk = 'Size'; nv = V14_VALUE[val] || val }
+    else if (/^(variant|appearance)$/i.test(k)) { nk = 'Appearance'; nv = /^image$/i.test(val) ? 'Photo' : /^alt$/i.test(val) ? 'Initials' : val }
+    else if (/^(chip ?position|status)$/i.test(k)) { nk = 'Status'; nv = val.replace(/-/g, ' ').toLowerCase(); nv = nv.charAt(0).toUpperCase() + nv.slice(1) }
+    else if (/^(chip|show status)$/i.test(k)) { nk = 'Show status' }
+    else if (/^orientation$/i.test(k)) { nk = 'Orientation' }
+    else nk = v14PropName(kv[0].trim(), 'VARIANT')
+    return nk + '=' + nv
+  }).join(', ')
+}
+async function v17Labels(set, apply, R) {
+  var top = v17TopOf(set); if (top === set) return
+  var texts = top.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) { return V17_LABELS[t.characters.trim()] && !v17Inside(t, (function () { var o = {}; o[set.id] = 1; return o })()) && !v17InInstance(t, top) && t.parent !== set })
+  for (var i = 0; i < texts.length; i++) {
+    var t = texts[i]
+    if (t.hasMissingFont) continue
+    R.docsLabels++
+    if (!apply) continue
+    try {
+      var fonts = t.getRangeAllFontNames(0, t.characters.length), ok = true
+      for (var f = 0; f < fonts.length; f++) if (!(await fLoad(fonts[f]))) ok = false
+      if (ok) t.characters = V17_LABELS[t.characters.trim()]
+    } catch (e) { if (R.failed.length < 40) R.failed.push('Label "' + t.characters + '": ' + ((e && e.message) || e)) }
+  }
+}
+async function v17Prep(apply, progress) {
+  var C = await v17Ctx(true)
+  var R = { apply: !!apply, portraits: 16 - C.portraits.length, photoVariants: 0, rasterLayers: 0, noPhotoLayer: 0, sets: [], variantRenames: 0, propRenames: [], newProps: [], docsLabels: 0, failed: [] }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  progress('Portraits…', 5); await tick()
+  if (apply && C.portraits.length < 16) await v17BuildPortraits(C)
+  // 1. vector portraits in the Photo variants
+  var set = C.kit.avatar, made = []
+  progress('Avatar photo variants…', 20); await tick()
+  set.children.forEach(function (v) {
+    if (C.av.app[v.id] !== 'Photo') return
+    if (v.findOne(function (n) { return n.type === 'INSTANCE' && n.name === 'Portrait' })) return
+    var layers = v17ImageLayers(v)
+    if (!layers.length) { R.noPhotoLayer++; return }
+    R.photoVariants++; R.rasterLayers += layers.length
+    if (apply) { try { made = made.concat(v17RestyleVariant(C, v, layers)) } catch (e) { fail('Photo ' + v.name + ': ' + ((e && e.message) || e)) } }
+  })
+  // 2. Portrait + Initials properties
+  var kP = v17DefKey(set, /^Portrait$/, 'INSTANCE_SWAP')
+  if (!kP) R.newProps.push('Avatar · Portrait (swap the face)')
+  if (apply) {
+    try {
+      if (!kP) kP = set.addComponentProperty('Portrait', 'INSTANCE_SWAP', C.portraits[0].id, { preferredValues: C.portraits.map(function (c) { return { type: 'COMPONENT', key: c.key } }) })
+      set.findAll(function (n) { return n.type === 'INSTANCE' && n.name === 'Portrait' }).forEach(function (n) { var r = n.componentPropertyReferences || {}; if (r.mainComponent !== kP) n.componentPropertyReferences = Object.assign({}, r, { mainComponent: kP }) })
+    } catch (e) { fail('Portrait property: ' + ((e && e.message) || e)) }
+  }
+  var kI = v17DefKey(set, /^Initials$/, 'TEXT')
+  if (!kI) {
+    var alts = set.children.filter(function (v) { return C.av.app[v.id] === 'Initials' }).map(function (v) { return v.findOne(function (n) { return n.type === 'TEXT' && !v17InInstance(n, v) }) }).filter(Boolean)
+    if (alts.length) {
+      R.newProps.push('Avatar · Initials (the letters)')
+      if (apply) { try { kI = set.addComponentProperty('Initials', 'TEXT', alts[0].characters); alts.forEach(function (t) { t.componentPropertyReferences = Object.assign({}, t.componentPropertyReferences || {}, { characters: kI }) }) } catch (e) { fail('Initials property: ' + ((e && e.message) || e)) } }
+    }
+  }
+  // 3. names: sets, variant options, other properties, descriptions
+  progress('Names…', 60); await tick()
+  var list = [['avatar', C.kit.avatar, 'Avatar'], ['group', C.kit.group, 'Avatar group'], ['user', C.kit.user, 'Identity']]
+  for (var i = 0; i < list.length; i++) {
+    var kind = list[i][0], s = list[i][1], target = list[i][2]
+    if (!s) continue
+    if (s.name.trim() !== target) { R.sets.push(s.name.trim() + ' → ' + target); if (apply) s.name = target }
+    s.children.forEach(function (v) { var nn = v17NewName(kind, v.name); if (nn !== v.name) { R.variantRenames++; if (apply) { try { v.name = nn } catch (e) { fail('Variant ' + v.name + ': ' + ((e && e.message) || e)) } } } })
+    var pd = {}; try { pd = s.componentPropertyDefinitions } catch (e) {}
+    Object.keys(pd).forEach(function (key) {
+      var p = pd[key]; if (p.type === 'VARIANT') return
+      var nn = v14PropName(key, p.type)
+      if (nn !== key.replace(/#[^#]*$/, '')) { R.propRenames.push(target + ': ' + key.replace(/#[^#]*$/, '') + ' → ' + nn); if (apply) { try { s.editComponentProperty(key, { name: nn }) } catch (e) { fail('Property ' + key + ': ' + ((e && e.message) || e)) } } }
+    })
+    if (apply) s.description = V17_DESC[kind]
+    await v17Labels(s, apply, R)
+  }
+  V17_CTX = null
+  progress('Done', 100)
+  return R
+}
+
+// ── page by page ──
+async function v17State() { return (await figma.clientStorage.getAsync(V17_STORE + ':' + figma.root.id)) || { preview: {}, apply: {} } }
+async function v17Init() {
+  var s = await v9Timeout(v17State().catch(function () { return null }), 4000, null) || { preview: {}, apply: {} }
+  var skip = /icon|^〰️ Old|Oblivion Brand|^—+$|COMPONENTS|^〰️ Presets/i
+  var pages = figma.root.children.filter(function (p) { var n = p.name.trim(); return n !== V17_TEMP && !skip.test(n) }).map(function (p) { return { id: p.id, name: p.name.trim() } })
+  return { pages: pages, done: s }
+}
+async function v17Reset(scope) {
+  var st = await v17State()
+  await figma.clientStorage.setAsync(V17_STORE + ':' + figma.root.id, { preview: {}, apply: scope === 'all' ? {} : st.apply })
+  var keys = await figma.clientStorage.keysAsync(), prefix = V17_STORE + ':page:' + figma.root.id + ':' + (scope === 'all' ? '' : 'preview:')
+  for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(prefix) === 0) await figma.clientStorage.deleteAsync(keys[i])
+  if (scope === 'all') { await figma.clientStorage.deleteAsync(V17_STORE + ':prep:' + figma.root.id + ':apply'); await figma.clientStorage.deleteAsync(V17_STORE + ':final:' + figma.root.id + ':apply') }
+  V17_CTX = null
+}
+async function v17ReplaceText(C, n) {
+  var fn = n.fontName === figma.mixed ? n.getRangeFontName(0, 1) : n.fontName
+  var size = n.fontSize === figma.mixed ? n.getRangeFontSize(0, 1) : n.fontSize
+  var role = v15Role(size, v15Weight(fn.style), fn.family), st = C.S[role]
+  if (!st) throw new Error('style ' + role + ' missing')
+  if (!(await fLoad(st.fontName))) throw new Error('font ' + st.fontName.family + ' ' + st.fontName.style + ' not available')
+  var parent = n.parent, idx = parent.children.indexOf(n), auto = parent.layoutMode && parent.layoutMode !== 'NONE'
+  var t = figma.createText(); parent.insertChild(idx, t)
+  t.fontName = st.fontName; t.characters = n.characters
+  await t.setTextStyleIdAsync(st.id)
+  t.name = n.name
+  try { t.fills = n.fills === figma.mixed ? n.getRangeFills(0, 1) : n.fills } catch (e) {}
+  try { t.textAlignHorizontal = n.textAlignHorizontal; t.textAlignVertical = n.textAlignVertical } catch (e) {}
+  try { t.opacity = n.opacity; t.visible = n.visible } catch (e) {}
+  t.textAutoResize = n.textAutoResize
+  if (n.textAutoResize === 'NONE') t.resize(n.width, n.height); else if (n.textAutoResize === 'HEIGHT') t.resize(n.width, t.height)
+  if (auto) { try { t.layoutPositioning = n.layoutPositioning; t.layoutAlign = n.layoutAlign; t.layoutGrow = n.layoutGrow } catch (e) {} try { t.layoutSizingHorizontal = n.layoutSizingHorizontal; t.layoutSizingVertical = n.layoutSizingVertical } catch (e) {} }
+  if (!auto || t.layoutPositioning === 'ABSOLUTE') { try { t.rotation = n.rotation } catch (e) {} t.x = n.x; t.y = n.y }
+  try { t.constraints = n.constraints } catch (e) {}
+  try { if (n.componentPropertyReferences) t.componentPropertyReferences = n.componentPropertyReferences } catch (e) {}
+  try { t.locked = n.locked } catch (e) {}
+  n.remove()
+  return 'no style ' + fn.family + ' ' + Math.round(size) + ' → ' + role
+}
+function v17Seed(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 997; return h }
+
+async function v17Page(pageId, apply, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = await figma.getNodeByIdAsync(pageId)
+  if (!page) throw new Error('Page not found')
+  progress('Loading page…', 3); await tick()
+  await page.loadAsync()
+  var C = await v17Ctx(false)
+  var R = { page: page.name.trim(), apply: !!apply, swaps: {}, faces: 0, raster: 0, defaults: 0, overrides: 0, fonts: {}, fontsInInstances: 0, notes: {}, failed: [], partial: false }
+  function add(m, k) { m[k] = (m[k] || 0) + 1 }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  var deadline = Date.now() + 240000
+  var kP = v17DefKey(C.kit.avatar, /^Portrait$/, 'INSTANCE_SWAP'), kI = v17DefKey(C.kit.avatar, /^Initials$/, 'TEXT')
+  function face(i) { return C.portraits.length ? C.portraits[((i % 16) + 16) % 16 % C.portraits.length] : null }
+  // walk without opening instances
+  var stack = page.children.slice(), insts = [], texts = []
+  while (stack.length) {
+    var n = stack.pop()
+    if (n.type === 'INSTANCE') { insts.push(n); continue }
+    if (n.type === 'TEXT') { if (n.hasMissingFont) texts.push(n); continue }
+    if ('children' in n) for (var c = n.children.length - 1; c >= 0; c--) stack.push(n.children[c])
+  }
+  insts.reverse()
+  var mainOf = {}, todo = []
+  for (var b = 0; b < insts.length; b += 40) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var batch = insts.slice(b, b + 40)
+    var mains = await Promise.all(batch.map(function (x) { return v9Timeout(x.getMainComponentAsync().catch(function () { return null }), 4000, null) }))
+    for (var j = 0; j < batch.length; j++) {
+      var inst = batch[j], m = mains[j]; if (!m) continue
+      mainOf[inst.id] = m
+      var kind = C.v13ids[m.id], props = {}
+      try { props = inst.componentProperties } catch (e) {}
+      if (kind) {
+        if (v17Inside(inst, C.v13setIds)) continue
+        var pl = null
+        if (kind === 'avatar') {
+          var app = v17App((v17Prop(props, /^Appearance$/i) || {}).value), ss = v17Prop(props, /^Show status$/i, 'BOOLEAN')
+          var px = Math.round(Math.max(inst.width, inst.height)), size = v17Nearest(C, px)
+          var target = v17Target(C, size, app, ss && ss.value ? 'bottomright' : 'none')
+          var ct = inst.findOne(function (x) { return x.name === 'Content' }), hash = null
+          if (ct && Array.isArray(ct.fills)) { var im = ct.fills.find(function (q) { return q.type === 'IMAGE' }); if (im) hash = im.imageHash }
+          var fi = hash !== null && C.photoIdx[hash] ? C.photoIdx[hash] : v17Seed(inst.id)
+          if (/Rounded square/.test(m.name)) add(R.notes, 'rounded-square avatar became a circle')
+          pl = { kind: 'Avatar', target: target, label: 'Avatar ' + app + ' ' + px + 'px → ' + (target ? target.name : '?'), initials: app === 'Initials' ? (v17Prop(props, /^Initials$/i, 'TEXT') || {}).value : null, face: app === 'Photo' ? fi : null, fit: true }
+        } else if (kind === 'group') {
+          var gs = String((v17Prop(props, /^Size$/i) || {}).value || 'Medium')
+          var gk = /small/i.test(gs) ? 'xs' : /large/i.test(gs) ? 'xl' : 'md'
+          pl = { kind: 'Avatar group', target: C.grp[gk], label: 'Avatar group ' + gs + ' → ' + gk }
+        } else {
+          var is = String((v17Prop(props, /^Size$/i) || {}).value || 'Medium'), ik = /small/i.test(is) ? 'sm' : /large/i.test(is) ? 'lg' : 'md'
+          var tg = C.usr[ik + '|horizontal|false'] || C.usr[ik + '|horizontal|'] || null
+          pl = { kind: 'Identity', target: tg, label: 'Identity ' + is + ' → ' + ik, name: (v17Prop(props, /^Name$/i, 'TEXT') || {}).value, desc: (v17Prop(props, /^Description$/i, 'TEXT') || {}).value, show: (v17Prop(props, /description/i, 'BOOLEAN') || {}).value }
+        }
+        if (!pl.target) { fail('No match for ' + inst.name + ' (' + pl.label + ')'); continue }
+        add(R.swaps, pl.label)
+        if (apply) todo.push({ pl: pl, inst: inst })
+      } else if (C.av.ids[m.id] && C.av.app[m.id] === 'Photo') {
+        // leftover raster photo overrides, and a varied face
+        var ras = inst.findAll(function (x) { return v17HasImage(x) })
+        if (ras.length) { R.raster += ras.length; if (apply) ras.forEach(function (x) { try { x.fills = v17NoImage(x.fills) } catch (e) {} }) }
+        var cur = kP ? v17Prop(props, /^Portrait$/, 'INSTANCE_SWAP') : null
+        var want = face(v17Seed(inst.id))
+        if ((!cur || (C.portraits[0] && cur.value === C.portraits[0].id)) && want && want !== C.portraits[0]) {
+          R.faces++
+          if (apply && kP && cur) { try { var o = {}; o[cur.key] = want.id; inst.setProperties(o) } catch (e) { fail('Face ' + inst.name + ': ' + ((e && e.message) || e)) } }
+        }
+      }
+    }
+    if (b % 400 === 0) { progress('Checked ' + b + ' / ' + insts.length, 5 + Math.round(45 * b / Math.max(1, insts.length))); await tick() }
+  }
+  // swaps
+  for (var t = 0; t < todo.length; t++) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var it = todo[t].inst, p = todo[t].pl
+    try {
+      var now = await it.getMainComponentAsync(); if (!now || !C.v13ids[now.id]) continue
+      it.swapComponent(p.target)
+      if (Math.abs(it.width - p.target.width) > 0.5 || Math.abs(it.height - p.target.height) > 0.5) it.resize(p.target.width, p.target.height)
+      var set = {}, pr = {}; try { pr = it.componentProperties } catch (e) {}
+      if (p.kind === 'Avatar') {
+        var ki = v17Prop(pr, /^Initials$/i, 'TEXT'); if (ki && typeof p.initials === 'string' && p.initials) set[ki.key] = p.initials
+        var kp = v17Prop(pr, /^Portrait$/, 'INSTANCE_SWAP'); if (kp && p.face !== null && face(p.face)) set[kp.key] = face(p.face).id
+        it.findAll(function (x) { return v17HasImage(x) }).forEach(function (x) { x.fills = v17NoImage(x.fills) })
+      } else if (p.kind === 'Identity') {
+        var kn = v17Prop(pr, /^Name$/i, 'TEXT'), kd = v17Prop(pr, /^Description$/i, 'TEXT'), kb = v17Prop(pr, /description/i, 'BOOLEAN')
+        if (kn && typeof p.name === 'string') set[kn.key] = p.name
+        if (kd && typeof p.desc === 'string') set[kd.key] = p.desc
+        if (kb && typeof p.show === 'boolean') set[kb.key] = p.show
+      }
+      if (Object.keys(set).length) it.setProperties(set)
+    } catch (e) { fail('Swap ' + it.name + ': ' + ((e && e.message) || e)) }
+    if (t % 100 === 0) { progress('Swapping ' + t + ' / ' + todo.length, 50 + Math.round(25 * t / Math.max(1, todo.length))); await tick() }
+  }
+  // swap-property defaults and overrides that point at the temporary Avatar
+  function appOf(comp) { return v17App(v17VP(comp).appearance) }
+  var defs = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter(function (d) { return !(d.type === 'COMPONENT' && d.parent && d.parent.type === 'COMPONENT_SET') && !C.v13setIds[d.id] && !v17Inside(d, C.v13setIds) })
+  for (var di = 0; di < defs.length && Date.now() < deadline; di++) {
+    var d = defs[di], pd = {}
+    try { pd = d.componentPropertyDefinitions } catch (e) { continue }
+    for (var key in pd) {
+      if (pd[key].type !== 'INSTANCE_SWAP') continue
+      var badDefault = C.v13ids[pd[key].defaultValue] === 'avatar'
+      var badPref = (pd[key].preferredValues || []).some(function (pv) { return C.v13.avatar && pv.key === C.v13.avatar.key })
+      if (!badDefault && !badPref) continue
+      R.defaults++
+      if (!apply) continue
+      try {
+        var bound = d.findAll(function (x) { return x.componentPropertyReferences && x.componentPropertyReferences.mainComponent === key })
+        var recs = []
+        for (var q = 0; q < bound.length; q++) { var bm = await bound[q].getMainComponentAsync(); var bapp = bm ? (C.av.app[bm.id] || appOf(bm)) : 'Photo'; recs.push({ n: bound[q], t: v17Target(C, v17Nearest(C, Math.round(Math.max(bound[q].width, bound[q].height))), bapp, 'none') }) }
+        var defComp = badDefault ? await figma.getNodeByIdAsync(pd[key].defaultValue) : null
+        var dt = recs.length ? recs[0].t : v17Target(C, 'md', defComp ? appOf(defComp) : 'Photo', 'none')
+        var change = { preferredValues: [{ type: 'COMPONENT_SET', key: C.kit.avatar.key }] }
+        if (badDefault && dt) change.defaultValue = dt.id
+        d.editComponentProperty(key, change)
+        for (var r2 = 0; r2 < recs.length; r2++) { var nm2 = await recs[r2].n.getMainComponentAsync(); if (recs[r2].t && (!nm2 || nm2.id !== recs[r2].t.id)) { recs[r2].n.swapComponent(recs[r2].t); recs[r2].n.resize(recs[r2].t.width, recs[r2].t.height) } }
+      } catch (e) { fail('Default on ' + d.name + ': ' + ((e && e.message) || e)) }
+    }
+  }
+  for (var k = 0; k < insts.length && Date.now() < deadline; k++) {
+    var ix = insts[k], ps; if (ix.removed) continue
+    try { ps = ix.componentProperties } catch (e) { continue }
+    for (var pk in ps) {
+      if (ps[pk].type !== 'INSTANCE_SWAP' || C.v13ids[ps[pk].value] !== 'avatar') continue
+      R.overrides++
+      if (!apply) continue
+      try {
+        var mm = mainOf[ix.id] || await ix.getMainComponentAsync()
+        var mn = mm && mm.findOne(function (x) { return x.componentPropertyReferences && x.componentPropertyReferences.mainComponent === pk })
+        var cur2 = await figma.getNodeByIdAsync(ps[pk].value)
+        var tt = v17Target(C, v17Nearest(C, Math.round(mn ? Math.max(mn.width, mn.height) : 32)), cur2 ? appOf(cur2) : 'Photo', 'none')
+        var o2 = {}; o2[pk] = tt.id; ix.setProperties(o2)
+      } catch (e) { fail('Override on ' + ix.name + ': ' + ((e && e.message) || e)) }
+    }
+  }
+  // text on fonts that are not installed (SF Mono, Times): rebuilt on the Oblivion style
+  for (var x = 0; x < texts.length; x++) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var tn = texts[x]
+    var fn0 = tn.fontName === figma.mixed ? tn.getRangeFontName(0, 1) : tn.fontName, sz0 = tn.fontSize === figma.mixed ? tn.getRangeFontSize(0, 1) : tn.fontSize
+    var label = 'no style ' + fn0.family + ' ' + Math.round(sz0) + ' → ' + v15Role(sz0, v15Weight(fn0.style), fn0.family)
+    add(R.fonts, label)
+    if (apply) { try { await v17ReplaceText(C, tn) } catch (e) { fail('Text "' + tn.name + '": ' + ((e && e.message) || e)) } }
+  }
+  await figma.clientStorage.setAsync(V17_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + pageId, R)
+  var st = await v17State(); st[apply ? 'apply' : 'preview'][pageId] = R.partial ? 'partial' : true
+  await figma.clientStorage.setAsync(V17_STORE + ':' + figma.root.id, st)
+  progress('Done', 100)
+  var sw = 0; for (var s1 in R.swaps) sw += R.swaps[s1]
+  var fo = 0; for (var s2 in R.fonts) fo += R.fonts[s2]
+  return { page: R.page, swaps: sw, faces: R.faces, raster: R.raster, defaults: R.defaults, overrides: R.overrides, fonts: fo, failed: R.failed.length, partial: R.partial }
+}
+
+// ── once, at the end ──
+async function v17Final(apply, progress) {
+  var C = await v17Ctx(true)
+  var R = { apply: !!apply, temporarySets: {}, deleted: [], kept: [], photoFrames: 0, tempPage: null, archivePage: null, pageRenames: [], styles: { users: {}, deleted: [], kept: [] }, failed: [], partial: false }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  var deadline = Date.now() + 240000
+  // 1. if an earlier run parked the kit components on the archive page, put them back where the temporary ones sit
+  var pairs = [['avatar', 'avatar'], ['group', 'group'], ['user', 'identity']]
+  for (var i = 0; i < pairs.length; i++) {
+    var kit = C.kit[pairs[i][0]], tmp = C.v13[pairs[i][1]]
+    if (!kit || !C.archive || v17PageOf(kit) !== C.archive) continue
+    if (!tmp || v17PageOf(tmp) === C.temp) { fail(kit.name + ' is on the archive page; move it back by hand'); continue }
+    R.pageRenames.push('move ' + kit.name + ' back to ' + v17PageOf(tmp).name.trim())
+    if (apply) { var par = tmp.parent, ix = par.children.indexOf(tmp), x = tmp.x, y = tmp.y; par.insertChild(ix, kit); kit.x = x; kit.y = y }
+  }
+  // 2. temporary sets: deleted only when nothing outside them uses them
+  progress('Checking the temporary components…', 10); await tick()
+  var order = ['identity', 'group', 'avatar']
+  for (var o = 0; o < order.length; o++) {
+    var s = C.v13[order[o]]; if (!s || s.removed) continue
+    var live = 0, where = {}
+    for (var v = 0; v < s.children.length; v++) {
+      var list = await v9Timeout(s.children[v].getInstancesAsync().catch(function () { return null }), 30000, null)
+      if (list === null) { live += 9999; where['(could not count)'] = 1; break }
+      list.forEach(function (ins) { if (ins.removed || v17Inside(ins, C.v13setIds)) return; live++; var pg = v17PageOf(ins); var k = pg ? pg.name.trim() : '?'; where[k] = (where[k] || 0) + 1 })
+    }
+    R.temporarySets[s.name + ' (temporary)'] = { stillUsed: live, where: where }
+    if (live === 0) { R.deleted.push(s.name + ' (temporary, ' + s.children.length + ' variants)'); if (apply) { try { s.remove(); delete C.v13setIds[s.id] } catch (e) { fail('Delete ' + s.name + ': ' + ((e && e.message) || e)) } } }
+    else R.kept.push(s.name + ' (temporary): still used ' + live + '×')
+  }
+  // 3. raster photos frame(s) and the temporary page
+  C.photoFrames.forEach(function (f) { if (f.removed) return; R.photoFrames++; if (apply) { try { f.remove() } catch (e) { fail('Photos frame: ' + ((e && e.message) || e)) } } })
+  if (C.temp && !C.temp.removed) {
+    await C.temp.loadAsync()
+    var other = C.temp.children.filter(function (n) { return !n.removed && !(n.type === 'COMPONENT_SET' && C.v13setIds[n.id]) && !(n.type === 'FRAME' && n.name === 'Avatar photos') })
+    var left = apply ? C.temp.children.filter(function (n) { return !n.removed && !(n.type === 'FRAME' && n.name === 'Avatar photos') }) : other
+    if (!apply && !other.length) R.tempPage = 'will be removed (only the temporary components and the photo images are on it)'
+    else if (!left.length) {
+      R.tempPage = 'removed'
+      if (apply) { try { if (figma.currentPage === C.temp) await figma.setCurrentPageAsync(figma.root.children.find(function (p) { return p !== C.temp })); C.temp.remove() } catch (e) { R.tempPage = 'kept'; fail('Temporary page: ' + ((e && e.message) || e)) } }
+    } else R.tempPage = 'kept: ' + left.map(function (n) { return n.name }).slice(0, 10).join(', ')
+  } else R.tempPage = 'already gone'
+  if (C.archive && !C.archive.removed) {
+    await C.archive.loadAsync()
+    if (!C.archive.children.length) { R.archivePage = 'removed (empty)'; if (apply) { try { if (figma.currentPage === C.archive) await figma.setCurrentPageAsync(figma.root.children.find(function (p) { return p !== C.archive })); C.archive.remove() } catch (e) { fail('Archive page: ' + ((e && e.message) || e)) } } }
+    else R.archivePage = 'kept (' + C.archive.children.length + ' items)'
+  }
+  // 4. page names
+  figma.root.children.forEach(function (p) {
+    var nm = p.name.trim(), to = /^❖\s*User$/.test(nm) ? '❖ Identity' : /^❖\s*AvatarGroup$/.test(nm) ? '❖ Avatar group' : null
+    if (to) { R.pageRenames.push(nm + ' → ' + to); if (apply) p.name = to }
+  })
+  // 5. old text styles: move every user (main components first, then instance overrides), delete when unused
+  progress('Old text styles…', 40); await tick()
+  var styles = await figma.getLocalTextStylesAsync()
+  var olds = styles.filter(function (s) { return V17_TEXT_OLD.test(s.name) })
+  var fontsOk = {}
+  async function font(f) { var k = f.family + '|' + f.style; if (fontsOk[k] === undefined) fontsOk[k] = await fLoad(f); return fontsOk[k] }
+  async function restyle(node, os, target) {
+    var names = node.getRangeAllFontNames(0, node.characters.length)
+    for (var fi = 0; fi < names.length; fi++) if (!(await font(names[fi]))) return false
+    if (!(await font(target.fontName))) return false
+    var segs = node.getStyledTextSegments(['textStyleId', 'textDecoration'])
+    for (var g = 0; g < segs.length; g++) if (segs[g].textStyleId === os.id) {
+      if (segs[g].start === 0 && segs[g].end === node.characters.length) await node.setTextStyleIdAsync(target.id)
+      else await node.setRangeTextStyleIdAsync(segs[g].start, segs[g].end, target.id)
+      if (segs[g].textDecoration === 'STRIKETHROUGH' || /^line-through/.test(os.name)) node.setRangeTextDecoration(segs[g].start, segs[g].end, 'STRIKETHROUGH')
+    }
+    return true
+  }
+  for (var si = 0; si < olds.length; si++) {
+    if (Date.now() > deadline) { R.partial = true; R.styles.kept.push(olds[si].name + ' (not reached yet)'); continue }
+    var os = olds[si], role = v15Role(os.fontSize, v15Weight(os.fontName.style), os.fontName.family), target = C.S[role]
+    var users = []
+    try { users = await os.getStyleConsumersAsync() } catch (e) { fail('Users of ' + os.name + ': ' + ((e && e.message) || e)); R.styles.kept.push(os.name); continue }
+    var texts = users.map(function (u) { return u.node }).filter(function (n) { return n && n.type === 'TEXT' })
+    R.styles.users[os.name + ' → ' + role] = texts.length
+    if (!apply) continue
+    if (!target) { R.styles.kept.push(os.name + ' (no ' + role + ')'); continue }
+    for (var pass = 1; pass <= 2; pass++) {
+      if (pass === 2) { try { texts = (await os.getStyleConsumersAsync()).map(function (u) { return u.node }).filter(function (n) { return n && n.type === 'TEXT' }) } catch (e) { texts = [] } }
+      for (var u = 0; u < texts.length; u++) {
+        var node = texts[u]
+        if (pass === 1 && v17InInstance(node)) continue
+        try { if (!(await restyle(node, os, target))) fail('Text "' + node.name + '": font not available') } catch (e) { fail('Text "' + node.name + '": ' + ((e && e.message) || e)) }
+        if (u % 200 === 199) await tick()
+      }
+    }
+    var still = []; try { still = await os.getStyleConsumersAsync() } catch (e) { still = [1] }
+    if (still.length === 0) { try { var sn = os.name; os.remove(); R.styles.deleted.push(sn) } catch (e) { R.styles.kept.push(os.name) } }
+    else R.styles.kept.push(os.name + ' (' + still.length + ' still use it)')
+    if (si % 5 === 0) { progress('Text styles ' + (si + 1) + ' / ' + olds.length, 40 + Math.round(55 * si / Math.max(1, olds.length))); await tick() }
+  }
+  R.styles.total = olds.length
+  V17_CTX = null
+  await figma.clientStorage.setAsync(V17_STORE + ':final:' + figma.root.id + ':' + (apply ? 'apply' : 'preview'), R)
+  progress('Done', 100)
+  var users2 = 0; for (var uk in R.styles.users) users2 += R.styles.users[uk]
+  return { deleted: R.deleted.length, kept: R.kept.length, tempPage: R.tempPage, photoFrames: R.photoFrames, styleUsers: users2, oldStyles: olds.length, stylesDeleted: R.styles.deleted.length, stylesKept: R.styles.kept.length, failed: R.failed.length, partial: R.partial }
+}
+async function v17SavePrep(apply, R) { await figma.clientStorage.setAsync(V17_STORE + ':prep:' + figma.root.id + ':' + (apply ? 'apply' : 'preview'), R) }
+async function v17Report(apply) {
+  var pages = [], tot = { swaps: 0, faces: 0, raster: 0, defaults: 0, overrides: 0, fonts: 0, failed: 0 }, swaps = {}, fonts = {}, notes = {}
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var r = await figma.clientStorage.getAsync(V17_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + figma.root.children[i].id)
+    if (!r) continue
+    pages.push(r)
+    for (var k in r.swaps) { swaps[k] = (swaps[k] || 0) + r.swaps[k]; tot.swaps += r.swaps[k] }
+    for (var f in r.fonts) { fonts[f] = (fonts[f] || 0) + r.fonts[f]; tot.fonts += r.fonts[f] }
+    for (var n in r.notes) notes[n] = (notes[n] || 0) + r.notes[n]
+    tot.faces += r.faces; tot.raster += r.raster; tot.defaults += r.defaults; tot.overrides += r.overrides; tot.failed += r.failed.length
+  }
+  var prep = await figma.clientStorage.getAsync(V17_STORE + ':prep:' + figma.root.id + ':' + (apply ? 'apply' : 'preview'))
+  var fin = await figma.clientStorage.getAsync(V17_STORE + ':final:' + figma.root.id + ':' + (apply ? 'apply' : 'preview'))
+  return { tool: 'Oblivion final run: avatars + text v17', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), totals: tot, prep: prep, swaps: swaps, fonts: fonts, notes: notes, final: fin, pages: pages }
+}
+// ==V17F-END==
 
 
 
@@ -4890,10 +5488,10 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '16.0 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '17.0 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
-  if (msg && /^v(9|11|14|15|16)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : 'v9Ack', of: msg.type }) }
+  if (msg && /^v(9|11|14|15|16|17)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : 'v9Ack', of: msg.type }) }
   var progress = function (text) { figma.ui.postMessage({ type: 'progress', text: text }) }
   try {
     if (msg.type === 'v5Init') {
@@ -4974,6 +5572,27 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v17Init') {
+      try { figma.ui.postMessage({ type: 'v17Ready', data: await v17Init() }) } catch (e) { figma.ui.postMessage({ type: 'v17Error', id: 'init', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v17Reset') {
+      await v17Reset(msg.scope); figma.ui.postMessage({ type: 'v17Ready', data: await v17Init() })
+    } else if (msg.type === 'v17Checkpoint') {
+      var ok17 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion final run (avatars + text)', 'Saved by the Oblivion plugin.') } catch (e) { ok17 = false }
+      figma.ui.postMessage({ type: 'v17Checkpointed', ok: ok17 })
+    } else if (msg.type === 'v17Prep') {
+      try { var rp17 = await v17Prep(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v17Step', id: 'prep', text: t, pct: pct }) }); await v17SavePrep(!!msg.apply, rp17); figma.ui.postMessage({ type: 'v17PrepDone', data: { photoVariants: rp17.photoVariants, portraits: rp17.portraits, sets: rp17.sets.length, renames: rp17.variantRenames + rp17.propRenames.length, labels: rp17.docsLabels, noPhotoLayer: rp17.noPhotoLayer, failed: rp17.failed.length } }) }
+      catch (e) { figma.ui.postMessage({ type: 'v17Error', id: 'prep', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v17Page') {
+      var t17 = Date.now()
+      try {
+        var r17 = await v17Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v17Step', id: msg.id, text: t, pct: pct }) })
+        figma.ui.postMessage({ type: 'v17PageDone', id: msg.id, data: r17, secs: Math.round((Date.now() - t17) / 1000) })
+      } catch (e) { figma.ui.postMessage({ type: 'v17Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v17Final') {
+      try { figma.ui.postMessage({ type: 'v17FinalDone', data: await v17Final(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v17Step', id: 'final', text: t, pct: pct }) }) }) }
+      catch (e) { figma.ui.postMessage({ type: 'v17Error', id: 'final', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v17Report') {
+      try { figma.ui.postMessage({ type: 'v17ReportData', data: await v17Report(!!msg.apply), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v17Error', id: 'report', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v16Init') {
       try { figma.ui.postMessage({ type: 'v16Ready', data: await v16Init() }) } catch (e) { figma.ui.postMessage({ type: 'v16Error', id: 'init', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v16Reset') {
