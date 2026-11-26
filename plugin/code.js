@@ -5924,6 +5924,7 @@ async function v19State() { return (await figma.clientStorage.getAsync(v19Key('s
 async function v19SetState(s) { await figma.clientStorage.setAsync(v19Key('state'), s) }
 async function v19Init() {
   var s = await v9Timeout(v19State().catch(function () { return null }), 4000, null) || { preview: {}, record: {}, apply: {}, lib: { next: 0, done: false, started: false } }
+  if (!s.v197) { s.v197 = true; s.apply = {}; s.preview = {}; await v19SetState(s) }
   if (!s.v196) { s.v196 = true; s.v195 = true; s.v193 = true; s.lib.next = 0; s.lib.done = false; s.apply = {}; s.preview = {}; await v19SetState(s); await figma.clientStorage.deleteAsync(v19Key('lib:apply')) }
   if (!s.v195) { s.v195 = true; s.v193 = true; s.lib.next = 0; s.lib.done = false; s.apply = {}; s.preview = {}; await v19SetState(s); await figma.clientStorage.deleteAsync(v19Key('lib:apply')) }
   if (!s.v193) { s.v193 = true; s.lib.next = 0; s.lib.done = false; s.apply = {}; s.preview = {}; await v19SetState(s); await figma.clientStorage.deleteAsync(v19Key('lib:apply')) }
@@ -5938,7 +5939,9 @@ async function v19Reset(scope) {
 
 // one page: mode 'preview' (audit + plan), 'record' (save each icon's token), 'apply' (colour the new Icon layer)
 async function v19Page(pageId, mode, progress) {
-  figma.skipInvisibleInstanceChildren = true
+  // hidden icons (e.g. a trailing icon that is switched off) must be reached too; the page walk itself never
+  // opens instances, so this only lets us read the 1–2 layers inside each icon
+  figma.skipInvisibleInstanceChildren = false
   var page = await figma.getNodeByIdAsync(pageId)
   if (!page) throw new Error('Page not found')
   progress('Opening page…', 3); await tick()
@@ -6187,7 +6190,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '19.6 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '19.7 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
