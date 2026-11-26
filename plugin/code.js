@@ -5924,6 +5924,7 @@ async function v19State() { return (await figma.clientStorage.getAsync(v19Key('s
 async function v19SetState(s) { await figma.clientStorage.setAsync(v19Key('state'), s) }
 async function v19Init() {
   var s = await v9Timeout(v19State().catch(function () { return null }), 4000, null) || { preview: {}, record: {}, apply: {}, lib: { next: 0, done: false, started: false } }
+  if (!s.v196) { s.v196 = true; s.v195 = true; s.v193 = true; s.lib.next = 0; s.lib.done = false; s.apply = {}; s.preview = {}; await v19SetState(s); await figma.clientStorage.deleteAsync(v19Key('lib:apply')) }
   if (!s.v195) { s.v195 = true; s.v193 = true; s.lib.next = 0; s.lib.done = false; s.apply = {}; s.preview = {}; await v19SetState(s); await figma.clientStorage.deleteAsync(v19Key('lib:apply')) }
   if (!s.v193) { s.v193 = true; s.lib.next = 0; s.lib.done = false; s.apply = {}; s.preview = {}; await v19SetState(s); await figma.clientStorage.deleteAsync(v19Key('lib:apply')) }
   var skip = /icon|Oblivion Brand|^—+$|^〰️ Presets|^❖ Avatar · Oblivion$/i
@@ -6057,6 +6058,14 @@ async function v19Page(pageId, mode, progress) {
   return { page: R.page, components: R.components.length, needsWork: R.components.filter(function (c) { return c.issues.length }).length, icons: R.icons.total, toFix: R.icons.toFix, recorded: records.length, failed: R.failed.length, partial: R.partial }
 }
 
+// where a stroke actually paints (its outline), even when Figma has no render bounds yet
+function v19Ink(n) { var r = n.absoluteRenderBounds; if (r && r.width > 0) return r; var b = n.absoluteBoundingBox, w = (typeof n.strokeWeight === 'number' ? n.strokeWeight : 1.5) / 2; return { x: b.x - w, y: b.y - w, width: b.width + 2 * w, height: b.height + 2 * w } }
+// put a new node (copy or outline) next to ref, at the given on-screen position
+function v19Place(n, ref, at) {
+  if (n.parent !== ref.parent) ref.parent.insertChild(ref.parent.children.indexOf(ref) + 1, n)
+  var b = n.absoluteBoundingBox; if (!b || !at) return
+  n.x += at.x - b.x; n.y += at.y - b.y
+}
 function v19Union(boxes) { boxes = boxes.filter(Boolean); if (!boxes.length) return null; var x0 = Math.min.apply(null, boxes.map(function (b) { return b.x })), y0 = Math.min.apply(null, boxes.map(function (b) { return b.y })), x1 = Math.max.apply(null, boxes.map(function (b) { return b.x + b.width })), y1 = Math.max.apply(null, boxes.map(function (b) { return b.y + b.height })); return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 } }
 // an outline Figma placed somewhere else: move it next to its source without moving it on screen
 function v19KeepPlace(o, src) {
@@ -6108,23 +6117,25 @@ async function v19Library(apply, progress) {
       if (keys.length > 2) { if (L.skipped.length < 60) L.skipped.push(set.name + ' · ' + comp.name + ' (' + keys.length + ' tones)'); continue }
       L.toRebuild++
       if (!apply) continue
-      // work on COPIES; the originals are deleted only when the new layer covers exactly the same area (±0.75px)
+      // work on COPIES; every copy is put back exactly over its original (Figma may create copies and outlines
+      // elsewhere); the originals are deleted only when the new layer covers exactly the same area (±0.75px)
       var made = [], flats = []
       try {
         keys.forEach(function (k, ki) { // the lighter tone first, so the main tone sits on top
           var origs = tones[String(k)], parts = []
-          var before = v19Union(origs.map(function (n) { return n.absoluteRenderBounds || n.absoluteBoundingBox }))
-          origs.forEach(function (s) {
-            var c = s.clone(); made.push(c)
+          var before = v19Union(origs.map(function (n) { return v19Visible(n.strokes).length ? v19Ink(n) : n.absoluteBoundingBox }))
+          origs.forEach(function (s0) {
+            var c = s0.clone(); made.push(c); v19Place(c, s0, s0.absoluteBoundingBox)
             if (v19Visible(c.strokes).length) {
-              var o = c.outlineStroke()
-              if (o) { v19KeepPlace(o, c); made.push(o); parts.push(o) }
+              var ink = v19Ink(c), o = c.outlineStroke()
+              if (o) { v19Place(o, c, ink); made.push(o); parts.push(o) }
               if (v19Visible(c.fills).length) { c.strokes = []; parts.push(c) }
             } else parts.push(c)
           })
           var flat = figma.flatten(parts, comp); flats.push(flat)
           var after = flat.absoluteBoundingBox
-          if (!before || !after || Math.abs(before.x - after.x) > 0.75 || Math.abs(before.y - after.y) > 0.75 || Math.abs(before.width - after.width) > 0.75 || Math.abs(before.height - after.height) > 0.75) throw new Error('shape check failed, icon left as it was')
+          if (!before || !after || Math.abs(before.width - after.width) > 0.75 || Math.abs(before.height - after.height) > 0.75) throw new Error('shape check failed (' + (before ? Math.round(before.width * 10) / 10 + '×' + Math.round(before.height * 10) / 10 : '?') + ' → ' + (after ? Math.round(after.width * 10) / 10 + '×' + Math.round(after.height * 10) / 10 : '?') + '), icon left as it was')
+          flat.x += before.x - after.x; flat.y += before.y - after.y // same place as the original drawing
           var main = ki === keys.length - 1
           flat.name = main ? 'Icon' : 'Icon secondary'; flat.strokes = []; flat.fills = [v19Bound(T, def)]
           flat.opacity = k > 0 && k < 1 ? k : 1
@@ -6139,6 +6150,8 @@ async function v19Library(apply, progress) {
         if (L.failed.length < 40) L.failed.push(set.name + ' · ' + comp.name + ': ' + ((e && e.message) || e)); L.failedCount = (L.failedCount || 0) + 1
       }
     }
+    // never grind through a whole library that keeps failing: stop after the first sets and report why
+    if (apply && !L.rebuilt && (L.failedCount || 0) >= 30) throw new Error('Stopped: the first ' + L.failedCount + ' icons could not be rebuilt safely, so nothing was changed. Example: ' + L.failed[0])
     if (i % 10 === 9) { progress('Icons ' + (i + 1) + ' / ' + sets.length, Math.round(100 * (i + 1) / sets.length)); await tick() }
   }
   if (apply) { S = await v19State(); S.lib.next = end; S.lib.done = end >= sets.length; await v19SetState(S) }
@@ -6174,7 +6187,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '19.5 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '19.6 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
