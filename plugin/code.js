@@ -5954,10 +5954,9 @@ async function v19Page(pageId, mode, progress) {
       try {
         var inst = await figma.getNodeByIdAsync(rec[a].id), v = idToNew[rec[a].v] || null
         if (!inst || inst.type !== 'INSTANCE' || !v) continue
-        var layer = inst.children.find(function (c) { return c.name === 'Icon' })
-        if (!layer) { R.icons.missingIconLayer++; continue }
-        var cur = v19Visible(layer.fills)[0], cb = cur && cur.boundVariables && cur.boundVariables.color
-        if (!cb || cb.id !== v.id || layer.fills.length !== 1) layer.fills = [v19Bound(T, v)]
+        var layers = inst.children.filter(function (c) { return c.name === 'Icon' || c.name === 'Icon secondary' })
+        if (!layers.length) { R.icons.missingIconLayer++; continue }
+        layers.forEach(function (layer) { var cur = v19Visible(layer.fills)[0], cb = cur && cur.boundVariables && cur.boundVariables.color; if (!cb || cb.id !== v.id || layer.fills.length !== 1) layer.fills = [v19Bound(T, v)] })
         R.icons.applied++
       } catch (e) { fail('Icon ' + rec[a].id + ': ' + ((e && e.message) || e)) }
       if (a % 200 === 199) { progress('Colouring icons ' + (a + 1) + ' / ' + rec.length, 10 + Math.round(85 * a / rec.length)); await tick() }
@@ -5976,7 +5975,7 @@ async function v19Page(pageId, mode, progress) {
     var n = stack.pop()
     if (n.type === 'INSTANCE') { insts.push(n); continue }
     var c = mode === 'preview' ? compOf(n) : null
-    if (c) {
+    if (c && n.type !== 'COMPONENT_SET') {
       var B = bucket(c).t
       if ('fills' in n) [n.fills, n.strokes].forEach(function (list) { v19Visible(list === figma.mixed ? [] : list).forEach(function (p) { var b = p.boundVariables && p.boundVariables.color; if (b) { if (idToNew[b.id]) B.colourOb++; else { B.colourOld++; comps[c.id].old[(T.OLD[b.id] || {}).name || 'missing variable'] = 1 } } else if (p.type === 'SOLID') B.colourRaw++ }) })
       var bv = n.boundVariables || {}
@@ -6003,9 +6002,14 @@ async function v19Page(pageId, mode, progress) {
       if (!colourOv.length) { I.ok++; if (CI) CI.ok++; continue }
       // already fixed: one override on the "Icon" layer's fill, on an Oblivion token
       var first = null; try { first = await figma.getNodeByIdAsync(colourOv[0].id) } catch (e) {}
-      if (colourOv.length === 1 && first && first.name === 'Icon' && colourOv[0].overriddenFields.indexOf('strokes') < 0) {
-        var pf = v19Visible(first.fills)[0], pb = pf && pf.boundVariables && pf.boundVariables.color
-        if (pb && idToNew[pb.id]) { I.ok++; if (CI) CI.ok++; continue }
+      if (colourOv.length <= 2 && colourOv.every(function (o) { return o.overriddenFields.indexOf('strokes') < 0 })) {
+        var good = true
+        for (var q = 0; q < colourOv.length && good; q++) {
+          var ln = q === 0 ? first : await figma.getNodeByIdAsync(colourOv[q].id)
+          var pf = ln && v19Visible(ln.fills)[0], pb = pf && pf.boundVariables && pf.boundVariables.color
+          good = !!(ln && /^Icon( secondary)?$/.test(ln.name) && pb && idToNew[pb.id])
+        }
+        if (good) { I.ok++; if (CI) CI.ok++; continue }
       }
       I.toFix++; if (CI) CI.toFix++
       if (colourOv.length > 1 || colourOv[0].overriddenFields.indexOf('strokes') >= 0) I.perLayer++
@@ -6019,7 +6023,7 @@ async function v19Page(pageId, mode, progress) {
         else { I.oldVariable++; var oldV = T.OLD[id]; from = oldV ? oldV.name.split('/').pop() : 'missing variable'; var tn = oldV ? v14ColorTarget(oldV.name, true) : null; target = tn ? T.NEW[tn] : null }
       } else { I.rawColour++; from = 'raw colour' }
       var lab = v19LabelVar(idToNew, ic)
-      if (lab && (!target || lab.id !== target.id)) { target = lab; I.labelRule++ }
+      if (!target && lab) { target = lab; I.labelRule++ } else if (target && lab && lab.id !== target.id) I.differsFromLabel = (I.differsFromLabel || 0) + 1
       if (!target) { I.unresolved++; target = iconDefault }
       var mk = from + ' → ' + (target ? target.name : '?'); I.map[mk] = (I.map[mk] || 0) + 1
       if (target) records.push({ id: ic.id, v: target.id })
@@ -6061,21 +6065,27 @@ async function v19Library(apply, progress) {
       L.variants++
       var shapes = comp.findAll(function (n) { return V19_SHAPES[n.type] && n.visible !== false && n.opacity > 0 && (v19Visible(n.strokes).length || v19Visible(n.fills).length) })
       if (!shapes.length) continue
-      if (shapes.length === 1 && shapes[0].name === 'Icon' && shapes[0].type === 'VECTOR' && !v19Visible(shapes[0].strokes).length) { L.already++; continue }
-      var two = shapes.some(function (n) { return n.opacity < 1 || v19Visible(n.fills).concat(v19Visible(n.strokes)).some(function (p) { return p.opacity !== undefined && p.opacity < 1 }) })
-      if (two) { if (L.skipped.length < 60) L.skipped.push(set.name + ' · ' + comp.name + ' (two-tone)'); continue }
+      if (shapes.every(function (n) { return /^Icon( secondary)?$/.test(n.name) && n.type === 'VECTOR' && !v19Visible(n.strokes).length })) { L.already++; continue }
+      // group the drawing by tone: full strength → "Icon", see-through (Bulk / Twotone) → "Icon secondary"
+      var tones = {}
+      shapes.forEach(function (n) { var ps = v19Visible(n.fills).concat(v19Visible(n.strokes)), po = ps.length ? Math.min.apply(null, ps.map(function (p) { return p.opacity === undefined ? 1 : p.opacity })) : 1; var k = String(Math.round(n.opacity * po * 100) / 100); (tones[k] = tones[k] || []).push(n) })
+      var keys = Object.keys(tones).map(Number).sort(function (x, y) { return x - y })
+      if (keys.length > 2) { if (L.skipped.length < 60) L.skipped.push(set.name + ' · ' + comp.name + ' (' + keys.length + ' tones)'); continue }
       L.toRebuild++
       if (!apply) continue
       try {
-        var parts = []
-        shapes.forEach(function (s) {
-          if (v19Visible(s.strokes).length) { var o = s.outlineStroke(); if (o) parts.push(o); if (v19Visible(s.fills).length) { s.strokes = []; parts.push(s) } else s.remove() }
-          else parts.push(s)
+        keys.forEach(function (k, ki) { // the lighter tone first, so the main tone sits on top
+          var parts = []
+          tones[String(k)].forEach(function (s) {
+            if (v19Visible(s.strokes).length) { var o = s.outlineStroke(); if (o) parts.push(o); if (v19Visible(s.fills).length) { s.strokes = []; parts.push(s) } else s.remove() }
+            else parts.push(s)
+          })
+          var flat = figma.flatten(parts, comp)
+          var main = ki === keys.length - 1
+          flat.name = main ? 'Icon' : 'Icon secondary'; flat.strokes = []; flat.fills = [v19Bound(T, def)]
+          flat.opacity = k > 0 && k < 1 ? k : 1
+          flat.constraints = { horizontal: 'SCALE', vertical: 'SCALE' }
         })
-        var flat = figma.flatten(parts, comp)
-        flat.name = 'Icon'; flat.strokes = []; flat.fills = [v19Bound(T, def)]
-        flat.constraints = { horizontal: 'SCALE', vertical: 'SCALE' }
-        // invisible helper layers (bounding boxes) stay out of the way at the bottom; nothing else is left
         L.rebuilt++
       } catch (e) { if (L.failed.length < 40) L.failed.push(set.name + ' · ' + comp.name + ': ' + ((e && e.message) || e)) }
     }
@@ -6114,7 +6124,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '19.0 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '19.1 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }

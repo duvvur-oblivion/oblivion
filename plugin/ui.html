@@ -1099,7 +1099,7 @@
       if (s.components) h += row('Components checked', s.components) + row('Fully linked', s.components - s.needsWork, 'ok') + row('Need work', s.needsWork, s.needsWork ? 'bad' : 'ok')
       if (s.icons) h += row('Icons found', s.icons) + row(S.phase === 'verify' ? 'Icons still to fix' : 'Icons to fix', s.toFix, s.toFix ? 'bad' : 'ok')
       if (s.recorded) h += row('Icon tokens recorded', s.recorded)
-      if (S.lib) h += row('Icon drawings to rebuild / rebuilt', (S.lib.toRebuild || 0) + ' / ' + (S.lib.rebuilt || 0)) + (S.lib.skipped ? row('Two-tone icons left as they are', S.lib.skipped) : '')
+      if (S.lib) h += row('Icon drawings to rebuild / rebuilt', (S.lib.toRebuild || 0) + ' / ' + (S.lib.rebuilt || 0)) + (S.lib.skipped ? row('Icons left as they are (3+ tones)', S.lib.skipped) : '')
       if (s.applied) h += row('Icons recoloured', s.applied)
       if (s.missing) h += row('Icons without the new layer', s.missing, 'bad')
       if (s.failed) h += row('Problems (see report)', s.failed, 'bad')
