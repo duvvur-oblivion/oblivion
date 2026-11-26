@@ -5765,6 +5765,128 @@ async function v18Report() {
     components: comps.sort(function (a, b) { var o = { 'Needs work': 0, 'Partial': 1, 'Complete': 2 }; return o[a.verdict] - o[b.verdict] || a.page.localeCompare(b.page) }) }
 }
 // ==V18Q-END==
+// ==V18L-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// LIGHT CHECK · ONE PAGE PER CLICK (read-only, low memory)
+//  Opens only the page you pick (never the icon library, no hidden layers, no deep walk into
+//  instances). For every component on it:
+//   • icons: does the icon get its colour from the component (an override on its inner layers) or
+//     from the icon itself? On strokes or fills? Bound to an icon-swap property? Which token?
+//     Icons are sampled per look (one size), not all 480 Button variants.
+//   • tokens: every colour, radius, padding, gap, shadow and text on the component's own layers:
+//     Oblivion token, old variable, or raw value.
+// ═════════════════════════════════════════════════════════════
+var V18L_STORE = 'ob-light18-v1'
+var V18L_SIZE = /^(size)$/i
+async function v18LCtx() {
+  var cols = await figma.variables.getLocalVariableCollectionsAsync(), ob = {}
+  cols.forEach(function (c) { if (/^Oblivion /.test(c.name)) ob[c.id] = 1 })
+  var V = {}
+  ;(await figma.variables.getLocalVariablesAsync()).forEach(function (v) { V[v.id] = { name: v.name, ob: !!ob[v.variableCollectionId] } })
+  var TS = {}
+  ;(await figma.getLocalTextStylesAsync()).forEach(function (s) { TS[s.id] = /^Oblivion\//.test(s.name) ? 'ob' : 'old' })
+  return { V: V, TS: TS }
+}
+async function v18LList() {
+  var st = (await figma.clientStorage.getAsync(V18L_STORE + ':' + figma.root.id)) || {}
+  return { pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), done: st, current: figma.currentPage.id }
+}
+function v18LPaint(C, list, T) {
+  if (!Array.isArray(list)) return
+  list.forEach(function (p) {
+    if (p.visible === false || p.opacity === 0) return
+    var b = p.boundVariables && p.boundVariables.color
+    if (b) { if (C.V[b.id] && C.V[b.id].ob) T.colourOb++; else { T.colourOld++; T.oldNames[(C.V[b.id] || {}).name || 'missing variable'] = 1 } }
+    else if (p.type === 'SOLID') T.colourRaw++
+    else if (p.type === 'IMAGE') T.images++
+  })
+}
+async function v18LPage(pageId, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = await figma.getNodeByIdAsync(pageId)
+  if (!page) throw new Error('Page not found')
+  progress('Opening ' + page.name.trim() + '…', 5); await tick()
+  await page.loadAsync()
+  var C = await v18LCtx()
+  var defs = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter(function (d) { return !(d.type === 'COMPONENT' && d.parent && d.parent.type === 'COMPONENT_SET') })
+  var out = { page: page.name.trim(), date: new Date().toISOString(), components: [] }
+  var deadline = Date.now() + 180000
+  for (var di = 0; di < defs.length; di++) {
+    if (Date.now() > deadline) { out.stoppedAt = defs[di].name; break }
+    var d = defs[di], variants = d.type === 'COMPONENT_SET' ? d.children.filter(function (c) { return c.type === 'COMPONENT' }) : [d]
+    progress(d.name + ' (' + (di + 1) + ' / ' + defs.length + ')', 10 + Math.round(85 * di / Math.max(1, defs.length)))
+    var T = { colourOb: 0, colourOld: 0, colourRaw: 0, images: 0, radiusOb: 0, radiusRaw: 0, spaceOb: 0, spaceRaw: 0, shadowRaw: 0, textOb: 0, textOld: 0, textNone: 0, oldNames: {} }
+    var I = { checked: 0, fromComponent: 0, fromIcon: 0, onStrokesOnly: 0, onFills: 0, swapProperty: 0, bold: 0, tokens: {}, examples: [] }
+    // one variant per look: sizes do not change colour, so icons are read on the first size of each look
+    var seen = {}, sample = []
+    variants.forEach(function (v) { var key = String(v.name).split(',').filter(function (p) { return !V18L_SIZE.test(p.split('=')[0].replace(/^[^A-Za-z]+/, '').trim()) }).join(','); if (!seen[key] && sample.length < 48) { seen[key] = 1; sample.push(v) } })
+    var sampled = {}; sample.forEach(function (v) { sampled[v.id] = 1 })
+    var iconCandidates = []
+    for (var vi = 0; vi < variants.length; vi++) {
+      var stack = [variants[vi]]
+      while (stack.length) {
+        var n = stack.pop()
+        if (n.type === 'INSTANCE') { if (sampled[variants[vi].id] && iconCandidates.length < 400) iconCandidates.push(n); continue }
+        if ('fills' in n) { v18LPaint(C, n.fills, T); v18LPaint(C, n.strokes, T) }
+        var bv = n.boundVariables || {}
+        if ('cornerRadius' in n && n.type !== 'TEXT') { var r = n.cornerRadius === figma.mixed ? 1 : n.cornerRadius; if (r > 0) { if (bv.topLeftRadius || bv.cornerRadius) T.radiusOb++; else T.radiusRaw++ } }
+        if (n.layoutMode && n.layoutMode !== 'NONE') ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing'].forEach(function (f) { if (n[f] > 0 && !(f === 'itemSpacing' && n.primaryAxisAlignItems === 'SPACE_BETWEEN')) { if (bv[f]) T.spaceOb++; else T.spaceRaw++ } })
+        if (Array.isArray(n.effects) && n.effects.length && !n.effectStyleId && n.effects.some(function (e) { return e.visible !== false && !(e.boundVariables && Object.keys(e.boundVariables).length) })) T.shadowRaw++
+        if (n.type === 'TEXT') { var sid = n.textStyleId; if (sid === figma.mixed) T.textOb++; else if (!sid) T.textNone++; else if (C.TS[sid] === 'ob') T.textOb++; else T.textOld++ }
+        if (n.children) for (var c = 0; c < n.children.length; c++) stack.push(n.children[c])
+      }
+      if (vi % 60 === 59) await tick()
+    }
+    // icons in the sampled variants: read the instance's own override list (no walk into the icon)
+    for (var k = 0; k < iconCandidates.length; k++) {
+      var inst = iconCandidates[k], m = null
+      try { m = await v9Timeout(inst.getMainComponentAsync(), 4000, null) } catch (e) {}
+      if (!m || !m.parent || m.parent.type !== 'COMPONENT_SET' || !/Style\s*=/i.test(m.name)) continue
+      I.checked++
+      if (/Style\s*=\s*Bold/i.test(m.name)) I.bold++
+      if (inst.componentPropertyReferences && inst.componentPropertyReferences.mainComponent) I.swapProperty++
+      var ov = []; try { ov = inst.overrides || [] } catch (e) {}
+      var colourOv = ov.filter(function (o) { return o.id !== inst.id && (o.overriddenFields || []).some(function (f) { return f === 'fills' || f === 'strokes' }) })
+      if (!colourOv.length) { I.fromIcon++; continue }
+      I.fromComponent++
+      var fields = {}; colourOv.forEach(function (o) { o.overriddenFields.forEach(function (f) { if (f === 'fills' || f === 'strokes') fields[f] = 1 }) })
+      if (fields.strokes && !fields.fills) I.onStrokesOnly++; if (fields.fills) I.onFills++
+      try {
+        var layer = await figma.getNodeByIdAsync(colourOv[0].id), list = layer ? (fields.strokes ? layer.strokes : layer.fills) : []
+        var p0 = Array.isArray(list) && list.find(function (p) { return p.visible !== false })
+        var tok = p0 && p0.boundVariables && p0.boundVariables.color ? ((C.V[p0.boundVariables.color.id] || {}).name || 'missing variable') : p0 ? 'raw colour' : 'none'
+        I.tokens[tok] = (I.tokens[tok] || 0) + 1
+        if (I.examples.length < 3) I.examples.push(inst.name + ' in "' + inst.parent.name + '" · ' + (fields.strokes ? 'strokes' : 'fills') + ' → ' + tok + ' (' + colourOv.length + ' layers overridden)')
+      } catch (e) {}
+      if (k % 40 === 39) await tick()
+    }
+    var issues = []
+    if (T.colourRaw) issues.push(T.colourRaw + ' raw colours')
+    if (T.colourOld) issues.push(T.colourOld + ' colours on old variables (' + Object.keys(T.oldNames).slice(0, 3).join(', ') + ')')
+    if (T.radiusRaw) issues.push(T.radiusRaw + ' radii without a token')
+    if (T.spaceRaw) issues.push(T.spaceRaw + ' paddings/gaps without a token')
+    if (T.shadowRaw) issues.push(T.shadowRaw + ' shadows without a style or token')
+    if (T.textOld) issues.push(T.textOld + ' texts on old styles')
+    if (T.textNone) issues.push(T.textNone + ' texts without a style')
+    if (I.fromComponent) issues.push(I.fromComponent + ' of ' + I.checked + ' icons coloured by inner-layer overrides' + (I.onStrokesOnly ? ' (' + I.onStrokesOnly + ' on strokes only: Bold style shows the wrong colour)' : ''))
+    delete T.oldNames
+    out.components.push({ name: d.name, variants: variants.length, sampledForIcons: sample.length, tokens: T, icons: I, issues: issues, verdict: issues.length ? 'Needs work' : 'Linked' })
+    await tick()
+  }
+  var st = (await figma.clientStorage.getAsync(V18L_STORE + ':' + figma.root.id)) || {}
+  st[pageId] = { name: out.page, date: out.date, components: out.components.length, needsWork: out.components.filter(function (c) { return c.issues.length }).length, partial: !!out.stoppedAt }
+  await figma.clientStorage.setAsync(V18L_STORE + ':' + figma.root.id, st)
+  await figma.clientStorage.setAsync(V18L_STORE + ':page:' + figma.root.id + ':' + pageId, out)
+  progress('Done', 100)
+  return out
+}
+async function v18LAll() {
+  var st = (await figma.clientStorage.getAsync(V18L_STORE + ':' + figma.root.id)) || {}, pages = []
+  for (var id in st) { var r = await figma.clientStorage.getAsync(V18L_STORE + ':page:' + figma.root.id + ':' + id); if (r) pages.push(r) }
+  return { tool: 'Oblivion light check v18.1 (read-only)', file: figma.root.name, date: new Date().toISOString(), pages: pages }
+}
+async function v18LReset() { var keys = await figma.clientStorage.keysAsync(); for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(V18L_STORE) === 0 || keys[i].indexOf('ob-audit18') === 0) await figma.clientStorage.deleteAsync(keys[i]) }
+// ==V18L-END==
 
 
 
@@ -5775,7 +5897,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '18.0 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '18.1 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : 'v9Ack', of: msg.type }) }
@@ -5859,6 +5981,16 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v18LList') {
+      try { figma.ui.postMessage({ type: 'v18LListed', data: await v18LList() }) } catch (e) { figma.ui.postMessage({ type: 'v18LError', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v18LPage') {
+      var tL = Date.now()
+      try { var rL = await v18LPage(msg.id, function (t, pct) { figma.ui.postMessage({ type: 'v18LStep', text: t, pct: pct }) }); figma.ui.postMessage({ type: 'v18LDone', data: rL, secs: Math.round((Date.now() - tL) / 1000) }) }
+      catch (e) { figma.ui.postMessage({ type: 'v18LError', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v18LAll') {
+      try { figma.ui.postMessage({ type: 'v18LAllData', data: await v18LAll() }) } catch (e) { figma.ui.postMessage({ type: 'v18LError', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v18LReset') {
+      await v18LReset(); figma.ui.postMessage({ type: 'v18LListed', data: await v18LList() })
     } else if (msg.type === 'v18Init') {
       try { figma.ui.postMessage({ type: 'v18Ready', data: await v18Init() }) } catch (e) { figma.ui.postMessage({ type: 'v18Error', id: 'init', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v18Reset') {
