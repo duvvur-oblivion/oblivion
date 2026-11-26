@@ -47,6 +47,31 @@
   <b>Oblivion</b>
   <span id="ver" style="font-size:11px;color:#858585;margin-left:6px">engine…</span><span class="conn"><span id="dot" class="dot"></span><span id="conn">Checking…</span></span>
 </div>
+<style>.tabs, .card:not(#pLast) { display: none !important; }</style>
+<div id="pLast" class="card">
+  <div class="title">Last step: remove the old text styles</div>
+  <div class="sub">Moves every text still on an old Nuxt style (text-base, text-xs, text-sm, text-lg, line-through) to its Oblivion style, keeps crossed-out text crossed out, then deletes the old styles. A version is saved first. Press the button once and wait for "Done".</div>
+  <button id="zRun">Run</button>
+  <div class="bar"><i id="zBar"></i></div>
+  <div class="now hidden" id="zNow"></div>
+  <div class="msg" id="zMsg"></div>
+</div>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    $('zRun').onclick = function () { $('zRun').disabled = true; $('zNow').className = 'now'; $('zNow').textContent = 'Saving a version, then working…'; parent.postMessage({ pluginMessage: { type: 'v22Run' } }, '*') }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v22/.test(m.type)) return
+      if (m.type === 'v22Step') { $('zNow').textContent = m.text; $('zBar').style.width = (m.pct || 0) + '%' }
+      else if (m.type === 'v22Done') {
+        var st = m.data.textStyles; $('zBar').style.width = '100%'
+        $('zNow').textContent = 'Done. ' + st.changed + ' texts moved to Oblivion styles, ' + st.deleted.length + ' of ' + st.total + ' old styles deleted' + (st.kept.length ? ', ' + st.kept.length + ' kept (see report)' : '') + '. The report is downloading.'
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-last-step-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      } else if (m.type === 'v22Error') { $('zMsg').textContent = m.message; $('zMsg').className = 'msg err'; $('zRun').disabled = false }
+    })
+  })()
+</script>
 <div class="tabs"><button id="tTheme" class="on">Theme</button><button id="tAudit">Audit</button><button id="tReg">Register</button></div>
 
 <!-- THEME -->
