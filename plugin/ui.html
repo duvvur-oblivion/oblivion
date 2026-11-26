@@ -89,6 +89,18 @@
   <div class="row2" style="margin-top:8px"><button id="dSave" class="ghost">Download dependency report</button><button id="dReset" class="ghost">Start over</button></div>
   <div class="msg" id="dMsg"></div>
 
+  <div class="title" style="margin-top:18px">Phase 2 · Steps 8+9 · Avatar replacement + old text styles</div>
+  <div class="sub"><b>1 · Avatar:</b> every old Avatar, AvatarGroup and User (in Buttons, fields, tabs, menus, docs…) is swapped to the new Avatar, Avatar group and Identity; size, photo, initials and status dot are kept. The new components then move into the original pages (old spot, inside the docs frame), ❖ User becomes ❖ Identity, the old ones go to "〰️ Old components (remove in cleanup)", and the temporary page is removed once empty.<br><b>2 · Old text styles:</b> every layer still on text-xs/…/line-through/… moves to an Oblivion style; each old style is deleted only when nothing uses it.<br>Instances keep their choices. A version is saved first.</div>
+  <label class="cb"><input type="checkbox" id="qSaved"> I've saved a version (the plugin also saves one before applying)</label>
+  <div class="row2" style="margin-top:10px"><button id="qPrev" class="ghost">Preview</button><button id="qApply" disabled>Apply</button></div>
+  <div class="row2" style="margin-top:8px"><button id="qStop" class="ghost" disabled>Stop after this page</button><button id="qReset" class="ghost">Start over</button></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div class="meta"><span id="qCount">–</span><span id="qEta"></span></div>
+  <div class="now hidden" id="qNow"></div>
+  <div class="checks hidden" id="qTotals"></div>
+  <div class="row2" style="margin-top:8px"><button id="qSave" class="ghost">Download report</button></div>
+  <div class="msg" id="qMsg"></div>
+
   <div class="title" style="margin-top:18px">Phase 2 · Steps 5–7 · Leftovers, text styles, page modes</div>
   <div class="sub"><b>1 · Leftovers:</b> raw palette colours → nearest Oblivion colour; old font-size links removed.<br><b>2 · Text:</b> every text → one of the 12 Oblivion role styles (Body, Label, Heading, Display, Caption, Code). Strikethrough kept. Some weights and sizes change (see the report).<br><b>3 · Page modes:</b> frames set to Light/Dark on the old colours get the same mode on the Oblivion colours (fixes the white pages).<br>Nothing is deleted.</div>
   <label class="cb"><input type="checkbox" id="tSaved"> I've saved a version (the plugin also saves one before applying)</label>
@@ -1011,6 +1023,83 @@
       } else if (m.type === 'v15Error') {
         $('tMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('tMsg').className = 'msg err'
         if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
+        S.sum.failed++; S.queue.shift(); render(); next()
+      }
+    })
+    render()
+  })()
+</script>
+<script>
+  // ── PHASE 2 · STEPS 8+9 · AVATAR ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var S = { busy: false, stop: false, apply: false, verify: false, pages: [], queue: [], times: [], previewed: false, sum: null, lastBeat: 0 }
+    function render() {
+      var n = S.pages.length - S.queue.length
+      $('qCount').textContent = S.pages.length ? (S.busy ? n + ' / ' + S.pages.length + ' pages' : '') : 'Press Preview'
+      $('qBar').style.width = (S.pages.length && S.busy ? Math.round(100 * n / S.pages.length) : 0) + '%'
+      if (S.times.length && S.busy) { var avg = S.times.reduce(function (a, b) { return a + b }, 0) / S.times.length, left = Math.round(avg * S.queue.length / 60); $('qEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left' } else $('qEta').textContent = ''
+      $('qPrev').disabled = S.busy; $('qApply').disabled = S.busy || !S.previewed || !$('qSaved').checked; $('qStop').disabled = !S.busy; $('qReset').disabled = S.busy; $('qSave').disabled = S.busy
+      if (S.sum) {
+        $('qTotals').className = 'checks'
+        var s = S.sum, verb = S.verify ? ' left' : S.apply ? ' done' : ' to do'
+        $('qTotals').innerHTML = '<div>Old avatars / groups / users' + verb + ': <b>' + s.swaps + '</b></div><div>Swap defaults + overrides' + verb + ': <b>' + (s.defaults + s.overrides) + '</b></div>' + (S.fin ? '<div>Components to move into their pages: <b>' + S.fin.moves + '</b></div><div>Layers on old text styles: <b>' + S.fin.styleUsers + '</b></div><div>Old text styles' + (S.fin.deleted ? ' deleted: <b>' + S.fin.deleted + '</b> of ' : ': <b>') + S.fin.oldStyles + '</b>' + (S.fin.kept && S.apply ? ' (kept: ' + S.fin.kept + ')' : '') + '</div>' : '')
+      }
+    }
+    function start(apply, verify) { S.apply = apply; S.verify = verify; S.busy = true; S.stop = false; S.times = []; S.sum = { swaps: 0, defaults: 0, overrides: 0, resized: 0, failed: 0, partial: 0 }; S.fin = null; $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNow').className = 'now'; $('qNow').textContent = 'Getting the page list…'; render(); post(verify || !apply ? { type: 'v16Reset', scope: 'preview' } : { type: 'v16Init' }) }
+    function next() {
+      if (!S.queue.length && !S.finalDone && !S.verify) { S.finalDone = true; $('qNow').textContent = S.apply ? 'Moving components and removing old text styles…' : 'Checking components to move and old text styles…'; post({ type: 'v16Final', apply: S.apply }); return }
+      if (!S.queue.length) {
+        S.busy = false; render()
+        if (S.apply && !S.verify) { $('qNow').textContent = 'Applied. Now checking that nothing is left…'; post({ type: 'v16Report', apply: true }); setTimeout(function () { start(false, true) }, 300); return }
+        $('qNow').textContent = S.verify ? (S.sum.swaps + S.sum.defaults + S.sum.overrides === 0 ? 'Check passed: no old avatars left' + (S.fin && S.fin.kept === 0 ? ', old text styles removed.' : '.')  : 'Check finished: some items are left. Press Apply to finish them.') : 'Preview finished. Nothing has changed yet.'
+        S.previewed = true
+        render(); post({ type: 'v16Report', apply: false }); return
+      }
+      if (S.stop) { S.busy = false; $('qNow').textContent = 'Stopped. Press the same button to carry on.'; render(); return }
+      post({ type: 'v16Page', id: S.queue[0], apply: S.apply })
+    }
+    setInterval(function () {
+      if (!S.busy || !S.lastBeat) return
+      var secs = Math.round((Date.now() - S.lastBeat) / 1000)
+      if (secs >= 300 && !document.getElementById('qSkip')) {
+        $('qMsg').innerHTML = 'No progress for ' + secs + 's. <a href="#" id="qSkip" style="color:#86ee92">Skip this page</a> (run again later to finish it).'; $('qMsg').className = 'msg err'
+        document.getElementById('qSkip').onclick = function (e) { e.preventDefault(); $('qMsg').textContent = 'Skipped.'; S.queue.shift(); S.lastBeat = Date.now(); next() }
+      }
+    }, 3000)
+    $('qSaved').onchange = render
+    $('qPrev').onclick = function () { start(false, false) }
+    $('qApply').onclick = function () { S.apply = true; S.busy = true; render(); $('qNow').className = 'now'; $('qNow').textContent = 'Saving a version first…'; post({ type: 'v16Checkpoint' }) }
+    $('qStop').onclick = function () { S.stop = true; $('qStop').disabled = true }
+    $('qReset').onclick = function () { post({ type: 'v16Reset', scope: 'all' }); S.previewed = false; S.sum = null; $('qTotals').className = 'checks hidden'; $('qMsg').textContent = 'Saved progress cleared.'; render() }
+    $('qSave').onclick = function () { post({ type: 'v16Report', apply: S.apply && !S.verify }) }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v16/.test(m.type)) return
+      S.lastBeat = Date.now()
+      if (m.type === 'v16Ack') return
+      if (m.type === 'v16Checkpointed') { $('qMsg').textContent = m.ok ? 'Version saved: "Before Oblivion component renames and token switch".' : 'Could not save a version automatically; your own saved version is the backup.'; start(true, false) }
+      else if (m.type === 'v16Ready') {
+        S.pages = m.data.pages; var done = (S.apply && !S.verify ? m.data.done.apply : m.data.done.preview) || {}
+        S.queue = S.pages.filter(function (p) { return done[p.id] !== true }).map(function (p) { return p.id })
+        render(); if (S.busy) next()
+      } else if (m.type === 'v16Step') { var p = S.pages.find(function (x) { return x.id === m.id }); $('qNow').innerHTML = '<b>' + esc(p ? p.name : '') + '</b> · ' + esc(m.text) }
+      else if (m.type === 'v16PageDone') {
+        var r = m.data; S.sum.swaps += r.swaps; S.sum.defaults += r.defaults; S.sum.overrides += r.overrides; S.sum.resized += r.resized; S.sum.failed += r.failed
+        S.times.push(m.secs); S.queue.shift()
+        // a big page that hit the time limit is run again straight away (it continues where it stopped)
+        S.retries = S.retries || {}
+        if (r.partial && S.apply && !S.verify && (S.retries[m.id] || 0) < 8) { S.retries[m.id] = (S.retries[m.id] || 0) + 1; S.queue.unshift(m.id); $('qNow').innerHTML = '<b>' + esc(r.page) + '</b> · big page, continuing (round ' + (S.retries[m.id] + 1) + ')…' }
+        else if (r.partial) S.sum.partial++
+        render(); next()
+      } else if (m.type === 'v16FinalDone') { S.fin = m.data; S.sum.failed += m.data.failed; render(); next()
+      } else if (m.type === 'v16ReportData') {
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' })); a.download = 'oblivion-avatar-' + (m.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      } else if (m.type === 'v16Error') {
+        $('qMsg').textContent = (m.id === 'init' || m.id === 'report' ? '' : 'Page skipped: ') + m.message; $('qMsg').className = 'msg err'
+        if (m.id === 'init' || m.id === 'report' || m.id === 'final') { S.busy = false; render(); return }
         S.sum.failed++; S.queue.shift(); render(); next()
       }
     })

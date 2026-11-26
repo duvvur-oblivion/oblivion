@@ -4608,6 +4608,279 @@ async function v15Report(apply) {
 }
 // ==V15T-END==
 
+// ==V16A-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// PHASE 2 · STEPS 8+9 · AVATAR REPLACEMENT + OLD TEXT STYLES REMOVAL
+//  Page by page: every old Avatar / AvatarGroup / User instance → new Avatar / Avatar group / Identity
+//  (size, photo, initials, status dot and texts are carried over; size kept to the pixel).
+//  Then once: the new components move into the original pages (old spot, inside the docs frame),
+//  the old ones go to "〰️ Old components (remove in cleanup)", the temporary page is removed if empty,
+//  and every layer still on an old text style moves to an Oblivion style; an old style is deleted only
+//  when nothing uses it any more.
+// ═════════════════════════════════════════════════════════════
+var V16_STORE = 'ob-avatar-v1'
+var V16_NEW_PAGE = '❖ Avatar · Oblivion'
+var V16_ARCHIVE = '〰️ Old components (remove in cleanup)'
+var V16_TEXT_OLD = /^(text-|line-through\/)/
+
+async function v16Ctx() {
+  var newPage = figma.root.children.find(function (p) { return p.name.trim() === V16_NEW_PAGE })
+  var sets = {}
+  // new sets: on the temporary page, or (after the move) anywhere with these names and the new properties
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var p = figma.root.children[i]
+    if (!/Avatar|Identity|User/i.test(p.name)) continue
+    await p.loadAsync()
+    p.children.forEach(function (n) { v16Collect(n, sets) })
+    p.findAllWithCriteria({ types: ['COMPONENT_SET'] }).forEach(function (n) { v16Collect(n, sets) })
+  }
+  if (!sets.avatar) throw new Error('The new Avatar was not found. Build it first (Phase 2 · Step 2).')
+  return { newPage: newPage, sets: sets, byVariant: v16Variants(sets) }
+}
+function v16Collect(n, sets) {
+  if (n.type !== 'COMPONENT_SET') return
+  var nm = n.name.trim(), pd = {}
+  try { pd = n.componentPropertyDefinitions } catch (e) { return }
+  var keys = Object.keys(pd).join('|')
+  if (nm === 'Avatar' && /Appearance/.test(keys) && /Show status/.test(keys)) sets.avatar = n
+  else if (nm === 'Avatar group' && /Show count/.test(keys)) sets.group = n
+  else if (nm === 'Identity' && /Show description/.test(keys)) sets.identity = n
+  else if (/^Avatar \(old\)$|^Avatar$/.test(nm) && /Chip|Variant/i.test(keys) && !/Show status/.test(keys)) sets.oldAvatar = n
+  else if (/^(AvatarGroup|Avatar group)( \(old\))?$/.test(nm) && !/Show count/.test(keys)) sets.oldGroup = n
+  else if (/^User( \(old\))?$/.test(nm)) sets.oldUser = n
+}
+function v16Variants(sets) {
+  var m = {}
+  ;['avatar', 'group', 'identity'].forEach(function (k) { if (sets[k]) sets[k].children.forEach(function (v) { m[k + '|' + v.name] = v }) })
+  return m
+}
+function v16Key(set, name) { var pd = set.componentPropertyDefinitions; return Object.keys(pd).find(function (k) { return k.replace(/#[^#]*$/, '') === name }) }
+function v16Prop(props, re) { for (var k in props) if (re.test(k.replace(/#[^#]*$/, '').replace(/^[^A-Za-z]+/, ''))) return props[k]; return null }
+var V16_AV_SIZES = [['Extra small', 20], ['Small', 24], ['Medium', 32], ['Large', 40], ['Extra large', 56]]
+function v16NearestSize(px) { var best = V16_AV_SIZES[0]; V16_AV_SIZES.forEach(function (s) { if (Math.abs(s[1] - px) < Math.abs(best[1] - px)) best = s }); return best }
+function v16SML(px) { return px <= 26 ? 'Small' : px <= 36 ? 'Medium' : 'Large' }
+
+// decides the new variant + settings for one old instance
+async function v16Plan(C, inst, main) {
+  var owner = main.parent && main.parent.type === 'COMPONENT_SET' ? main.parent : main
+  var props = {}; try { props = inst.componentProperties } catch (e) {}
+  var px = Math.round(Math.max(inst.width, inst.height))
+  if (owner === C.sets.oldAvatar) {
+    var app = String((v16Prop(props, /^(Variant|Appearance)$/i) || {}).value || 'Image')
+    var appearance = /icon/i.test(app) ? 'Icon' : /alt|text|initial/i.test(app) ? 'Initials' : 'Photo'
+    var chip = String((v16Prop(props, /^Chip ?position$/i) || {}).value || 'None')
+    var size = v16NearestSize(px)
+    var target = C.byVariant['avatar|Appearance=' + appearance + ', Size=' + size[0] + ', Shape=Circle']
+    var img = null, initials = null
+    if (appearance === 'Photo') { var f = inst.findOne(function (n) { return Array.isArray(n.fills) && n.fills.some(function (p) { return p.type === 'IMAGE' }) }); if (f) img = f.fills.find(function (p) { return p.type === 'IMAGE' }).imageHash }
+    if (appearance === 'Initials') { var t = inst.findOne(function (n) { return n.type === 'TEXT' }); if (t) initials = t.characters }
+    return { kind: 'Avatar', target: target, label: appearance + ' ' + size[0], px: px, newPx: size[1], set: C.sets.avatar,
+      props: [['Show status', !/none/i.test(chip)], ['Initials', initials]], img: img, note: !/none|bottom.?right/i.test(chip) ? 'status dot moved to bottom-right' : null }
+  }
+  if (owner === C.sets.oldGroup) {
+    var gs = v16SML(Math.round(inst.height))
+    return { kind: 'Avatar group', target: C.byVariant['group|Size=' + gs], label: gs, set: C.sets.group, props: [] }
+  }
+  if (owner === C.sets.oldUser) {
+    var sz = String((v16Prop(props, /^Size$/i) || {}).value || 'md').toLowerCase()
+    var is = /3xs|2xs|^xs|small|^sm/.test(sz) && !/extra large|2x large|3x large/.test(sz) ? 'Small' : /xl|large/.test(sz) && !/^lg$|^large$/.test(sz) ? 'Large' : 'Medium'
+    var name = (v16Prop(props, /^Name$/i) || {}).value, desc = (v16Prop(props, /^Description$/i) || {}).value
+    var showDesc = v16Prop(props, /^Show description$/i)
+    var orient = String((v16Prop(props, /^Orientation$/i) || {}).value || '')
+    return { kind: 'Identity', target: C.byVariant['identity|Size=' + is], label: is, set: C.sets.identity,
+      props: [['Name', typeof name === 'string' ? name : null], ['Description', typeof desc === 'string' ? desc : null], ['Show description', showDesc && typeof showDesc.value === 'boolean' ? showDesc.value : null]],
+      note: /vertical/i.test(orient) ? 'vertical layout became horizontal' : null }
+  }
+  return null
+}
+async function v16Apply(pl, inst) {
+  var w = inst.width, h = inst.height
+  inst.swapComponent(pl.target)
+  var set = {}
+  pl.props.forEach(function (p) { if (p[1] === null || p[1] === undefined) return; var k = v16Key(pl.set, p[0]); if (k) set[k] = p[1] })
+  if (Object.keys(set).length) inst.setProperties(set)
+  if (pl.kind === 'Avatar') {
+    if (Math.abs(inst.width - w) > 0.5 || Math.abs(inst.height - h) > 0.5) inst.resize(w, h) // keep the pixel size the layout expects
+    if (pl.img) { var ct = inst.findOne(function (n) { return n.name === 'Content' }); if (ct) ct.fills = [{ type: 'IMAGE', scaleMode: 'FILL', imageHash: pl.img }] }
+  }
+}
+
+async function v16State() { return (await figma.clientStorage.getAsync(V16_STORE + ':' + figma.root.id)) || { preview: {}, apply: {} } }
+async function v16Init() {
+  var s = await v9Timeout(v16State().catch(function () { return null }), 4000, null) || { preview: {}, apply: {} }
+  var skip = /icon|^〰️ Old|Oblivion Brand|^—+$|COMPONENTS/i
+  var pages = figma.root.children.filter(function (p) { return !skip.test(p.name.trim()) }).map(function (p) { return { id: p.id, name: p.name.trim() } })
+  return { pages: pages, done: s }
+}
+async function v16Reset(scope) {
+  var st = await v16State()
+  await figma.clientStorage.setAsync(V16_STORE + ':' + figma.root.id, { preview: {}, apply: scope === 'all' ? {} : st.apply })
+  var keys = await figma.clientStorage.keysAsync(), prefix = V16_STORE + ':page:' + figma.root.id + ':' + (scope === 'all' ? '' : 'preview:')
+  for (var i = 0; i < keys.length; i++) if (keys[i].indexOf(prefix) === 0) await figma.clientStorage.deleteAsync(keys[i])
+}
+
+async function v16Page(pageId, apply, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var page = await figma.getNodeByIdAsync(pageId)
+  if (!page) throw new Error('Page not found')
+  progress('Loading page…', 3); await tick()
+  await page.loadAsync()
+  var C = await v16Ctx()
+  var R = { page: page.name.trim(), apply: !!apply, swaps: {}, resized: 0, photos: 0, notes: {}, defaults: 0, overrides: 0, failed: [], partial: false }
+  function add(m, k) { m[k] = (m[k] || 0) + 1 }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  var oldIds = {}
+  ;['oldAvatar', 'oldGroup', 'oldUser'].forEach(function (k) { var s = C.sets[k]; if (s) { oldIds[s.id] = k; s.children.forEach(function (v) { oldIds[v.id] = k }) } })
+  var deadline = Date.now() + 240000
+  // 1. instances placed directly
+  var stack = page.children.slice(), insts = []
+  while (stack.length) { var n = stack.pop(); if (n.type === 'INSTANCE') { if (n.width <= 600) insts.push(n); continue } if ('children' in n) for (var c = n.children.length - 1; c >= 0; c--) stack.push(n.children[c]) }
+  var todo = []
+  for (var b = 0; b < insts.length; b += 40) {
+    if (Date.now() > deadline) { R.partial = true; break }
+    var batch = insts.slice(b, b + 40)
+    var mains = await Promise.all(batch.map(function (x) { return v9Timeout(x.getMainComponentAsync().catch(function () { return null }), 4000, null) }))
+    for (var j = 0; j < batch.length; j++) {
+      var m = mains[j]; if (!m || !oldIds[m.id]) continue
+      var pl = await v16Plan(C, batch[j], m)
+      if (!pl || !pl.target) { fail('No match for ' + batch[j].name); continue }
+      add(R.swaps, pl.kind + ' → ' + pl.label); if (pl.newPx && pl.newPx !== pl.px) R.resized++; if (pl.img) R.photos++; if (pl.note) add(R.notes, pl.note)
+      if (apply) todo.push({ pl: pl, inst: batch[j] })
+    }
+    if (b % 400 === 0) { progress('Checked ' + b + ' / ' + insts.length, 5 + Math.round(55 * b / Math.max(1, insts.length))); await tick() }
+  }
+  for (var t = 0; t < todo.length; t++) {
+    try { var cur = await todo[t].inst.getMainComponentAsync(); if (cur && oldIds[cur.id]) await v16Apply(todo[t].pl, todo[t].inst) } catch (e) { fail('Swap ' + todo[t].inst.name + ': ' + ((e && e.message) || e)) }
+    if (t % 100 === 0) { progress('Swapping ' + t + ' / ' + todo.length, 60 + Math.round(25 * t / Math.max(1, todo.length))); await tick() }
+  }
+  // 2. swap-property defaults and overrides that point at an old avatar → the new default avatar
+  var defaultAvatar = C.sets.avatar.defaultVariant || C.sets.avatar.children[0]
+  var defs = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter(function (d) { return !(d.type === 'COMPONENT' && d.parent && d.parent.type === 'COMPONENT_SET') })
+  defs.forEach(function (d) {
+    var pd = {}; try { pd = d.componentPropertyDefinitions } catch (e) { return }
+    for (var key in pd) if (pd[key].type === 'INSTANCE_SWAP' && oldIds[pd[key].defaultValue]) {
+      R.defaults++
+      if (apply) { try { d.editComponentProperty(key, { defaultValue: defaultAvatar.id, preferredValues: [{ type: 'COMPONENT_SET', key: C.sets.avatar.key }] }) } catch (e) { fail('Default on ' + d.name + ': ' + ((e && e.message) || e)) } }
+    }
+  })
+  for (var k = 0; k < insts.length && Date.now() < deadline; k++) {
+    var it = insts[k], props; if (it.removed) continue
+    try { props = it.componentProperties } catch (e) { continue }
+    for (var pk in props) if (props[pk].type === 'INSTANCE_SWAP' && oldIds[props[pk].value]) {
+      R.overrides++
+      if (apply) { try { var o = {}; o[pk] = defaultAvatar.id; it.setProperties(o) } catch (e) { fail('Override on ' + it.name + ': ' + ((e && e.message) || e)) } }
+    }
+  }
+  await figma.clientStorage.setAsync(V16_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + pageId, R)
+  var st = await v16State(); st[apply ? 'apply' : 'preview'][pageId] = R.partial ? 'partial' : true
+  await figma.clientStorage.setAsync(V16_STORE + ':' + figma.root.id, st)
+  progress('Done', 100)
+  var sw = 0; for (var s in R.swaps) sw += R.swaps[s]
+  return { page: R.page, swaps: sw, defaults: R.defaults, overrides: R.overrides, resized: R.resized, failed: R.failed.length, partial: R.partial }
+}
+
+// ── once, after all pages: move components into their pages, archive old ones, old text styles ──
+async function v16Final(apply, progress) {
+  var C = await v16Ctx()
+  var R = { apply: !!apply, moves: [], archived: [], pageRenames: [], tempPageRemoved: false, styles: { moved: {}, deleted: [], kept: [] }, failed: [] }
+  function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
+  var findPage = function (re) { return figma.root.children.find(function (p) { return re.test(p.name.trim()) }) }
+  var archive = findPage(new RegExp('^' + V16_ARCHIVE.replace(/[()]/g, '\\$&') + '$'))
+  if (!archive && apply) { archive = figma.createPage(); archive.name = V16_ARCHIVE }
+  if (archive) await archive.loadAsync()
+  var plan = [[C.sets.avatar, C.sets.oldAvatar, /^❖\s*Avatar$/], [C.sets.group, C.sets.oldGroup, /^❖\s*(Avatar\s*group|AvatarGroup)$/], [C.sets.identity, C.sets.oldUser, /^❖\s*(User|Identity)$/]]
+  progress('Moving components…', 10); await tick()
+  for (var i = 0; i < plan.length; i++) {
+    var nw = plan[i][0], old = plan[i][1], pg = findPage(plan[i][2])
+    if (!nw || !pg) continue
+    await pg.loadAsync()
+    var top = nw; while (top.parent && top.parent.type !== 'PAGE') top = top.parent
+    if (top.parent && top.parent.id === pg.id) continue // already in its original page
+    R.moves.push({ component: nw.name, to: pg.name.trim(), into: old && old.parent ? old.parent.name : pg.name.trim() })
+    if (old) R.archived.push(old.name)
+    if (!apply) continue
+    try {
+      if (old && old.parent) {
+        var parent = old.parent, idx = parent.children.indexOf(old), x = old.x, y = old.y
+        parent.insertChild(idx, nw); nw.x = x; nw.y = y
+        if (parent.type === 'FRAME' && parent.layoutMode === 'NONE') {
+          var needW = nw.x + nw.width + 40, needH = nw.y + nw.height + 40
+          if (needW > parent.width || needH > parent.height) parent.resizeWithoutConstraints(Math.max(parent.width, needW), Math.max(parent.height, needH))
+        }
+        archive.appendChild(old); old.x = 0; old.y = archive.children.length > 1 ? archive.children[archive.children.length - 2].y + archive.children[archive.children.length - 2].height + 200 : 0
+        if (!/\(old\)$/.test(old.name)) old.name = old.name + ' (old)'
+      } else pg.appendChild(nw)
+    } catch (e) { fail('Move ' + nw.name + ': ' + ((e && e.message) || e)) }
+  }
+  // photos frame → ❖ Avatar page, no white background
+  var avPage = findPage(/^❖\s*Avatar$/)
+  if (C.newPage && avPage) {
+    await C.newPage.loadAsync()
+    var photos = C.newPage.findOne(function (n) { return n.type === 'FRAME' && n.name === 'Avatar photos' })
+    if (photos) { R.moves.push({ component: 'Avatar photos', to: avPage.name.trim(), into: avPage.name.trim() }); if (apply) { photos.fills = []; avPage.appendChild(photos); var r = avPage.children.reduce(function (a, n) { return n === photos ? a : Math.max(a, n.y + n.height) }, 0); photos.x = 0; photos.y = r + 200 } }
+  }
+  var userPage = findPage(/^❖\s*User$/)
+  if (userPage) { R.pageRenames.push({ from: userPage.name.trim(), to: '❖ Identity' }); if (apply) userPage.name = '❖ Identity' }
+  if (C.newPage && apply) { await C.newPage.loadAsync(); if (!C.newPage.children.length && figma.root.children.length > 1) { try { C.newPage.remove(); R.tempPageRemoved = true } catch (e) { fail('Temporary page: ' + ((e && e.message) || e)) } } }
+  else if (C.newPage) R.tempPageRemoved = 'when empty'
+
+  // old text styles: move every user, then delete the style when nothing uses it
+  progress('Old text styles…', 40); await tick()
+  var styles = await figma.getLocalTextStylesAsync(), S = {}
+  styles.forEach(function (s) { if (/^Oblivion\//.test(s.name)) S[s.name] = s })
+  var olds = styles.filter(function (s) { return V16_TEXT_OLD.test(s.name) })
+  var fontsOk = {}
+  for (var si = 0; si < olds.length; si++) {
+    var os = olds[si], users = []
+    try { users = await os.getStyleConsumersAsync() } catch (e) { fail('Users of ' + os.name + ': ' + ((e && e.message) || e)); R.styles.kept.push(os.name); continue }
+    var role = v15Role(os.fontSize, v15Weight(os.fontName.style), os.fontName.family), target = S[role]
+    var left = 0
+    for (var u = 0; u < users.length; u++) {
+      var node = users[u].node
+      if (!node || node.type !== 'TEXT') continue
+      R.styles.moved[os.name + ' → ' + role] = (R.styles.moved[os.name + ' → ' + role] || 0) + 1
+      if (!apply) continue
+      try {
+        var names = node.getRangeAllFontNames(0, node.characters.length), ok = true
+        for (var fi = 0; fi < names.length; fi++) { var fk = names[fi].family + '|' + names[fi].style; if (fontsOk[fk] === undefined) fontsOk[fk] = await fLoad(names[fi]); if (!fontsOk[fk]) ok = false }
+        var tk = target.fontName.family + '|' + target.fontName.style; if (fontsOk[tk] === undefined) fontsOk[tk] = await fLoad(target.fontName)
+        if (!ok || !fontsOk[tk]) { left++; continue }
+        var segs = node.getStyledTextSegments(['textStyleId', 'textDecoration'])
+        for (var g = 0; g < segs.length; g++) if (segs[g].textStyleId === os.id) {
+          if (segs[g].start === 0 && segs[g].end === node.characters.length) await node.setTextStyleIdAsync(target.id)
+          else await node.setRangeTextStyleIdAsync(segs[g].start, segs[g].end, target.id)
+          if (segs[g].textDecoration === 'STRIKETHROUGH' || /^line-through/.test(os.name)) node.setRangeTextDecoration(segs[g].start, segs[g].end, 'STRIKETHROUGH')
+        }
+      } catch (e) { left++; fail('Text "' + node.name + '": ' + ((e && e.message) || e)) }
+    }
+    if (!apply) continue
+    var still = []; try { still = await os.getStyleConsumersAsync() } catch (e) { still = [1] }
+    if (still.length === 0 && left === 0) { try { R.styles.deleted.push(os.name); os.remove() } catch (e) { R.styles.kept.push(os.name) } }
+    else R.styles.kept.push(os.name + ' (' + still.length + ' still use it)')
+    if (si % 5 === 0) { progress('Text styles ' + (si + 1) + ' / ' + olds.length, 40 + Math.round(55 * si / olds.length)); await tick() }
+  }
+  R.styles.total = olds.length
+  await figma.clientStorage.setAsync(V16_STORE + ':final:' + figma.root.id + ':' + (apply ? 'apply' : 'preview'), R)
+  progress('Done', 100)
+  var moved = 0; for (var mk in R.styles.moved) moved += R.styles.moved[mk]
+  return { moves: R.moves.length, archived: R.archived.length, styleUsers: moved, oldStyles: olds.length, deleted: R.styles.deleted.length, kept: R.styles.kept.length, failed: R.failed.length }
+}
+
+async function v16Report(apply) {
+  var pages = [], tot = { swaps: 0, defaults: 0, overrides: 0, resized: 0, photos: 0, failed: 0 }, swaps = {}, notes = {}
+  for (var i = 0; i < figma.root.children.length; i++) {
+    var r = await figma.clientStorage.getAsync(V16_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + figma.root.children[i].id)
+    if (!r) continue
+    pages.push(r)
+    for (var k in r.swaps) { swaps[k] = (swaps[k] || 0) + r.swaps[k]; tot.swaps += r.swaps[k] }
+    for (var n in r.notes) notes[n] = (notes[n] || 0) + r.notes[n]
+    tot.defaults += r.defaults; tot.overrides += r.overrides; tot.resized += r.resized; tot.photos += r.photos; tot.failed += r.failed.length
+  }
+  var fin = await figma.clientStorage.getAsync(V16_STORE + ':final:' + figma.root.id + ':' + (apply ? 'apply' : 'preview'))
+  return { tool: 'Oblivion avatar replacement + old text styles v16', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), totals: tot, swaps: swaps, notes: notes, final: fin, pages: pages }
+}
+// ==V16A-END==
+
 
 
 
@@ -4617,10 +4890,10 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '15.1 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '16.0 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
-  if (msg && /^v(9|11|14|15)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : 'v9Ack', of: msg.type }) }
+  if (msg && /^v(9|11|14|15|16)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : 'v9Ack', of: msg.type }) }
   var progress = function (text) { figma.ui.postMessage({ type: 'progress', text: text }) }
   try {
     if (msg.type === 'v5Init') {
@@ -4701,6 +4974,24 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v16Init') {
+      try { figma.ui.postMessage({ type: 'v16Ready', data: await v16Init() }) } catch (e) { figma.ui.postMessage({ type: 'v16Error', id: 'init', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v16Reset') {
+      await v16Reset(msg.scope); figma.ui.postMessage({ type: 'v16Ready', data: await v16Init() })
+    } else if (msg.type === 'v16Checkpoint') {
+      var ok16 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion avatar replacement and text style removal', 'Saved by the Oblivion plugin.') } catch (e) { ok16 = false }
+      figma.ui.postMessage({ type: 'v16Checkpointed', ok: ok16 })
+    } else if (msg.type === 'v16Page') {
+      var t16 = Date.now()
+      try {
+        var r16 = await v16Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v16Step', id: msg.id, text: t, pct: pct }) })
+        figma.ui.postMessage({ type: 'v16PageDone', id: msg.id, data: r16, secs: Math.round((Date.now() - t16) / 1000) })
+      } catch (e) { figma.ui.postMessage({ type: 'v16Error', id: msg.id, message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v16Final') {
+      try { figma.ui.postMessage({ type: 'v16FinalDone', data: await v16Final(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v16Step', id: 'final', text: t, pct: pct }) }) }) }
+      catch (e) { figma.ui.postMessage({ type: 'v16Error', id: 'final', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v16Report') {
+      try { figma.ui.postMessage({ type: 'v16ReportData', data: await v16Report(!!msg.apply), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v16Error', id: 'report', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v15Init') {
       try { figma.ui.postMessage({ type: 'v15Ready', data: await v15Init() }) } catch (e) { figma.ui.postMessage({ type: 'v15Error', id: 'init', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v15Reset') {

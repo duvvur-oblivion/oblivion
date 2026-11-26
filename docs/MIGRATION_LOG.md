@@ -139,3 +139,13 @@ Decision (26 Nov): **merge all text into the 12 Oblivion role styles** (acceptin
 - Page modes: frames/pages/instances with Light or Dark set on the old colour collection get the same mode on `Oblivion 2 · Theme` (cause of the white pages after the token switch).
 - Preview (26 Nov, v15.0): 0 problems, 0 unmatched; 34,197 texts → role styles; 433 leftover colours (warning-600 is the only rough match, ≈60 apart, 12 uses); 217 Light/Dark mode fixes on 116 pages.
 - v15.1: unstyled text under 10px (docs diagram labels) and SF Pro (device mockups) is kept as it is and listed as "kept".
+- Check after apply (26 Nov, v15.1): modes 0, colours 0, font links 0 left. 31 texts left on SF Mono (30, 〰️ Typography) and Times (1, Structural Elements): fonts not installed on this Mac, so Figma can't restyle them. 271 kept on purpose. All pages dark again (confirmed by Praneeth).
+
+## Phase 2 · Steps 8+9 · Avatar replacement + old text styles (plugin v16.0, 26 Nov 2026)
+
+Brought forward from "PENDING" at Praneeth's request.
+- Every old `Avatar (old)` / `AvatarGroup (old)` / `User (old)` instance → new Avatar / Avatar group / Identity. Avatar: Image → Photo (custom photo kept), Alt → Initials (letters kept), Icon → Icon; size = nearest of 20/24/32/40/56 and the instance is resized back to its old pixel size so layouts don't move; any status chip → Show status (bottom-right). Group: Small/Medium/Large by height. User → Identity: size, Name, Description, Show description kept (vertical layouts become horizontal).
+- Icon-swap defaults/overrides pointing at an old avatar → the new default Avatar.
+- Final step: new components go into the original pages at the old component's spot (inside its docs frame, frame grows if needed); "Avatar photos" → ❖ Avatar (no white background); ❖ User → ❖ Identity; old components → `〰️ Old components (remove in cleanup)`; the temporary page `❖ Avatar · Oblivion` is removed when empty.
+- Old text styles (text-*/…, line-through/…): every layer still using one (found with Figma's style-users lookup, including inside instances and on 〰️ Presets) → Oblivion role style; a style is deleted only when nothing uses it; styles still in use (e.g. missing fonts) are kept and listed.
+- The pending Avatar item above is covered by this step.
