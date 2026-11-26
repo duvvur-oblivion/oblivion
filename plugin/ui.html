@@ -89,6 +89,16 @@
   <div class="row2" style="margin-top:8px"><button id="dSave" class="ghost">Download dependency report</button><button id="dReset" class="ghost">Start over</button></div>
   <div class="msg" id="dMsg"></div>
 
+  <div class="title" style="margin-top:18px">Final tidy</div>
+  <div class="sub"><b>❖ Icons</b>: dark Oblivion theme like every other page, sections arranged in side-by-side columns (each a stack of sections), and the old empty Iconsax frames removed.<br><b>Temporary avatar</b>: the "❖ Avatar · Oblivion" page and its set are deleted only if nothing on any page still uses them.<br><b>Old text styles</b> (text-*, line-through/*): remaining users move to their Oblivion style; a style is deleted only when nothing uses it.<br><b>Preview</b> changes nothing and downloads a report. <b>Apply</b> saves a version first. Hidden layers are never read.</div>
+  <label class="cb"><input type="checkbox" id="ySaved"> I've saved a version (the plugin also saves one before applying)</label>
+  <div class="row2" style="margin-top:10px"><button id="yPrev" class="ghost">Preview</button><button id="yApply" disabled>Apply</button></div>
+  <div class="bar"><i id="yBar"></i></div>
+  <div class="now hidden" id="yNow"></div>
+  <div class="checks hidden" id="yTotals"></div>
+  <div class="msg" id="yMsg"></div>
+
+  <div class="hidden"><!-- icons page layout (v20), done -->
   <div class="title" style="margin-top:18px">Icons page layout</div>
   <div class="sub">Makes <b>❖ Icons</b> look like the other component pages: the same page frame and header (title "Icons" + description), then one section per Iconsax category with every icon set in a tile with its name. Brands, flags and payment logos get their own section at the end.<br><b>Preview</b> changes nothing and downloads a short report. <b>Apply</b> saves a version first, then only <i>moves</i> the icon sets: nothing is redrawn, renamed or deleted, and every component using an icon keeps working. Small batches, low memory.</div>
   <label class="cb"><input type="checkbox" id="xSaved"> I've saved a version (the plugin also saves one before applying)</label>
@@ -99,6 +109,7 @@
   <div class="now hidden" id="xNow"></div>
   <div class="checks hidden" id="xTotals"></div>
   <div class="msg" id="xMsg"></div>
+  </div>
 
   <div class="hidden"><!-- icon fix (v19), finished: 9,663 of 9,663 icons follow Oblivion tokens -->
   <div class="title" style="margin-top:18px">Icons + token links · whole file</div>
@@ -1088,6 +1099,45 @@
         if (m.id === 'init' || m.id === 'report') { S.busy = false; render(); return }
         S.sum.failed++; S.queue.shift(); render(); next()
       }
+    })
+    render()
+  })()
+</script>
+<script>
+  // ── FINAL TIDY (v21) ──
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+    var S = { busy: false, previewed: false, rounds: 0 }
+    function row(a, b, cls) { return '<div><span>' + esc(a) + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(b) + '</b></div>' }
+    function render() { $('yPrev').disabled = S.busy; $('yApply').disabled = S.busy || !S.previewed || !$('ySaved').checked }
+    function download(d, kind) { try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' })); a.download = 'oblivion-final-tidy-' + kind + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {} }
+    function say(t) { $('yNow').className = 'now'; $('yNow').textContent = t }
+    $('ySaved').onchange = render
+    $('yPrev').onclick = function () { S.busy = true; $('yMsg').textContent = ''; render(); say('Checking…'); post({ type: 'v21Run', apply: false }) }
+    $('yApply').onclick = function () { S.busy = true; S.rounds = 0; $('yMsg').textContent = ''; render(); say('Saving a version, then tidying…'); post({ type: 'v21Run', apply: true, first: true }) }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m || !/^v21/.test(m.type)) return
+      if (m.type === 'v21Step') { say(m.text); if (m.pct !== undefined) $('yBar').style.width = m.pct + '%' }
+      else if (m.type === 'v21Done') {
+        var d = m.data, h = '', st = d.textStyles || {}, users = 0
+        ;(st.styles || []).forEach(function (x) { users += x.users })
+        h += row('Icons page: columns', d.icons.found ? d.icons.columns : 'layout not found', d.icons.found ? 'ok' : 'bad')
+        h += row('Icons page: old items ' + (m.apply ? 'removed' : 'to remove'), d.icons.removed.length)
+        h += row('Temporary avatar: uses on pages', (d.avatar.sets || []).reduce(function (a, s) { return a + s.usedOnPages }, 0))
+        h += row('Temporary avatar page', d.avatar.page === 'already gone' ? 'already gone' : d.avatar.pageRemoved ? (m.apply ? 'removed' : 'will be removed') : 'kept', 'ok')
+        h += row('Old text styles / their users', (st.total || 0) + ' / ' + users)
+        if (m.apply) h += row('Old text styles deleted', (st.deleted || []).length, 'ok')
+        var fails = (d.icons.failed || []).length + (d.avatar.failed || []).length + (st.failed || []).length
+        if (fails) h += row('Problems (see report)', fails, 'bad')
+        $('yTotals').className = 'checks'; $('yTotals').innerHTML = h
+        if (m.apply && st.partial && S.rounds < 10) { S.rounds++; say('Text styles: continuing (round ' + (S.rounds + 1) + ')…'); post({ type: 'v21Run', apply: true }); return }
+        S.busy = false; S.previewed = true
+        say(m.apply ? 'Done. The report is downloading.' : 'Preview finished. Nothing has changed. The report is downloading — tick the box and press Apply, or send it to me.')
+        download(d, m.apply ? 'after-apply' : 'preview'); render()
+      } else if (m.type === 'v21Error') { S.busy = false; $('yMsg').textContent = m.message; $('yMsg').className = 'msg err'; render() }
     })
     render()
   })()

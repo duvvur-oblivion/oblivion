@@ -6494,6 +6494,216 @@ async function v20Finish(progress) {
   return R
 }
 // ==V20-END==
+// ==V21-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// FINAL TIDY (v21) · the last run before the docs
+//  1. ❖ Icons: dark Oblivion theme (page + frame on "Oblivion 2 · Theme" → Dark, canvas colour token,
+//     dark page background like every other page), sections arranged in side-by-side columns
+//     (each column a stack of sections, page roughly landscape), old empty frames/text removed.
+//  2. Temporary Avatar (❖ Avatar · Oblivion): every instance is checked; the set and the page are
+//     deleted only if no instance sits on a real page (the 18 left had no page = leftovers).
+//  3. Old text styles (text-*, line-through/*): every remaining user moves to its Oblivion role
+//     style; a style is deleted only when nothing uses it.
+//  Preview changes nothing. Apply saves a version first. Never reads hidden layers.
+// ═════════════════════════════════════════════════════════════
+var V21_STORE = 'ob-tidy21-v1'
+var V21_COL_W = 1200
+function v21PageOf(n) { var p = n; try { while (p && p.type !== 'PAGE') p = p.parent } catch (e) { return null } return p }
+async function v21Theme() {
+  var cols = await figma.variables.getLocalVariableCollectionsAsync()
+  var theme = cols.find(function (c) { return c.name === 'Oblivion 2 · Theme' })
+  var dark = theme && theme.modes.find(function (m) { return /dark/i.test(m.name) })
+  return { theme: theme, dark: dark }
+}
+function v21HasComp(n) { if (n.type === 'COMPONENT' || n.type === 'COMPONENT_SET') return true; return !!(n.findOne && n.findOne(function (c) { return c.type === 'COMPONENT' || c.type === 'COMPONENT_SET' })) }
+function v21White(p) { return p && p.type === 'SOLID' && p.visible !== false && !(p.boundVariables && p.boundVariables.color) && p.color.r > 0.97 && p.color.g > 0.97 && p.color.b > 0.97 }
+// layout plan: section heights at the column width, split into K columns in reading order
+function v21Split(heights, gap) {
+  var total = heights.reduce(function (a, b) { return a + b + gap }, 0)
+  var k = Math.max(2, Math.min(8, Math.round(Math.sqrt(total / (0.6 * (V21_COL_W + gap))))))
+  var target = total / k, cols = [[]], h = 0
+  heights.forEach(function (x, i) {
+    var left = heights.length - i
+    if (cols[cols.length - 1].length && h + x / 2 > target && cols.length < k && left >= 1) { cols.push([]); h = 0 }
+    cols[cols.length - 1].push(i); h += x + gap
+  })
+  return cols
+}
+
+async function v21Icons(apply, progress) {
+  figma.skipInvisibleInstanceChildren = true
+  var R = { found: false, theme: null, columns: 0, sections: 0, removed: [], kept: [], failed: [] }
+  var page = v20IconsPage(); if (!page) { R.failed.push('❖ Icons page not found'); return R }
+  await page.loadAsync()
+  var outer = page.children.find(function (n) { return n.getPluginData && n.getPluginData('oblivionIconsPage') === '1' })
+  if (!outer) { R.failed.push('The new Icons layout was not found on ❖ Icons (run the Icons page layout first).'); return R }
+  R.found = true
+  var T = await v14Tokens(), th = await v21Theme()
+  var header = outer.children.find(function (n) { return n.type === 'INSTANCE' }) || null
+  if (!header) outer.children.forEach(function (c) { if (!header && c.children) header = c.children.find(function (n) { return n.type === 'INSTANCE' }) || null })
+  var col = header ? header.parent : outer
+  var sections = col.children.filter(function (n) { return n !== header && n.type === 'FRAME' && n.getPluginData('oblivionIconsSections') !== '1' })
+  var existingWrap = col.children.find(function (n) { return n.getPluginData && n.getPluginData('oblivionIconsSections') === '1' })
+  if (existingWrap) existingWrap.children.forEach(function (c) { c.children.forEach(function (s) { sections.push(s) }) })
+  R.sections = sections.length
+  var others = page.children.filter(function (n) { return n !== outer })
+  others.forEach(function (n) { if (v21HasComp(n)) R.kept.push(n.type + ' · ' + n.name + ' (has components, kept)'); else R.removed.push(n.type + ' · ' + n.name) })
+  R.theme = { pageDark: !!(th.theme && (page.explicitVariableModes || {})[th.theme.id] === (th.dark && th.dark.modeId)), frameDark: !!(th.theme && (outer.explicitVariableModes || {})[th.theme.id] === (th.dark && th.dark.modeId)), themeFound: !!th.dark }
+  // estimated columns from the current section sizes (tiles wrap at the column width)
+  var gap = col.itemSpacing || 64
+  var est = sections.map(function (s) { return s.height * Math.max(1, s.width / V21_COL_W) })
+  R.columns = v21Split(est, gap).length
+  if (!apply) return R
+  try { await figma.setCurrentPageAsync(page) } catch (e) {}
+  // 1. theme: like every other page
+  progress('Dark theme on ❖ Icons…', 5); await tick()
+  try { page.backgrounds = [{ type: 'SOLID', color: hexToRgb('#050505'), opacity: 1, visible: true }] } catch (e) { R.failed.push('Background: ' + e.message) }
+  if (th.theme && th.dark) {
+    try { page.setExplicitVariableModeForCollection(th.theme, th.dark.modeId) } catch (e) {}
+    try { outer.setExplicitVariableModeForCollection(th.theme, th.dark.modeId) } catch (e) { R.failed.push('Frame mode: ' + e.message) }
+  } else R.failed.push('Oblivion 2 · Theme / Dark mode not found')
+  var canvas = T.NEW['color/surface/canvas']
+  if (canvas && !(outer.fills.length && outer.fills[0].boundVariables && outer.fills[0].boundVariables.color)) outer.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', canvas)]
+  // any plain white frame inside the layout (default fill of new frames) becomes see-through
+  outer.findAll(function (n) { return n.type === 'FRAME' }).forEach(function (f) { try { if (f.fills.length === 1 && v21White(f.fills[0])) f.fills = [] } catch (e) {} })
+  if (col !== outer) { try { if (col.fills.length === 1 && v21White(col.fills[0])) col.fills = [] } catch (e) {} }
+  // 2. columns
+  progress('Arranging the sections in columns…', 25); await tick()
+  var wrap = existingWrap
+  if (!wrap) {
+    wrap = figma.createFrame(); col.insertChild(col.children.indexOf(header) + 1, wrap)
+    wrap.name = 'Sections'; wrap.setPluginData('oblivionIconsSections', '1'); wrap.fills = []; wrap.clipsContent = false
+    wrap.layoutMode = 'HORIZONTAL'; wrap.counterAxisAlignItems = 'MIN'
+  }
+  var secVar = col.boundVariables && col.boundVariables.itemSpacing ? await figma.variables.getVariableByIdAsync(col.boundVariables.itemSpacing.id) : T.NEW['space/layout/section']
+  v20Bind(wrap, 'itemSpacing', secVar, gap)
+  try { wrap.layoutSizingHorizontal = 'HUG'; wrap.layoutSizingVertical = 'HUG' } catch (e) { wrap.primaryAxisSizingMode = 'AUTO'; wrap.counterAxisSizingMode = 'AUTO' }
+  // sections to the column width; park them in the wrap first so the width is real
+  var park = figma.createFrame(); wrap.appendChild(park); park.fills = []; park.layoutMode = 'VERTICAL'; park.clipsContent = false
+  try { park.layoutSizingHorizontal = 'HUG'; park.layoutSizingVertical = 'HUG' } catch (e) {}
+  for (var i = 0; i < sections.length; i++) {
+    park.appendChild(sections[i])
+    try { sections[i].layoutSizingHorizontal = 'FIXED'; sections[i].resize(V21_COL_W, sections[i].height); sections[i].layoutSizingVertical = 'HUG' } catch (e) { R.failed.push('Size ' + sections[i].name + ': ' + e.message) }
+    if (i % 5 === 4) { progress('Sizing sections ' + (i + 1) + ' / ' + sections.length, 25 + Math.round(40 * i / sections.length)); await tick() }
+  }
+  var heights = sections.map(function (s) { return s.height })
+  var plan = v21Split(heights, gap)
+  // old column frames (from an earlier run) are emptied first, then removed
+  wrap.children.filter(function (c) { return c !== park }).forEach(function (c) { if (!c.children.length) c.remove() })
+  for (var k = 0; k < plan.length; k++) {
+    var c = figma.createFrame(); wrap.appendChild(c); c.name = 'Column ' + (k + 1); c.fills = []; c.clipsContent = false
+    c.layoutMode = 'VERTICAL'; v20Bind(c, 'itemSpacing', secVar, gap)
+    try { c.layoutSizingHorizontal = 'HUG'; c.layoutSizingVertical = 'HUG' } catch (e) {}
+    plan[k].forEach(function (idx) { c.appendChild(sections[idx]) })
+    await tick()
+  }
+  if (!park.children.length) park.remove()
+  wrap.children.filter(function (c) { return !c.children.length }).forEach(function (c) { c.remove() })
+  R.columns = plan.length
+  // the page frame and column hug the new width; the header keeps its own width on the left
+  try { if (header) { var hw = header.width; header.layoutSizingHorizontal = 'FIXED'; header.resize(hw, header.height) } } catch (e) {}
+  try { if (col !== outer) col.layoutSizingHorizontal = 'HUG' } catch (e) { try { col.counterAxisSizingMode = 'AUTO' } catch (e2) {} }
+  try { outer.counterAxisSizingMode = 'AUTO'; outer.primaryAxisSizingMode = 'AUTO' } catch (e) {}
+  // 3. old frames and text on the page: removed only if they hold no components
+  progress('Removing the old empty frames…', 85); await tick()
+  others.forEach(function (n) { if (n.removed || v21HasComp(n)) return; try { n.remove() } catch (e) { R.failed.push('Remove ' + n.name + ': ' + e.message) } })
+  try { outer.x = 0; outer.y = 0; figma.viewport.scrollAndZoomIntoView([outer]) } catch (e) {}
+  return R
+}
+
+async function v21Avatar(apply, progress) {
+  var R = { page: null, sets: [], deleted: [], kept: [], pageRemoved: false, failed: [] }
+  var temp = figma.root.children.find(function (p) { return p.name.trim() === '❖ Avatar · Oblivion' })
+  if (!temp) { R.page = 'already gone'; return R }
+  R.page = temp.name.trim()
+  await temp.loadAsync()
+  var sets = temp.findAllWithCriteria({ types: ['COMPONENT_SET'] }).concat(temp.children.filter(function (n) { return n.type === 'COMPONENT' }))
+  var ids = {}; sets.forEach(function (s) { ids[s.id] = 1 })
+  function inside(n) { var p = n.parent; while (p && p.type !== 'PAGE') { if (ids[p.id]) return true; p = p.parent } return false }
+  for (var i = 0; i < sets.length; i++) {
+    var s = sets[i], variants = s.type === 'COMPONENT_SET' ? s.children : [s], real = 0, ghost = 0, where = {}, unknown = false
+    for (var v = 0; v < variants.length; v++) {
+      progress('Checking ' + s.name + ' · ' + (v + 1) + ' / ' + variants.length, 5 + Math.round(80 * i / Math.max(1, sets.length)))
+      var list = await v9Timeout(variants[v].getInstancesAsync().catch(function () { return null }), 30000, null)
+      if (list === null) { unknown = true; break }
+      list.forEach(function (ins) {
+        if (ins.removed || inside(ins)) return
+        var pg = v21PageOf(ins)
+        if (!pg) { ghost++; return }
+        real++; var k = pg.name.trim(); where[k] = (where[k] || 0) + 1
+      })
+      if (v % 10 === 9) await tick()
+    }
+    var info = { name: s.name, usedOnPages: real, leftoversWithoutPage: ghost, where: where }
+    R.sets.push(info)
+    if (unknown) { R.kept.push(s.name + ' (could not count its uses)'); continue }
+    if (real > 0) { R.kept.push(s.name + ' (still used ' + real + '× on pages)'); continue }
+    R.deleted.push(s.name)
+    if (apply) { try { s.remove() } catch (e) { R.failed.push('Delete ' + s.name + ': ' + e.message) } }
+  }
+  var rest = temp.children.filter(function (n) { return !n.removed && !(n.type === 'FRAME' && /avatar photos/i.test(n.name)) && !(ids[n.id] && R.deleted.indexOf(n.name) >= 0) })
+  if (!R.kept.length && !rest.length) {
+    R.pageRemoved = true
+    if (apply) { try { if (figma.currentPage === temp) await figma.setCurrentPageAsync(figma.root.children.find(function (p) { return p !== temp })); temp.remove() } catch (e) { R.pageRemoved = false; R.failed.push('Page: ' + e.message) } }
+  } else R.pageKeptBecause = rest.map(function (n) { return n.type + ' ' + n.name }).slice(0, 10)
+  return R
+}
+
+async function v21Styles(apply, progress) {
+  var R = { styles: [], deleted: [], kept: [], failed: [], partial: false }
+  var all = await figma.getLocalTextStylesAsync(), S = {}
+  all.forEach(function (s) { if (/^Oblivion\//.test(s.name)) S[s.name] = s })
+  var olds = all.filter(function (s) { return V17_TEXT_OLD.test(s.name) })
+  var fonts = {}, deadline = Date.now() + 150000
+  async function font(f) { var k = f.family + '|' + f.style; if (fonts[k] === undefined) fonts[k] = await fLoad(f); return fonts[k] }
+  for (var i = 0; i < olds.length; i++) {
+    var os = olds[i], role = v15Role(os.fontSize, v15Weight(os.fontName.style), os.fontName.family), target = S[role]
+    var users = []; try { users = (await os.getStyleConsumersAsync()).map(function (u) { return u.node }).filter(function (n) { return n && !n.removed }) } catch (e) { R.failed.push(os.name + ': ' + e.message); continue }
+    var info = { name: os.name, to: role, users: users.length, pages: {} }
+    users.slice(0, 400).forEach(function (n) { var p = v21PageOf(n); var k = p ? p.name.trim() : '(no page)'; info.pages[k] = (info.pages[k] || 0) + 1 })
+    R.styles.push(info)
+    if (!apply) continue
+    if (!target) { R.kept.push(os.name + ' (no ' + role + ')'); continue }
+    if (!(await font(target.fontName))) { R.kept.push(os.name + ' (font of ' + role + ' not available)'); continue }
+    var texts = users.filter(function (n) { return n.type === 'TEXT' })
+    // main layers first, then instance overrides
+    texts.sort(function (a, b) { return (v17InInstance(a) ? 1 : 0) - (v17InInstance(b) ? 1 : 0) })
+    for (var u = 0; u < texts.length; u++) {
+      if (Date.now() > deadline) { R.partial = true; break }
+      var t = texts[u]
+      try {
+        var names = t.getRangeAllFontNames(0, t.characters.length), ok = true
+        for (var f = 0; f < names.length; f++) if (!(await font(names[f]))) ok = false
+        if (!ok) { if (R.failed.length < 60) R.failed.push('"' + t.characters.slice(0, 30) + '" on ' + os.name + ': its font is not installed'); continue }
+        var segs = t.getStyledTextSegments(['textStyleId', 'textDecoration'])
+        for (var g = 0; g < segs.length; g++) if (segs[g].textStyleId === os.id) {
+          if (segs[g].start === 0 && segs[g].end === t.characters.length) await t.setTextStyleIdAsync(target.id)
+          else await t.setRangeTextStyleIdAsync(segs[g].start, segs[g].end, target.id)
+          if (/^line-through/.test(os.name)) t.setRangeTextDecoration(segs[g].start, segs[g].end, 'STRIKETHROUGH')
+        }
+      } catch (e) { if (R.failed.length < 60) R.failed.push('"' + t.name + '" on ' + os.name + ': ' + ((e && e.message) || e)) }
+      if (u % 100 === 99) { progress('Text styles: ' + os.name + ' ' + (u + 1) + ' / ' + texts.length, 10 + Math.round(85 * i / olds.length)); await tick() }
+    }
+    if (R.partial) { R.kept.push(os.name + ' (continuing next round)'); break }
+    var still = []; try { still = await os.getStyleConsumersAsync() } catch (e) { still = [1] }
+    if (!still.length) { var nm = os.name; try { os.remove(); R.deleted.push(nm) } catch (e) { R.kept.push(nm) } }
+    else R.kept.push(os.name + ' (' + still.length + ' still use it)')
+    await tick()
+  }
+  R.total = olds.length
+  return R
+}
+
+async function v21Run(apply, progress) {
+  var key = V21_STORE + ':' + figma.root.id + ':' + (apply ? 'apply' : 'preview')
+  var out = { tool: 'Oblivion final tidy v21 (' + (apply ? 'after apply' : 'preview, nothing changed') + ')', file: figma.root.name, date: new Date().toISOString() }
+  progress('❖ Icons…', 2); out.icons = await v21Icons(apply, progress); await tick()
+  progress('Temporary avatar…', 2); out.avatar = await v21Avatar(apply, progress); await tick()
+  progress('Old text styles…', 2); out.textStyles = await v21Styles(apply, progress)
+  await figma.clientStorage.setAsync(key, out)
+  return out
+}
+// ==V21-END==
 
 
 
@@ -6504,7 +6714,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '20.0 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '21.0 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
@@ -6588,6 +6798,9 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v21Run') {
+      if (msg.apply && msg.first) { try { await figma.saveVersionHistoryAsync('Before Oblivion final tidy', 'Saved by the Oblivion plugin.') } catch (e) {} }
+      try { figma.ui.postMessage({ type: 'v21Done', data: await v21Run(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v21Step', text: t, pct: pct }) }), apply: !!msg.apply }) } catch (e) { figma.ui.postMessage({ type: 'v21Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v20Plan') {
       try { figma.ui.postMessage({ type: 'v20Planned', data: await v20Plan(function (t, pct) { figma.ui.postMessage({ type: 'v20Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v20Error', message: (e && e.message) || String(e) }) }
     } else if (msg.type === 'v20Checkpoint') {
