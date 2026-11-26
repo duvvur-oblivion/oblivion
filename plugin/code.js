@@ -4498,7 +4498,7 @@ async function v15Page(pageId, apply, progress) {
   progress('Loading page…', 3); await tick()
   await page.loadAsync()
   var C = await v15Ctx()
-  var R = { page: page.name.trim(), apply: !!apply, colours: {}, text: {}, modes: 0, unlinked: 0, unmapped: {}, failed: [], partial: false }
+  var R = { page: page.name.trim(), apply: !!apply, colours: {}, text: {}, kept: {}, modes: 0, unlinked: 0, unmapped: {}, failed: [], partial: false }
   function add(map, k, n) { map[k] = (map[k] || 0) + (n || 1) }
   function fail(t) { if (R.failed.length < 40) R.failed.push(t) }
   var deadline = Date.now() + 240000
@@ -4545,6 +4545,8 @@ async function v15Page(pageId, apply, progress) {
       var onOblivion = sg.textStyleId && !cur
       if (onOblivion) continue
       var size = cur ? cur.fontSize : sg.fontSize, fn = cur ? cur.fontName : sg.fontName
+      // kept as they are: tiny docs labels and Apple system text in device mockups
+      if (!cur && (size < 10 || /^SF Pro/i.test(fn.family))) { add(R.kept, fn.family + ' ' + size + (size < 10 ? ' (under 10px)' : ' (device mockup font)')); continue }
       var role = v15Role(size, v15Weight(fn.style), fn.family), target = C.S[role]
       if (!target) { add(R.unmapped, 'style ' + role); continue }
       add(R.text, (cur ? cur.name : 'no style ' + fn.family + ' ' + size + ' ' + fn.style) + ' → ' + role)
@@ -4591,17 +4593,18 @@ async function v15Page(pageId, apply, progress) {
 }
 
 async function v15Report(apply) {
-  var pages = [], tot = { colours: 0, text: 0, modes: 0, unlinked: 0, unmapped: 0, failed: 0 }, colours = {}, text = {}, un = {}
+  var pages = [], tot = { colours: 0, text: 0, modes: 0, unlinked: 0, unmapped: 0, failed: 0, kept: 0 }, colours = {}, text = {}, un = {}, kept = {}
   for (var i = 0; i < figma.root.children.length; i++) {
     var r = await figma.clientStorage.getAsync(V15_STORE + ':page:' + figma.root.id + ':' + (apply ? 'apply' : 'preview') + ':' + figma.root.children[i].id)
     if (!r) continue
-    pages.push({ page: r.page, modes: r.modes, unlinked: r.unlinked, colours: r.colours, text: r.text, unmapped: r.unmapped, failed: r.failed, partial: r.partial })
+    pages.push({ page: r.page, modes: r.modes, unlinked: r.unlinked, colours: r.colours, text: r.text, kept: r.kept, unmapped: r.unmapped, failed: r.failed, partial: r.partial })
     for (var k in r.colours) { colours[k] = (colours[k] || 0) + r.colours[k]; tot.colours += r.colours[k] }
     for (var t in r.text) { text[t] = (text[t] || 0) + r.text[t]; tot.text += r.text[t] }
     for (var u in r.unmapped) { un[u] = (un[u] || 0) + r.unmapped[u]; tot.unmapped += r.unmapped[u] }
+    for (var q in (r.kept || {})) { kept[q] = (kept[q] || 0) + r.kept[q]; tot.kept += r.kept[q] }
     tot.modes += r.modes; tot.unlinked += r.unlinked; tot.failed += r.failed.length
   }
-  return { tool: 'Oblivion leftovers + text styles + page modes v15', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), totals: tot, textMap: text, colourMap: colours, unmapped: un, pages: pages }
+  return { tool: 'Oblivion leftovers + text styles + page modes v15', mode: apply ? 'apply' : 'preview', file: figma.root.name, date: new Date().toISOString(), totals: tot, textMap: text, colourMap: colours, keptText: kept, unmapped: un, pages: pages }
 }
 // ==V15T-END==
 
@@ -4614,7 +4617,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '15.0 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '15.1 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : 'v9Ack', of: msg.type }) }
