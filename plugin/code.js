@@ -5924,6 +5924,7 @@ async function v19State() { return (await figma.clientStorage.getAsync(v19Key('s
 async function v19SetState(s) { await figma.clientStorage.setAsync(v19Key('state'), s) }
 async function v19Init() {
   var s = await v9Timeout(v19State().catch(function () { return null }), 4000, null) || { preview: {}, record: {}, apply: {}, lib: { next: 0, done: false, started: false } }
+  if (!s.v195) { s.v195 = true; s.v193 = true; s.lib.next = 0; s.lib.done = false; s.apply = {}; s.preview = {}; await v19SetState(s); await figma.clientStorage.deleteAsync(v19Key('lib:apply')) }
   if (!s.v193) { s.v193 = true; s.lib.next = 0; s.lib.done = false; s.apply = {}; s.preview = {}; await v19SetState(s); await figma.clientStorage.deleteAsync(v19Key('lib:apply')) }
   var skip = /icon|Oblivion Brand|^—+$|^〰️ Presets|^❖ Avatar · Oblivion$/i
   return { pages: figma.root.children.filter(function (p) { return !skip.test(p.name.trim()) }).map(function (p) { return { id: p.id, name: p.name.trim() } }), state: s }
@@ -6056,6 +6057,17 @@ async function v19Page(pageId, mode, progress) {
   return { page: R.page, components: R.components.length, needsWork: R.components.filter(function (c) { return c.issues.length }).length, icons: R.icons.total, toFix: R.icons.toFix, recorded: records.length, failed: R.failed.length, partial: R.partial }
 }
 
+function v19Union(boxes) { boxes = boxes.filter(Boolean); if (!boxes.length) return null; var x0 = Math.min.apply(null, boxes.map(function (b) { return b.x })), y0 = Math.min.apply(null, boxes.map(function (b) { return b.y })), x1 = Math.max.apply(null, boxes.map(function (b) { return b.x + b.width })), y1 = Math.max.apply(null, boxes.map(function (b) { return b.y + b.height })); return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 } }
+// an outline Figma placed somewhere else: move it next to its source without moving it on screen
+function v19KeepPlace(o, src) {
+  if (o.parent === src.parent) return
+  var A = o.absoluteTransform, P = src.parent.absoluteTransform
+  src.parent.appendChild(o)
+  var det = P[0][0] * P[1][1] - P[0][1] * P[1][0]
+  var inv = [[P[1][1] / det, -P[0][1] / det, (P[0][1] * P[1][2] - P[1][1] * P[0][2]) / det], [-P[1][0] / det, P[0][0] / det, (P[1][0] * P[0][2] - P[0][0] * P[1][2]) / det]]
+  o.relativeTransform = [[inv[0][0] * A[0][0] + inv[0][1] * A[1][0], inv[0][0] * A[0][1] + inv[0][1] * A[1][1], inv[0][0] * A[0][2] + inv[0][1] * A[1][2] + inv[0][2]],
+                         [inv[1][0] * A[0][0] + inv[1][1] * A[1][0], inv[1][0] * A[0][1] + inv[1][1] * A[1][1], inv[1][0] * A[0][2] + inv[1][1] * A[1][2] + inv[1][2]]]
+}
 // the icon library: every icon drawing → one filled layer "Icon" on color/icon/primary (100 icons per call)
 async function v19Library(apply, progress) {
   var page = figma.root.children.find(function (p) { return /^\s*❖\s*icons\s*$/i.test(p.name) || /^\s*icon\s*2\s*$/i.test(p.name) })
@@ -6072,6 +6084,7 @@ async function v19Library(apply, progress) {
     sets[e0].children.forEach(function (c) { if (c.type === 'COMPONENT' && /Style\s*=/i.test(c.name) && !c.findOne(function (n) { return V19_SHAPES[n.type] && n.visible !== false && n.opacity > 0 && (v19Visible(n.strokes).length || v19Visible(n.fills).length) })) { L.empty++; if (L.emptyList.length < 10) L.emptyList.push(sets[e0].name + ' · ' + c.name) } })
   }
   // a handful of empty drawings were already in the library (e.g. game · Twotone); only hundreds mean a damaged file
+  if (apply && S.lib.next === 0) { var touched = 0; for (var t0 = 0; t0 < sets.length && touched < 5; t0++) sets[t0].children.forEach(function (c) { if (c.type === 'COMPONENT' && c.findOne(function (n) { return n.name === 'Icon' && n.type === 'VECTOR' })) touched++ }); if (touched) throw new Error('Some icons were already rebuilt by an earlier run. Restore the 7:16 pm version first (File → Show version history), then press Apply again.') }
   if (L.empty > 25 && apply) throw new Error(L.empty + ' icons in ❖ Icons are empty (e.g. ' + L.emptyList.slice(0, 3).join(', ') + '). Restore the version "Before Oblivion icon fix" first (File → Show version history), then press Apply again.')
   if (apply) { try { await figma.setCurrentPageAsync(page) } catch (e) {} }
   if (apply && !S.lib.started) { S.lib.started = true; await v19SetState(S) }
@@ -6095,29 +6108,34 @@ async function v19Library(apply, progress) {
       if (keys.length > 2) { if (L.skipped.length < 60) L.skipped.push(set.name + ' · ' + comp.name + ' (' + keys.length + ' tones)'); continue }
       L.toRebuild++
       if (!apply) continue
-      // safe order: outlines are made first; the original shapes are removed only after the flatten worked
-      var made = [], stripped = [], drop = []
+      // work on COPIES; the originals are deleted only when the new layer covers exactly the same area (±0.75px)
+      var made = [], flats = []
       try {
         keys.forEach(function (k, ki) { // the lighter tone first, so the main tone sits on top
-          var parts = []
-          tones[String(k)].forEach(function (s) {
-            if (v19Visible(s.strokes).length) {
-              var o = s.outlineStroke(); if (o) { if (o.parent !== s.parent) { try { s.parent.insertChild(s.parent.children.indexOf(s), o) } catch (e) {} } parts.push(o); made.push(o) }
-              if (v19Visible(s.fills).length) { stripped.push([s, s.strokes]); s.strokes = []; parts.push(s) } else drop.push(s)
-            } else parts.push(s)
+          var origs = tones[String(k)], parts = []
+          var before = v19Union(origs.map(function (n) { return n.absoluteRenderBounds || n.absoluteBoundingBox }))
+          origs.forEach(function (s) {
+            var c = s.clone(); made.push(c)
+            if (v19Visible(c.strokes).length) {
+              var o = c.outlineStroke()
+              if (o) { v19KeepPlace(o, c); made.push(o); parts.push(o) }
+              if (v19Visible(c.fills).length) { c.strokes = []; parts.push(c) }
+            } else parts.push(c)
           })
-          var flat = figma.flatten(parts, comp)
-          made = made.filter(function (o) { return !o.removed })
+          var flat = figma.flatten(parts, comp); flats.push(flat)
+          var after = flat.absoluteBoundingBox
+          if (!before || !after || Math.abs(before.x - after.x) > 0.75 || Math.abs(before.y - after.y) > 0.75 || Math.abs(before.width - after.width) > 0.75 || Math.abs(before.height - after.height) > 0.75) throw new Error('shape check failed, icon left as it was')
           var main = ki === keys.length - 1
           flat.name = main ? 'Icon' : 'Icon secondary'; flat.strokes = []; flat.fills = [v19Bound(T, def)]
           flat.opacity = k > 0 && k < 1 ? k : 1
           flat.constraints = { horizontal: 'SCALE', vertical: 'SCALE' }
         })
-        drop.forEach(function (s) { if (!s.removed) s.remove() })
+        shapes.forEach(function (n) { if (!n.removed) n.remove() })
+        made.forEach(function (o) { try { if (!o.removed) o.remove() } catch (x) {} })
         L.rebuilt++
       } catch (e) {
+        flats.forEach(function (f) { try { if (!f.removed) f.remove() } catch (x) {} })
         made.forEach(function (o) { try { if (!o.removed) o.remove() } catch (x) {} })
-        stripped.forEach(function (pr) { try { if (!pr[0].removed) pr[0].strokes = pr[1] } catch (x) {} })
         if (L.failed.length < 40) L.failed.push(set.name + ' · ' + comp.name + ': ' + ((e && e.message) || e)); L.failedCount = (L.failedCount || 0) + 1
       }
     }
@@ -6156,7 +6174,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '19.4 · 26 Nov'
+var OBLIVION_PLUGIN_VERSION = '19.5 · 26 Nov'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
