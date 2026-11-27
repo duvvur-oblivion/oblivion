@@ -49,58 +49,52 @@
 </div>
 <style>.tabs, .card:not(#pLast) { display: none !important; }</style>
 <div id="pLast" class="card">
-  <div class="title">All components · export (read-only)</div>
-  <div class="sub">Goes through every component page by itself (one page at a time, low memory) and collects each component's properties, variants, tokens and where it is used, plus all variables and styles. <b>Changes nothing.</b> Press Export and leave it running; at the end one file downloads — send it to me.</div>
-  <button id="zRun">Export</button>
-  <div class="row2" style="margin-top:8px"><button id="zStop" class="ghost" disabled>Stop</button><button id="zSave" class="ghost" disabled>Download what's collected</button></div>
+  <div class="title">Write descriptions into Figma</div>
+  <div class="sub">Adds the documentation to the file's own description fields: every component (when to use, when not to, where its spec is), the 51 legacy variables without a description ("legacy, use X instead") and 13 legacy effect styles. <b>No names, values, variants or Oblivion tokens change.</b><br>1. Press <b>Preview</b>: nothing changes, a report downloads.<br>2. Tick the box and press <b>Apply</b>: a version is saved first, then the descriptions are written.</div>
+  <label class="cb"><input type="checkbox" id="zOk"> I've checked the preview</label>
+  <div class="row2" style="margin-top:10px"><button id="zPrev" class="ghost">Preview</button><button id="zApply" disabled>Apply</button></div>
   <div class="bar"><i id="zBar"></i></div>
-  <div class="meta"><span id="zCount">–</span><span id="zEta"></span></div>
+  <div class="meta"><span id="zCount">–</span><span></span></div>
   <div class="now hidden" id="zNow"></div>
+  <div class="checks hidden" id="zTot"></div>
   <div class="msg" id="zMsg"></div>
 </div>
 <script>
   (function () {
     var $ = function (id) { return document.getElementById(id) }
     var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
-    var S = { busy: false, stop: false, pages: [], queue: [], done: [], globals: null, times: [], startAt: 0, failed: [], beat: 0 }
+    var S = { busy: false, apply: false, previewed: false, pages: [], queue: [], res: [], glob: null, found: null }
+    function row(a, b, c) { return '<div><span>' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></div>' }
     function render() {
-      var n = S.pages.length - S.queue.length
-      $('zCount').textContent = S.pages.length ? n + ' / ' + S.pages.length + ' pages' : '–'
-      $('zBar').style.width = (S.pages.length ? Math.round(100 * n / S.pages.length) : 0) + '%'
-      if (S.times.length && S.busy) { var avg = S.times.reduce(function (a, b) { return a + b }, 0) / S.times.length, left = Math.round(avg * S.queue.length / 60); $('zEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left' } else $('zEta').textContent = ''
-      $('zRun').disabled = S.busy; $('zStop').disabled = !S.busy; $('zSave').disabled = !S.done.length
+      $('zPrev').disabled = S.busy; $('zApply').disabled = S.busy || !S.previewed || !$('zOk').checked
+      var n = S.pages.length - S.queue.length; $('zCount').textContent = S.pages.length ? n + ' / ' + S.pages.length + ' pages' : '–'; $('zBar').style.width = (S.pages.length ? Math.round(100 * n / S.pages.length) : 0) + '%'
     }
-    function save(final) {
-      try { var data = { tool: 'Oblivion all-components export v24 (read-only)', date: new Date().toISOString(), complete: !!final && !S.queue.length, globals: S.globals, pages: S.done, failed: S.failed }; var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = 'oblivion-all-components-export-' + new Date().toISOString().slice(0, 10) + (final ? '' : '-partial') + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) { $('zMsg').textContent = 'Download failed: ' + e.message }
+    function start(apply) { S.busy = true; S.apply = apply; S.res = []; S.glob = null; S.found = null; $('zMsg').textContent = ''; $('zNow').className = 'now'; render(); if (apply) { $('zNow').textContent = 'Saving a version first…'; post({ type: 'v25Checkpoint' }) } else { $('zNow').textContent = 'Listing pages…'; post({ type: 'v24List' }) } }
+    function next() { render(); if (S.queue.length) { post({ type: 'v25Page', id: S.queue[0], apply: S.apply }); return } $('zNow').textContent = 'Variables and effect styles…'; post({ type: 'v25Globals', apply: S.apply }) }
+    function finish() {
+      S.busy = false; S.previewed = true
+      var changed = 0, same = 0, failed = 0, nd = []
+      S.res.forEach(function (r) { changed += r.changed.length; same += r.same; failed += r.failed.length; nd = nd.concat(r.notInDocs) })
+      var g = S.glob || { variables: [], effects: [], failed: [] }
+      $('zTot').className = 'checks'; $('zTot').innerHTML = row('Component descriptions ' + (S.apply ? 'written' : 'to write'), changed, 'ok') + row('Already up to date', same) + row('Legacy variables ' + (S.apply ? 'described' : 'to describe'), g.variables.length, 'ok') + row('Effect styles ' + (S.apply ? 'described' : 'to describe'), g.effects.length, 'ok') + (failed + g.failed.length ? row('Problems (see report)', failed + g.failed.length, 'bad') : '') + row('FOUNDATIONS components exported', S.found && S.found.components ? S.found.components.length + (S.found.errors && S.found.errors.length ? ' (' + S.found.errors.length + ' errors)' : '') : '–')
+      $('zNow').textContent = S.apply ? 'Done. The descriptions are in the file. The report is downloading.' : 'Preview finished. Nothing has changed. The report is downloading. If it looks right, tick the box and press Apply.'
+      try { var data = { tool: 'Oblivion descriptions v25 (' + (S.apply ? 'after apply' : 'preview, nothing changed') + ')', date: new Date().toISOString(), pages: S.res, globals: g, notInDocs: nd, foundations: S.found }; var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = 'oblivion-descriptions-' + (S.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      render()
     }
-    function next() {
-      if (S.stop) { S.busy = false; $('zNow').textContent = 'Stopped. Press Export to carry on, or download what is collected.'; render(); return }
-      if (!S.queue.length) { S.busy = false; render(); $('zNow').textContent = 'Done. Nothing was changed. The file is downloading — send it to me.'; save(true); return }
-      S.beat = Date.now(); post({ type: 'v24Page', id: S.queue[0], startAt: S.startAt })
-    }
-    $('zRun').onclick = function () { S.busy = true; S.stop = false; $('zMsg').textContent = ''; $('zNow').className = 'now'; $('zNow').textContent = 'Reading variables and styles…'; render(); if (S.globals) post({ type: 'v24List' }); else post({ type: 'v24Globals' }) }
-    $('zStop').onclick = function () { S.stop = true; $('zStop').disabled = true }
-    $('zSave').onclick = function () { save(false) }
-    setInterval(function () { if (S.busy && S.beat && Date.now() - S.beat > 360000 && S.queue.length && !document.getElementById('zSkip')) { $('zMsg').innerHTML = 'This page is taking very long. <a href="#" id="zSkip" style="color:#86ee92">Skip it</a>'; $('zMsg').className = 'msg err'; document.getElementById('zSkip').onclick = function (e) { e.preventDefault(); $('zMsg').textContent = ''; S.failed.push({ id: S.queue.shift(), reason: 'skipped (too long)' }); S.startAt = 0; next() } } }, 5000)
+    $('zOk').onchange = render
+    $('zPrev').onclick = function () { start(false) }
+    $('zApply').onclick = function () { start(true) }
     window.addEventListener('message', function (event) {
       var m = event.data && event.data.pluginMessage
-      if (!m || !/^v24/.test(m.type)) return
-      S.beat = Date.now()
-      if (m.type === 'v24GlobalsDone') { S.globals = m.data; post({ type: 'v24List' }) }
-      else if (m.type === 'v24Listed') {
-        if (!S.busy) return
-        S.pages = m.data.pages; var doneIds = {}; S.done.forEach(function (p) { doneIds[p.id] = 1 })
-        S.queue = S.pages.filter(function (p) { return !doneIds[p.id] }).map(function (p) { return p.id }); render(); next()
-      } else if (m.type === 'v24Step') { var p = S.pages.find(function (x) { return x.id === S.queue[0] }); $('zNow').textContent = (p ? p.name + ' · ' : '') + m.text }
-      else if (m.type === 'v24PageDone') {
-        var d = m.data; d.id = m.id
-        var prev = S.done.find(function (x) { return x.id === m.id })
-        if (prev) { prev.components = prev.components.concat(d.components); prev.deadlineHit = d.deadlineHit } else S.done.push(d)
-        S.times.push(m.secs)
-        if (d.deadlineHit) { S.startAt = d.nextAt; $('zNow').textContent = d.page + ' · big page, continuing from component ' + d.nextAt + '…'; next(); return }
-        S.startAt = 0; S.queue.shift(); render(); next()
-      } else if (m.type === 'v24PageError') { S.failed.push({ id: m.id, reason: m.message }); S.startAt = 0; S.queue.shift(); render(); next() }
-      else if (m.type === 'v24Error') { S.busy = false; $('zMsg').textContent = m.message; $('zMsg').className = 'msg err'; render() }
+      if (!m) return
+      if (m.type === 'v24Listed') { if (!S.busy) return; S.pages = m.data.pages; S.queue = S.pages.map(function (p) { return p.id }); next(); return }
+      if (!/^v25/.test(m.type)) return
+      if (m.type === 'v25Checkpointed') { $('zMsg').textContent = m.ok ? 'Version saved: "Before Oblivion descriptions".' : 'Could not save a version automatically; your own saved version is the backup.'; $('zNow').textContent = 'Listing pages…'; post({ type: 'v24List' }) }
+      else if (m.type === 'v25Step') { $('zNow').textContent = m.text }
+      else if (m.type === 'v25PageDone') { S.res.push(m.data); S.queue.shift(); next() }
+      else if (m.type === 'v25GlobalsDone') { S.glob = m.data; if (S.apply) { finish(); return } $('zNow').textContent = 'Reading FOUNDATIONS (read-only)…'; post({ type: 'v25Foundations' }) }
+      else if (m.type === 'v25FoundationsDone') { S.found = m.data; finish() }
+      else if (m.type === 'v25Error') { S.busy = false; $('zMsg').textContent = m.message; $('zMsg').className = 'msg err'; render() }
     })
     render()
   })()
