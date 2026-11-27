@@ -1,0 +1,97 @@
+{
+ "component": "Page columns",
+ "figmaPage": "❖ Page columns",
+ "sets": [
+  {
+   "name": "Page columns",
+   "description": "A responsive multi-column layout system for organizing content side-by-side.",
+   "variants": 2,
+   "axes": {
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ]
+   },
+   "defaults": {
+    "Breakpoint": "Desktop"
+   },
+   "properties": {
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: border"
+     ],
+     "uses": 23
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: fill"
+     ],
+     "uses": 23
+    },
+    "radius/card": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: corner radius"
+     ],
+     "uses": 92
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Column1: gap",
+      "Column2: gap",
+      "Column3: gap",
+      "Column4: gap"
+     ],
+     "uses": 6
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: gap"
+     ],
+     "uses": 23
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: padding left",
+      "Page card: padding top",
+      "Page card: padding right",
+      "Page card: padding bottom"
+     ],
+     "uses": 92
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Page card": 23
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 7,
+    "inComponents": {},
+    "pages": {
+     "❖ Page columns": 7
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

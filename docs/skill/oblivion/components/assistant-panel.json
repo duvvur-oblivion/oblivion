@@ -1,0 +1,118 @@
+{
+ "component": "Assistant panel",
+ "figmaPage": "❖ Assistant panel",
+ "sets": [
+  {
+   "name": "Assistant panel",
+   "description": "Assistant panel (Oblivion). Properties: Show background (False, True). Uses Oblivion tokens only. Code: <AssistantPanel />",
+   "variants": 2,
+   "axes": {
+    "Show background": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Show background": "False"
+   },
+   "properties": {
+    "Show background": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "prompt: border"
+     ],
+     "uses": 2
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Chat composer: fill",
+      "container: fill",
+      "ChatPalette: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 1
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius",
+      "prompt: corner radius",
+      "ChatPalette: corner radius"
+     ],
+     "uses": 12
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Chat composer: gap"
+     ],
+     "uses": 2
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "default: padding left",
+      "default: padding top",
+      "default: padding right",
+      "default: padding bottom"
+     ],
+     "uses": 8
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Chat composer: padding left",
+      "Chat composer: padding right"
+     ],
+     "uses": 4
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Chat composer: padding top",
+      "Chat composer: padding bottom"
+     ],
+     "uses": 4
+    }
+   },
+   "issues": [
+    "2 values without a token, e.g. default: gap 10 without token (2×)."
+   ],
+   "nested": {
+    "Chat thread": 2,
+    "Chat composer": 2
+   },
+   "textStyles": {},
+   "effectStyles": {
+    "shadows/drop-shadow-lg": 2
+   },
+   "usage": {
+    "count": 7,
+    "inComponents": {},
+    "pages": {
+     "❖ Assistant panel": 7
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

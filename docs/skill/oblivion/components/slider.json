@@ -1,0 +1,242 @@
+{
+ "component": "Slider",
+ "figmaPage": "❖ Slider",
+ "sets": [
+  {
+   "name": "Slider",
+   "description": "An input to select a numeric value within a range.",
+   "variants": 300,
+   "axes": {
+    "Intent": [
+     "Accent",
+     "Danger",
+     "Neutral"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "State": [
+     "Default",
+     "Disabled"
+    ],
+    "Indicator position": [
+     "0",
+     "25",
+     "50",
+     "75",
+     "100"
+    ]
+   },
+   "defaults": {
+    "Show indicator2": false,
+    "Intent": "Accent",
+    "Size": "Extra small",
+    "Orientation": "Horizontal",
+    "State": "Default",
+    "Indicator position": "0"
+   },
+   "properties": {
+    "Show indicator2": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Accent",
+     "options": [
+      "Accent",
+      "Danger",
+      "Neutral"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled"
+     ]
+    },
+    "Indicator position": {
+     "type": "VARIANT",
+     "default": "0",
+     "options": [
+      "0",
+      "25",
+      "50",
+      "75",
+      "100"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Slider indicator: border",
+      "Slider: fill",
+      "Rectangle 2: fill"
+     ],
+     "uses": 180
+    },
+    "color/border/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Slider indicator: border"
+     ],
+     "uses": 100
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Slider indicator: border",
+      "Slider: fill"
+     ],
+     "uses": 180
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Slider indicator: fill"
+     ],
+     "uses": 300
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Background: fill",
+      "Rectangle 1: fill",
+      "Slider: fill"
+     ],
+     "uses": 300
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Slider: fill",
+      "Rectangle 2: fill"
+     ],
+     "uses": 80
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Slider indicator: corner radius",
+      "Background: corner radius",
+      "Slider: corner radius"
+     ],
+     "uses": 3328
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Rectangle 1: corner radius",
+      "Rectangle 2: corner radius"
+     ],
+     "uses": 32
+    }
+   },
+   "issues": [
+    "32 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Slider indicator": 300
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 1,
+    "inComponents": {},
+    "pages": {
+     "❖ Slider": 1
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 0.75
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

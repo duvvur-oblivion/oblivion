@@ -1,0 +1,401 @@
+{
+ "component": "Banner",
+ "figmaPage": "❖ Banner",
+ "sets": [
+  {
+   "name": "Banner",
+   "description": "Display a banner at the top of your website to inform users about important information.",
+   "variants": 28,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Accent",
+     "Secondary",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger"
+    ],
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ],
+    "State": [
+     "Default",
+     "Hover"
+    ]
+   },
+   "defaults": {
+    "Leading icon": "information / Style=Linear",
+    "Show leading icon": true,
+    "Show action1": true,
+    "Show close": true,
+    "Title": "Oblivion DS v3-alpha has been released!",
+    "Show action2": true,
+    "Intent": "Neutral",
+    "Breakpoint": "Desktop",
+    "State": "Default"
+   },
+   "properties": {
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "information / Style=Linear"
+    },
+    "Show leading icon": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show action1": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show close": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Oblivion DS v3-alpha has been released!"
+    },
+    "Show action2": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent",
+      "Secondary",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger"
+     ]
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Hover"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 2
+    },
+    "color/accent/hover": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 2
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border"
+     ],
+     "uses": 14
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS v3-alpha has been released!: text colour",
+      "Button / Neutral: fill"
+     ],
+     "uses": 42
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill",
+      "container: fill"
+     ],
+     "uses": 32
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "dimension/112": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 224
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 42
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 42
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 84
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 140
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS v3-alpha has been released!: font family"
+     ],
+     "uses": 28
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS v3-alpha has been released!: font size"
+     ],
+     "uses": 28
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS v3-alpha has been released!: font weight"
+     ],
+     "uses": 28
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS v3-alpha has been released!: line height"
+     ],
+     "uses": 28
+    }
+   },
+   "issues": [],
+   "nested": {
+    "information": 28,
+    "Button": 56
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 28
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 13,
+    "inComponents": {},
+    "pages": {
+     "❖ Banner": 13
+    },
+    "sampled": 28,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Hover",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "`color/accent/default`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Hover",
+     "fill": "`color/accent/hover`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Default",
+     "fill": "`color/text/secondary`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Hover",
+     "fill": "`color/text/secondary`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "State": "Default",
+     "fill": "`color/feedback/success/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "State": "Hover",
+     "fill": "`color/feedback/success/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "State": "Default",
+     "fill": "`color/feedback/info/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "State": "Hover",
+     "fill": "`color/feedback/info/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "State": "Default",
+     "fill": "`color/feedback/warning/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "State": "Hover",
+     "fill": "`color/feedback/warning/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "`color/feedback/danger/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Hover",
+     "fill": "`color/feedback/danger/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

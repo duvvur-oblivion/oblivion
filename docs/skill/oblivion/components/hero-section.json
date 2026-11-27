@@ -1,0 +1,398 @@
+{
+ "component": "Hero section",
+ "figmaPage": "❖ Hero section",
+ "sets": [
+  {
+   "name": "Hero section",
+   "description": "A responsive hero for your pages.",
+   "variants": 4,
+   "axes": {
+    "Orientation": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ]
+   },
+   "defaults": {
+    "Show headline": true,
+    "Title": "The ultimate Vue UI library",
+    "Show description": true,
+    "Description": "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.",
+    "Show links": true,
+    "Show slot": true,
+    "Slot": "Slot",
+    "Orientation": "Vertical",
+    "Breakpoint": "Desktop"
+   },
+   "properties": {
+    "Show headline": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "The ultimate Vue UI library"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications."
+    },
+    "Show links": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Vertical",
+     "options": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: fill"
+     ],
+     "uses": 4
+    },
+    "color/accent/subtle": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: fill (layer opacity 0.16)",
+      "Badge: border (layer opacity 0.16)"
+     ],
+     "uses": 8
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border",
+      "Slot: border"
+     ],
+     "uses": 8
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 4
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: text colour"
+     ],
+     "uses": 4
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: text colour"
+     ],
+     "uses": 4
+    },
+    "dimension/112": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 4
+    },
+    "dimension/128": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 4
+    },
+    "dimension/40": {
+     "kind": "oblivion",
+     "where": [
+      "Content: gap"
+     ],
+     "uses": 4
+    },
+    "dimension/64": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 2
+    },
+    "dimension/96": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 6
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 16
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: corner radius",
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 32
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: corner radius"
+     ],
+     "uses": 16
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Title and description: gap",
+      "Links: gap"
+     ],
+     "uses": 8
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Top: gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 8
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 4
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: padding top",
+      "Badge: padding bottom"
+     ],
+     "uses": 8
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: padding left",
+      "Button / Primary: padding right",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 16
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: padding left",
+      "Badge: padding right",
+      "Button / Primary: padding top",
+      "Button / Primary: padding bottom",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 24
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: font family"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: font size"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: line height"
+     ],
+     "uses": 2
+    },
+    "typography/display/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: font family"
+     ],
+     "uses": 2
+    },
+    "typography/display/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: font size"
+     ],
+     "uses": 2
+    },
+    "typography/display/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/display/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: line height"
+     ],
+     "uses": 2
+    },
+    "typography/display/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: font family"
+     ],
+     "uses": 2
+    },
+    "typography/display/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: font size"
+     ],
+     "uses": 2
+    },
+    "typography/display/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/display/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "The ultimate Vue UI library: line height"
+     ],
+     "uses": 2
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: font family"
+     ],
+     "uses": 2
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: font size"
+     ],
+     "uses": 2
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "A comprehensive, Oblivion-integrated UI library providing a rich set of fully-styled, accessible and highly customizable components for building modern web applications.: line height"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [
+    "**Double transparency**: `color/accent/subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1)."
+   ],
+   "nested": {
+    "Badge": 4,
+    "Button": 8,
+    "Slot": 4
+   },
+   "textStyles": {
+    "Oblivion/Display/Large": 2,
+    "Oblivion/Heading/Small": 2,
+    "Oblivion/Display/Medium": 2,
+    "Oblivion/Body/Large": 2
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 20,
+    "inComponents": {},
+    "pages": {
+     "❖ Hero section": 19,
+     "👋 Welcome": 1
+    },
+    "sampled": 4,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

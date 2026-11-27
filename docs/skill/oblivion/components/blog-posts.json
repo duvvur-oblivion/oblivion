@@ -1,0 +1,81 @@
+{
+ "component": "Blog posts",
+ "figmaPage": "❖ Blog posts",
+ "sets": [
+  {
+   "name": "Blog posts",
+   "description": "Display a list of blog posts horizontally or vertically.",
+   "variants": 2,
+   "axes": {
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ]
+   },
+   "defaults": {
+    "Orientation": "Horizontal"
+   },
+   "properties": {
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Blog post: border"
+     ],
+     "uses": 20
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Blog post: fill"
+     ],
+     "uses": 20
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Blog post: corner radius"
+     ],
+     "uses": 80
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Blog post: gap",
+      "container: gap",
+      "Row1: gap",
+      "Row2: gap",
+      "Row3: gap",
+      "Row4: gap"
+     ],
+     "uses": 14
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Blog post": 20
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 7,
+    "inComponents": {},
+    "pages": {
+     "❖ Blog posts": 7
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

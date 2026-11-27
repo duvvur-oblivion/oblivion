@@ -1,0 +1,1658 @@
+{
+ "component": "Avatar",
+ "figmaPage": "❖ Avatar",
+ "sets": [
+  {
+   "name": "Avatar",
+   "description": "Avatar: a person as a vector portrait (Photo), Initials or an Icon. Sizes 3x small (16) to 3x large (48). Status puts a presence dot in a corner. Change the face with the Portrait property (16 original Oblivion portraits), the letters with Initials. Code: <Avatar size=\"medium\" appearance=\"photo\" status=\"bottom-right\" />",
+   "variants": 135,
+   "axes": {
+    "Size": [
+     "3x small",
+     "2x small",
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large",
+     "2x large",
+     "3x large"
+    ],
+    "Appearance": [
+     "Icon",
+     "Photo",
+     "Initials"
+    ],
+    "Status": [
+     "None",
+     "Top right",
+     "Top left",
+     "Bottom left",
+     "Bottom right"
+    ]
+   },
+   "defaults": {
+    "Icon": "gallery / Style=Linear",
+    "Portrait": "Portrait 01",
+    "Initials": "BC",
+    "Size": "3x small",
+    "Appearance": "Photo",
+    "Status": "None"
+   },
+   "properties": {
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "gallery / Style=Linear"
+    },
+    "Portrait": {
+     "type": "INSTANCE_SWAP",
+     "default": "Portrait 01"
+    },
+    "Initials": {
+     "type": "TEXT",
+     "default": "BC"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "3x small",
+     "options": [
+      "3x small",
+      "2x small",
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large",
+      "2x large",
+      "3x large"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Photo",
+     "options": [
+      "Icon",
+      "Photo",
+      "Initials"
+     ]
+    },
+    "Status": {
+     "type": "VARIANT",
+     "default": "None",
+     "options": [
+      "None",
+      "Top right",
+      "Top left",
+      "Bottom left",
+      "Bottom right"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Status dot: fill"
+     ],
+     "uses": 108
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Status dot: border"
+     ],
+     "uses": 108
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 90
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "BC: text colour"
+     ],
+     "uses": 45
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius",
+      "Status dot: corner radius",
+      "Photo: corner radius"
+     ],
+     "uses": 1152
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font family"
+     ],
+     "uses": 5
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font size"
+     ],
+     "uses": 5
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font weight"
+     ],
+     "uses": 5
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "BC: line height"
+     ],
+     "uses": 5
+    },
+    "typography/heading/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font family"
+     ],
+     "uses": 5
+    },
+    "typography/heading/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font size"
+     ],
+     "uses": 5
+    },
+    "typography/heading/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font weight"
+     ],
+     "uses": 5
+    },
+    "typography/heading/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "BC: line height"
+     ],
+     "uses": 5
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font family"
+     ],
+     "uses": 15
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font size"
+     ],
+     "uses": 15
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font weight"
+     ],
+     "uses": 15
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "BC: line height"
+     ],
+     "uses": 15
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font family"
+     ],
+     "uses": 5
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font size"
+     ],
+     "uses": 5
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font weight"
+     ],
+     "uses": 5
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "BC: line height"
+     ],
+     "uses": 5
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font family"
+     ],
+     "uses": 10
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font size"
+     ],
+     "uses": 10
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "BC: font weight"
+     ],
+     "uses": 10
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "BC: line height"
+     ],
+     "uses": 10
+    },
+    "font-family/font-family": {
+     "kind": "legacy",
+     "where": [
+      "BC: font family"
+     ],
+     "uses": 5
+    }
+   },
+   "issues": [
+    "Uses **legacy variables**: `font-family/font-family`. Not Oblivion tokens; do not reuse.",
+    "5 values without a token, e.g. BC: text without a style (Inter Medium 8) (5×)."
+   ],
+   "nested": {
+    "Portrait 01": 45,
+    "gallery": 45,
+    "Status dot": 108
+   },
+   "textStyles": {
+    "none:Inter Medium 8": 5,
+    "Oblivion/Label/Medium": 10,
+    "Oblivion/Label/Large": 5,
+    "Oblivion/Body/Large": 5,
+    "Oblivion/Heading/Small": 15,
+    "Oblivion/Heading/Medium": 5
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 6825,
+    "inComponents": {
+     "Soft": 62,
+     "Button / Neutral": 32,
+     "Tab": 53,
+     "Button / Danger": 82,
+     "Ghost": 55,
+     "Text field / Ghost": 13,
+     "Button / Primary": 31,
+     "Button / Success": 46,
+     "Subtle": 68,
+     "Tab/Error/Pill/xs/Hover/Avatar": 1,
+     "Tag field / Soft": 3,
+     "Text field / Outlined": 9,
+     "Outline": 86,
+     "Button / Warning": 64,
+     "Button / Info": 68,
+     "Button / Secondary": 50,
+     "Dropdown menu item": 4,
+     "Tag field / Subtle": 2,
+     "Text field / Soft": 15,
+     "None": 40,
+     "Select menu item": 3,
+     "Text field / Subtle": 13,
+     "Tag field / Ghost": 3,
+     "Tab/Error/Pill/sm/Disabled/Avatar": 1,
+     "Text field / Plain": 8,
+     "Tabs": 17,
+     "Select / Ghost": 5,
+     "Input menu item": 1,
+     "SelectMenuItem": 4,
+     "Tab/Error/Pill/xs/Default/Avatar": 1,
+     "Tab/Error/Pill/xs/Disabled/Avatar": 1,
+     "Select / Outlined": 3,
+     "Avatar group": 30,
+     "Separator": 8,
+     "Divider": 4,
+     "Tab/Error/Pill/md/Selected/Avatar": 1,
+     "Select / Soft": 6,
+     "Select / Plain": 2,
+     "Tag field / Plain": 2,
+     "Tab/Error/Pill/md/Hover/Avatar": 1,
+     "Tab/Error/Pill/lg/Focus/Avatar": 1,
+     "Tab/Error/Pill/md/Disabled/Avatar": 1,
+     "DropdownMenu/xs/False/Avatar/Bottom-end/False": 1,
+     "Dropdown menu": 21,
+     "DropdownMenu/xs/False/Avatar/Top-start/True": 1,
+     "DropdownMenu/xs/False/Avatar/Bottom-start/False": 1,
+     "Select / Subtle": 2,
+     "DropdownMenu/xs/False/Avatar/Left/True": 1,
+     "Tab/Error/Pill/xl/Hover/Avatar": 1,
+     "Tab/Error/Pill/xl/Disabled/Avatar": 1,
+     "Tab/Error/Pill/xl/Selected/Avatar": 1,
+     "DropdownMenu/xs/False/Avatar/Right/False": 1,
+     "DropdownMenu/sm/False/Avatar/Right/False": 1,
+     "DropdownMenu/sm/False/Avatar/Right/True": 1,
+     "DropdownMenu/sm/False/Avatar/Bottom-end/True": 1,
+     "Identity": 4,
+     "DropdownMenu/sm/False/Avatar/Left/True": 1,
+     "DropdownMenu/sm/False/Avatar/Top-start/True": 1,
+     "DropdownMenu/sm/False/Avatar/Bottom-end/False": 1,
+     "DropdownMenu/sm/False/Avatar/Top-start/False": 1,
+     "DropdownMenu/sm/False/Avatar/Bottom-start/False": 1,
+     "DropdownMenu/sm/False/Avatar/Bottom-start/True": 1,
+     "DropdownMenu/sm/False/Avatar/Left/False": 1,
+     "DropdownMenu/md/False/Avatar/Bottom-end/False": 1,
+     "DropdownMenu/md/False/Avatar/Right/True": 1,
+     "Table body item": 1,
+     "DropdownMenu/md/False/Avatar/Top-start/False": 1,
+     "Assistant panel": 4,
+     "Changelog versions": 14,
+     "Blog post": 20,
+     "DropdownMenu/md/False/Avatar/Bottom-end/True": 1,
+     "DropdownMenu/md/False/Avatar/Bottom-start/True": 1,
+     "Changelog version": 6,
+     "DropdownMenu/md/False/Avatar/Left/False": 1,
+     "Chat message": 10,
+     "DropdownMenu/md/False/Avatar/Top-start/True": 1,
+     "DropdownMenu/md/False/Avatar/Left/True": 1,
+     "DropdownMenu/md/False/Avatar/Bottom-start/False": 1,
+     "Chat thread": 3,
+     "DropdownMenu/md/False/Avatar/Right/False": 1
+    },
+    "pages": {
+     "❖ Button": 375,
+     "❖ Text field": 58,
+     "❖ Tag field": 10,
+     "FOUNDATIONS": 18,
+     "❖ Tabs": 21,
+     "❖ Select": 19,
+     "❖ Avatar group": 40,
+     "❖ Divider": 4,
+     "❖ Combobox": 1,
+     "❖ Sidebar": 1,
+     "❖ Dropdown menu": 22,
+     "❖ Identity": 20,
+     "❖ Chat message": 36,
+     "❖ Assistant panel": 18,
+     "❖ Changelog version": 27,
+     "❖ Changelog versions": 21,
+     "❖ Blog post": 21,
+     "❖ Chat composer": 1,
+     "❖ Chat thread": 7
+    },
+    "sampled": 5,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Appearance": "Photo",
+     "Status": "None",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Icon",
+     "Status": "None",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Icon",
+     "Status": "Top right",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Icon",
+     "Status": "Top left",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Icon",
+     "Status": "Bottom left",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Icon",
+     "Status": "Bottom right",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Initials",
+     "Status": "None",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/tertiary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Initials",
+     "Status": "Top right",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/tertiary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Initials",
+     "Status": "Top left",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/tertiary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Initials",
+     "Status": "Bottom left",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/tertiary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Initials",
+     "Status": "Bottom right",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/tertiary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Photo",
+     "Status": "Top right",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Photo",
+     "Status": "Top left",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Photo",
+     "Status": "Bottom left",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Photo",
+     "Status": "Bottom right",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Portrait 01",
+   "description": "Oblivion portrait 01: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "7 values without a token, e.g. Vector: raw fill #ddb797 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #4d6577 (1×); Vector: raw fill #cfab8d (1×); Vector: raw fill #f1c7a5 (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 420,
+    "inComponents": {
+     "Button / Success": 24,
+     "Button / Secondary": 21,
+     "Dropdown menu": 4,
+     "Button / Primary": 22,
+     "Button / Info": 25,
+     "Button / Danger": 25,
+     "Tabs": 9,
+     "Tab": 8,
+     "Text field / Plain": 5,
+     "Button / Warning": 19,
+     "Button / Neutral": 22,
+     "Avatar": 16,
+     "Alert": 5,
+     "Select menu item": 1,
+     "Text field / Outlined": 10,
+     "Text field / Ghost": 5,
+     "Text field / Subtle": 4,
+     "Text field / Soft": 5,
+     "Divider": 4,
+     "Assistant panel": 4,
+     "Avatar group": 3,
+     "Tag field / Outlined": 2,
+     "Chat thread": 2,
+     "Chat message": 2,
+     "Tag field / Subtle": 2,
+     "Select / Outlined": 4,
+     "Tag field / Soft": 2,
+     "Tag field / Plain": 2,
+     "Select / Ghost": 3,
+     "Identity": 1,
+     "Tag field / Ghost": 4,
+     "Select / Plain": 2,
+     "Select / Soft": 1,
+     "Dropdown menu item": 2
+    },
+    "pages": {
+     "❖ Button": 159,
+     "❖ Dropdown menu": 4,
+     "❖ Tabs": 9,
+     "FOUNDATIONS": 11,
+     "❖ Text field": 29,
+     "❖ Avatar": 16,
+     "❖ Alert": 5,
+     "❖ Divider": 5,
+     "❖ Assistant panel": 18,
+     "❖ Chat message": 12,
+     "❖ Avatar group": 3,
+     "❖ Tag field": 12,
+     "❖ Chat thread": 4,
+     "❖ Select": 12,
+     "❖ Identity": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 02",
+   "description": "Oblivion portrait 02: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "8 values without a token, e.g. Vector: raw fill #8a5a35 (2×); Vector: raw fill #533222 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #3f6e5b (1×); Vector: raw fill #4e2f20 (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 335,
+    "inComponents": {
+     "Button / Warning": 28,
+     "Button / Danger": 30,
+     "Command palette item": 2,
+     "Text field / Soft": 6,
+     "Button / Success": 30,
+     "Button / Info": 29,
+     "Tag field / Ghost": 1,
+     "Divider": 4,
+     "Button / Neutral": 27,
+     "Button / Primary": 26,
+     "Button / Secondary": 24,
+     "Dropdown menu": 3,
+     "Text field / Subtle": 4,
+     "Chat message": 1,
+     "Tab": 4,
+     "Tabs": 17,
+     "Avatar group": 4,
+     "Tag field / Outlined": 1,
+     "Dropdown menu item": 4,
+     "Select / Soft": 5,
+     "Alert": 6,
+     "Text field / Plain": 5,
+     "Toast": 2,
+     "Text field / Outlined": 6,
+     "Text field / Ghost": 8,
+     "Select / Subtle": 4,
+     "Select / Plain": 3,
+     "Select / Outlined": 2,
+     "Input menu item": 3,
+     "Select / Ghost": 1,
+     "Tag field / Plain": 2,
+     "Tag field / Subtle": 2,
+     "Tag field / Soft": 2
+    },
+    "pages": {
+     "❖ Button": 195,
+     "FOUNDATIONS": 13,
+     "❖ Text field": 29,
+     "❖ Tag field": 8,
+     "❖ Divider": 4,
+     "❖ Dropdown menu": 3,
+     "❖ Avatar": 1,
+     "❖ Chat message": 2,
+     "❖ Tabs": 18,
+     "❖ Avatar group": 4,
+     "❖ Select": 15,
+     "❖ Alert": 6,
+     "❖ Toast": 2
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 03",
+   "description": "Oblivion portrait 03: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "8 values without a token, e.g. Vector: raw fill #c9a06a (2×); Vector: raw fill #70442e (2×); Vector: gradient_linear fill (1×); Vector: raw fill #2e4a7a (1×); Vector: raw fill #683f2b (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 388,
+    "inComponents": {
+     "Button / Danger": 23,
+     "Button / Info": 24,
+     "Button / Neutral": 22,
+     "Button / Warning": 25,
+     "Button / Secondary": 26,
+     "Tabs": 15,
+     "Button / Success": 19,
+     "Dropdown menu item": 3,
+     "Button / Primary": 23,
+     "Tag field / Outlined": 4,
+     "Text field / Soft": 10,
+     "Toast": 3,
+     "Tab": 4,
+     "Avatar group": 3,
+     "Select / Subtle": 5,
+     "Select / Plain": 1,
+     "Text field / Subtle": 13,
+     "Tag field / Subtle": 4,
+     "Text field / Plain": 4,
+     "Divider": 2,
+     "Text field / Ghost": 7,
+     "Text field / Outlined": 9,
+     "Input menu item": 1,
+     "Alert": 6,
+     "Tag field / Ghost": 2,
+     "Dropdown menu": 3,
+     "Select menu item": 1,
+     "Command palette item": 1,
+     "Tag field / Soft": 3,
+     "Select / Outlined": 1,
+     "Sidebar": 1
+    },
+    "pages": {
+     "❖ Button": 164,
+     "❖ Tabs": 35,
+     "FOUNDATIONS": 10,
+     "❖ Tag field": 13,
+     "❖ Text field": 45,
+     "❖ Toast": 3,
+     "❖ Avatar group": 6,
+     "❖ Select": 7,
+     "❖ Divider": 2,
+     "❖ Alert": 6,
+     "❖ Dropdown menu": 3,
+     "❖ Sidebar": 6
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 04",
+   "description": "Oblivion portrait 04: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "17 values without a token, e.g. Vector: raw fill #1a1a1a (11×); Vector: raw fill #936044 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #b5543c (1×); Vector: raw fill #895a3f (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 551,
+    "inComponents": {
+     "Button / Neutral": 11,
+     "Button / Warning": 12,
+     "Button / Danger": 15,
+     "Button / Info": 11,
+     "Button / Success": 15,
+     "Button / Primary": 21,
+     "Avatar group": 2,
+     "Button / Secondary": 13,
+     "Table": 14,
+     "Table body item": 1,
+     "Input menu item": 2,
+     "Text field / Soft": 4,
+     "Tag field / Subtle": 4,
+     "Text field / Outlined": 5,
+     "Alert": 3,
+     "Dropdown menu": 1,
+     "Blog posts": 13,
+     "Tag field / Plain": 1,
+     "Tag field / Ghost": 2,
+     "Select / Plain": 2,
+     "Tabs": 1,
+     "Text field / Ghost": 1,
+     "Text field / Plain": 2,
+     "Text field / Subtle": 2,
+     "Dropdown menu item": 2,
+     "Identity": 2,
+     "Divider": 1,
+     "Tag field / Soft": 2,
+     "Select / Outlined": 1,
+     "Blog post": 9,
+     "Chat message": 1
+    },
+    "pages": {
+     "❖ Button": 98,
+     "❖ Avatar group": 7,
+     "👋 Welcome": 5,
+     "❖ Table": 70,
+     "FOUNDATIONS": 5,
+     "❖ Text field": 14,
+     "❖ Tag field": 9,
+     "❖ Blog post": 29,
+     "❖ Blog posts": 46,
+     "❖ Alert": 3,
+     "❖ Dropdown menu": 1,
+     "❖ Select": 3,
+     "❖ Tabs": 1,
+     "❖ Avatar": 1,
+     "❖ Identity": 2,
+     "❖ Divider": 1,
+     "❖ Page card": 4,
+     "❖ Chat message": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 05",
+   "description": "Oblivion portrait 05: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "7 values without a token, e.g. Vector: raw fill #b67d5b (2×); Vector: gradient_linear fill (1×); Vector: raw fill #6b5ca5 (1×); Vector: raw fill #aa7455 (1×); Vector: raw fill #c68863 (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 551,
+    "inComponents": {
+     "Button / Primary": 18,
+     "Button / Danger": 17,
+     "Button / Success": 17,
+     "Button / Warning": 18,
+     "Text field / Subtle": 5,
+     "Button / Neutral": 13,
+     "Button / Secondary": 12,
+     "Button / Info": 16,
+     "Alert": 1,
+     "Text field / Soft": 8,
+     "Text field / Outlined": 4,
+     "Tabs": 9,
+     "Tab": 3,
+     "Text field / Ghost": 7,
+     "Avatar group": 1,
+     "Blog post": 23,
+     "Blog posts": 17,
+     "Changelog versions": 9,
+     "Select / Subtle": 2,
+     "Identity": 2,
+     "Tag field / Plain": 2,
+     "Input menu item": 1,
+     "Select / Plain": 1,
+     "Dropdown menu item": 2,
+     "Tag field / Outlined": 1,
+     "Divider": 1,
+     "Text field / Plain": 2,
+     "Table body item": 1,
+     "Tag field / Subtle": 1,
+     "Changelog version": 3,
+     "Toast": 1
+    },
+    "pages": {
+     "❖ Button": 111,
+     "❖ Text field": 26,
+     "❖ Alert": 1,
+     "❖ Tabs": 11,
+     "FOUNDATIONS": 7,
+     "❖ Avatar group": 5,
+     "❖ Blog post": 45,
+     "❖ Page card": 3,
+     "❖ Blog posts": 53,
+     "❖ Changelog versions": 12,
+     "❖ Select": 3,
+     "❖ Identity": 4,
+     "❖ Tag field": 4,
+     "❖ Avatar": 1,
+     "❖ Divider": 1,
+     "❖ Changelog version": 12,
+     "❖ Toast": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 06",
+   "description": "Oblivion portrait 06: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "7 values without a token, e.g. Vector: raw fill #ce9e7d (2×); Vector: gradient_linear fill (1×); Vector: raw fill #8c3b52 (1×); Vector: raw fill #c09374 (1×); Vector: raw fill #e0ac88 (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 349,
+    "inComponents": {
+     "Button / Primary": 30,
+     "Button / Danger": 26,
+     "Button / Warning": 24,
+     "Button / Info": 30,
+     "Button / Success": 26,
+     "Tab": 6,
+     "Identity": 6,
+     "Text field / Ghost": 8,
+     "Toast": 5,
+     "Select / Ghost": 3,
+     "Button / Neutral": 24,
+     "Alert": 11,
+     "Button / Secondary": 25,
+     "Text field / Plain": 3,
+     "Text field / Subtle": 6,
+     "Select menu item": 2,
+     "Text field / Soft": 6,
+     "Text field / Outlined": 5,
+     "Dropdown menu item": 2,
+     "Avatar group": 8,
+     "Tabs": 1,
+     "Select / Subtle": 2,
+     "Tag field / Ghost": 3,
+     "Select / Outlined": 3,
+     "Tag field / Outlined": 1,
+     "Select / Plain": 3,
+     "Tag field / Plain": 2,
+     "Tag field / Soft": 2,
+     "Select / Soft": 1,
+     "Dropdown menu": 4,
+     "Divider": 1,
+     "Tag field / Subtle": 1
+    },
+    "pages": {
+     "❖ Button": 185,
+     "❖ Identity": 10,
+     "FOUNDATIONS": 10,
+     "❖ Text field": 28,
+     "❖ Toast": 5,
+     "❖ Select": 12,
+     "❖ Alert": 12,
+     "❖ Tabs": 3,
+     "❖ Page columns": 13,
+     "❖ Avatar group": 8,
+     "❖ Tag field": 9,
+     "❖ Dropdown menu": 4,
+     "❖ Divider": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 07",
+   "description": "Oblivion portrait 07: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "8 values without a token, e.g. Vector: raw fill #4a3426 (2×); Vector: raw fill #ddb797 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #2f2f2f (1×); Vector: raw fill #cfab8d (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 344,
+    "inComponents": {
+     "Button / Success": 25,
+     "Button / Warning": 26,
+     "Button / Info": 26,
+     "Button / Danger": 27,
+     "Text field / Subtle": 9,
+     "Button / Primary": 29,
+     "Button / Secondary": 30,
+     "Select / Soft": 3,
+     "Button / Neutral": 28,
+     "Text field / Outlined": 10,
+     "Alert": 6,
+     "Text field / Ghost": 7,
+     "Dropdown menu item": 1,
+     "Tabs": 15,
+     "Tab": 8,
+     "Text field / Soft": 6,
+     "Select / Outlined": 2,
+     "Select / Subtle": 1,
+     "Select / Plain": 3,
+     "Avatar group": 5,
+     "Select menu item": 1,
+     "Divider": 3,
+     "Identity": 2,
+     "Text field / Plain": 3,
+     "Tag field / Subtle": 2,
+     "Dropdown menu": 1,
+     "Input menu item": 3,
+     "Tag field / Outlined": 1,
+     "Select / Ghost": 1,
+     "Tag field / Plain": 1,
+     "Tag field / Soft": 1
+    },
+    "pages": {
+     "❖ Button": 191,
+     "❖ Text field": 35,
+     "❖ Select": 10,
+     "❖ Alert": 7,
+     "FOUNDATIONS": 13,
+     "❖ Tabs": 22,
+     "❖ Avatar group": 8,
+     "👋 Welcome": 2,
+     "❖ Divider": 3,
+     "❖ Identity": 2,
+     "❖ Tag field": 6,
+     "❖ Dropdown menu": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 08",
+   "description": "Oblivion portrait 08: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "7 values without a token, e.g. Vector: raw fill #533222 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #c08a2e (1×); Vector: raw fill #4e2f20 (1×); Vector: raw fill #5b3726 (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 328,
+    "inComponents": {
+     "Button / Primary": 30,
+     "Button / Danger": 28,
+     "Tag field / Outlined": 2,
+     "Button / Warning": 31,
+     "Button / Info": 28,
+     "Alert": 3,
+     "Button / Success": 28,
+     "Tab": 9,
+     "Tabs": 2,
+     "Button / Neutral": 28,
+     "Button / Secondary": 27,
+     "Text field / Subtle": 7,
+     "Toast": 1,
+     "Dropdown menu item": 7,
+     "Select / Soft": 1,
+     "Text field / Outlined": 9,
+     "Avatar group": 7,
+     "Dropdown menu": 2,
+     "Divider": 1,
+     "Tag field / Ghost": 1,
+     "Text field / Plain": 7,
+     "Text field / Ghost": 7,
+     "Select / Ghost": 6,
+     "Select / Outlined": 1,
+     "Tag field / Soft": 1,
+     "Tag field / Subtle": 3,
+     "Text field / Soft": 6,
+     "Input menu item": 2,
+     "Select menu item": 2,
+     "Tag field / Plain": 2,
+     "Identity": 1,
+     "Select / Subtle": 1
+    },
+    "pages": {
+     "❖ Button": 202,
+     "❖ Tag field": 9,
+     "❖ Alert": 3,
+     "FOUNDATIONS": 20,
+     "❖ Tabs": 2,
+     "❖ Text field": 37,
+     "❖ Toast": 1,
+     "❖ Select": 9,
+     "❖ Avatar group": 10,
+     "❖ Dropdown menu": 2,
+     "❖ Status dot": 1,
+     "❖ Divider": 1,
+     "❖ Chat message": 2,
+     "❖ Identity": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 09",
+   "description": "Oblivion portrait 09: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "17 values without a token, e.g. Vector: raw fill #c9a06a (11×); Vector: raw fill #70442e (2×); Vector: gradient_linear fill (1×); Vector: raw fill #4d6577 (1×); Vector: raw fill #683f2b (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 357,
+    "inComponents": {
+     "Button / Secondary": 28,
+     "Button / Danger": 26,
+     "Button / Info": 21,
+     "Button / Primary": 27,
+     "Button / Neutral": 25,
+     "Button / Success": 25,
+     "Text field / Outlined": 8,
+     "Button / Warning": 31,
+     "Select / Ghost": 3,
+     "Tag field / Outlined": 3,
+     "Select menu item": 1,
+     "Tab": 11,
+     "Text field / Subtle": 12,
+     "Avatar group": 8,
+     "Select / Outlined": 3,
+     "Select / Soft": 2,
+     "Select / Subtle": 2,
+     "Dropdown menu item": 2,
+     "Text field / Ghost": 9,
+     "Input menu item": 1,
+     "Text field / Plain": 3,
+     "Divider": 5,
+     "Text field / Soft": 5,
+     "Dropdown menu": 2,
+     "Tabs": 10,
+     "Alert": 1,
+     "Select / Plain": 3,
+     "Tag field / Plain": 2,
+     "Toast": 2,
+     "Tag field / Ghost": 1,
+     "Command palette item": 1,
+     "Tag field / Soft": 2,
+     "Identity": 1,
+     "Tag field / Subtle": 1,
+     "Chat message": 1
+    },
+    "pages": {
+     "❖ Button": 183,
+     "❖ Text field": 39,
+     "❖ Select": 13,
+     "❖ Tag field": 9,
+     "FOUNDATIONS": 16,
+     "❖ Tabs": 13,
+     "❖ Avatar group": 11,
+     "❖ Avatar": 1,
+     "❖ Divider": 5,
+     "❖ Dropdown menu": 2,
+     "❖ Toast": 3,
+     "❖ Alert": 2,
+     "❖ Chat message": 2,
+     "❖ Identity": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 10",
+   "description": "Oblivion portrait 10: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "8 values without a token, e.g. Vector: raw fill #1a1a1a (2×); Vector: raw fill #936044 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #3f6e5b (1×); Vector: raw fill #895a3f (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 365,
+    "inComponents": {
+     "Button / Neutral": 25,
+     "Button / Secondary": 26,
+     "Button / Info": 23,
+     "Button / Success": 26,
+     "Button / Warning": 26,
+     "Button / Danger": 22,
+     "Button / Primary": 23,
+     "Text field / Outlined": 8,
+     "Tab": 12,
+     "Select / Soft": 4,
+     "Avatar group": 6,
+     "Dropdown menu item": 4,
+     "Input menu item": 2,
+     "Text field / Subtle": 7,
+     "Tag field / Plain": 6,
+     "Text field / Ghost": 8,
+     "Toast": 1,
+     "Divider": 2,
+     "Text field / Soft": 8,
+     "Text field / Plain": 4,
+     "Select / Ghost": 2,
+     "Select / Plain": 2,
+     "Dropdown menu": 2,
+     "Command palette item": 2,
+     "Tag field / Outlined": 1,
+     "Identity": 3,
+     "Tag field / Subtle": 1,
+     "Tabs": 7,
+     "Alert": 5,
+     "Select / Subtle": 3,
+     "Select / Outlined": 1,
+     "Tag field / Ghost": 1
+    },
+    "pages": {
+     "❖ Button": 171,
+     "❖ Text field": 35,
+     "FOUNDATIONS": 20,
+     "❖ Select": 12,
+     "❖ Avatar group": 6,
+     "❖ Tag field": 9,
+     "❖ Toast": 1,
+     "❖ Divider": 2,
+     "❖ Dropdown menu": 2,
+     "❖ Tabs": 30,
+     "❖ Sidebar": 1,
+     "❖ Identity": 5,
+     "❖ Alert": 6
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 11",
+   "description": "Oblivion portrait 11: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "7 values without a token, e.g. Vector: raw fill #b67d5b (2×); Vector: gradient_linear fill (1×); Vector: raw fill #2e4a7a (1×); Vector: raw fill #aa7455 (1×); Vector: raw fill #c68863 (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 348,
+    "inComponents": {
+     "Button / Warning": 27,
+     "Button / Secondary": 30,
+     "Button / Danger": 25,
+     "Button / Info": 25,
+     "Alert": 8,
+     "Dropdown menu": 3,
+     "Button / Neutral": 26,
+     "Button / Success": 27,
+     "Select / Outlined": 3,
+     "Button / Primary": 24,
+     "Select / Ghost": 5,
+     "Text field / Plain": 5,
+     "Text field / Outlined": 11,
+     "Text field / Ghost": 7,
+     "Select menu item": 3,
+     "Avatar group": 6,
+     "Divider": 6,
+     "Dropdown menu item": 4,
+     "Tabs": 14,
+     "Tab": 9,
+     "Toast": 4,
+     "Select / Soft": 2,
+     "Identity": 1,
+     "Text field / Soft": 7,
+     "Text field / Subtle": 7,
+     "Select / Plain": 1,
+     "Chat message": 1,
+     "Tag field / Soft": 2,
+     "Tag field / Outlined": 2,
+     "Tag field / Plain": 2
+    },
+    "pages": {
+     "❖ Button": 184,
+     "❖ Alert": 8,
+     "❖ Dropdown menu": 3,
+     "❖ Select": 12,
+     "❖ Text field": 37,
+     "FOUNDATIONS": 16,
+     "❖ Avatar group": 6,
+     "❖ Divider": 6,
+     "❖ Tabs": 14,
+     "❖ Toast": 4,
+     "❖ Identity": 1,
+     "❖ Chat message": 3,
+     "❖ Tag field": 6
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 12",
+   "description": "Oblivion portrait 12: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "7 values without a token, e.g. Vector: raw fill #ce9e7d (2×); Vector: gradient_linear fill (1×); Vector: raw fill #b5543c (1×); Vector: raw fill #c09374 (1×); Vector: raw fill #e0ac88 (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 351,
+    "inComponents": {
+     "Button / Primary": 26,
+     "Tag field / Ghost": 3,
+     "Button / Danger": 25,
+     "Text field / Ghost": 5,
+     "Text field / Soft": 8,
+     "Button / Secondary": 27,
+     "Button / Warning": 24,
+     "Button / Info": 27,
+     "Button / Success": 26,
+     "Avatar group": 6,
+     "Tab": 11,
+     "Button / Neutral": 23,
+     "Text field / Outlined": 5,
+     "Tabs": 23,
+     "Text field / Plain": 8,
+     "Tag field / Soft": 2,
+     "Dropdown menu item": 6,
+     "Select menu item": 1,
+     "Alert": 7,
+     "Select / Subtle": 3,
+     "Select / Outlined": 2,
+     "Identity": 2,
+     "Divider": 4,
+     "Tag field / Outlined": 1,
+     "Sidebar": 1,
+     "Text field / Subtle": 4,
+     "Dropdown menu": 3,
+     "Select / Plain": 2,
+     "Tag field / Subtle": 2,
+     "Select / Soft": 3,
+     "Toast": 1,
+     "Tag field / Plain": 1,
+     "Select / Ghost": 1,
+     "Chat message": 1
+    },
+    "pages": {
+     "❖ Button": 178,
+     "❖ Tag field": 9,
+     "❖ Text field": 30,
+     "❖ Avatar group": 6,
+     "FOUNDATIONS": 18,
+     "❖ Avatar": 1,
+     "❖ Tabs": 25,
+     "❖ Alert": 7,
+     "❖ Select": 11,
+     "❖ Identity": 2,
+     "❖ Divider": 4,
+     "❖ Dropdown menu": 4,
+     "❖ Sidebar": 2,
+     "❖ Chat message": 2,
+     "❖ Toast": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 13",
+   "description": "Oblivion portrait 13: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "8 values without a token, e.g. Vector: raw fill #4a3426 (2×); Vector: raw fill #ddb797 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #6b5ca5 (1×); Vector: raw fill #cfab8d (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 326,
+    "inComponents": {
+     "Button / Success": 28,
+     "Button / Danger": 27,
+     "Select / Soft": 4,
+     "Button / Warning": 24,
+     "Button / Info": 27,
+     "Button / Primary": 26,
+     "Text field / Subtle": 11,
+     "Button / Secondary": 26,
+     "Avatar group": 7,
+     "Tag field / Subtle": 2,
+     "Text field / Soft": 8,
+     "Select / Subtle": 5,
+     "Button / Neutral": 26,
+     "Select menu item": 1,
+     "Command palette item": 1,
+     "Toast": 4,
+     "Alert": 5,
+     "Divider": 4,
+     "Dropdown menu item": 2,
+     "Tag field / Outlined": 3,
+     "Tab": 11,
+     "Text field / Outlined": 8,
+     "Tabs": 12,
+     "Text field / Ghost": 8,
+     "Tag field / Plain": 2,
+     "Dropdown menu": 2,
+     "Identity": 2,
+     "Tag field / Ghost": 2,
+     "Text field / Plain": 4,
+     "Tag field / Soft": 3,
+     "Chat message": 1,
+     "Select / Ghost": 1
+    },
+    "pages": {
+     "❖ Button": 184,
+     "❖ Select": 10,
+     "❖ Text field": 39,
+     "❖ Alert": 6,
+     "❖ Avatar group": 7,
+     "❖ Tag field": 12,
+     "FOUNDATIONS": 15,
+     "❖ Toast": 4,
+     "❖ Chat message": 2,
+     "❖ Divider": 4,
+     "❖ Tabs": 13,
+     "❖ Dropdown menu": 2,
+     "❖ Identity": 2
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 14",
+   "description": "Oblivion portrait 14: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "7 values without a token, e.g. Vector: raw fill #533222 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #8c3b52 (1×); Vector: raw fill #4e2f20 (1×); Vector: raw fill #5b3726 (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 349,
+    "inComponents": {
+     "Button / Danger": 25,
+     "Button / Secondary": 26,
+     "Button / Warning": 26,
+     "Button / Neutral": 25,
+     "Button / Primary": 26,
+     "Button / Info": 25,
+     "Button / Success": 26,
+     "Text field / Subtle": 6,
+     "Tabs": 24,
+     "Tab": 11,
+     "Toast": 3,
+     "Text field / Ghost": 9,
+     "Tag field / Soft": 5,
+     "Text field / Plain": 5,
+     "Command palette item": 1,
+     "Select menu item": 3,
+     "Avatar group": 5,
+     "Tag field / Outlined": 4,
+     "Tag field / Subtle": 3,
+     "Text field / Outlined": 6,
+     "Select / Ghost": 5,
+     "Dropdown menu": 2,
+     "Select / Outlined": 5,
+     "Tag field / Ghost": 3,
+     "Select / Subtle": 1,
+     "Alert": 4,
+     "Identity": 2,
+     "Select / Plain": 2,
+     "Select / Soft": 2,
+     "Text field / Soft": 5,
+     "Dropdown menu item": 2
+    },
+    "pages": {
+     "❖ Button": 179,
+     "❖ Text field": 31,
+     "❖ Tabs": 24,
+     "FOUNDATIONS": 17,
+     "❖ Toast": 3,
+     "❖ Tag field": 15,
+     "❖ Avatar group": 5,
+     "❖ Select": 15,
+     "❖ Alert": 6,
+     "❖ Dropdown menu": 2,
+     "❖ Identity": 2,
+     "❖ Combobox": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 15",
+   "description": "Oblivion portrait 15: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "17 values without a token, e.g. Vector: raw fill #c9a06a (11×); Vector: raw fill #70442e (2×); Vector: gradient_linear fill (1×); Vector: raw fill #2f2f2f (1×); Vector: raw fill #683f2b (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 351,
+    "inComponents": {
+     "Button / Neutral": 26,
+     "Button / Danger": 28,
+     "Text field / Outlined": 4,
+     "Tag field / Ghost": 4,
+     "Button / Warning": 24,
+     "Select / Soft": 6,
+     "Button / Secondary": 22,
+     "Button / Info": 22,
+     "Select / Subtle": 3,
+     "Text field / Subtle": 12,
+     "Button / Success": 24,
+     "Toast": 6,
+     "Button / Primary": 25,
+     "Text field / Soft": 9,
+     "Tab": 9,
+     "Alert": 7,
+     "Dropdown menu item": 3,
+     "Input menu item": 2,
+     "Tabs": 17,
+     "Text field / Ghost": 2,
+     "Tag field / Plain": 1,
+     "Text field / Plain": 6,
+     "Select / Outlined": 4,
+     "Avatar group": 5,
+     "Select / Ghost": 3,
+     "Dropdown menu": 4,
+     "Tag field / Soft": 3,
+     "Tag field / Outlined": 2,
+     "Tag field / Subtle": 2,
+     "Select / Plain": 3,
+     "Divider": 5,
+     "Identity": 1
+    },
+    "pages": {
+     "❖ Button": 171,
+     "❖ Text field": 33,
+     "❖ Tag field": 12,
+     "❖ Select": 19,
+     "❖ Toast": 6,
+     "FOUNDATIONS": 14,
+     "❖ Alert": 9,
+     "❖ Combobox": 1,
+     "❖ Tabs": 20,
+     "❖ Avatar group": 5,
+     "❖ Dropdown menu": 4,
+     "❖ Divider": 5,
+     "❖ Identity": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Portrait 16",
+   "description": "Oblivion portrait 16: original vector illustration, free to use with Oblivion. Used by Avatar → Portrait.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [
+    "7 values without a token, e.g. Vector: raw fill #936044 (2×); Vector: gradient_linear fill (1×); Vector: raw fill #c08a2e (1×); Vector: raw fill #895a3f (1×); Vector: raw fill #a0694a (1×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 353,
+    "inComponents": {
+     "Button / Info": 28,
+     "Button / Danger": 26,
+     "Text field / Soft": 10,
+     "Tabs": 22,
+     "Text field / Subtle": 9,
+     "Select / Subtle": 5,
+     "Button / Success": 28,
+     "Dropdown menu": 2,
+     "Button / Primary": 27,
+     "Button / Neutral": 25,
+     "Button / Secondary": 22,
+     "Button / Warning": 22,
+     "Toast": 9,
+     "Text field / Plain": 5,
+     "Tab": 6,
+     "Identity": 3,
+     "Text field / Ghost": 7,
+     "Avatar group": 3,
+     "Divider": 5,
+     "Text field / Outlined": 4,
+     "Tag field / Subtle": 2,
+     "Select / Outlined": 3,
+     "Select / Soft": 3,
+     "Alert": 7,
+     "Dropdown menu item": 3,
+     "Select menu item": 1,
+     "Tag field / Plain": 1,
+     "Tag field / Soft": 1,
+     "Tag field / Ghost": 1,
+     "Tag field / Outlined": 1
+    },
+    "pages": {
+     "❖ Button": 178,
+     "❖ Text field": 35,
+     "❖ Tabs": 24,
+     "❖ Select": 11,
+     "❖ Dropdown menu": 2,
+     "❖ Toast": 9,
+     "FOUNDATIONS": 10,
+     "❖ Identity": 3,
+     "❖ Avatar": 1,
+     "❖ Avatar group": 3,
+     "❖ Divider": 5,
+     "❖ Tag field": 6,
+     "❖ Alert": 13
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

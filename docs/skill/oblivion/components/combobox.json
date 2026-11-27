@@ -1,0 +1,411 @@
+{
+ "component": "Combobox",
+ "figmaPage": "❖ Combobox",
+ "sets": [
+  {
+   "name": "Combobox / Input",
+   "description": "An autocomplete input with real-time suggestions.",
+   "variants": 5,
+   "axes": {
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ]
+   },
+   "defaults": {
+    "Open": true,
+    "Size": "Extra small"
+   },
+   "properties": {
+    "Open": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: border",
+      "InputMenu: border"
+     ],
+     "uses": 10
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: fill",
+      "InputMenu: fill"
+     ],
+     "uses": 10
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 5
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Input menu item: corner radius",
+      "Text field / Outlined: corner radius",
+      "InputMenu: corner radius"
+     ],
+     "uses": 200
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Input menu item: gap"
+     ],
+     "uses": 8
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Input menu item: gap",
+      "container: gap"
+     ],
+     "uses": 36
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Input menu item: padding left",
+      "Input menu item: padding top",
+      "Input menu item: padding right",
+      "Input menu item: padding bottom",
+      "InputMenu: padding left",
+      "InputMenu: padding top",
+      "InputMenu: padding right",
+      "InputMenu: padding bottom"
+     ],
+     "uses": 58
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: padding left",
+      "Text field / Outlined: padding right"
+     ],
+     "uses": 8
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Input menu item: padding left",
+      "Input menu item: padding top",
+      "Input menu item: padding right",
+      "Input menu item: padding bottom",
+      "Text field / Outlined: padding top",
+      "Text field / Outlined: padding bottom",
+      "Title: padding left",
+      "Title: padding top"
+     ],
+     "uses": 154
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height"
+     ],
+     "uses": 1
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family"
+     ],
+     "uses": 4
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size"
+     ],
+     "uses": 4
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight"
+     ],
+     "uses": 4
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height"
+     ],
+     "uses": 4
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [
+    "1 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Text field": 5,
+    "Input menu item": 40
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 4,
+    "Oblivion/Label/Large": 1
+   },
+   "effectStyles": {
+    "shadows/drop-shadow-lg": 5
+   },
+   "usage": {
+    "count": 16,
+    "inComponents": {},
+    "pages": {
+     "❖ Combobox": 16
+    },
+    "sampled": 5,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Combobox / Select",
+   "description": "An advanced searchable select element.",
+   "variants": 5,
+   "axes": {
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ]
+   },
+   "defaults": {
+    "Open": true,
+    "Size": "Medium"
+   },
+   "properties": {
+    "Open": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Medium",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "SelectMenu: border",
+      "Container: border"
+     ],
+     "uses": 10
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Select / Outlined: border"
+     ],
+     "uses": 5
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Select / Outlined: fill",
+      "SelectMenu: fill"
+     ],
+     "uses": 10
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 5
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Select menu item: corner radius",
+      "Select / Outlined: corner radius",
+      "SelectMenu: corner radius"
+     ],
+     "uses": 200
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Select menu item: gap"
+     ],
+     "uses": 8
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Select menu item: gap"
+     ],
+     "uses": 32
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Select menu item: padding left",
+      "Select menu item: padding top",
+      "Select menu item: padding right",
+      "Select menu item: padding bottom",
+      "Select / Outlined: padding top",
+      "Select / Outlined: padding bottom"
+     ],
+     "uses": 34
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Select / Outlined: padding left",
+      "Select / Outlined: padding right"
+     ],
+     "uses": 8
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Select menu item: padding left",
+      "Select menu item: padding top",
+      "Select menu item: padding right",
+      "Select menu item: padding bottom",
+      "Select / Outlined: padding top",
+      "Select / Outlined: padding bottom",
+      "Select / Outlined: padding left",
+      "Select / Outlined: padding right"
+     ],
+     "uses": 138
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family"
+     ],
+     "uses": 2
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size"
+     ],
+     "uses": 2
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height"
+     ],
+     "uses": 2
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Container: padding left",
+      "Container: padding top",
+      "Container: padding right",
+      "Container: padding bottom",
+      "Title: padding left",
+      "Title: padding top",
+      "Title: padding right",
+      "Title: padding bottom"
+     ],
+     "uses": 20
+    }
+   },
+   "issues": [
+    "41 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Select": 5,
+    "Input": 5,
+    "Select menu item": 40
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 2,
+    "old?": 3
+   },
+   "effectStyles": {
+    "shadows/drop-shadow-lg": 5
+   },
+   "usage": {
+    "count": 38,
+    "inComponents": {
+     "Theme switcher / Select": 1,
+     "Table": 3,
+     "Language select": 1
+    },
+    "pages": {
+     "❖ Combobox": 15,
+     "❖ Theme switcher": 2,
+     "❖ Table": 18,
+     "❖ Language select": 2,
+     "❖ Sidebar": 1
+    },
+    "sampled": 5,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

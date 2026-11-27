@@ -1,0 +1,139 @@
+{
+ "component": "Page grid",
+ "figmaPage": "❖ Page grid",
+ "sets": [
+  {
+   "name": "Page grid",
+   "description": "A responsive grid system for displaying content in a flexible layout.",
+   "variants": 4,
+   "axes": {
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "Appearance": [
+     "Card",
+     "Feature"
+    ]
+   },
+   "defaults": {
+    "Orientation": "Horizontal",
+    "Appearance": "Card"
+   },
+   "properties": {
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Card",
+     "options": [
+      "Card",
+      "Feature"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: border"
+     ],
+     "uses": 15
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: fill"
+     ],
+     "uses": 15
+    },
+    "radius/card": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: corner radius"
+     ],
+     "uses": 60
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Row 1: gap",
+      "Row 2: gap"
+     ],
+     "uses": 8
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: gap"
+     ],
+     "uses": 15
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Page feature: gap"
+     ],
+     "uses": 17
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Page card: padding left",
+      "Page card: padding top",
+      "Page card: padding right",
+      "Page card: padding bottom"
+     ],
+     "uses": 60
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Page card": 15,
+    "Page feature": 17
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 47,
+    "inComponents": {
+     "Feature section": 6
+    },
+    "pages": {
+     "👋 Welcome": 6,
+     "❖ Page grid": 9,
+     "❖ Feature section": 31,
+     "❖ Panel": 1
+    },
+    "sampled": 4,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Card",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Feature",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

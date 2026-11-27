@@ -1,0 +1,121 @@
+{
+ "component": "Navigation menu",
+ "figmaPage": "❖ Navigation menu",
+ "sets": [
+  {
+   "name": "Navigation menu",
+   "description": "A list of links that can be displayed horizontally or vertically.",
+   "variants": 4,
+   "axes": {
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "Highlight": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Orientation": "Horizontal",
+    "Highlight": "False"
+   },
+   "properties": {
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    },
+    "Highlight": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 1
+    },
+    "color/border/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Navigation menu item: border"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Collapsible: gap",
+      "container: gap"
+     ],
+     "uses": 18
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Navigation menu item: padding top",
+      "Navigation menu item: padding bottom"
+     ],
+     "uses": 16
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Navigation menu item": 8,
+    "Collapsible": 16
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 87,
+    "inComponents": {
+     "Header": 8,
+     "Footer": 2,
+     "Toolbar": 2,
+     "Sidebar": 7
+    },
+    "pages": {
+     "Structural Elements": 1,
+     "❖ Header": 25,
+     "❖ Navigation menu": 12,
+     "👋 Welcome": 2,
+     "❖ Footer": 14,
+     "❖ Toolbar": 11,
+     "❖ Sidebar": 22
+    },
+    "sampled": 4,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

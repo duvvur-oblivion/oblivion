@@ -1,0 +1,41 @@
+{
+ "component": "Docs search",
+ "figmaPage": "❖ Docs search",
+ "sets": [
+  {
+   "name": "Docs search",
+   "description": "Docs search (Oblivion). Uses Oblivion tokens only. Code: <DocsSearch />",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "Command palette: fill"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [
+    "1 values without a token, e.g. container: gap 10 without token (1×)."
+   ],
+   "nested": {
+    "Command palette": 1
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 1,
+    "inComponents": {},
+    "pages": {
+     "❖ Docs search": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

@@ -1,0 +1,34 @@
+{
+ "component": "Docs navigation",
+ "figmaPage": "❖ Docs navigation",
+ "sets": [
+  {
+   "name": "Docs navigation",
+   "description": "An accordion-style navigation component for organizing page links.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {},
+   "issues": [],
+   "nested": {
+    "Content navigation items": 8
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 14,
+    "inComponents": {
+     "Page aside": 1
+    },
+    "pages": {
+     "❖ Docs navigation": 7,
+     "❖ Page aside": 7
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

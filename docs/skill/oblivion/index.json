@@ -1,0 +1,841 @@
+[
+ {
+  "file": "components/accordion.md",
+  "name": "Accordion",
+  "sets": [
+   "Accordion"
+  ],
+  "description": "A stacked set of collapsible panels.",
+  "variants": 1
+ },
+ {
+  "file": "components/alert.md",
+  "name": "Alert",
+  "sets": [
+   "Alert"
+  ],
+  "description": "A callout to draw user's attention.",
+  "variants": 224
+ },
+ {
+  "file": "components/assistant-panel.md",
+  "name": "Assistant panel",
+  "sets": [
+   "Assistant panel"
+  ],
+  "description": "Assistant panel (Oblivion). Properties: Show background (False, True). Uses Oblivion tokens only. Code: <AssistantPanel />",
+  "variants": 2
+ },
+ {
+  "file": "components/avatar.md",
+  "name": "Avatar",
+  "sets": [
+   "Avatar",
+   "Portrait 01",
+   "Portrait 02",
+   "Portrait 03",
+   "Portrait 04",
+   "Portrait 05",
+   "Portrait 06",
+   "Portrait 07",
+   "Portrait 08",
+   "Portrait 09",
+   "Portrait 10",
+   "Portrait 11",
+   "Portrait 12",
+   "Portrait 13",
+   "Portrait 14",
+   "Portrait 15",
+   "Portrait 16"
+  ],
+  "description": "Avatar: a person as a vector portrait (Photo), Initials or an Icon. Sizes 3x small (16) to 3x large (48). Status puts a presence dot in a corner. Change the face with the Portrait property (16 original Oblivion portraits), the letters with Initials. Code: <Avatar size=\"medium\" appearance=\"photo\" status=\"bottom-right\" />",
+  "variants": 151
+ },
+ {
+  "file": "components/avatar-group.md",
+  "name": "Avatar group",
+  "sets": [
+   "Avatar group"
+  ],
+  "description": "Avatar group: overlapping avatars of one size. Change a face by selecting that avatar and picking a Portrait. Code: <AvatarGroup size=\"medium\" max={4} />",
+  "variants": 9
+ },
+ {
+  "file": "components/badge.md",
+  "name": "Badge",
+  "sets": [
+   "Badge"
+  ],
+  "description": "A short text to represent a status or a category.",
+  "variants": 280
+ },
+ {
+  "file": "components/banner.md",
+  "name": "Banner",
+  "sets": [
+   "Banner"
+  ],
+  "description": "Display a banner at the top of your website to inform users about important information.",
+  "variants": 28
+ },
+ {
+  "file": "components/blog-post.md",
+  "name": "Blog post",
+  "sets": [
+   "Blog post"
+  ],
+  "description": "A customizable article to display in a blog.",
+  "variants": 40
+ },
+ {
+  "file": "components/blog-posts.md",
+  "name": "Blog posts",
+  "sets": [
+   "Blog posts"
+  ],
+  "description": "Display a list of blog posts horizontally or vertically.",
+  "variants": 2
+ },
+ {
+  "file": "components/bottom-sheet.md",
+  "name": "Bottom sheet",
+  "sets": [
+   "Bottom sheet"
+  ],
+  "description": "A drawer that smoothly slides in & out of the screen.",
+  "variants": 8
+ },
+ {
+  "file": "components/breadcrumb.md",
+  "name": "Breadcrumb",
+  "sets": [
+   "Breadcrumb "
+  ],
+  "description": "A hierarchy of links to navigate through a website.",
+  "variants": 20
+ },
+ {
+  "file": "components/button.md",
+  "name": "Button",
+  "variants": 3360,
+  "description": "A button element that can act as a link or trigger an action. 7 sets by intent (Primary, Neutral, Secondary, Danger, Success, Info, Warning)."
+ },
+ {
+  "file": "components/button-group.md",
+  "name": "Button group",
+  "sets": [
+   "Button group"
+  ],
+  "description": "Group multiple button-like elements together.",
+  "variants": 20
+ },
+ {
+  "file": "components/calendar.md",
+  "name": "Calendar",
+  "sets": [
+   "Calendar"
+  ],
+  "description": "A calendar component for selecting single dates, multiple dates or date ranges.",
+  "variants": 45
+ },
+ {
+  "file": "components/call-to-action-section.md",
+  "name": "Call-to-action section",
+  "sets": [
+   "Call-to-action section"
+  ],
+  "description": "A call to action section to display in your pages.",
+  "variants": 40
+ },
+ {
+  "file": "components/card.md",
+  "name": "Card",
+  "sets": [
+   "Card"
+  ],
+  "description": "Display content in a card with a header, body and footer.",
+  "variants": 1
+ },
+ {
+  "file": "components/carousel.md",
+  "name": "Carousel",
+  "sets": [
+   "Carousel"
+  ],
+  "description": "A carousel with motion and swipe built using Embla.",
+  "variants": 12
+ },
+ {
+  "file": "components/changelog-version.md",
+  "name": "Changelog version",
+  "sets": [
+   "Changelog version"
+  ],
+  "description": "A customizable article to display in a changelog.",
+  "variants": 2
+ },
+ {
+  "file": "components/changelog-versions.md",
+  "name": "Changelog versions",
+  "sets": [
+   "Changelog versions"
+  ],
+  "description": "Display a list of changelog versions in a timeline.",
+  "variants": 2
+ },
+ {
+  "file": "components/chat-composer.md",
+  "name": "Chat composer",
+  "sets": [
+   "Chat composer"
+  ],
+  "description": "Chat composer (Oblivion). Properties: Appearance (Naked, Outlined, Soft, Subtle); Show header; Show footer; Show leading; Chat prompt submit; Text. Uses Oblivion tokens only. Code: <ChatComposer />",
+  "variants": 4
+ },
+ {
+  "file": "components/chat-message.md",
+  "name": "Chat message",
+  "sets": [
+   "Chat message"
+  ],
+  "description": "Display a chat message with icon, avatar, and actions.",
+  "variants": 20
+ },
+ {
+  "file": "components/chat-thread.md",
+  "name": "Chat thread",
+  "sets": [
+   "Chat thread"
+  ],
+  "description": "Chat thread (Oblivion). Uses Oblivion tokens only. Code: <ChatThread />",
+  "variants": 1
+ },
+ {
+  "file": "components/checkbox.md",
+  "name": "Checkbox",
+  "sets": [
+   "Checkbox"
+  ],
+  "description": "An input element to toggle between checked and unchecked states.",
+  "variants": 60
+ },
+ {
+  "file": "components/code-field.md",
+  "name": "Code field",
+  "sets": [
+   "Code field",
+   "_Part / Code field / Cell"
+  ],
+  "description": "An input element to enter a pin.",
+  "variants": 425
+ },
+ {
+  "file": "components/collapsible.md",
+  "name": "Collapsible",
+  "sets": [
+   "Collapsible"
+  ],
+  "description": "A collapsible element to toggle visibility of its content.",
+  "variants": 5
+ },
+ {
+  "file": "components/color-picker.md",
+  "name": "Color picker",
+  "sets": [
+   "Color picker"
+  ],
+  "description": "A component to select a color.",
+  "variants": 10
+ },
+ {
+  "file": "components/combobox.md",
+  "name": "Combobox",
+  "sets": [
+   "Combobox / Input",
+   "Combobox / Select"
+  ],
+  "description": "An autocomplete input with real-time suggestions.",
+  "variants": 10
+ },
+ {
+  "file": "components/command-palette.md",
+  "name": "Command palette",
+  "sets": [
+   "Command palette"
+  ],
+  "description": "A command palette to search and execute commands with full-text search.",
+  "variants": 3
+ },
+ {
+  "file": "components/dialog.md",
+  "name": "Dialog",
+  "sets": [
+   "Dialog"
+  ],
+  "description": "A dialog window that can be used to display a message or request user input.",
+  "variants": 2
+ },
+ {
+  "file": "components/divider.md",
+  "name": "Divider",
+  "sets": [
+   "Divider"
+  ],
+  "description": "Separates content horizontally or vertically.",
+  "variants": 180
+ },
+ {
+  "file": "components/docs-navigation.md",
+  "name": "Docs navigation",
+  "sets": [
+   "Docs navigation"
+  ],
+  "description": "An accordion-style navigation component for organizing page links.",
+  "variants": 1
+ },
+ {
+  "file": "components/docs-search.md",
+  "name": "Docs search",
+  "sets": [
+   "Docs search"
+  ],
+  "description": "Docs search (Oblivion). Uses Oblivion tokens only. Code: <DocsSearch />",
+  "variants": 1
+ },
+ {
+  "file": "components/docs-search-button.md",
+  "name": "Docs search button",
+  "sets": [
+   "Docs search button"
+  ],
+  "description": "A pre-styled Button to open the ContentSearch modal.",
+  "variants": 1
+ },
+ {
+  "file": "components/dropdown-menu.md",
+  "name": "Dropdown menu",
+  "sets": [
+   "Dropdown menu"
+  ],
+  "description": "A menu to display actions when clicking on an element.",
+  "variants": 100
+ },
+ {
+  "file": "components/error-page.md",
+  "name": "Error page",
+  "sets": [
+   "Error page"
+  ],
+  "description": "A pre-built error component with OblivionError support.",
+  "variants": 1
+ },
+ {
+  "file": "components/faq.md",
+  "name": "FAQ",
+  "sets": [
+   "FAQ"
+  ],
+  "description": "A pre-styled Accordion to display in your pages.",
+  "variants": 1
+ },
+ {
+  "file": "components/feature-section.md",
+  "name": "Feature section",
+  "sets": [
+   "Feature section"
+  ],
+  "description": "A responsive section for your pages.",
+  "variants": 6
+ },
+ {
+  "file": "components/footer.md",
+  "name": "Footer",
+  "sets": [
+   "Footer"
+  ],
+  "description": "A responsive footer component.",
+  "variants": 2
+ },
+ {
+  "file": "components/footer-columns.md",
+  "name": "Footer columns",
+  "sets": [
+   "Footer columns"
+  ],
+  "description": "A list of links as columns to display in your Footer.",
+  "variants": 2
+ },
+ {
+  "file": "components/form-field.md",
+  "name": "Form field",
+  "sets": [
+   "Form field"
+  ],
+  "description": "A wrapper for form elements that provides validation and error handling.",
+  "variants": 80
+ },
+ {
+  "file": "components/header.md",
+  "name": "Header",
+  "sets": [
+   "Header"
+  ],
+  "description": "A responsive header component.",
+  "variants": 10
+ },
+ {
+  "file": "components/hero-section.md",
+  "name": "Hero section",
+  "sets": [
+   "Hero section"
+  ],
+  "description": "A responsive hero for your pages.",
+  "variants": 4
+ },
+ {
+  "file": "components/identity.md",
+  "name": "Identity",
+  "sets": [
+   "Identity"
+  ],
+  "description": "Identity: an avatar with a name and an optional description (role, email). Horizontal or vertical. Code: <Identity name=\"Alex Morgan\" description=\"Product designer\" size=\"medium\" />",
+  "variants": 36
+ },
+ {
+  "file": "components/keyboard-key.md",
+  "name": "Keyboard key",
+  "sets": [
+   "Keyboard key"
+  ],
+  "description": "A kbd element to display a keyboard key.",
+  "variants": 135
+ },
+ {
+  "file": "components/language-select.md",
+  "name": "Language select",
+  "sets": [
+   "Language select"
+  ],
+  "description": "Language select (Oblivion). Uses Oblivion tokens only. Code: <LanguageSelect />",
+  "variants": 1
+ },
+ {
+  "file": "components/link.md",
+  "name": "Link",
+  "sets": [
+   "Link"
+  ],
+  "description": "A wrapper around with extra props.",
+  "variants": 6
+ },
+ {
+  "file": "components/logo-strip.md",
+  "name": "Logo strip",
+  "sets": [
+   "Logo strip"
+  ],
+  "description": "A list of logos or images to display on your pages.",
+  "variants": 4
+ },
+ {
+  "file": "components/navigation-menu.md",
+  "name": "Navigation menu",
+  "sets": [
+   "Navigation menu"
+  ],
+  "description": "A list of links that can be displayed horizontally or vertically.",
+  "variants": 4
+ },
+ {
+  "file": "components/number-field.md",
+  "name": "Number field",
+  "sets": [
+   "Number field"
+  ],
+  "description": "Input numerical values with a customizable range.",
+  "variants": 690
+ },
+ {
+  "file": "components/page-anchors.md",
+  "name": "Page anchors",
+  "sets": [
+   "Page anchors"
+  ],
+  "description": "A list of anchors to be displayed in the page.",
+  "variants": 1
+ },
+ {
+  "file": "components/page-aside.md",
+  "name": "Page aside",
+  "sets": [
+   "Page aside"
+  ],
+  "description": "A sticky aside to display your page navigation.",
+  "variants": 1
+ },
+ {
+  "file": "components/page-card.md",
+  "name": "Page card",
+  "sets": [
+   "Page card"
+  ],
+  "description": "A pre-styled card component that displays a title, description and optional link.",
+  "variants": 44
+ },
+ {
+  "file": "components/page-columns.md",
+  "name": "Page columns",
+  "sets": [
+   "Page columns"
+  ],
+  "description": "A responsive multi-column layout system for organizing content side-by-side.",
+  "variants": 2
+ },
+ {
+  "file": "components/page-feature.md",
+  "name": "Page feature",
+  "sets": [
+   "Page feature"
+  ],
+  "description": "A component to showcase key features of your application.",
+  "variants": 2
+ },
+ {
+  "file": "components/page-grid.md",
+  "name": "Page grid",
+  "sets": [
+   "Page grid"
+  ],
+  "description": "A responsive grid system for displaying content in a flexible layout.",
+  "variants": 4
+ },
+ {
+  "file": "components/page-header.md",
+  "name": "Page header",
+  "sets": [
+   "Page header"
+  ],
+  "description": "A responsive page header with title, description and actions.",
+  "variants": 2
+ },
+ {
+  "file": "components/page-links.md",
+  "name": "Page links",
+  "sets": [
+   "Page links"
+  ],
+  "description": "A list of links to be displayed in the page.",
+  "variants": 1
+ },
+ {
+  "file": "components/pagination.md",
+  "name": "Pagination",
+  "sets": [
+   "Pagination"
+  ],
+  "description": "A list of buttons or links to navigate through pages.",
+  "variants": 5
+ },
+ {
+  "file": "components/panel.md",
+  "name": "Panel",
+  "sets": [
+   "Panel"
+  ],
+  "description": "A resizable panel to display in a dashboard.",
+  "variants": 1
+ },
+ {
+  "file": "components/popover.md",
+  "name": "Popover",
+  "sets": [
+   "Popover"
+  ],
+  "description": "A non-modal dialog that floats around a trigger element.",
+  "variants": 40
+ },
+ {
+  "file": "components/previous-and-next-links.md",
+  "name": "Previous and next links",
+  "sets": [
+   "Previous and next links"
+  ],
+  "description": "Previous and next links (Oblivion). Uses Oblivion tokens only. Code: <PreviousAndNextLinks />",
+  "variants": 1
+ },
+ {
+  "file": "components/pricing-plan.md",
+  "name": "Pricing plan",
+  "sets": [
+   "Pricing plan"
+  ],
+  "description": "A customizable pricing plan to display in a pricing page.",
+  "variants": 24
+ },
+ {
+  "file": "components/pricing-plans.md",
+  "name": "Pricing plans",
+  "sets": [
+   "Pricing plans"
+  ],
+  "description": "Display a list of pricing plans in a responsive grid layout.",
+  "variants": 3
+ },
+ {
+  "file": "components/pricing-table.md",
+  "name": "Pricing table",
+  "sets": [
+   "Pricing table"
+  ],
+  "description": "Pricing table (Oblivion). Uses Oblivion tokens only. Code: <PricingTable />",
+  "variants": 1
+ },
+ {
+  "file": "components/progress-bar.md",
+  "name": "Progress bar",
+  "sets": [
+   "Progress bar"
+  ],
+  "description": "An indicator showing the progress of a task.",
+  "variants": 490
+ },
+ {
+  "file": "components/radio-group.md",
+  "name": "Radio group",
+  "sets": [
+   "Radio",
+   "Radio group"
+  ],
+  "description": "A set of radio buttons to select a single option from a list.",
+  "variants": 150
+ },
+ {
+  "file": "components/search-button.md",
+  "name": "Search button",
+  "sets": [
+   "Search button"
+  ],
+  "description": "A pre-styled Button to open the ContentSearch modal.",
+  "variants": 1
+ },
+ {
+  "file": "components/search-dialog.md",
+  "name": "Search dialog",
+  "sets": [
+   "Search dialog"
+  ],
+  "description": "Search dialog (Oblivion). Uses Oblivion tokens only. Code: <SearchDialog />",
+  "variants": 1
+ },
+ {
+  "file": "components/select.md",
+  "name": "Select",
+  "sets": [
+   "Select / Ghost",
+   "Select / Plain",
+   "Select / Subtle",
+   "Select / Soft",
+   "Select / Outlined"
+  ],
+  "description": "A select element to choose from a list of options.",
+  "variants": 840
+ },
+ {
+  "file": "components/side-sheet.md",
+  "name": "Side sheet",
+  "sets": [
+   "Side sheet"
+  ],
+  "description": "A dialog that slides in from any side of the screen.",
+  "variants": 8
+ },
+ {
+  "file": "components/sidebar.md",
+  "name": "Sidebar",
+  "sets": [
+   "Sidebar"
+  ],
+  "description": "A resizable and collapsible sidebar to display in a dashboard.",
+  "variants": 5
+ },
+ {
+  "file": "components/sign-in-form.md",
+  "name": "Sign-in form",
+  "sets": [
+   "Sign-in form"
+  ],
+  "description": "A customizable Form to create login, register or password reset forms.",
+  "variants": 1
+ },
+ {
+  "file": "components/skeleton.md",
+  "name": "Skeleton",
+  "sets": [
+   "Skeleton"
+  ],
+  "description": "A placeholder to show while content is loading.",
+  "variants": 2
+ },
+ {
+  "file": "components/slider.md",
+  "name": "Slider",
+  "sets": [
+   "Slider"
+  ],
+  "description": "An input to select a numeric value within a range.",
+  "variants": 300
+ },
+ {
+  "file": "components/status-dot.md",
+  "name": "Status dot",
+  "sets": [
+   "Status dot"
+  ],
+  "description": "An indicator of a numeric value or a state.",
+  "variants": 108
+ },
+ {
+  "file": "components/stepper.md",
+  "name": "Stepper",
+  "sets": [
+   "Stepper"
+  ],
+  "description": "A set of steps that are used to indicate progress through a multi-step process.",
+  "variants": 210
+ },
+ {
+  "file": "components/switch.md",
+  "name": "Switch",
+  "sets": [
+   "Switch"
+  ],
+  "description": "A control that toggles between two states.",
+  "variants": 140
+ },
+ {
+  "file": "components/table.md",
+  "name": "Table",
+  "sets": [
+   "Table"
+  ],
+  "description": "A responsive table element to display data in rows and columns.",
+  "variants": 3
+ },
+ {
+  "file": "components/table-of-contents.md",
+  "name": "Table of contents",
+  "sets": [
+   "Table of contents"
+  ],
+  "description": "Table of contents (Oblivion). Properties: Breakpoint (Desktop, Mobile); Title. Uses Oblivion tokens only. Code: <TableOfContents />",
+  "variants": 2
+ },
+ {
+  "file": "components/tabs.md",
+  "name": "Tabs",
+  "sets": [
+   "Tabs"
+  ],
+  "description": "A set of tab panels that are displayed one at a time.",
+  "variants": 40
+ },
+ {
+  "file": "components/tag-field.md",
+  "name": "Tag field",
+  "sets": [
+   "Tag field / Outlined",
+   "Tag field / Soft",
+   "Tag field / Subtle",
+   "Tag field / Ghost",
+   "Tag field / Plain"
+  ],
+  "description": "Tag field / Outlined (Oblivion). Properties: Size (Medium, Extra small, Small, Large, Extra large); Leading content (Icon, Avatar, False); Trailing content (Icon, False); Highlight (False, True); Intent (Default, Accent, Danger, Neutral); Show leading content; Show trailing content; Trailing content 2. Uses Oblivion tokens only. Code: <TagField />",
+  "variants": 500
+ },
+ {
+  "file": "components/text-area.md",
+  "name": "Text area",
+  "sets": [
+   "Text area"
+  ],
+  "description": "A textarea element to input multi-line text.",
+  "variants": 270
+ },
+ {
+  "file": "components/text-field.md",
+  "name": "Text field",
+  "sets": [
+   "Text field / Subtle",
+   "Text field / Ghost",
+   "Text field / Plain",
+   "Text field / Soft",
+   "Text field / Outlined"
+  ],
+  "description": "An input element to enter text.",
+  "variants": 2310
+ },
+ {
+  "file": "components/theme-switcher.md",
+  "name": "Theme switcher",
+  "sets": [
+   "Theme switcher / Select",
+   "Theme switcher / Switch"
+  ],
+  "description": "A Select to switch between system, dark & light mode.",
+  "variants": 3
+ },
+ {
+  "file": "components/timeline.md",
+  "name": "Timeline",
+  "sets": [
+   "Timeline"
+  ],
+  "description": "A component that displays a sequence of events with dates, titles, icons or avatars.",
+  "variants": 40
+ },
+ {
+  "file": "components/toast.md",
+  "name": "Toast",
+  "sets": [
+   "Toast"
+  ],
+  "description": "A succinct message to provide information or feedback to the user.",
+  "variants": 168
+ },
+ {
+  "file": "components/toolbar.md",
+  "name": "Toolbar",
+  "sets": [
+   "Toolbar"
+  ],
+  "description": "A toolbar to display under the navbar in a dashboard.",
+  "variants": 1
+ },
+ {
+  "file": "components/tooltip.md",
+  "name": "Tooltip",
+  "sets": [
+   "Tooltip"
+  ],
+  "description": "A popup that reveals information when hovering over an element.",
+  "variants": 5
+ },
+ {
+  "file": "components/top-bar.md",
+  "name": "Top bar",
+  "sets": [
+   "Top bar"
+  ],
+  "description": "A responsive navbar to display in a dashboard.",
+  "variants": 1
+ },
+ {
+  "file": "components/tree.md",
+  "name": "Tree",
+  "sets": [
+   "Tree"
+  ],
+  "description": "A tree view component to display and interact with hierarchical data structures.",
+  "variants": 15
+ }
+]

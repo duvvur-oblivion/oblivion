@@ -1,0 +1,207 @@
+{
+ "component": "Popover",
+ "figmaPage": "❖ Popover",
+ "sets": [
+  {
+   "name": "Popover",
+   "description": "A non-modal dialog that floats around a trigger element.",
+   "variants": 40,
+   "axes": {
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ],
+    "Position": [
+     "Right",
+     "Left",
+     "Bottom",
+     "Top"
+    ],
+    "Show arrow": [
+     "True",
+     "False"
+    ]
+   },
+   "defaults": {
+    "Slot": "Slot",
+    "Open": true,
+    "Size": "Extra small",
+    "Position": "Right",
+    "Show arrow": "False"
+   },
+   "properties": {
+    "Slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Open": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "Position": {
+     "type": "VARIANT",
+     "default": "Right",
+     "options": [
+      "Right",
+      "Left",
+      "Bottom",
+      "Top"
+     ]
+    },
+    "Show arrow": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "True",
+      "False"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Popover: border"
+     ],
+     "uses": 40
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border",
+      "Slot: border"
+     ],
+     "uses": 80
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill",
+      "Popover: fill"
+     ],
+     "uses": 80
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Arrow: fill"
+     ],
+     "uses": 20
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 40
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 160
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius",
+      "Popover: corner radius"
+     ],
+     "uses": 320
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "container: gap"
+     ],
+     "uses": 10
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "container: gap",
+      "Button + arrow: gap"
+     ],
+     "uses": 66
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 16
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 64
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 80
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Popover: padding left",
+      "Popover: padding top",
+      "Popover: padding right",
+      "Popover: padding bottom"
+     ],
+     "uses": 160
+    }
+   },
+   "issues": [
+    "160 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
+    "6 values without a token, e.g. Button + arrow: gap 8 without token (6×)."
+   ],
+   "nested": {
+    "Button": 40,
+    "Slot": 40
+   },
+   "textStyles": {},
+   "effectStyles": {
+    "shadows/drop-shadow": 40
+   },
+   "usage": {
+    "count": 20,
+    "inComponents": {},
+    "pages": {
+     "❖ Popover": 18,
+     "❖ Calendar": 1,
+     "❖ Color picker": 1
+    },
+    "sampled": 40,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

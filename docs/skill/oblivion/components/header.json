@@ -1,0 +1,308 @@
+{
+ "component": "Header",
+ "figmaPage": "❖ Header",
+ "sets": [
+  {
+   "name": "Header",
+   "description": "A responsive header component.",
+   "variants": 10,
+   "axes": {
+    "Mode": [
+     "Desktop",
+     "Slideover",
+     "Mobile",
+     "Drawer",
+     "Modal"
+    ],
+    "Appearance": [
+     "Title",
+     "Logo"
+    ]
+   },
+   "defaults": {
+    "Show left slot": true,
+    "Title": "Oblivion DS",
+    "Default": true,
+    "Show right slot": true,
+    "Mode": "Desktop",
+    "Appearance": "Title"
+   },
+   "properties": {
+    "Show left slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Oblivion DS"
+    },
+    "Default": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show right slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Mode": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Slideover",
+      "Mobile",
+      "Drawer",
+      "Modal"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Title",
+     "options": [
+      "Title",
+      "Logo"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Header: border",
+      "container: border"
+     ],
+     "uses": 10
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "Dialog: fill"
+     ],
+     "uses": 8
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "Bottom sheet: fill"
+     ],
+     "uses": 2
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Side sheet: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS: text colour"
+     ],
+     "uses": 5
+    },
+    "dimension/112": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 4
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 112
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Dialog: gap"
+     ],
+     "uses": 2
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "RightSlot: gap",
+      "Navigation menu: gap"
+     ],
+     "uses": 40
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Header: padding left",
+      "Header: padding right",
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 16
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom",
+      "Dialog: padding top",
+      "Dialog: padding bottom"
+     ],
+     "uses": 116
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS: font family"
+     ],
+     "uses": 5
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS: font size"
+     ],
+     "uses": 5
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS: font weight"
+     ],
+     "uses": 5
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS: line height"
+     ],
+     "uses": 5
+    }
+   },
+   "issues": [
+    "7 values without a token, e.g. Oblivion Logo: gap 7 without token (5×); Bottom sheet: padding 72 0 0 0 without token (2×)."
+   ],
+   "nested": {
+    "Navigation menu": 2,
+    "Button": 28,
+    "Oblivion Logo": 5,
+    "Side sheet": 2,
+    "Bottom sheet": 2,
+    "Dialog": 2
+   },
+   "textStyles": {
+    "Oblivion/Heading/Small": 5
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 21,
+    "inComponents": {},
+    "pages": {
+     "Structural Elements": 1,
+     "❖ Header": 19,
+     "👋 Welcome": 1
+    },
+    "sampled": 10,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Mode": "Desktop",
+     "Appearance": "Title",
+     "fill": "—",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Desktop",
+     "Appearance": "Logo",
+     "fill": "—",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Slideover",
+     "Appearance": "Logo",
+     "fill": "`color/surface/canvas`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Mobile",
+     "Appearance": "Logo",
+     "fill": "`color/surface/canvas`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Drawer",
+     "Appearance": "Title",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Drawer",
+     "Appearance": "Logo",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Modal",
+     "Appearance": "Logo",
+     "fill": "`color/surface/canvas`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Modal",
+     "Appearance": "Title",
+     "fill": "`color/surface/canvas`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Slideover",
+     "Appearance": "Title",
+     "fill": "`color/surface/canvas`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Mobile",
+     "Appearance": "Title",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

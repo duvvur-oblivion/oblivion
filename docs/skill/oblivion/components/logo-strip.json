@@ -1,0 +1,207 @@
+{
+ "component": "Logo strip",
+ "figmaPage": "❖ Logo strip",
+ "sets": [
+  {
+   "name": "Logo strip",
+   "description": "A list of logos or images to display on your pages.",
+   "variants": 4,
+   "axes": {
+    "Appearance": [
+     "Icons",
+     "Logos"
+    ],
+    "Show overlay": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Slot1": "Slot",
+    "Slot2": "Slot",
+    "Slot3": "Slot",
+    "Slot4": "Slot",
+    "Slot5": "Slot",
+    "Slot6": "Slot",
+    "Slot7": "Slot",
+    "Slot8": "Slot",
+    "Show title": true,
+    "Title": "Trusted by the best front-end teams",
+    "Appearance": "Icons",
+    "Show overlay": "False"
+   },
+   "properties": {
+    "Slot1": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Slot2": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Slot3": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Slot4": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Slot5": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Slot6": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Slot7": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Slot8": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Show title": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Trusted by the best front-end teams"
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Icons",
+     "options": [
+      "Icons",
+      "Logos"
+     ]
+    },
+    "Show overlay": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border"
+     ],
+     "uses": 14
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 14
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted by the best front-end teams: text colour"
+     ],
+     "uses": 4
+    },
+    "dimension/40": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 4
+    },
+    "dimension/64": {
+     "kind": "oblivion",
+     "where": [
+      "Icons: gap",
+      "Logos: gap"
+     ],
+     "uses": 4
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 56
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted by the best front-end teams: font family"
+     ],
+     "uses": 4
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted by the best front-end teams: font size"
+     ],
+     "uses": 4
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted by the best front-end teams: font weight"
+     ],
+     "uses": 4
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted by the best front-end teams: line height"
+     ],
+     "uses": 4
+    }
+   },
+   "issues": [
+    "4 values without a token, e.g. GradientLeft: gradient_linear fill (2×); GradientRight: gradient_linear fill (2×)."
+   ],
+   "nested": {
+    "global": 13,
+    "instagram": 2,
+    "facebook": 2,
+    "Slot": 14
+   },
+   "textStyles": {
+    "Oblivion/Heading/Small": 4
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 11,
+    "inComponents": {},
+    "pages": {
+     "❖ Logo strip": 11
+    },
+    "sampled": 4,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Icons",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Logos",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

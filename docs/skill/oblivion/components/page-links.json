@@ -1,0 +1,99 @@
+{
+ "component": "Page links",
+ "figmaPage": "❖ Page links",
+ "sets": [
+  {
+   "name": "Page links",
+   "description": "A list of links to be displayed in the page.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {
+    "Show title": true,
+    "Title": "Title"
+   },
+   "properties": {
+    "Show title": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Title"
+    }
+   },
+   "tokens": {
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Title: text colour"
+     ],
+     "uses": 1
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Page links item: gap",
+      "Links: gap"
+     ],
+     "uses": 4
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font family"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font size"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font weight"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Title: line height"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Page links item": 3
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 1
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 20,
+    "inComponents": {
+     "Table of contents": 2
+    },
+    "pages": {
+     "❖ Page links": 9,
+     "❖ Table of contents": 11
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

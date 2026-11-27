@@ -1,0 +1,247 @@
+{
+ "component": "Divider",
+ "figmaPage": "❖ Divider",
+ "sets": [
+  {
+   "name": "Divider",
+   "description": "Separates content horizontally or vertically.",
+   "variants": 180,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Accent"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "Separator": [
+     "Solid",
+     "Dashed",
+     "Dotted"
+    ],
+    "Slot": [
+     "Avatar",
+     "Icon",
+     "Text"
+    ]
+   },
+   "defaults": {
+    "Icon": "home / Style=Linear",
+    "Text": "This is a separator",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "Orientation": "Horizontal",
+    "Separator": "Solid",
+    "Slot": "Avatar"
+   },
+   "properties": {
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "home / Style=Linear"
+    },
+    "Text": {
+     "type": "TEXT",
+     "default": "This is a separator"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    },
+    "Separator": {
+     "type": "VARIANT",
+     "default": "Solid",
+     "options": [
+      "Solid",
+      "Dashed",
+      "Dotted"
+     ]
+    },
+    "Slot": {
+     "type": "VARIANT",
+     "default": "Avatar",
+     "options": [
+      "Avatar",
+      "Icon",
+      "Text"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Separator: border"
+     ],
+     "uses": 180
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Separator: border"
+     ],
+     "uses": 180
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "This is a separator: text colour"
+     ],
+     "uses": 60
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 240
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 180
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a separator: font family"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a separator: font size"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a separator: font weight"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a separator: line height"
+     ],
+     "uses": 60
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Avatar": 60,
+    "home": 60
+   },
+   "textStyles": {
+    "Oblivion/Body/Medium": 60
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 27,
+    "inComponents": {
+     "Pricing plan": 16,
+     "Pricing plans": 6
+    },
+    "pages": {
+     "❖ Pricing plan": 17,
+     "❖ Pricing plans": 9,
+     "❖ Divider": 1
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "Separator": "Solid",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Separator": "Solid",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Separator": "Dashed",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Separator": "Dotted",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Separator": "Dashed",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Separator": "Dotted",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

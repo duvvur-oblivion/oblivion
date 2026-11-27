@@ -1,0 +1,534 @@
+{
+ "component": "Page card",
+ "figmaPage": "❖ Page card",
+ "sets": [
+  {
+   "name": "Page card",
+   "description": "A pre-styled card component that displays a title, description and optional link.",
+   "variants": 44,
+   "axes": {
+    "Appearance": [
+     "Outlined",
+     "Soft",
+     "Subtle",
+     "Ghost",
+     "Naked",
+     "Filled"
+    ],
+    "Orientation": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "State": [
+     "Default",
+     "Hover"
+    ],
+    "Reverse": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Show icon": true,
+    "Icon": "shapes / Style=Linear",
+    "Title": "Title",
+    "Description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim ",
+    "Slot": "Slot",
+    "Show slot": true,
+    "Appearance": "Outlined",
+    "Orientation": "Vertical",
+    "State": "Default",
+    "Reverse": "False"
+   },
+   "properties": {
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "shapes / Style=Linear"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Title"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim "
+    },
+    "Slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Show slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Outlined",
+     "options": [
+      "Outlined",
+      "Soft",
+      "Subtle",
+      "Ghost",
+      "Naked",
+      "Filled"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Vertical",
+     "options": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Hover"
+     ]
+    },
+    "Reverse": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 14
+    },
+    "color/border/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border",
+      "container: border"
+     ],
+     "uses": 46
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Title: text colour",
+      "container: fill"
+     ],
+     "uses": 12
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 16
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill",
+      "container: fill"
+     ],
+     "uses": 52
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim : text colour"
+     ],
+     "uses": 8
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Title: text colour"
+     ],
+     "uses": 36
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim : text colour"
+     ],
+     "uses": 36
+    },
+    "radius/card": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 176
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 176
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Title and description: gap"
+     ],
+     "uses": 44
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 44
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Top: gap",
+      "Left: gap"
+     ],
+     "uses": 44
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding top",
+      "container: padding right",
+      "container: padding bottom"
+     ],
+     "uses": 160
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font family"
+     ],
+     "uses": 44
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font size"
+     ],
+     "uses": 44
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font weight"
+     ],
+     "uses": 44
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Title: line height"
+     ],
+     "uses": 44
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim : font family"
+     ],
+     "uses": 44
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim : font size"
+     ],
+     "uses": 44
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim : font weight"
+     ],
+     "uses": 44
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim : line height"
+     ],
+     "uses": 44
+    }
+   },
+   "issues": [],
+   "nested": {
+    "shapes": 44,
+    "Slot": 44
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 44,
+    "Oblivion/Body/Medium": 44
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 354,
+    "inComponents": {
+     "Page columns": 32,
+     "Page grid": 20
+    },
+    "pages": {
+     "❖ Page columns": 128,
+     "❖ Page card": 53,
+     "❖ Page grid": 66,
+     "❖ Panel": 4,
+     "👋 Welcome": 4,
+     "〰️ README": 99
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Reverse": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Reverse": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "State": "Default",
+     "Reverse": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "State": "Default",
+     "Reverse": "True",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Reverse": "False",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Reverse": "True",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Reverse": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Reverse": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Ghost",
+     "State": "Hover",
+     "Reverse": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Ghost",
+     "State": "Hover",
+     "Reverse": "True",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "State": "Hover",
+     "Reverse": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "State": "Hover",
+     "Reverse": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "State": "Default",
+     "Reverse": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "State": "Default",
+     "Reverse": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "State": "Default",
+     "Reverse": "False",
+     "fill": "`color/border/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "State": "Default",
+     "Reverse": "True",
+     "fill": "`color/border/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "State": "Hover",
+     "Reverse": "False",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "State": "Hover",
+     "Reverse": "True",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "State": "Hover",
+     "Reverse": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "State": "Hover",
+     "Reverse": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "State": "Hover",
+     "Reverse": "False",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "State": "Hover",
+     "Reverse": "True",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

@@ -1,0 +1,729 @@
+{
+ "component": "Badge",
+ "figmaPage": "❖ Badge",
+ "sets": [
+  {
+   "name": "Badge",
+   "description": "A short text to represent a status or a category.",
+   "variants": 280,
+   "axes": {
+    "Intent": [
+     "Accent",
+     "Secondary",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger",
+     "Neutral"
+    ],
+    "Appearance": [
+     "Filled",
+     "Soft",
+     "Subtle",
+     "Outlined"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Fully rounded": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Show leading icon": false,
+    "Leading icon": "line-arrow-right / Style=Linear",
+    "Show trailing icon": false,
+    "Trailing icon": "line-arrow-right / Style=Linear",
+    "Label": "Badge",
+    "Intent": "Neutral",
+    "Appearance": "Filled",
+    "Size": "Extra small",
+    "Fully rounded": "False"
+   },
+   "properties": {
+    "Show leading icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "line-arrow-right / Style=Linear"
+    },
+    "Show trailing icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Trailing icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "line-arrow-right / Style=Linear"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Badge"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Accent",
+      "Secondary",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger",
+      "Neutral"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Filled",
+     "options": [
+      "Filled",
+      "Soft",
+      "Subtle",
+      "Outlined"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Fully rounded": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 10
+    },
+    "color/accent/subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill (layer opacity 0.16)",
+      "container: border (layer opacity 0.16)"
+     ],
+     "uses": 40
+    },
+    "color/accent/text": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: text colour"
+     ],
+     "uses": 30
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 20
+    },
+    "color/feedback/danger/border": {
+     "kind": "oblivion",
+     "where": [
+      "container: border (layer opacity 0.4)"
+     ],
+     "uses": 20
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/danger/fill-subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill (layer opacity 0.16)"
+     ],
+     "uses": 20
+    },
+    "color/feedback/danger/text": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: text colour"
+     ],
+     "uses": 30
+    },
+    "color/feedback/info/border": {
+     "kind": "oblivion",
+     "where": [
+      "container: border (layer opacity 0.4)"
+     ],
+     "uses": 20
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/info/fill-subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill (layer opacity 0.16)"
+     ],
+     "uses": 20
+    },
+    "color/feedback/info/text": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: text colour"
+     ],
+     "uses": 30
+    },
+    "color/feedback/success/border": {
+     "kind": "oblivion",
+     "where": [
+      "container: border (layer opacity 0.4)"
+     ],
+     "uses": 20
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/success/fill-subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill (layer opacity 0.16)"
+     ],
+     "uses": 20
+    },
+    "color/feedback/success/text": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: text colour"
+     ],
+     "uses": 30
+    },
+    "color/feedback/warning/border": {
+     "kind": "oblivion",
+     "where": [
+      "container: border (layer opacity 0.4)"
+     ],
+     "uses": 20
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/warning/fill-subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill (layer opacity 0.16)"
+     ],
+     "uses": 20
+    },
+    "color/feedback/warning/text": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: text colour"
+     ],
+     "uses": 30
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: text colour",
+      "container: fill"
+     ],
+     "uses": 80
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "container: border"
+     ],
+     "uses": 40
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 10
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 20
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: text colour",
+      "container: fill"
+     ],
+     "uses": 70
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 560
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 560
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 168
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 112
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom",
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 672
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 112
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 336
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font family"
+     ],
+     "uses": 56
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font size"
+     ],
+     "uses": 56
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font weight"
+     ],
+     "uses": 56
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: line height"
+     ],
+     "uses": 56
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font family"
+     ],
+     "uses": 56
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font size"
+     ],
+     "uses": 56
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font weight"
+     ],
+     "uses": 56
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: line height"
+     ],
+     "uses": 56
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font family"
+     ],
+     "uses": 112
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font size"
+     ],
+     "uses": 112
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: font weight"
+     ],
+     "uses": 112
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: line height"
+     ],
+     "uses": 112
+    },
+    "font-family/font-family": {
+     "kind": "legacy",
+     "where": [
+      "Badge: font family"
+     ],
+     "uses": 56
+    },
+    "font-weight/medium": {
+     "kind": "legacy",
+     "where": [
+      "Badge: font weight"
+     ],
+     "uses": 56
+    }
+   },
+   "issues": [
+    "Uses **legacy variables**: `font-family/font-family`, `font-weight/medium`. Not Oblivion tokens; do not reuse.",
+    "**Double transparency**: `color/accent/subtle`, `color/feedback/danger/border`, `color/feedback/danger/fill-subtle`, `color/feedback/info/border`, `color/feedback/info/fill-subtle`, `color/feedback/success/border`, `color/feedback/success/fill-subtle`, `color/feedback/warning/border`, `color/feedback/warning/fill-subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1).",
+    "56 values without a token, e.g. Badge: text without a style (Inter Medium 8) (56×)."
+   ],
+   "nested": {},
+   "textStyles": {
+    "none:Inter Medium 8": 56,
+    "Oblivion/Label/Medium": 112,
+    "Oblivion/Label/Large": 56,
+    "Oblivion/Body/Large": 56
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 20,
+    "inComponents": {
+     "Pricing plan": 12,
+     "Pricing plans": 6
+    },
+    "pages": {
+     "❖ Pricing plan": 13,
+     "❖ Pricing plans": 6,
+     "❖ Card": 1
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "Appearance": "Filled",
+     "fill": "`color/accent/default`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Appearance": "Filled",
+     "fill": "`color/text/secondary`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Appearance": "Filled",
+     "fill": "`color/feedback/success/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Appearance": "Filled",
+     "fill": "`color/feedback/info/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Appearance": "Filled",
+     "fill": "`color/feedback/warning/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Filled",
+     "fill": "`color/feedback/danger/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Filled",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Soft",
+     "fill": "`color/accent/subtle` @0.16",
+     "border": "—",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Appearance": "Soft",
+     "fill": "`color/surface/hover`",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Appearance": "Soft",
+     "fill": "`color/feedback/success/fill-subtle` @0.16",
+     "border": "—",
+     "text": "`color/feedback/success/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Appearance": "Soft",
+     "fill": "`color/feedback/info/fill-subtle` @0.16",
+     "border": "—",
+     "text": "`color/feedback/info/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Appearance": "Soft",
+     "fill": "`color/feedback/warning/fill-subtle` @0.16",
+     "border": "—",
+     "text": "`color/feedback/warning/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Soft",
+     "fill": "`color/feedback/danger/fill-subtle` @0.16",
+     "border": "—",
+     "text": "`color/feedback/danger/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Soft",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Subtle",
+     "fill": "`color/accent/subtle` @0.16",
+     "border": "`color/accent/subtle` @0.16 (1px)",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Appearance": "Subtle",
+     "fill": "`color/surface/hover`",
+     "border": "`color/surface/hover` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Appearance": "Subtle",
+     "fill": "`color/feedback/success/fill-subtle` @0.16",
+     "border": "`color/feedback/success/border` @0.4 (1px)",
+     "text": "`color/feedback/success/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Appearance": "Subtle",
+     "fill": "`color/feedback/info/fill-subtle` @0.16",
+     "border": "`color/feedback/info/border` @0.4 (1px)",
+     "text": "`color/feedback/info/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Appearance": "Subtle",
+     "fill": "`color/feedback/warning/fill-subtle` @0.16",
+     "border": "`color/feedback/warning/border` @0.4 (1px)",
+     "text": "`color/feedback/warning/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Subtle",
+     "fill": "`color/feedback/danger/fill-subtle` @0.16",
+     "border": "`color/feedback/danger/border` @0.4 (1px)",
+     "text": "`color/feedback/danger/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Subtle",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/accent/subtle` @0.16 (1px)",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/surface/hover` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/feedback/success/border` @0.4 (1px)",
+     "text": "`color/feedback/success/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/feedback/info/border` @0.4 (1px)",
+     "text": "`color/feedback/info/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/feedback/warning/border` @0.4 (1px)",
+     "text": "`color/feedback/warning/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/feedback/danger/border` @0.4 (1px)",
+     "text": "`color/feedback/danger/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Outlined",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

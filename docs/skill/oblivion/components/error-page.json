@@ -1,0 +1,185 @@
+{
+ "component": "Error page",
+ "figmaPage": "❖ Error page",
+ "sets": [
+  {
+   "name": "Error page",
+   "description": "A pre-built error component with OblivionError support.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {
+    "Status code": "404",
+    "Status message": "Page not found",
+    "Error message": "The page you are looking for does not exist."
+   },
+   "properties": {
+    "Status code": {
+     "type": "TEXT",
+     "default": "404"
+    },
+    "Status message": {
+     "type": "TEXT",
+     "default": "Page not found"
+    },
+    "Error message": {
+     "type": "TEXT",
+     "default": "The page you are looking for does not exist."
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: fill"
+     ],
+     "uses": 1
+    },
+    "color/accent/text": {
+     "kind": "oblivion",
+     "where": [
+      "404: text colour"
+     ],
+     "uses": 1
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Page not found: text colour"
+     ],
+     "uses": 1
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "The page you are looking for does not exist.: text colour"
+     ],
+     "uses": 1
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: corner radius"
+     ],
+     "uses": 4
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Content: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Status code + Status message: gap",
+      "Button / Primary: gap"
+     ],
+     "uses": 2
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: padding left",
+      "Button / Primary: padding right"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: padding top",
+      "Button / Primary: padding bottom"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "404: font family",
+      "The page you are looking for does not exist.: font family"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "404: font size",
+      "The page you are looking for does not exist.: font size"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "404: font weight",
+      "The page you are looking for does not exist.: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "404: line height",
+      "The page you are looking for does not exist.: line height"
+     ],
+     "uses": 2
+    },
+    "typography/heading/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Page not found: font family"
+     ],
+     "uses": 1
+    },
+    "typography/heading/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Page not found: font size"
+     ],
+     "uses": 1
+    },
+    "typography/heading/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Page not found: font weight"
+     ],
+     "uses": 1
+    },
+    "typography/heading/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Page not found: line height"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 1
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 2,
+    "Oblivion/Heading/Large": 1
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 6,
+    "inComponents": {},
+    "pages": {
+     "❖ Error page": 6
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

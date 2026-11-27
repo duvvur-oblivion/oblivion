@@ -1,0 +1,94 @@
+{
+ "component": "Tree",
+ "figmaPage": "❖ Tree",
+ "sets": [
+  {
+   "name": "Tree",
+   "description": "A tree view component to display and interact with hierarchical data structures.",
+   "variants": 15,
+   "axes": {
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Intent": [
+     "Neutral",
+     "Accent",
+     "Secondary"
+    ]
+   },
+   "defaults": {
+    "Size": "Extra small",
+    "Intent": "Neutral"
+   },
+   "properties": {
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent",
+      "Secondary"
+     ]
+    }
+   },
+   "tokens": {},
+   "issues": [],
+   "nested": {
+    "Tree item": 150
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 11,
+    "inComponents": {},
+    "pages": {
+     "❖ Tree": 11
+    },
+    "sampled": 15,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

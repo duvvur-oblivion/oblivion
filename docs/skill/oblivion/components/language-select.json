@@ -1,0 +1,41 @@
+{
+ "component": "Language select",
+ "figmaPage": "❖ Language select",
+ "sets": [
+  {
+   "name": "Language select",
+   "description": "Language select (Oblivion). Uses Oblivion tokens only. Code: <LanguageSelect />",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Combobox / Select: gap"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [
+    "1 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Combobox": 1
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 1,
+    "inComponents": {},
+    "pages": {
+     "❖ Language select": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

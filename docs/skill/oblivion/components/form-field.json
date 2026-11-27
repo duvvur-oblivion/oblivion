@@ -1,0 +1,538 @@
+{
+ "component": "Form field",
+ "figmaPage": "❖ Form field",
+ "sets": [
+  {
+   "name": "Form field",
+   "description": "A wrapper for form elements that provides validation and error handling.",
+   "variants": 80,
+   "axes": {
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Input": [
+     "Input",
+     "Textarea",
+     "PinInput",
+     "InputNumber"
+    ],
+    "Orientation": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "Error": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Label": "Label",
+    "Required": true,
+    "Show hint": true,
+    "Hint": "This is a hint",
+    "Show help": true,
+    "Help text": "Help! I need somebody!",
+    "Show description": true,
+    "Description": "This is a description",
+    "Size": "Extra small",
+    "Input": "Input",
+    "Orientation": "Vertical",
+    "Error": "False"
+   },
+   "properties": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    },
+    "Required": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show hint": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Hint": {
+     "type": "TEXT",
+     "default": "This is a hint"
+    },
+    "Show help": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Help text": {
+     "type": "TEXT",
+     "default": "Help! I need somebody!"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "This is a description"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Input": {
+     "type": "VARIANT",
+     "default": "Input",
+     "options": [
+      "Input",
+      "Textarea",
+      "PinInput",
+      "InputNumber"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Vertical",
+     "options": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "Error": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: border",
+      "Text area: border",
+      "Number field: border"
+     ],
+     "uses": 30
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: border",
+      "Text area: border",
+      "Number field: border"
+     ],
+     "uses": 30
+    },
+    "color/feedback/danger/text": {
+     "kind": "oblivion",
+     "where": [
+      "*: text colour",
+      "Help! I need somebody!: text colour"
+     ],
+     "uses": 120
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: fill",
+      "Text area: fill",
+      "Number field: fill"
+     ],
+     "uses": 60
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 80
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: text colour",
+      "This is a description: text colour",
+      "Help! I need somebody!: text colour"
+     ],
+     "uses": 200
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: corner radius",
+      "Text area: corner radius",
+      "Number field: corner radius"
+     ],
+     "uses": 240
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 40
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Number field: gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Input + help: gap",
+      "Code field: gap",
+      "Number field: gap"
+     ],
+     "uses": 114
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Input + help: padding top",
+      "Text field / Outlined: padding top",
+      "Text field / Outlined: padding bottom",
+      "Text area: padding top",
+      "Text area: padding bottom",
+      "Number field: padding top",
+      "Number field: padding bottom"
+     ],
+     "uses": 64
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: padding left",
+      "Text field / Outlined: padding right",
+      "Text area: padding left",
+      "Text area: padding right",
+      "Number field: padding left",
+      "Number field: padding right"
+     ],
+     "uses": 96
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: padding top",
+      "Text field / Outlined: padding bottom",
+      "Text area: padding top",
+      "Text area: padding bottom",
+      "Number field: padding top",
+      "Number field: padding bottom",
+      "Text field / Outlined: padding left",
+      "Text field / Outlined: padding right"
+     ],
+     "uses": 120
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family",
+      "*: font family",
+      "This is a hint: font family",
+      "This is a description: font family",
+      "Help! I need somebody!: font family"
+     ],
+     "uses": 80
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size",
+      "*: font size",
+      "This is a hint: font size",
+      "This is a description: font size",
+      "Help! I need somebody!: font size"
+     ],
+     "uses": 80
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight",
+      "*: font weight",
+      "This is a hint: font weight",
+      "This is a description: font weight",
+      "Help! I need somebody!: font weight"
+     ],
+     "uses": 80
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height",
+      "*: line height",
+      "This is a hint: line height",
+      "This is a description: line height",
+      "Help! I need somebody!: line height"
+     ],
+     "uses": 80
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: font family",
+      "This is a description: font family",
+      "Help! I need somebody!: font family"
+     ],
+     "uses": 96
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: font size",
+      "This is a description: font size",
+      "Help! I need somebody!: font size"
+     ],
+     "uses": 96
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: font weight",
+      "This is a description: font weight",
+      "Help! I need somebody!: font weight"
+     ],
+     "uses": 96
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: line height",
+      "This is a description: line height",
+      "Help! I need somebody!: line height"
+     ],
+     "uses": 96
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: font family",
+      "This is a description: font family",
+      "Help! I need somebody!: font family"
+     ],
+     "uses": 96
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: font size",
+      "This is a description: font size",
+      "Help! I need somebody!: font size"
+     ],
+     "uses": 96
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: font weight",
+      "This is a description: font weight",
+      "Help! I need somebody!: font weight"
+     ],
+     "uses": 96
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a hint: line height",
+      "This is a description: line height",
+      "Help! I need somebody!: line height"
+     ],
+     "uses": 96
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family",
+      "*: font family"
+     ],
+     "uses": 64
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size",
+      "*: font size"
+     ],
+     "uses": 64
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight",
+      "*: font weight"
+     ],
+     "uses": 64
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height",
+      "*: line height"
+     ],
+     "uses": 64
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family",
+      "*: font family"
+     ],
+     "uses": 64
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size",
+      "*: font size"
+     ],
+     "uses": 64
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight",
+      "*: font weight"
+     ],
+     "uses": 64
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height",
+      "*: line height"
+     ],
+     "uses": 64
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "container: gap",
+      "Text field / Outlined: gap"
+     ],
+     "uses": 28
+    }
+   },
+   "issues": [
+    "44 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
+    "2 values without a token, e.g. Input + help: gap 8 without token (2×)."
+   ],
+   "nested": {
+    "Text field": 20,
+    "Text area": 20,
+    "Code field": 20,
+    "Number field": 20
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 64,
+    "Oblivion/Body/Small": 96,
+    "Oblivion/Label/Large": 64,
+    "Oblivion/Body/Medium": 96,
+    "Oblivion/Body/Large": 80
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 97,
+    "inComponents": {
+     "Sign-in form": 3
+    },
+    "pages": {
+     "❖ Form field": 62,
+     "❖ Card": 1,
+     "👋 Welcome": 1,
+     "❖ Sign-in form": 33
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Input": "Input",
+     "Error": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Input": "Textarea",
+     "Error": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Input": "PinInput",
+     "Error": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Input": "InputNumber",
+     "Error": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Input": "Input",
+     "Error": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Input": "Textarea",
+     "Error": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Input": "PinInput",
+     "Error": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Input": "InputNumber",
+     "Error": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

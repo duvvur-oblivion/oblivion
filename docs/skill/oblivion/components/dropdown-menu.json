@@ -1,0 +1,317 @@
+{
+ "component": "Dropdown menu",
+ "figmaPage": "❖ Dropdown menu",
+ "sets": [
+  {
+   "name": "Dropdown menu",
+   "description": "A menu to display actions when clicking on an element.",
+   "variants": 100,
+   "axes": {
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Appearance": [
+     "Button",
+     "Avatar"
+    ],
+    "Alignment": [
+     "Bottom-start",
+     "Top-start",
+     "Right",
+     "Left",
+     "Bottom-end"
+    ],
+    "Show arrow": [
+     "True",
+     "False"
+    ]
+   },
+   "defaults": {
+    "Open": true,
+    "Size": "Extra large",
+    "Appearance": "Button",
+    "Alignment": "Bottom-start",
+    "Show arrow": "True"
+   },
+   "properties": {
+    "Open": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra large",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Button",
+     "options": [
+      "Button",
+      "Avatar"
+     ]
+    },
+    "Alignment": {
+     "type": "VARIANT",
+     "default": "Bottom-start",
+     "options": [
+      "Bottom-start",
+      "Top-start",
+      "Right",
+      "Left",
+      "Bottom-end"
+     ]
+    },
+    "Show arrow": {
+     "type": "VARIANT",
+     "default": "True",
+     "options": [
+      "True",
+      "False"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Container: border",
+      "DropdownMenu: border",
+      "Arrow: fill"
+     ],
+     "uses": 450
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border"
+     ],
+     "uses": 50
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "DropdownMenu: fill",
+      "Button / Neutral: fill"
+     ],
+     "uses": 150
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Dropdown menu item: corner radius",
+      "DropdownMenu: corner radius",
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 5400
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 200
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Dropdown menu item: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 250
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Dropdown menu item: gap",
+      "container: gap",
+      "Button / Neutral: gap",
+      "Avatar + arrow: gap",
+      "Button + arrow: gap"
+     ],
+     "uses": 1092
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Container: padding top",
+      "Container: padding bottom",
+      "Container: padding left",
+      "Container: padding right",
+      "Dropdown menu item: padding left",
+      "Dropdown menu item: padding top",
+      "Dropdown menu item: padding right",
+      "Dropdown menu item: padding bottom"
+     ],
+     "uses": 2572
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 80
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Dropdown menu item: padding left",
+      "Dropdown menu item: padding top",
+      "Dropdown menu item: padding right",
+      "Dropdown menu item: padding bottom",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 3940
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Container: padding left",
+      "Container: padding right"
+     ],
+     "uses": 8
+    }
+   },
+   "issues": [
+    "8 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
+    "7 values without a token, e.g. Button + arrow: gap 8 without token (5×); Avatar + arrow: gap 8 without token (2×)."
+   ],
+   "nested": {
+    "Button": 50,
+    "Dropdown menu item": 1200,
+    "Avatar": 50
+   },
+   "textStyles": {},
+   "effectStyles": {
+    "shadows/drop-shadow-lg": 99,
+    "style?": 1
+   },
+   "usage": {
+    "count": 24,
+    "inComponents": {
+     "Breadcrumb ": 10
+    },
+    "pages": {
+     "❖ Dropdown menu": 4,
+     "❖ Breadcrumb": 20
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Appearance": "Button",
+     "Alignment": "Bottom-start",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Button",
+     "Alignment": "Top-start",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Button",
+     "Alignment": "Right",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Button",
+     "Alignment": "Left",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Button",
+     "Alignment": "Bottom-end",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Avatar",
+     "Alignment": "Bottom-start",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Avatar",
+     "Alignment": "Top-start",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Avatar",
+     "Alignment": "Right",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Avatar",
+     "Alignment": "Left",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Avatar",
+     "Alignment": "Bottom-end",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

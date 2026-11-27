@@ -1,0 +1,104 @@
+{
+ "component": "Card",
+ "figmaPage": "❖ Card",
+ "sets": [
+  {
+   "name": "Card",
+   "description": "Display content in a card with a header, body and footer.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {
+    "Header slot": "Slot",
+    "Body slot": "Slot",
+    "Footer slot": "Slot"
+   },
+   "properties": {
+    "Header slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Body slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Footer slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border",
+      "Body: border"
+     ],
+     "uses": 2
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border"
+     ],
+     "uses": 3
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 1
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 3
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius",
+      "container: corner radius"
+     ],
+     "uses": 16
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Header: padding left",
+      "Header: padding right",
+      "Body: padding left",
+      "Body: padding top",
+      "Body: padding right",
+      "Body: padding bottom",
+      "Footer: padding left",
+      "Footer: padding right"
+     ],
+     "uses": 8
+    }
+   },
+   "issues": [
+    "12 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Slot": 3
+   },
+   "textStyles": {},
+   "effectStyles": {
+    "shadows/drop-shadow": 1
+   },
+   "usage": {
+    "count": 4,
+    "inComponents": {},
+    "pages": {
+     "❖ Card": 4
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

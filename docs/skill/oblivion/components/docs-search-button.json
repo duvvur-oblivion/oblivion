@@ -1,0 +1,92 @@
+{
+ "component": "Docs search button",
+ "figmaPage": "❖ Docs search button",
+ "sets": [
+  {
+   "name": "Docs search button",
+   "description": "A pre-styled Button to open the ContentSearch modal.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: border",
+      "Button / Neutral: border"
+     ],
+     "uses": 3
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: fill",
+      "Button / Neutral: fill"
+     ],
+     "uses": 3
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: corner radius",
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 12
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 1
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: padding left",
+      "Keyboard key: padding right"
+     ],
+     "uses": 4
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [
+    "1 values without a token, e.g. Kbd: gap 4 without token (1×)."
+   ],
+   "nested": {
+    "Button": 1,
+    "Keyboard key": 2
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 7,
+    "inComponents": {
+     "Page aside": 1
+    },
+    "pages": {
+     "❖ Page aside": 7
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

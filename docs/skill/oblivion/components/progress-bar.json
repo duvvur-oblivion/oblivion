@@ -1,0 +1,611 @@
+{
+ "component": "Progress bar",
+ "figmaPage": "❖ Progress bar",
+ "sets": [
+  {
+   "name": "Progress bar",
+   "description": "An indicator showing the progress of a task.",
+   "variants": 490,
+   "axes": {
+    "Intent": [
+     "Accent",
+     "Secondary",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger",
+     "Neutral"
+    ],
+    "Size": [
+     "2x small",
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large",
+     "2x large"
+    ],
+    "Orientation": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "Value": [
+     "0%",
+     "25%",
+     "50%",
+     "75%",
+     "100%"
+    ]
+   },
+   "defaults": {
+    "Show indicator": true,
+    "Intent": "Accent",
+    "Size": "2x small",
+    "Orientation": "Horizontal",
+    "Value": "0%"
+   },
+   "properties": {
+    "Show indicator": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Accent",
+     "options": [
+      "Accent",
+      "Secondary",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger",
+      "Neutral"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "2x small",
+     "options": [
+      "2x small",
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large",
+      "2x large"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "Value": {
+     "type": "VARIANT",
+     "default": "0%",
+     "options": [
+      "0%",
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill"
+     ],
+     "uses": 56
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill"
+     ],
+     "uses": 56
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill"
+     ],
+     "uses": 56
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill"
+     ],
+     "uses": 56
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill"
+     ],
+     "uses": 56
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "BG: fill"
+     ],
+     "uses": 490
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill"
+     ],
+     "uses": 56
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "0%: text colour",
+      "25%: text colour",
+      "50%: text colour",
+      "75%: text colour",
+      "100%: text colour"
+     ],
+     "uses": 490
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill"
+     ],
+     "uses": 56
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "BG: corner radius",
+      "Progress: corner radius"
+     ],
+     "uses": 3528
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 140
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 350
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "0%: font family",
+      "25%: font family",
+      "50%: font family",
+      "75%: font family",
+      "100%: font family"
+     ],
+     "uses": 140
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "0%: font size",
+      "25%: font size",
+      "50%: font size",
+      "75%: font size",
+      "100%: font size"
+     ],
+     "uses": 140
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "0%: font weight",
+      "25%: font weight",
+      "50%: font weight",
+      "75%: font weight",
+      "100%: font weight"
+     ],
+     "uses": 140
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "0%: line height",
+      "25%: line height",
+      "50%: line height",
+      "75%: line height",
+      "100%: line height"
+     ],
+     "uses": 140
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "0%: font family",
+      "25%: font family",
+      "50%: font family",
+      "75%: font family",
+      "100%: font family"
+     ],
+     "uses": 350
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "0%: font size",
+      "25%: font size",
+      "50%: font size",
+      "75%: font size",
+      "100%: font size"
+     ],
+     "uses": 350
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "0%: font weight",
+      "25%: font weight",
+      "50%: font weight",
+      "75%: font weight",
+      "100%: font weight"
+     ],
+     "uses": 350
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "0%: line height",
+      "25%: line height",
+      "50%: line height",
+      "75%: line height",
+      "100%: line height"
+     ],
+     "uses": 350
+    }
+   },
+   "issues": [],
+   "nested": {},
+   "textStyles": {
+    "Oblivion/Body/Small": 350,
+    "Oblivion/Body/Medium": 140
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 0,
+    "inComponents": {},
+    "pages": {},
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "Value": "0%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Value": "0%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Value": "0%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Value": "0%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Value": "0%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Value": "0%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Value": "0%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Value": "25%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Value": "25%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Value": "25%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Value": "25%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Value": "25%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Value": "25%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Value": "25%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Value": "50%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Value": "50%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Value": "50%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Value": "50%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Value": "50%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Value": "50%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Value": "50%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Value": "75%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Value": "75%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Value": "75%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Value": "75%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Value": "75%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Value": "75%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Value": "75%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Value": "100%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Value": "100%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Value": "100%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Value": "100%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Value": "100%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Value": "100%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Value": "100%",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

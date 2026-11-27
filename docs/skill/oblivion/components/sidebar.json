@@ -1,0 +1,224 @@
+{
+ "component": "Sidebar",
+ "figmaPage": "❖ Sidebar",
+ "sets": [
+  {
+   "name": "Sidebar",
+   "description": "A resizable and collapsible sidebar to display in a dashboard.",
+   "variants": 5,
+   "axes": {
+    "Mode": [
+     "Sidebar",
+     "Modal",
+     "Slideover",
+     "Drawer"
+    ],
+    "Collapsible": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Header slot": "Oblivion Logo",
+    "Mode": "Sidebar",
+    "Collapsible": "False"
+   },
+   "properties": {
+    "Header slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Oblivion Logo"
+    },
+    "Mode": {
+     "type": "VARIANT",
+     "default": "Sidebar",
+     "options": [
+      "Sidebar",
+      "Modal",
+      "Slideover",
+      "Drawer"
+     ]
+    },
+    "Collapsible": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border",
+      "Footer: border",
+      "Header: border"
+     ],
+     "uses": 7
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "Slideover: fill"
+     ],
+     "uses": 2
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "Bottom sheet: fill"
+     ],
+     "uses": 1
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 1
+    },
+    "dimension/20": {
+     "kind": "oblivion",
+     "where": [
+      "Header: padding top",
+      "Header: padding bottom"
+     ],
+     "uses": 2
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius",
+      "container: corner radius"
+     ],
+     "uses": 20
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Header: gap"
+     ],
+     "uses": 6
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Header: padding left",
+      "Header: padding right",
+      "Default: padding left",
+      "Default: padding right",
+      "Body: padding left",
+      "Body: padding right"
+     ],
+     "uses": 8
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Default: padding left",
+      "Default: padding right",
+      "Footer: padding left",
+      "Footer: padding right"
+     ],
+     "uses": 8
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Default: padding top",
+      "Default: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Footer: padding top",
+      "Footer: padding bottom"
+     ],
+     "uses": 26
+    }
+   },
+   "issues": [
+    "9 values without a token, e.g. Oblivion Logo: gap 5.8333330154418945 without token (3×); Header: padding 16 16 16 16 without token (2×); Top: gap 16 without token (2×); Oblivion Logo: gap 7 without token (1×); Bottom sheet: padding 200 0 0 0 without token (1×)."
+   ],
+   "nested": {
+    "Oblivion Logo": 4,
+    "Search button": 2,
+    "Navigation menu": 6,
+    "Button": 4,
+    "Bottom sheet": 1
+   },
+   "textStyles": {},
+   "effectStyles": {
+    "shadows/drop-shadow-lg": 2
+   },
+   "usage": {
+    "count": 9,
+    "inComponents": {},
+    "pages": {
+     "❖ Sidebar": 9
+    },
+    "sampled": 5,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Mode": "Sidebar",
+     "Collapsible": "False",
+     "fill": "—",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Sidebar",
+     "Collapsible": "True",
+     "fill": "—",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Modal",
+     "Collapsible": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "—",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Mode": "Slideover",
+     "Collapsible": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Mode": "Drawer",
+     "Collapsible": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

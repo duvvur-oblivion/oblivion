@@ -1,0 +1,164 @@
+{
+ "component": "Table of contents",
+ "figmaPage": "❖ Table of contents",
+ "sets": [
+  {
+   "name": "Table of contents",
+   "description": "Table of contents (Oblivion). Properties: Breakpoint (Desktop, Mobile); Title. Uses Oblivion tokens only. Code: <TableOfContents />",
+   "variants": 2,
+   "axes": {
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ]
+   },
+   "defaults": {
+    "Title": "On this page",
+    "Breakpoint": "Desktop"
+   },
+   "properties": {
+    "Title": {
+     "type": "TEXT",
+     "default": "On this page"
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 1
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 1
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "On this page: text colour"
+     ],
+     "uses": 2
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Bottom: gap"
+     ],
+     "uses": 3
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Divider: gap",
+      "Page links: gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Title: gap"
+     ],
+     "uses": 2
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 4
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Title: padding top",
+      "Title: padding bottom"
+     ],
+     "uses": 4
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "On this page: font family"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "On this page: font size"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "On this page: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "On this page: line height"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Content toc item": 8,
+    "Divider": 2,
+    "Page links": 2,
+    "arrow-up": 1
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 2
+   },
+   "effectStyles": {
+    "raw:1": 1
+   },
+   "usage": {
+    "count": 10,
+    "inComponents": {},
+    "pages": {
+     "❖ Table of contents": 10
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

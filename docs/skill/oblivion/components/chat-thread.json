@@ -1,0 +1,49 @@
+{
+ "component": "Chat thread",
+ "figmaPage": "❖ Chat thread",
+ "sets": [
+  {
+   "name": "Chat thread",
+   "description": "Chat thread (Oblivion). Uses Oblivion tokens only. Code: <ChatThread />",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Chat message: gap"
+     ],
+     "uses": 4
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Chat message: padding bottom"
+     ],
+     "uses": 4
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Chat message": 4
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 11,
+    "inComponents": {
+     "Assistant panel": 2
+    },
+    "pages": {
+     "❖ Chat thread": 2,
+     "❖ Assistant panel": 9
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

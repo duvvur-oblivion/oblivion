@@ -1,0 +1,288 @@
+{
+ "component": "Side sheet",
+ "figmaPage": "❖ Side sheet",
+ "sets": [
+  {
+   "name": "Side sheet",
+   "description": "A dialog that slides in from any side of the screen.",
+   "variants": 8,
+   "axes": {
+    "Appearance": [
+     "Right",
+     "Left",
+     "Top",
+     "Bottom"
+    ],
+    "Show overlay": [
+     "True",
+     "False"
+    ]
+   },
+   "defaults": {
+    "Body slot": "Slot",
+    "Footer slot": "Slot",
+    "Appearance": "Bottom",
+    "Show overlay": "True"
+   },
+   "properties": {
+    "Body slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Footer slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Bottom",
+     "options": [
+      "Right",
+      "Left",
+      "Top",
+      "Bottom"
+     ]
+    },
+    "Show overlay": {
+     "type": "VARIANT",
+     "default": "True",
+     "options": [
+      "True",
+      "False"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Header: border",
+      "Footer: border"
+     ],
+     "uses": 16
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border"
+     ],
+     "uses": 16
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Slideover: fill"
+     ],
+     "uses": 8
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill",
+      "container: fill"
+     ],
+     "uses": 20
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Title: text colour"
+     ],
+     "uses": 8
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description.: text colour"
+     ],
+     "uses": 8
+    },
+    "dimension/20": {
+     "kind": "oblivion",
+     "where": [
+      "Header: padding top",
+      "Header: padding bottom"
+     ],
+     "uses": 16
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 64
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 32
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Title and description: gap"
+     ],
+     "uses": 8
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 8
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Header: padding left",
+      "Header: padding right",
+      "Body: padding left",
+      "Body: padding top",
+      "Body: padding right",
+      "Body: padding bottom",
+      "Footer: padding left",
+      "Footer: padding right"
+     ],
+     "uses": 64
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Footer: padding top",
+      "Footer: padding bottom"
+     ],
+     "uses": 16
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 32
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font family"
+     ],
+     "uses": 8
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font size"
+     ],
+     "uses": 8
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font weight"
+     ],
+     "uses": 8
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Title: line height"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description.: font family"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description.: font size"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description.: font weight"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description.: line height"
+     ],
+     "uses": 8
+    }
+   },
+   "issues": [
+    "2 values without a token, e.g. container: padding 0 0 384 0 without token (1×); container: padding 384 0 0 0 without token (1×)."
+   ],
+   "nested": {
+    "Button": 8,
+    "Slot": 16
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 8,
+    "Oblivion/Body/Medium": 8
+   },
+   "effectStyles": {
+    "shadows/drop-shadow-lg": 8
+   },
+   "usage": {
+    "count": 15,
+    "inComponents": {
+     "Header": 2
+    },
+    "pages": {
+     "❖ Side sheet": 12,
+     "❖ Header": 3
+    },
+    "sampled": 8,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Right",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Left",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Top",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Bottom",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

@@ -1,0 +1,84 @@
+{
+ "component": "Previous and next links",
+ "figmaPage": "❖ Previous and next links",
+ "sets": [
+  {
+   "name": "Previous and next links",
+   "description": "Previous and next links (Oblivion). Uses Oblivion tokens only. Code: <PreviousAndNextLinks />",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Content surround item: border",
+      "container: border"
+     ],
+     "uses": 3
+    },
+    "dimension/40": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top"
+     ],
+     "uses": 1
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Content surround item: corner radius"
+     ],
+     "uses": 8
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Content surround item: gap"
+     ],
+     "uses": 2
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Content surround item: padding top",
+      "Content surround item: padding bottom"
+     ],
+     "uses": 4
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Content surround item: padding left",
+      "Content surround item: padding right"
+     ],
+     "uses": 4
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Content surround item": 2
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 6,
+    "inComponents": {},
+    "pages": {
+     "❖ Previous and next links": 6
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

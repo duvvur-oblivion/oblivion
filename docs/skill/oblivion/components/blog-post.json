@@ -1,0 +1,569 @@
+{
+ "component": "Blog post",
+ "figmaPage": "❖ Blog post",
+ "sets": [
+  {
+   "name": "Blog post",
+   "description": "A customizable article to display in a blog.",
+   "variants": 40,
+   "axes": {
+    "Appearance": [
+     "Outlined",
+     "Soft",
+     "Subtle",
+     "Ghost",
+     "Naked"
+    ],
+    "State": [
+     "Default",
+     "Hover"
+    ],
+    "Orientation": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "Author": [
+     "Multiple",
+     "One"
+    ]
+   },
+   "defaults": {
+    "Title": "Introducing Oblivion Icon v1",
+    "Description": "Discover Oblivion Icon v1 - a modern, versatile, and customizable icon solution for your Oblivion projects.",
+    "Show description": true,
+    "Show badge": true,
+    "Show date": true,
+    "Date": "Nov 25, 2024",
+    "Show authors": true,
+    "Show image": true,
+    "Appearance": "Outlined",
+    "State": "Default",
+    "Orientation": "Vertical",
+    "Author": "Multiple"
+   },
+   "properties": {
+    "Title": {
+     "type": "TEXT",
+     "default": "Introducing Oblivion Icon v1"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Discover Oblivion Icon v1 - a modern, versatile, and customizable icon solution for your Oblivion projects."
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show badge": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show date": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Date": {
+     "type": "TEXT",
+     "default": "Nov 25, 2024"
+    },
+    "Show authors": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show image": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Outlined",
+     "options": [
+      "Outlined",
+      "Soft",
+      "Subtle",
+      "Ghost",
+      "Naked"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Hover"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Vertical",
+     "options": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "Author": {
+     "type": "VARIANT",
+     "default": "Multiple",
+     "options": [
+      "Multiple",
+      "One"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: fill"
+     ],
+     "uses": 40
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 12
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 4
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 14
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 8
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Introducing Oblivion Icon v1: text colour"
+     ],
+     "uses": 40
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Nov 25, 2024: text colour"
+     ],
+     "uses": 40
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Discover Oblivion Icon v1 - a modern, versatile, and customizable icon solution for your Oblivion projects.: text colour"
+     ],
+     "uses": 40
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius",
+      "Image: corner radius"
+     ],
+     "uses": 208
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: corner radius"
+     ],
+     "uses": 160
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 20
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: gap",
+      "Title and description: gap"
+     ],
+     "uses": 80
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Date + badge: gap",
+      "Identity: gap"
+     ],
+     "uses": 60
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Content: padding top",
+      "Content: padding bottom",
+      "Content: padding left",
+      "Content: padding right"
+     ],
+     "uses": 120
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: padding top",
+      "Badge: padding bottom"
+     ],
+     "uses": 80
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar group: padding top",
+      "Identity: padding top"
+     ],
+     "uses": 40
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Date + badge: padding bottom",
+      "Badge: padding left",
+      "Badge: padding right"
+     ],
+     "uses": 120
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Discover Oblivion Icon v1 - a modern, versatile, and customizable icon solution for your Oblivion projects.: font family"
+     ],
+     "uses": 40
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Discover Oblivion Icon v1 - a modern, versatile, and customizable icon solution for your Oblivion projects.: font size"
+     ],
+     "uses": 40
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Discover Oblivion Icon v1 - a modern, versatile, and customizable icon solution for your Oblivion projects.: font weight"
+     ],
+     "uses": 40
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Discover Oblivion Icon v1 - a modern, versatile, and customizable icon solution for your Oblivion projects.: line height"
+     ],
+     "uses": 40
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Nov 25, 2024: font family"
+     ],
+     "uses": 40
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Nov 25, 2024: font size"
+     ],
+     "uses": 40
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Nov 25, 2024: font weight"
+     ],
+     "uses": 40
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Nov 25, 2024: line height"
+     ],
+     "uses": 40
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Introducing Oblivion Icon v1: font family"
+     ],
+     "uses": 40
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Introducing Oblivion Icon v1: font size"
+     ],
+     "uses": 40
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Introducing Oblivion Icon v1: font weight"
+     ],
+     "uses": 40
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Introducing Oblivion Icon v1: line height"
+     ],
+     "uses": 40
+    }
+   },
+   "issues": [
+    "40 values without a token, e.g. Image: image fill (40×)."
+   ],
+   "nested": {
+    "Badge": 40,
+    "Avatar group": 20,
+    "Identity": 20
+   },
+   "textStyles": {
+    "Oblivion/Body/Medium": 40,
+    "Oblivion/Heading/Small": 40,
+    "Oblivion/Body/Large": 40
+   },
+   "effectStyles": {
+    "shadows/drop-shadow-lg": 14
+   },
+   "usage": {
+    "count": 104,
+    "inComponents": {
+     "Blog posts": 24
+    },
+    "pages": {
+     "❖ Blog posts": 70,
+     "❖ Blog post": 29,
+     "❖ Page card": 5
+    },
+    "sampled": 40,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Author": "Multiple",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "State": "Default",
+     "Author": "Multiple",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Author": "Multiple",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Author": "Multiple",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "State": "Default",
+     "Author": "Multiple",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "State": "Hover",
+     "Author": "Multiple",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Ghost",
+     "State": "Hover",
+     "Author": "Multiple",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "State": "Hover",
+     "Author": "Multiple",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "State": "Hover",
+     "Author": "Multiple",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "State": "Hover",
+     "Author": "Multiple",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Author": "One",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "State": "Default",
+     "Author": "One",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Author": "One",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Author": "One",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "State": "Default",
+     "Author": "One",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "State": "Hover",
+     "Author": "One",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Ghost",
+     "State": "Hover",
+     "Author": "One",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "State": "Hover",
+     "Author": "One",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "State": "Hover",
+     "Author": "One",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "State": "Hover",
+     "Author": "One",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

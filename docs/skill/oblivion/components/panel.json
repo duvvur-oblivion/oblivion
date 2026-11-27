@@ -1,0 +1,168 @@
+{
+ "component": "Panel",
+ "figmaPage": "❖ Panel",
+ "sets": [
+  {
+   "name": "Panel",
+   "description": "A resizable panel to display in a dashboard.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {
+    "Show body": true,
+    "Show footer": true,
+    "Show header": true,
+    "Body slot": "Slot",
+    "Footer slot": "Slot",
+    "Title": "Inbox"
+   },
+   "properties": {
+    "Show body": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show footer": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show header": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Body slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Footer slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Inbox"
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border",
+      "Header: border"
+     ],
+     "uses": 2
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border"
+     ],
+     "uses": 2
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: text colour"
+     ],
+     "uses": 1
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 8
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 4
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Header: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 2
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Header: padding left",
+      "Header: padding right",
+      "Container: padding left",
+      "Container: padding top",
+      "Container: padding right",
+      "Container: padding bottom"
+     ],
+     "uses": 6
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 4
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: font family"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: font size"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: font weight"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: line height"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 1,
+    "Slot": 2
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 1
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 9,
+    "inComponents": {},
+    "pages": {
+     "❖ Panel": 9
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

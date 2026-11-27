@@ -1,0 +1,581 @@
+{
+ "component": "Toast",
+ "figmaPage": "❖ Toast",
+ "sets": [
+  {
+   "name": "Toast",
+   "description": "A succinct message to provide information or feedback to the user.",
+   "variants": 168,
+   "axes": {
+    "Intent": [
+     "Accent",
+     "Secondary",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger",
+     "Neutral"
+    ],
+    "Leading content": [
+     "Icon",
+     "None",
+     "Avatar"
+    ],
+    "Show description": [
+     "True",
+     "False"
+    ],
+    "Show actions": [
+     "False",
+     "True"
+    ],
+    "Progress": [
+     "100",
+     "0"
+    ]
+   },
+   "defaults": {
+    "Title": "Notification",
+    "Description": "This is a notification",
+    "Leading icon": "tick-circle / Style=Linear",
+    "Intent": "Accent",
+    "Leading content": "None",
+    "Show description": "True",
+    "Show actions": "False",
+    "Progress": "100"
+   },
+   "properties": {
+    "Title": {
+     "type": "TEXT",
+     "default": "Notification"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "This is a notification"
+    },
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "tick-circle / Style=Linear"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Accent",
+     "options": [
+      "Accent",
+      "Secondary",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger",
+      "Neutral"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "None",
+     "options": [
+      "Icon",
+      "None",
+      "Avatar"
+     ]
+    },
+    "Show description": {
+     "type": "VARIANT",
+     "default": "True",
+     "options": [
+      "True",
+      "False"
+     ]
+    },
+    "Show actions": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    },
+    "Progress": {
+     "type": "VARIANT",
+     "default": "100",
+     "options": [
+      "100",
+      "0"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill",
+      "Button / Primary: fill"
+     ],
+     "uses": 18
+    },
+    "color/accent/subtle": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: border (layer opacity 0.16)"
+     ],
+     "uses": 6
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 168
+    },
+    "color/border/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill"
+     ],
+     "uses": 12
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border"
+     ],
+     "uses": 90
+    },
+    "color/feedback/danger/border": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Danger: border (layer opacity 0.4)"
+     ],
+     "uses": 6
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill",
+      "Button / Danger: fill"
+     ],
+     "uses": 18
+    },
+    "color/feedback/info/border": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Info: border (layer opacity 0.4)"
+     ],
+     "uses": 6
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill",
+      "Button / Info: fill"
+     ],
+     "uses": 18
+    },
+    "color/feedback/success/border": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Success: border (layer opacity 0.4)"
+     ],
+     "uses": 6
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill",
+      "Button / Success: fill"
+     ],
+     "uses": 18
+    },
+    "color/feedback/warning/border": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Warning: border (layer opacity 0.4)"
+     ],
+     "uses": 6
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill",
+      "Button / Warning: fill"
+     ],
+     "uses": 18
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "Button / Neutral: fill"
+     ],
+     "uses": 216
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Secondary: border"
+     ],
+     "uses": 6
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 6
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 42
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Notification: text colour"
+     ],
+     "uses": 168
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Progress: fill",
+      "Button / Secondary: fill"
+     ],
+     "uses": 18
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "This is a notification: text colour"
+     ],
+     "uses": 84
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 672
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius",
+      "Button / Primary: corner radius",
+      "Button / Secondary: corner radius",
+      "Button / Success: corner radius",
+      "Button / Info: corner radius",
+      "Button / Warning: corner radius",
+      "Button / Danger: corner radius"
+     ],
+     "uses": 1344
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 224
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Title + Description: gap",
+      "Title + description: gap",
+      "Ttitle + Description: gap"
+     ],
+     "uses": 252
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Actions + Icon: gap",
+      "Icon + Content: gap",
+      "Content: gap",
+      "Avatar + Content: gap",
+      "Icon + Title: gap",
+      "Avatar + Title: gap",
+      "Icon + title: gap",
+      "Avatar + title: gap"
+     ],
+     "uses": 182
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Actions: gap",
+      "Button / Primary: gap",
+      "Button / Secondary: gap",
+      "Button / Success: gap",
+      "Button / Info: gap",
+      "Button / Warning: gap",
+      "Button / Danger: gap"
+     ],
+     "uses": 252
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 672
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding top",
+      "container: padding right",
+      "container: padding bottom"
+     ],
+     "uses": 672
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Button / Primary: padding left",
+      "Button / Primary: padding right",
+      "Button / Secondary: padding left",
+      "Button / Secondary: padding right",
+      "Button / Success: padding left",
+      "Button / Success: padding right"
+     ],
+     "uses": 336
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Primary: padding top",
+      "Button / Primary: padding bottom",
+      "Button / Secondary: padding top",
+      "Button / Secondary: padding bottom",
+      "Button / Success: padding top",
+      "Button / Success: padding bottom"
+     ],
+     "uses": 336
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a notification: font family"
+     ],
+     "uses": 84
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a notification: font size"
+     ],
+     "uses": 84
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a notification: font weight"
+     ],
+     "uses": 84
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a notification: line height"
+     ],
+     "uses": 84
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Notification: font family"
+     ],
+     "uses": 168
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Notification: font size"
+     ],
+     "uses": 168
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Notification: font weight"
+     ],
+     "uses": 168
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Notification: line height"
+     ],
+     "uses": 168
+    }
+   },
+   "issues": [
+    "**Double transparency**: `color/accent/subtle`, `color/feedback/danger/border`, `color/feedback/info/border`, `color/feedback/success/border`, `color/feedback/warning/border` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1).",
+    "49 values without a token, e.g. container: gap 12 without token (35×); Content: gap 12 without token (14×)."
+   ],
+   "nested": {
+    "tick-circle": 56,
+    "Button": 336,
+    "Avatar": 56
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 168,
+    "Oblivion/Body/Medium": 84
+   },
+   "effectStyles": {
+    "shadows/drop-shadow-lg": 168
+   },
+   "usage": {
+    "count": 18,
+    "inComponents": {},
+    "pages": {
+     "❖ Toast": 18
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "Progress": "100",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Progress": "100",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Progress": "100",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Progress": "100",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Progress": "100",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Progress": "100",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Progress": "100",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (mixedpx)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Progress": "0",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Progress": "0",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Progress": "0",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Progress": "0",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Progress": "0",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Progress": "0",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Progress": "0",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "shadows/drop-shadow-lg",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

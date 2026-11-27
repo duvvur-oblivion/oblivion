@@ -1,0 +1,254 @@
+{
+ "component": "Chat composer",
+ "figmaPage": "❖ Chat composer",
+ "sets": [
+  {
+   "name": "Chat composer",
+   "description": "Chat composer (Oblivion). Properties: Appearance (Naked, Outlined, Soft, Subtle); Show header; Show footer; Show leading; Chat prompt submit; Text. Uses Oblivion tokens only. Code: <ChatComposer />",
+   "variants": 4,
+   "axes": {
+    "Appearance": [
+     "Outlined",
+     "Soft",
+     "Subtle",
+     "Naked"
+    ]
+   },
+   "defaults": {
+    "Show header": false,
+    "Show footer": false,
+    "Show leading": false,
+    "Chat prompt submit": "ButtonPrimary / ◆ Variant=Solid, 📏 Size=xs, 🚦 State=Default, ◆ Slot=Icon, 👁️ Square=True",
+    "Text": "Type your message here...",
+    "Appearance": "Outlined"
+   },
+   "properties": {
+    "Show header": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show footer": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show leading": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Chat prompt submit": {
+     "type": "INSTANCE_SWAP",
+     "default": "ButtonPrimary / ◆ Variant=Solid, 📏 Size=xs, 🚦 State=Default, ◆ Slot=Icon, 👁️ Square=True"
+    },
+    "Text": {
+     "type": "TEXT",
+     "default": "Type your message here..."
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Outlined",
+     "options": [
+      "Outlined",
+      "Soft",
+      "Subtle",
+      "Naked"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 2
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border"
+     ],
+     "uses": 12
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 1
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 2
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 12
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "text: text colour"
+     ],
+     "uses": 4
+    },
+    "dimension/36": {
+     "kind": "oblivion",
+     "where": [
+      "textarea: padding right"
+     ],
+     "uses": 4
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 16
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 48
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "HeaderSlot: gap",
+      "textarea: gap"
+     ],
+     "uses": 12
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 8
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 8
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "text: font family"
+     ],
+     "uses": 4
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "text: font size"
+     ],
+     "uses": 4
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "text: font weight"
+     ],
+     "uses": 4
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "text: line height"
+     ],
+     "uses": 4
+    },
+    "missing": {
+     "kind": "legacy",
+     "where": [
+      "ChatPromptSubmit: fill"
+     ],
+     "uses": 4
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "ChatPromptSubmit: gap",
+      "ChatPromptSubmit: padding left",
+      "ChatPromptSubmit: padding top",
+      "ChatPromptSubmit: padding right",
+      "ChatPromptSubmit: padding bottom"
+     ],
+     "uses": 20
+    }
+   },
+   "issues": [
+    "36 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
+    "Uses **legacy variables**: `missing`. Not Oblivion tokens; do not reuse."
+   ],
+   "nested": {
+    "Slot": 12,
+    "ButtonPrimary": 4
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 4
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 48,
+    "inComponents": {
+     "Assistant panel": 2
+    },
+    "pages": {
+     "❖ Assistant panel": 9,
+     "❖ Chat composer": 39
+    },
+    "sampled": 4,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Outlined",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

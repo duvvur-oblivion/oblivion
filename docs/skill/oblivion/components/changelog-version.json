@@ -1,0 +1,422 @@
+{
+ "component": "Changelog version",
+ "figmaPage": "❖ Changelog version",
+ "sets": [
+  {
+   "name": "Changelog version",
+   "description": "A customizable article to display in a changelog.",
+   "variants": 2,
+   "axes": {
+    "Indicator": [
+     "True",
+     "False"
+    ]
+   },
+   "defaults": {
+    "Show badge": true,
+    "Show date": true,
+    "Show image": true,
+    "Show body": true,
+    "Show actions": false,
+    "Show authors": true,
+    "Show footer": true,
+    "Show meta": true,
+    "Title": "Announcing Oblivion 4.0",
+    "Description": "Oblivion 4.0 is here! A thoughtful evolution focused on developer experience, with better project organization, smarter data fetching, and improved type safety.",
+    "Date": " July 15, 2025",
+    "Indicator": "True"
+   },
+   "properties": {
+    "Show badge": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show date": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show image": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show body": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show actions": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show authors": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show footer": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show meta": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Announcing Oblivion 4.0"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Oblivion 4.0 is here! A thoughtful evolution focused on developer experience, with better project organization, smarter data fetching, and improved type safety."
+    },
+    "Date": {
+     "type": "TEXT",
+     "default": " July 15, 2025"
+    },
+    "Indicator": {
+     "type": "VARIANT",
+     "default": "True",
+     "options": [
+      "True",
+      "False"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "dotInner: fill"
+     ],
+     "uses": 1
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "footer: border",
+      "dot: border"
+     ],
+     "uses": 3
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border"
+     ],
+     "uses": 2
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "dot: fill"
+     ],
+     "uses": 1
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "badge: fill"
+     ],
+     "uses": 2
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "title: text colour"
+     ],
+     "uses": 2
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "date: text colour",
+      "Oblivion 4.0 is here! 🎉 After a year of real-world testing, we're excited to announce the official release of Oblivion 4. This is a stability-focused major release, introducing a few thoughtful breaking changes in order to improve development experience. If you've been following along, you'll recognize many of these features and changes — and if you're new to them, we hope you'll welcome them. 🔥 What's new? Oblivion 4 is all about making your development experience smoother: Cleaner project organization with the new app/ directory structure Smarter data fetching - we've taken the opportunity to address some inconsistencies and improve performance with the data layer Better TypeScript support with project-based separation between the different contexts in your project - app code, server code, shared/ folder, and configuration Faster CLI and development with adoption of internal sockets and a faster CLI Why these features in particular? Mostly because these kind of improvements have required making changes that are technically breaking.: textRangeFills",
+      "Oblivion 4.0 is here! 🎉 After a year of real-world testing, we're excited to announce the official release of Oblivion 4. This is a stability-focused major release, introducing a few thoughtful breaking changes in order to improve development experience. If you've been following along, you'll recognize many of these features and changes — and if you're new to them, we hope you'll welcome them. 🔥 What's new? Oblivion 4 is all about making your development experience smoother: Cleaner project organization with the new app/ directory structure Smarter data fetching - we've taken the opportunity to address some inconsistencies and improve performance with the data layer Better TypeScript support with project-based separation between the different contexts in your project - app code, server code, shared/ folder, and configuration Faster CLI and development with adoption of internal sockets and a faster CLI Why these features in particular? Mostly because these kind of improvements have required making changes that are technically breaking.: text colour"
+     ],
+     "uses": 6
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "description: text colour"
+     ],
+     "uses": 2
+    },
+    "dimension/16": {
+     "kind": "oblivion",
+     "where": [
+      "dot: width",
+      "dot: height"
+     ],
+     "uses": 2
+    },
+    "dimension/20": {
+     "kind": "oblivion",
+     "where": [
+      "imageWrapper: padding top",
+      "body: padding bottom",
+      "footer: padding top"
+     ],
+     "uses": 6
+    },
+    "dimension/8": {
+     "kind": "oblivion",
+     "where": [
+      "dotInner: width",
+      "dotInner: height"
+     ],
+     "uses": 2
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "image: corner radius"
+     ],
+     "uses": 8
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "badge: corner radius",
+      "Slot: corner radius"
+     ],
+     "uses": 16
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "dot: corner radius"
+     ],
+     "uses": 4
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "badge: gap"
+     ],
+     "uses": 2
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "authors: gap"
+     ],
+     "uses": 2
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "meta: gap",
+      "indicator: gap"
+     ],
+     "uses": 3
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Identity: gap"
+     ],
+     "uses": 6
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "badge: padding top",
+      "badge: padding bottom",
+      "description: padding top"
+     ],
+     "uses": 6
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "body: padding top"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "meta: padding bottom",
+      "badge: padding left",
+      "badge: padding right",
+      "authors: padding top",
+      "authors: padding bottom"
+     ],
+     "uses": 10
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "description: font family"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "description: font size"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "description: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "description: line height"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "date: font family"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "date: font size"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "date: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "date: line height"
+     ],
+     "uses": 2
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "title: font family"
+     ],
+     "uses": 2
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "title: font size"
+     ],
+     "uses": 2
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "title: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "title: line height"
+     ],
+     "uses": 2
+    },
+    "font-family/font-family": {
+     "kind": "legacy",
+     "where": [
+      "Oblivion 4.0 is here! 🎉 After a year of real-world testing, we're excited to announce the official release of Oblivion 4. This is a stability-focused major release, introducing a few thoughtful breaking changes in order to improve development experience. If you've been following along, you'll recognize many of these features and changes — and if you're new to them, we hope you'll welcome them. 🔥 What's new? Oblivion 4 is all about making your development experience smoother: Cleaner project organization with the new app/ directory structure Smarter data fetching - we've taken the opportunity to address some inconsistencies and improve performance with the data layer Better TypeScript support with project-based separation between the different contexts in your project - app code, server code, shared/ folder, and configuration Faster CLI and development with adoption of internal sockets and a faster CLI Why these features in particular? Mostly because these kind of improvements have required making changes that are technically breaking.: font family"
+     ],
+     "uses": 2
+    },
+    "font-size/text-base": {
+     "kind": "legacy",
+     "where": [
+      "Oblivion 4.0 is here! 🎉 After a year of real-world testing, we're excited to announce the official release of Oblivion 4. This is a stability-focused major release, introducing a few thoughtful breaking changes in order to improve development experience. If you've been following along, you'll recognize many of these features and changes — and if you're new to them, we hope you'll welcome them. 🔥 What's new? Oblivion 4 is all about making your development experience smoother: Cleaner project organization with the new app/ directory structure Smarter data fetching - we've taken the opportunity to address some inconsistencies and improve performance with the data layer Better TypeScript support with project-based separation between the different contexts in your project - app code, server code, shared/ folder, and configuration Faster CLI and development with adoption of internal sockets and a faster CLI Why these features in particular? Mostly because these kind of improvements have required making changes that are technically breaking.: font size"
+     ],
+     "uses": 2
+    },
+    "font-weight/normal": {
+     "kind": "legacy",
+     "where": [
+      "Oblivion 4.0 is here! 🎉 After a year of real-world testing, we're excited to announce the official release of Oblivion 4. This is a stability-focused major release, introducing a few thoughtful breaking changes in order to improve development experience. If you've been following along, you'll recognize many of these features and changes — and if you're new to them, we hope you'll welcome them. 🔥 What's new? Oblivion 4 is all about making your development experience smoother: Cleaner project organization with the new app/ directory structure Smarter data fetching - we've taken the opportunity to address some inconsistencies and improve performance with the data layer Better TypeScript support with project-based separation between the different contexts in your project - app code, server code, shared/ folder, and configuration Faster CLI and development with adoption of internal sockets and a faster CLI Why these features in particular? Mostly because these kind of improvements have required making changes that are technically breaking.: font weight"
+     ],
+     "uses": 2
+    },
+    "line-height/text-base": {
+     "kind": "legacy",
+     "where": [
+      "Oblivion 4.0 is here! 🎉 After a year of real-world testing, we're excited to announce the official release of Oblivion 4. This is a stability-focused major release, introducing a few thoughtful breaking changes in order to improve development experience. If you've been following along, you'll recognize many of these features and changes — and if you're new to them, we hope you'll welcome them. 🔥 What's new? Oblivion 4 is all about making your development experience smoother: Cleaner project organization with the new app/ directory structure Smarter data fetching - we've taken the opportunity to address some inconsistencies and improve performance with the data layer Better TypeScript support with project-based separation between the different contexts in your project - app code, server code, shared/ folder, and configuration Faster CLI and development with adoption of internal sockets and a faster CLI Why these features in particular? Mostly because these kind of improvements have required making changes that are technically breaking.: line height"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [
+    "Uses **legacy variables**: `font-family/font-family`, `font-size/text-base`, `font-weight/normal`, `line-height/text-base`. Not Oblivion tokens; do not reuse.",
+    "10 values without a token, e.g. description: gap 10 without token (2×); imageWrapper: gap 10 without token (2×); image: image fill (2×); body: gap 10 without token (2×); dot: padding 4 4 4 4 without token (1×)."
+   ],
+   "nested": {
+    "Badge": 2,
+    "Identity": 6,
+    "Slot": 2
+   },
+   "textStyles": {
+    "Oblivion/Body/Medium": 2,
+    "Oblivion/Heading/Small": 2,
+    "Oblivion/Body/Large": 2,
+    "mixed": 2
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 16,
+    "inComponents": {
+     "Changelog versions": 6
+    },
+    "pages": {
+     "❖ Changelog version": 7,
+     "❖ Changelog versions": 9
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Indicator": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Indicator": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

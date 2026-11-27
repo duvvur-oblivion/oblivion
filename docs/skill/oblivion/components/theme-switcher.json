@@ -1,0 +1,109 @@
+{
+ "component": "Theme switcher",
+ "figmaPage": "❖ Theme switcher",
+ "sets": [
+  {
+   "name": "Theme switcher / Select",
+   "description": "A Select to switch between system, dark & light mode.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Combobox / Select: gap"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [
+    "1 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Combobox": 1
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 1,
+    "inComponents": {},
+    "pages": {
+     "❖ Theme switcher": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  },
+  {
+   "name": "Theme switcher / Switch",
+   "description": "Theme switcher / Switch (Oblivion). Properties: Color mode (Dark, Light). Uses Oblivion tokens only. Code: <ThemeSwitcher />",
+   "variants": 2,
+   "axes": {
+    "Color mode": [
+     "Light",
+     "Dark"
+    ]
+   },
+   "defaults": {
+    "Color mode": "Light"
+   },
+   "properties": {
+    "Color mode": {
+     "type": "VARIANT",
+     "default": "Light",
+     "options": [
+      "Light",
+      "Dark"
+     ]
+    }
+   },
+   "tokens": {
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Switch: gap"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [
+    "2 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Switch": 2
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 1,
+    "inComponents": {},
+    "pages": {
+     "❖ Theme switcher": 1
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Color mode": "Light",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Color mode": "Dark",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

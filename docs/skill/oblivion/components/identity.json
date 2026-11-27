@@ -1,0 +1,309 @@
+{
+ "component": "Identity",
+ "figmaPage": "❖ Identity",
+ "sets": [
+  {
+   "name": "Identity",
+   "description": "Identity: an avatar with a name and an optional description (role, email). Horizontal or vertical. Code: <Identity name=\"Alex Morgan\" description=\"Product designer\" size=\"medium\" />",
+   "variants": 36,
+   "axes": {
+    "Size": [
+     "3x small",
+     "2x small",
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large",
+     "2x large",
+     "3x large"
+    ],
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "Show status": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Name": "John Doe",
+    "Description": "Software Engineer",
+    "Show description": true,
+    "Size": "3x small",
+    "Orientation": "Horizontal",
+    "Show status": "False"
+   },
+   "properties": {
+    "Name": {
+     "type": "TEXT",
+     "default": "John Doe"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Software Engineer"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "3x small",
+     "options": [
+      "3x small",
+      "2x small",
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large",
+      "2x large",
+      "3x large"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    },
+    "Show status": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: text colour"
+     ],
+     "uses": 36
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: text colour"
+     ],
+     "uses": 36
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 144
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Name + description: gap"
+     ],
+     "uses": 8
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 16
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Name + description: gap"
+     ],
+     "uses": 24
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font family",
+      "Software Engineer: font family"
+     ],
+     "uses": 20
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font size",
+      "Software Engineer: font size"
+     ],
+     "uses": 20
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font weight",
+      "Software Engineer: font weight"
+     ],
+     "uses": 20
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: line height",
+      "Software Engineer: line height"
+     ],
+     "uses": 20
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: font family"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: font size"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: font weight"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: line height"
+     ],
+     "uses": 8
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: font family"
+     ],
+     "uses": 20
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: font size"
+     ],
+     "uses": 20
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: font weight"
+     ],
+     "uses": 20
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Software Engineer: line height"
+     ],
+     "uses": 20
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font family"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font size"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font weight"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: line height"
+     ],
+     "uses": 8
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font family"
+     ],
+     "uses": 16
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font size"
+     ],
+     "uses": 16
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: font weight"
+     ],
+     "uses": 16
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "John Doe: line height"
+     ],
+     "uses": 16
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Avatar": 36
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 16,
+    "Oblivion/Body/Small": 20,
+    "Oblivion/Label/Large": 8,
+    "Oblivion/Body/Medium": 8,
+    "Oblivion/Body/Large": 20
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 104,
+    "inComponents": {
+     "Blog post": 20,
+     "Table body item": 1,
+     "Changelog versions": 14,
+     "Changelog version": 6
+    },
+    "pages": {
+     "❖ Identity": 19,
+     "❖ Blog post": 21,
+     "FOUNDATIONS": 1,
+     "❖ Changelog version": 27,
+     "❖ Changelog versions": 21,
+     "❖ Chat message": 1,
+     "❖ Chat composer": 1,
+     "❖ Page columns": 13
+    },
+    "sampled": 36,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

@@ -1,0 +1,1101 @@
+{
+ "component": "Number field",
+ "figmaPage": "❖ Number field",
+ "sets": [
+  {
+   "name": "Number field",
+   "description": "Input numerical values with a customizable range.",
+   "variants": 690,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Accent",
+     "Danger"
+    ],
+    "Appearance": [
+     "Outlined",
+     "Soft",
+     "Ghost",
+     "None",
+     "Subtle"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Focused"
+    ],
+    "Highlight": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Show placeholder": true,
+    "Placeholder": "0",
+    "Completed": false,
+    "Completed text": "0",
+    "Intent": "Neutral",
+    "Appearance": "Outlined",
+    "Size": "Extra small",
+    "Orientation": "Horizontal",
+    "State": "Default",
+    "Highlight": "False"
+   },
+   "properties": {
+    "Show placeholder": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Placeholder": {
+     "type": "TEXT",
+     "default": "0"
+    },
+    "Completed": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Completed text": {
+     "type": "TEXT",
+     "default": "0"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent",
+      "Danger"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Outlined",
+     "options": [
+      "Outlined",
+      "Soft",
+      "Ghost",
+      "None",
+      "Subtle"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Focused"
+     ]
+    },
+    "Highlight": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 110
+    },
+    "color/border/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 108
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 120
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 110
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 150
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 2
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 90
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 270
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "0: text colour"
+     ],
+     "uses": 690
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius",
+      "Button / Neutral: corner radius",
+      "Button / Primary: corner radius",
+      "Button / Danger: corner radius"
+     ],
+     "uses": 8280
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Button / Neutral: gap",
+      "Button / Primary: gap",
+      "Button / Danger: gap"
+     ],
+     "uses": 414
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Button / Neutral: gap",
+      "Button / Primary: gap",
+      "Button / Danger: gap"
+     ],
+     "uses": 1656
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom",
+      "Button / Primary: padding left",
+      "Button / Primary: padding top"
+     ],
+     "uses": 1380
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 1104
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom",
+      "Button / Primary: padding left",
+      "Button / Primary: padding top"
+     ],
+     "uses": 5796
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "0: font family"
+     ],
+     "uses": 414
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "0: font size"
+     ],
+     "uses": 414
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "0: font weight"
+     ],
+     "uses": 414
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "0: line height"
+     ],
+     "uses": 414
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "0: font family"
+     ],
+     "uses": 276
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "0: font size"
+     ],
+     "uses": 276
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "0: font weight"
+     ],
+     "uses": 276
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "0: line height"
+     ],
+     "uses": 276
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 1380
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 276,
+    "Oblivion/Body/Medium": 414
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 18,
+    "inComponents": {
+     "Form field": 4
+    },
+    "pages": {
+     "❖ Number field": 12,
+     "❖ Form field": 6
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Soft",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "None",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Soft",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "None",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Soft",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "None",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/inverse` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Soft",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/inverse` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "—",
+     "border": "`color/border/inverse` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "None",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "—",
+     "border": "`color/border/inverse` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/inverse` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Soft",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/raised`",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "—",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "None",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "—",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Outlined",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Soft",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/raised`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Ghost",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "—",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "None",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "—",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Subtle",
+     "State": "Default",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Outlined",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Soft",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Ghost",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "None",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Subtle",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Outlined",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Soft",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Ghost",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "None",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Subtle",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Outlined",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Soft",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Ghost",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "None",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Subtle",
+     "State": "Disabled",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Outlined",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/inverse` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Soft",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Ghost",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Subtle",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/inverse` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Outlined",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Soft",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Ghost",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Subtle",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Outlined",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/feedback/danger/fill` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Soft",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Ghost",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Subtle",
+     "State": "Focused",
+     "Highlight": "False",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Outlined",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/inverse` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Soft",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/inverse` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Ghost",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/inverse` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Subtle",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/inverse` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Outlined",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Soft",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Ghost",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Subtle",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Outlined",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/feedback/danger/fill` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Soft",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Ghost",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Subtle",
+     "State": "Focused",
+     "Highlight": "True",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

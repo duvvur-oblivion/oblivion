@@ -1,0 +1,129 @@
+{
+ "component": "Color picker",
+ "figmaPage": "❖ Color picker",
+ "sets": [
+  {
+   "name": "Color picker",
+   "description": "A component to select a color.",
+   "variants": 10,
+   "axes": {
+    "Size": [
+     "Extra large",
+     "Large",
+     "Medium",
+     "Small",
+     "Extra small"
+    ],
+    "State": [
+     "Default",
+     "Disabled"
+    ]
+   },
+   "defaults": {
+    "Size": "Extra small",
+    "State": "Default"
+   },
+   "properties": {
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra large",
+      "Large",
+      "Medium",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Picker: fill"
+     ],
+     "uses": 10
+    },
+    "palette/green/84": {
+     "kind": "oblivion",
+     "where": [
+      "ColorPicker: fill",
+      "Picker: fill"
+     ],
+     "uses": 20
+    },
+    "palette/neutral/100": {
+     "kind": "oblivion",
+     "where": [
+      "Picker: border"
+     ],
+     "uses": 20
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "ColorPicker: corner radius"
+     ],
+     "uses": 40
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Picker: corner radius",
+      "Range: corner radius"
+     ],
+     "uses": 120
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 10
+    }
+   },
+   "issues": [
+    "40 values without a token, e.g. ColorPicker: gradient_linear fill (30×); Range: gradient_linear fill (10×)."
+   ],
+   "nested": {},
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 9,
+    "inComponents": {},
+    "pages": {
+     "❖ Color picker": 9
+    },
+    "sampled": 10,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 0.75
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

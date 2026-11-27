@@ -1,0 +1,70 @@
+{
+ "component": "Accordion",
+ "figmaPage": "❖ Accordion",
+ "sets": [
+  {
+   "name": "Accordion",
+   "description": "A stacked set of collapsible panels.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Collapsible_panel: border",
+      "container: border"
+     ],
+     "uses": 6
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Collapsible_panel: fill",
+      "container: fill"
+     ],
+     "uses": 6
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 4
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Collapsible_panel: padding left",
+      "Collapsible_panel: padding top",
+      "Collapsible_panel: padding right",
+      "Collapsible_panel: padding bottom"
+     ],
+     "uses": 20
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Collapsible_panel": 5
+   },
+   "textStyles": {},
+   "effectStyles": {
+    "shadows/drop-shadow": 1
+   },
+   "usage": {
+    "count": 12,
+    "inComponents": {},
+    "pages": {
+     "❖ Accordion": 7,
+     "❖ FAQ": 2,
+     "👋 Welcome": 1,
+     "❖ Footer columns": 2
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

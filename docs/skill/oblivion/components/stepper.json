@@ -1,0 +1,652 @@
+{
+ "component": "Stepper",
+ "figmaPage": "❖ Stepper",
+ "sets": [
+  {
+   "name": "Stepper",
+   "description": "A set of steps that are used to indicate progress through a multi-step process.",
+   "variants": 210,
+   "axes": {
+    "Intent": [
+     "Accent",
+     "Neutral",
+     "Secondary",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Step": [
+     "1",
+     "2",
+     "3"
+    ],
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ]
+   },
+   "defaults": {
+    "Title1": "Address",
+    "Description1": "Add your address here",
+    "Show description": true,
+    "Title2": "Address",
+    "Title3": "Address",
+    "Description2": "Add your address here",
+    "Description3": "Add your address here",
+    "Intent": "Accent",
+    "Size": "Extra small",
+    "Step": "1",
+    "Orientation": "Horizontal"
+   },
+   "properties": {
+    "Title1": {
+     "type": "TEXT",
+     "default": "Address"
+    },
+    "Description1": {
+     "type": "TEXT",
+     "default": "Add your address here"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title2": {
+     "type": "TEXT",
+     "default": "Address"
+    },
+    "Title3": {
+     "type": "TEXT",
+     "default": "Address"
+    },
+    "Description2": {
+     "type": "TEXT",
+     "default": "Add your address here"
+    },
+    "Description3": {
+     "type": "TEXT",
+     "default": "Add your address here"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Accent",
+     "options": [
+      "Accent",
+      "Neutral",
+      "Secondary",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Step": {
+     "type": "VARIANT",
+     "default": "1",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Stepper_Item: fill",
+      "Separator: fill"
+     ],
+     "uses": 94
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Stepper_Item: fill",
+      "Separator: fill"
+     ],
+     "uses": 95
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Stepper_Item: fill",
+      "Separator: fill"
+     ],
+     "uses": 95
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Stepper_Item: fill",
+      "Separator: fill"
+     ],
+     "uses": 95
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Stepper_Item: fill",
+      "Separator: fill"
+     ],
+     "uses": 95
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Separator: fill"
+     ],
+     "uses": 176
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Stepper_Item: fill",
+      "Separator: fill"
+     ],
+     "uses": 95
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Stepper_Item: fill"
+     ],
+     "uses": 210
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Address: text colour",
+      "Stepper_Item: fill",
+      "Separator: fill"
+     ],
+     "uses": 725
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: text colour"
+     ],
+     "uses": 630
+    },
+    "dimension/20": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 21
+    },
+    "dimension/28": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 21
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Stepper_Item: corner radius",
+      "Separator: corner radius"
+     ],
+     "uses": 4200
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 21
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 21
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Step1: gap",
+      "Step2: gap",
+      "Step3: gap",
+      "container: gap"
+     ],
+     "uses": 147
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Step1: gap",
+      "Step2: gap",
+      "Step3: gap"
+     ],
+     "uses": 252
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Step1: gap",
+      "Step2: gap",
+      "Step3: gap"
+     ],
+     "uses": 252
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font family",
+      "Address: font family"
+     ],
+     "uses": 378
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font size",
+      "Address: font size"
+     ],
+     "uses": 378
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font weight",
+      "Address: font weight"
+     ],
+     "uses": 378
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: line height",
+      "Address: line height"
+     ],
+     "uses": 378
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font family"
+     ],
+     "uses": 126
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font size"
+     ],
+     "uses": 126
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font weight"
+     ],
+     "uses": 126
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: line height"
+     ],
+     "uses": 126
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font family"
+     ],
+     "uses": 252
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font size"
+     ],
+     "uses": 252
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: font weight"
+     ],
+     "uses": 252
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Add your address here: line height"
+     ],
+     "uses": 252
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font family"
+     ],
+     "uses": 126
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font size"
+     ],
+     "uses": 126
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font weight"
+     ],
+     "uses": 126
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Address: line height"
+     ],
+     "uses": 126
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font family"
+     ],
+     "uses": 126
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font size"
+     ],
+     "uses": 126
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font weight"
+     ],
+     "uses": 126
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Address: line height"
+     ],
+     "uses": 126
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font family"
+     ],
+     "uses": 252
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font size"
+     ],
+     "uses": 252
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Address: font weight"
+     ],
+     "uses": 252
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Address: line height"
+     ],
+     "uses": 252
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Stepper_Item": 630
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 252,
+    "Oblivion/Body/Small": 252,
+    "Oblivion/Label/Large": 126,
+    "Oblivion/Body/Medium": 126,
+    "Oblivion/Body/Large": 378,
+    "Oblivion/Heading/Small": 126
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 2,
+    "inComponents": {},
+    "pages": {
+     "❖ Stepper": 2
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "Step": "1",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Step": "1",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Step": "1",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Step": "1",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Step": "1",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Step": "1",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Step": "1",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Step": "2",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Step": "2",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Step": "2",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Step": "2",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Step": "2",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Step": "2",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Step": "2",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Step": "3",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Step": "3",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Step": "3",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Step": "3",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Step": "3",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Step": "3",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Step": "3",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

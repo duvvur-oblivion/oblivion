@@ -1,0 +1,448 @@
+{
+ "component": "Call-to-action section",
+ "figmaPage": "❖ Call-to-action section",
+ "sets": [
+  {
+   "name": "Call-to-action section",
+   "description": "A call to action section to display in your pages.",
+   "variants": 40,
+   "axes": {
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ],
+    "Appearance": [
+     "Naked",
+     "Outlined",
+     "Filled",
+     "Soft",
+     "Subtle"
+    ],
+    "Orientation": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "Reverse": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Title": "Trusted and supported by our amazing community",
+    "Description": "We've built a strong, lasting partnership. Their trust is \nour driving force, propelling us towards shared success.",
+    "Show description": true,
+    "Show links": true,
+    "Show slot": true,
+    "Slot": "Slot",
+    "Breakpoint": "Desktop",
+    "Appearance": "Naked",
+    "Orientation": "Vertical",
+    "Reverse": "False"
+   },
+   "properties": {
+    "Title": {
+     "type": "TEXT",
+     "default": "Trusted and supported by our amazing community"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "We've built a strong, lasting partnership. Their trust is \nour driving force, propelling us towards shared success."
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show links": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Naked",
+     "options": [
+      "Naked",
+      "Outlined",
+      "Filled",
+      "Soft",
+      "Subtle"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Vertical",
+     "options": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "Reverse": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 16
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border",
+      "Slot: border"
+     ],
+     "uses": 80
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "Trusted and supported by our amazing community: text colour"
+     ],
+     "uses": 16
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill",
+      "container: fill"
+     ],
+     "uses": 48
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 16
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill",
+      "Slot: fill"
+     ],
+     "uses": 80
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "We've built a strong, lasting partnership. Their trust is our driving force, propelling us towards shared success.: text colour"
+     ],
+     "uses": 8
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted and supported by our amazing community: text colour"
+     ],
+     "uses": 32
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "We've built a strong, lasting partnership. Their trust is our driving force, propelling us towards shared success.: text colour"
+     ],
+     "uses": 16
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "We've built a strong, lasting partnership. Their trust is our driving force, propelling us towards shared success.: text colour"
+     ],
+     "uses": 16
+    },
+    "dimension/64": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 60
+    },
+    "dimension/96": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 40
+    },
+    "radius/card": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 160
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 160
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 320
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Content: gap",
+      "container: gap"
+     ],
+     "uses": 60
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Title and description: gap"
+     ],
+     "uses": 40
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Links: gap"
+     ],
+     "uses": 40
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 80
+    },
+    "space/inset/3x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 40
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 40
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 160
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 160
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "We've built a strong, lasting partnership. Their trust is our driving force, propelling us towards shared success.: font family"
+     ],
+     "uses": 40
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "We've built a strong, lasting partnership. Their trust is our driving force, propelling us towards shared success.: font size"
+     ],
+     "uses": 40
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "We've built a strong, lasting partnership. Their trust is our driving force, propelling us towards shared success.: font weight"
+     ],
+     "uses": 40
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "We've built a strong, lasting partnership. Their trust is our driving force, propelling us towards shared success.: line height"
+     ],
+     "uses": 40
+    },
+    "typography/heading/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted and supported by our amazing community: font family"
+     ],
+     "uses": 40
+    },
+    "typography/heading/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted and supported by our amazing community: font size"
+     ],
+     "uses": 40
+    },
+    "typography/heading/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted and supported by our amazing community: font weight"
+     ],
+     "uses": 40
+    },
+    "typography/heading/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Trusted and supported by our amazing community: line height"
+     ],
+     "uses": 40
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 80,
+    "Slot": 40
+   },
+   "textStyles": {
+    "Oblivion/Heading/Large": 40,
+    "Oblivion/Body/Large": 40
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 24,
+    "inComponents": {},
+    "pages": {
+     "❖ Call-to-action section": 24
+    },
+    "sampled": 40,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Naked",
+     "Reverse": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Reverse": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Reverse": "False",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "Reverse": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Reverse": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Reverse": "True",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "Reverse": "True",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Reverse": "True",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "Reverse": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Reverse": "False",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

@@ -1,0 +1,160 @@
+{
+ "component": "Button group",
+ "figmaPage": "❖ Button group",
+ "sets": [
+  {
+   "name": "Button group",
+   "description": "Group multiple button-like elements together.",
+   "variants": 20,
+   "axes": {
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Appearance": [
+     "Buttons",
+     "Input + button"
+    ],
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ]
+   },
+   "defaults": {
+    "Size": "Extra small",
+    "Appearance": "Buttons",
+    "Orientation": "Horizontal"
+   },
+   "properties": {
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Buttons",
+     "options": [
+      "Buttons",
+      "Input + button"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border"
+     ],
+     "uses": 35
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 35
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 60
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 7
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 28
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 14
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 56
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 70
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 35,
+    "Input": 10
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 15,
+    "inComponents": {},
+    "pages": {
+     "❖ Button group": 15
+    },
+    "sampled": 20,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Buttons",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Input + button",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

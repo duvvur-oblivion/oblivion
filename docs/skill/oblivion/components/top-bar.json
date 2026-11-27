@@ -1,0 +1,193 @@
+{
+ "component": "Top bar",
+ "figmaPage": "❖ Top bar",
+ "sets": [
+  {
+   "name": "Top bar",
+   "description": "A responsive navbar to display in a dashboard.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {
+    "Title": "Inbox",
+    "Show badge": true,
+    "Show default slot": true,
+    "Show right slot": true,
+    "Default slot": "Slot",
+    "Right slot": "Slot"
+   },
+   "properties": {
+    "Title": {
+     "type": "TEXT",
+     "default": "Inbox"
+    },
+    "Show badge": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show default slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show right slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Default slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Right slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    }
+   },
+   "tokens": {
+    "color/accent/subtle": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: fill (layer opacity 0.16)",
+      "Badge: border (layer opacity 0.16)"
+     ],
+     "uses": 2
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 1
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border"
+     ],
+     "uses": 2
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: text colour"
+     ],
+     "uses": 1
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 8
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius",
+      "Badge: corner radius"
+     ],
+     "uses": 8
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "LeftSlot: gap",
+      "Button / Neutral: gap",
+      "Slots: gap"
+     ],
+     "uses": 3
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 2
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: padding top",
+      "Badge: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom",
+      "Badge: padding left",
+      "Badge: padding right"
+     ],
+     "uses": 6
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: font family"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: font size"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: font weight"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Inbox: line height"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [
+    "**Double transparency**: `color/accent/subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1)."
+   ],
+   "nested": {
+    "Button": 1,
+    "Badge": 1,
+    "Slot": 2
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 1
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 9,
+    "inComponents": {},
+    "pages": {
+     "❖ Top bar": 9
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

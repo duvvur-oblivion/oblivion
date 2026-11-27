@@ -1,0 +1,228 @@
+{
+ "component": "Command palette",
+ "figmaPage": "❖ Command palette",
+ "sets": [
+  {
+   "name": "Command palette",
+   "description": "A command palette to search and execute commands with full-text search.",
+   "variants": 3,
+   "axes": {
+    "Open": [
+     "Drawer",
+     "Modal",
+     "Default"
+    ]
+   },
+   "defaults": {
+    "Open": "Modal"
+   },
+   "properties": {
+    "Open": {
+     "type": "VARIANT",
+     "default": "Modal",
+     "options": [
+      "Drawer",
+      "Modal",
+      "Default"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Plain: border",
+      "Container1: border",
+      "CommandPalette: border",
+      "Drawer: border",
+      "container: border"
+     ],
+     "uses": 10
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "CommandPalette: fill",
+      "Drawer: fill",
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Drawer: fill"
+     ],
+     "uses": 1
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 6
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 4
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Command palette item: corner radius",
+      "Button / Neutral: corner radius",
+      "Text field / Plain: corner radius"
+     ],
+     "uses": 156
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Plain: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 5
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Container1: padding left",
+      "Container1: padding top",
+      "Container1: padding right",
+      "Container1: padding bottom",
+      "Container2: padding left",
+      "Container2: padding top",
+      "Container2: padding right",
+      "Container2: padding bottom"
+     ],
+     "uses": 20
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Plain: padding left",
+      "Text field / Plain: padding right"
+     ],
+     "uses": 6
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Command palette item: padding left",
+      "Command palette item: padding top",
+      "Command palette item: padding right",
+      "Command palette item: padding bottom",
+      "Title: padding left",
+      "Title: padding top",
+      "Title: padding right",
+      "Title: padding bottom"
+     ],
+     "uses": 182
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family"
+     ],
+     "uses": 6
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size"
+     ],
+     "uses": 6
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight"
+     ],
+     "uses": 6
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height"
+     ],
+     "uses": 6
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Drawer: padding top",
+      "Drawer: padding bottom"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [
+    "48 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Text field": 3,
+    "Command palette item": 36,
+    "Button": 2
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 6
+   },
+   "effectStyles": {
+    "shadows/drop-shadow-sm": 1,
+    "shadows/drop-shadow": 1
+   },
+   "usage": {
+    "count": 15,
+    "inComponents": {
+     "Docs search": 1,
+     "Search dialog": 1
+    },
+    "pages": {
+     "❖ Command palette": 10,
+     "❖ Docs search": 2,
+     "❖ Search dialog": 2,
+     "❖ Popover": 1
+    },
+    "sampled": 3,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Open": "Drawer",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Open": "Modal",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Open": "Default",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

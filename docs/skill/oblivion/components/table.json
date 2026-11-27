@@ -1,0 +1,297 @@
+{
+ "component": "Table",
+ "figmaPage": "❖ Table",
+ "sets": [
+  {
+   "name": "Table",
+   "description": "A responsive table element to display data in rows and columns.",
+   "variants": 3,
+   "axes": {
+    "Appearance": [
+     "Default",
+     "Empty State 1",
+     "Empty State 2"
+    ]
+   },
+   "defaults": {
+    "Show header slot": true,
+    "Show input": true,
+    "Show footer slot": true,
+    "Show indicator": true,
+    "Appearance": "Default"
+   },
+   "properties": {
+    "Show header slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show input": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show footer slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show indicator": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Empty State 1",
+      "Empty State 2"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Table body item: border",
+      "container: border",
+      "Table: border"
+     ],
+     "uses": 56
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Table head item: border",
+      "Text field / Outlined: border"
+     ],
+     "uses": 13
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "Text field / Outlined: fill"
+     ],
+     "uses": 6
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 1
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "No items.: text colour"
+     ],
+     "uses": 2
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "0 of 20 row(s) selected.: text colour"
+     ],
+     "uses": 3
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius",
+      "Text field / Outlined: corner radius",
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 28
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Pagination: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Table: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Table body item: gap"
+     ],
+     "uses": 40
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Table: gap"
+     ],
+     "uses": 1
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Table body item: padding left",
+      "Table body item: padding top",
+      "Table body item: padding bottom",
+      "Table body item: padding right",
+      "Table head item: padding top",
+      "Table head item: padding bottom",
+      "Table head item: padding left",
+      "Table head item: padding right"
+     ],
+     "uses": 256
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: padding left",
+      "Text field / Outlined: padding right"
+     ],
+     "uses": 6
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Outlined: padding top",
+      "Text field / Outlined: padding bottom",
+      "Table head item: padding left",
+      "Table head item: padding right",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 10
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "0 of 20 row(s) selected.: font family"
+     ],
+     "uses": 3
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "0 of 20 row(s) selected.: font size"
+     ],
+     "uses": 3
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "0 of 20 row(s) selected.: font weight"
+     ],
+     "uses": 3
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "0 of 20 row(s) selected.: line height"
+     ],
+     "uses": 3
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "No items.: font family"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "No items.: font size"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "No items.: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "No items.: line height"
+     ],
+     "uses": 2
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Combobox / Select: gap"
+     ],
+     "uses": 3
+    }
+   },
+   "issues": [
+    "6 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+   ],
+   "nested": {
+    "Text field": 3,
+    "Combobox": 3,
+    "Table head item": 10,
+    "Table body item": 50,
+    "Pagination": 3,
+    "data": 1,
+    "Button": 1
+   },
+   "textStyles": {
+    "Oblivion/Body/Medium": 3,
+    "Oblivion/Label/Large": 2
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 17,
+    "inComponents": {},
+    "pages": {
+     "👋 Welcome": 1,
+     "❖ Table": 16
+    },
+    "sampled": 3,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Default",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/tertiary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Empty State 1",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Empty State 2",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}

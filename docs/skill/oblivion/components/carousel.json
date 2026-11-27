@@ -1,0 +1,198 @@
+{
+ "component": "Carousel",
+ "figmaPage": "❖ Carousel",
+ "sets": [
+  {
+   "name": "Carousel",
+   "description": "A carousel with motion and swipe built using Embla.",
+   "variants": 12,
+   "axes": {
+    "Appearance": [
+     "Default",
+     "Single",
+     "Fade"
+    ],
+    "Dots position": [
+     "Bottom",
+     "Top"
+    ],
+    "Previous and next position": [
+     "Center",
+     "Top",
+     "Bottom"
+    ]
+   },
+   "defaults": {
+    "Show pagination": true,
+    "Show previous and next": true,
+    "Appearance": "Default",
+    "Dots position": "Bottom",
+    "Previous and next position": "Center"
+   },
+   "properties": {
+    "Show pagination": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show previous and next": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Single",
+      "Fade"
+     ]
+    },
+    "Dots position": {
+     "type": "VARIANT",
+     "default": "Bottom",
+     "options": [
+      "Bottom",
+      "Top"
+     ]
+    },
+    "Previous and next position": {
+     "type": "VARIANT",
+     "default": "Center",
+     "options": [
+      "Center",
+      "Top",
+      "Bottom"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border",
+      "Button / Neutral: border"
+     ],
+     "uses": 84
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 24
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 60
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 240
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 96
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Pagination: gap"
+     ],
+     "uses": 6
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 12
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Carousel: gap"
+     ],
+     "uses": 12
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Carousel indicators: gap",
+      "Carousel + prev/next: gap"
+     ],
+     "uses": 18
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 24
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 96
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 24,
+    "Slot": 60,
+    "Carousel indicators": 12
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 17,
+    "inComponents": {},
+    "pages": {
+     "❖ Carousel": 17
+    },
+    "sampled": 12,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Single",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Fade",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+}
