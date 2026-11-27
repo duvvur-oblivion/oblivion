@@ -7375,10 +7375,12 @@ function v28Anchor(t) { var a = t, p = t.parent; while (p && p.type !== 'PAGE') 
 function v28HasComp(n) { return n.type === 'COMPONENT' || n.type === 'COMPONENT_SET' || !!(n.findOne && n.findOne(function (c) { return c.type === 'COMPONENT' || c.type === 'COMPONENT_SET' })) }
 function v28Sections(page) {
   var texts = page.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) { return !v28InComp(t) })
-  var pills = texts.filter(function (t) { return /tokens\s*-\s*light\s*\/\s*dark/i.test(t.characters) }).map(v28Anchor)
-  var sentences = texts.filter(function (t) { return /used in light and dark mode/i.test(t.characters) })
+  var pills = texts.filter(function (t) { return /tokens[^a-z]{0,6}light[^a-z]{0,4}dark/i.test(t.characters) }).map(v28Anchor)
+  var sentences = texts.filter(function (t) { return /light and dark mode/i.test(t.characters) })
+  if (!pills.length) pills = sentences.slice()
   var tags = texts.filter(function (t) { var c = t.characters.trim(); return c === 'Light' || c === 'Dark' }).map(v28Anchor)
   var out = [], used = {}
+  out.debug = { pills: pills.length, sentences: sentences.length, tags: tags.length, pillText: pills.slice(0, 2).map(function (p) { return p.name }) }
   pills.forEach(function (pill) {
     if (used[pill.id]) return; used[pill.id] = 1
     // smallest ancestor of the pill that also holds a Light and a Dark tag
@@ -7414,6 +7416,7 @@ async function v28Page(pageId, apply, progress) {
   R.removedSections = []
   try {
     var secs = v28Sections(page)
+    R.found = secs.debug
     secs.forEach(function (s) {
       R.removedSections.push({ in: s.box.name, items: s.remove.map(function (r) { return r.type + ' · ' + r.name + ' (' + Math.round(r.width) + '×' + Math.round(r.height) + ')' }), note: s.why })
       if (apply) s.remove.forEach(function (r) { try { if (!r.removed) r.remove() } catch (e) { R.failed.push('remove ' + r.name + ': ' + e.message) } })
