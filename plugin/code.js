@@ -7190,8 +7190,10 @@ function v27Lca(a, b) { var s = {}, p = a; while (p) { s[p.id] = 1; p = p.parent
 function v27Contains(anc, n) { var p = n; while (p) { if (p === anc) return true; p = p.parent } return false }
 // A. the Light / Dark demo rows on one page
 function v27Rows(page) {
-  var tags = page.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) { var c = t.characters.trim(); return (c === 'Light' || c === 'Dark') && !v27Inside(t) })
-  var lights = tags.filter(function (t) { return t.characters.trim() === 'Light' }), darks = tags.filter(function (t) { return t.characters.trim() === 'Dark' })
+  function inComp(n) { var p = n.parent; while (p && p.type !== 'PAGE') { if (p.type === 'COMPONENT' || p.type === 'COMPONENT_SET') return true; p = p.parent } return false }
+  function anchor(t) { var a = t, p = t.parent; while (p && p.type !== 'PAGE') { if (p.type === 'INSTANCE') a = p; p = p.parent } return a }
+  var tags = page.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) { var c = t.characters.trim(); return (c === 'Light' || c === 'Dark') && !inComp(t) }).map(function (t) { var a = anchor(t); a.__tag = t.characters.trim(); return a })
+  var lights = tags.filter(function (t) { return t.__tag === 'Light' }), darks = tags.filter(function (t) { return t.__tag === 'Dark' })
   var rows = []
   lights.forEach(function (L) {
     // the Dark tag that belongs with this Light tag: the closest one below it
@@ -7203,8 +7205,14 @@ function v27Rows(page) {
     var host = sec; for (var up = 0; up < 3 && host.parent && host.parent.type !== 'PAGE'; up++) host = host.parent
     if (!host.findOne(function (t) { return t.type === 'TEXT' && /light\s*\/\s*dark|light and dark/i.test(t.characters) })) return
     var db = D.absoluteBoundingBox
-    var inst = sec.findAll(function (n) { return n.type === 'INSTANCE' && !v27Inside(n) && n.visible !== false })
-    var right = inst.filter(function (n) { var b = n.absoluteBoundingBox; return b && b.x > lb.x + lb.width })
+    var tagIds = {}; tags.forEach(function (t) { tagIds[t.id] = 1 })
+    var inst = [], right = []
+    for (var climb = 0; climb < 5; climb++) {
+      inst = sec.findAll(function (n) { if (n.type !== 'INSTANCE' || n.visible === false || tagIds[n.id] || inComp(n)) return false; var p = n.parent; while (p && p !== sec) { if (p.type === 'INSTANCE') return false; p = p.parent } return true })
+      right = inst.filter(function (n) { var b = n.absoluteBoundingBox; return b && b.x > lb.x + lb.width && b.y + b.height / 2 >= lb.y - 12 && b.y < db.y + 600 })
+      if (right.length || !sec.parent || sec.parent.type === 'PAGE') break
+      sec = sec.parent
+    }
     var lightRow = right.filter(function (n) { var b = n.absoluteBoundingBox; return b.y + b.height / 2 >= lb.y - 12 && b.y + b.height / 2 < db.y - 12 })
     var darkRow = right.filter(function (n) { var b = n.absoluteBoundingBox; return b.y + b.height / 2 >= db.y - 12 && b.y < db.y + best + 400 })
     function holder(row, other) {
