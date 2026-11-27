@@ -49,26 +49,60 @@
 </div>
 <style>.tabs, .card:not(#pLast) { display: none !important; }</style>
 <div id="pLast" class="card">
-  <div class="title">Button docs · step 1: export (read-only)</div>
-  <div class="sub">Reads the ❖ Button page, every variable and style, where the Button is used, and the style-guide pages. <b>Changes nothing.</b> Press Export once, wait for "Done", and send me the file it downloads.</div>
+  <div class="title">All components · export (read-only)</div>
+  <div class="sub">Goes through every component page by itself (one page at a time, low memory) and collects each component's properties, variants, tokens and where it is used, plus all variables and styles. <b>Changes nothing.</b> Press Export and leave it running; at the end one file downloads — send it to me.</div>
   <button id="zRun">Export</button>
+  <div class="row2" style="margin-top:8px"><button id="zStop" class="ghost" disabled>Stop</button><button id="zSave" class="ghost" disabled>Download what's collected</button></div>
   <div class="bar"><i id="zBar"></i></div>
+  <div class="meta"><span id="zCount">–</span><span id="zEta"></span></div>
   <div class="now hidden" id="zNow"></div>
   <div class="msg" id="zMsg"></div>
 </div>
 <script>
   (function () {
     var $ = function (id) { return document.getElementById(id) }
-    $('zRun').onclick = function () { $('zRun').disabled = true; $('zNow').className = 'now'; $('zNow').textContent = 'Reading…'; parent.postMessage({ pluginMessage: { type: 'v23Export' } }, '*') }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var S = { busy: false, stop: false, pages: [], queue: [], done: [], globals: null, times: [], startAt: 0, failed: [], beat: 0 }
+    function render() {
+      var n = S.pages.length - S.queue.length
+      $('zCount').textContent = S.pages.length ? n + ' / ' + S.pages.length + ' pages' : '–'
+      $('zBar').style.width = (S.pages.length ? Math.round(100 * n / S.pages.length) : 0) + '%'
+      if (S.times.length && S.busy) { var avg = S.times.reduce(function (a, b) { return a + b }, 0) / S.times.length, left = Math.round(avg * S.queue.length / 60); $('zEta').textContent = left < 1 ? 'under a minute left' : '~' + left + ' min left' } else $('zEta').textContent = ''
+      $('zRun').disabled = S.busy; $('zStop').disabled = !S.busy; $('zSave').disabled = !S.done.length
+    }
+    function save(final) {
+      try { var data = { tool: 'Oblivion all-components export v24 (read-only)', date: new Date().toISOString(), complete: !!final && !S.queue.length, globals: S.globals, pages: S.done, failed: S.failed }; var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })); a.download = 'oblivion-all-components-export-' + new Date().toISOString().slice(0, 10) + (final ? '' : '-partial') + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) { $('zMsg').textContent = 'Download failed: ' + e.message }
+    }
+    function next() {
+      if (S.stop) { S.busy = false; $('zNow').textContent = 'Stopped. Press Export to carry on, or download what is collected.'; render(); return }
+      if (!S.queue.length) { S.busy = false; render(); $('zNow').textContent = 'Done. Nothing was changed. The file is downloading — send it to me.'; save(true); return }
+      S.beat = Date.now(); post({ type: 'v24Page', id: S.queue[0], startAt: S.startAt })
+    }
+    $('zRun').onclick = function () { S.busy = true; S.stop = false; $('zMsg').textContent = ''; $('zNow').className = 'now'; $('zNow').textContent = 'Reading variables and styles…'; render(); if (S.globals) post({ type: 'v24List' }); else post({ type: 'v24Globals' }) }
+    $('zStop').onclick = function () { S.stop = true; $('zStop').disabled = true }
+    $('zSave').onclick = function () { save(false) }
+    setInterval(function () { if (S.busy && S.beat && Date.now() - S.beat > 360000 && S.queue.length && !document.getElementById('zSkip')) { $('zMsg').innerHTML = 'This page is taking very long. <a href="#" id="zSkip" style="color:#86ee92">Skip it</a>'; $('zMsg').className = 'msg err'; document.getElementById('zSkip').onclick = function (e) { e.preventDefault(); $('zMsg').textContent = ''; S.failed.push({ id: S.queue.shift(), reason: 'skipped (too long)' }); S.startAt = 0; next() } } }, 5000)
     window.addEventListener('message', function (event) {
       var m = event.data && event.data.pluginMessage
-      if (!m || !/^v23/.test(m.type)) return
-      if (m.type === 'v23Step') { $('zNow').textContent = m.text; $('zBar').style.width = (m.pct || 0) + '%' }
-      else if (m.type === 'v23Done') {
-        $('zBar').style.width = '100%'; $('zNow').textContent = 'Done. Nothing was changed. The file is downloading — send it to me.'
-        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(m.data)], { type: 'application/json' })); a.download = 'oblivion-button-export-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
-      } else if (m.type === 'v23Error') { $('zMsg').textContent = m.message; $('zMsg').className = 'msg err'; $('zRun').disabled = false }
+      if (!m || !/^v24/.test(m.type)) return
+      S.beat = Date.now()
+      if (m.type === 'v24GlobalsDone') { S.globals = m.data; post({ type: 'v24List' }) }
+      else if (m.type === 'v24Listed') {
+        if (!S.busy) return
+        S.pages = m.data.pages; var doneIds = {}; S.done.forEach(function (p) { doneIds[p.id] = 1 })
+        S.queue = S.pages.filter(function (p) { return !doneIds[p.id] }).map(function (p) { return p.id }); render(); next()
+      } else if (m.type === 'v24Step') { var p = S.pages.find(function (x) { return x.id === S.queue[0] }); $('zNow').textContent = (p ? p.name + ' · ' : '') + m.text }
+      else if (m.type === 'v24PageDone') {
+        var d = m.data; d.id = m.id
+        var prev = S.done.find(function (x) { return x.id === m.id })
+        if (prev) { prev.components = prev.components.concat(d.components); prev.deadlineHit = d.deadlineHit } else S.done.push(d)
+        S.times.push(m.secs)
+        if (d.deadlineHit) { S.startAt = d.nextAt; $('zNow').textContent = d.page + ' · big page, continuing from component ' + d.nextAt + '…'; next(); return }
+        S.startAt = 0; S.queue.shift(); render(); next()
+      } else if (m.type === 'v24PageError') { S.failed.push({ id: m.id, reason: m.message }); S.startAt = 0; S.queue.shift(); render(); next() }
+      else if (m.type === 'v24Error') { S.busy = false; $('zMsg').textContent = m.message; $('zMsg').className = 'msg err'; render() }
     })
+    render()
   })()
 </script>
 <div class="tabs"><button id="tTheme" class="on">Theme</button><button id="tAudit">Audit</button><button id="tReg">Register</button></div>
