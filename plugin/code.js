@@ -7192,8 +7192,9 @@ function v27Contains(anc, n) { var p = n; while (p) { if (p === anc) return true
 function v27Rows(page) {
   function inComp(n) { var p = n.parent; while (p && p.type !== 'PAGE') { if (p.type === 'COMPONENT' || p.type === 'COMPONENT_SET') return true; p = p.parent } return false }
   function anchor(t) { var a = t, p = t.parent; while (p && p.type !== 'PAGE') { if (p.type === 'INSTANCE') a = p; p = p.parent } return a }
-  var tags = page.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) { var c = t.characters.trim(); return (c === 'Light' || c === 'Dark') && !inComp(t) }).map(function (t) { var a = anchor(t); a.__tag = t.characters.trim(); return a })
-  var lights = tags.filter(function (t) { return t.__tag === 'Light' }), darks = tags.filter(function (t) { return t.__tag === 'Dark' })
+  var kind = {}, seenTag = {}, tags = []
+  page.findAllWithCriteria({ types: ['TEXT'] }).forEach(function (t) { var c = t.characters.trim(); if ((c === 'Light' || c === 'Dark') && !inComp(t)) { var a = anchor(t); if (!seenTag[a.id]) { seenTag[a.id] = 1; kind[a.id] = c; tags.push(a) } } })
+  var lights = tags.filter(function (t) { return kind[t.id] === 'Light' }), darks = tags.filter(function (t) { return kind[t.id] === 'Dark' })
   var rows = []
   lights.forEach(function (L) {
     // the Dark tag that belongs with this Light tag: the closest one below it
