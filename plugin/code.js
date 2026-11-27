@@ -7224,7 +7224,14 @@ function v27Rows(page) {
       if (other.some(function (o) { return v27Contains(a, o) }) || v27Contains(a, L) || v27Contains(a, D)) return row // fall back to each instance
       return [a]
     }
-    rows.push({ section: sec.name, light: holder(lightRow, darkRow), dark: holder(darkRow, lightRow), lightCount: lightRow.length, darkCount: darkRow.length })
+    // every frame between a row item and the section that holds only that row (its background frames too)
+    function wraps(row, other) {
+      var out = [], seenW = {}
+      row.forEach(function (n) { var p = n.parent; while (p && p !== sec && p.type !== 'PAGE') { if (other.some(function (o) { return v27Contains(p, o) }) || v27Contains(p, L) || v27Contains(p, D)) break; if (!seenW[p.id]) { seenW[p.id] = 1; out.push(p) } p = p.parent } })
+      return out
+    }
+    var lh = holder(lightRow, darkRow), dh = holder(darkRow, lightRow)
+    rows.push({ section: sec.name, light: lh.concat(wraps(lightRow, darkRow).filter(function (w) { return lh.indexOf(w) < 0 })), dark: dh.concat(wraps(darkRow, lightRow).filter(function (w) { return dh.indexOf(w) < 0 })), lightCount: lightRow.length, darkCount: darkRow.length })
   })
   return rows
 }
@@ -7232,7 +7239,7 @@ function v27SetMode(K, node, dark) {
   if (K.theme) node.setExplicitVariableModeForCollection(K.theme, (dark ? K.dark : K.light).modeId)
   if (K.old && K.oldLight && K.oldDark) { try { node.setExplicitVariableModeForCollection(K.old, (dark ? K.oldDark : K.oldLight).modeId) } catch (e) {} }
 }
-function v27ModeName(K, node) { var m = (node.explicitVariableModes || {})[K.theme ? K.theme.id : ''] ; return !m ? 'inherits' : m === (K.dark && K.dark.modeId) ? 'Dark' : m === (K.light && K.light.modeId) ? 'Light' : 'other' }
+function v27ModeName(K, node) { var em = node.explicitVariableModes || {}, m = em[K.theme ? K.theme.id : ''], o = K.old ? em[K.old.id] : null; var a = !m ? 'inherits' : m === (K.dark && K.dark.modeId) ? 'Dark' : m === (K.light && K.light.modeId) ? 'Light' : 'other'; var b = !o ? 'inherits' : o === (K.oldDark && K.oldDark.modeId) ? 'Dark' : o === (K.oldLight && K.oldLight.modeId) ? 'Light' : 'other'; return 'Oblivion ' + a + ', old ' + b }
 async function v27Page(pageId, apply, progress) {
   var K = await v27Ctx(), C = K.C
   var page = await figma.getNodeByIdAsync(pageId); if (!page) throw new Error('Page not found')
@@ -7242,7 +7249,7 @@ async function v27Page(pageId, apply, progress) {
   try {
     var rows = v27Rows(page)
     rows.forEach(function (r) {
-      R.rows.push({ section: r.section, light: r.light.map(function (n) { return n.name + ' (now ' + v27ModeName(K, n) + ')' }).slice(0, 4), lightItems: r.lightCount, dark: r.dark.map(function (n) { return n.name + ' (now ' + v27ModeName(K, n) + ')' }).slice(0, 4), darkItems: r.darkCount })
+      R.rows.push({ section: r.section, light: r.light.map(function (n) { return n.name + ' (now ' + v27ModeName(K, n) + ')' }).slice(0, 8), lightItems: r.lightCount, dark: r.dark.map(function (n) { return n.name + ' (now ' + v27ModeName(K, n) + ')' }).slice(0, 8), darkItems: r.darkCount })
       if (apply) { r.light.forEach(function (n) { try { v27SetMode(K, n, false) } catch (e) { R.failed.push('mode ' + n.name + ': ' + e.message) } }); r.dark.forEach(function (n) { try { v27SetMode(K, n, true) } catch (e) { R.failed.push('mode ' + n.name + ': ' + e.message) } }) }
     })
   } catch (e) { R.failed.push('rows: ' + e.message) }
