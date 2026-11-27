@@ -7240,13 +7240,13 @@ function v27SetMode(K, node, dark) {
   if (K.old && K.oldLight && K.oldDark) { try { node.setExplicitVariableModeForCollection(K.old, (dark ? K.oldDark : K.oldLight).modeId) } catch (e) {} }
 }
 function v27ModeName(K, node) { var em = node.explicitVariableModes || {}, m = em[K.theme ? K.theme.id : ''], o = K.old ? em[K.old.id] : null; var a = !m ? 'inherits' : m === (K.dark && K.dark.modeId) ? 'Dark' : m === (K.light && K.light.modeId) ? 'Light' : 'other'; var b = !o ? 'inherits' : o === (K.oldDark && K.oldDark.modeId) ? 'Dark' : o === (K.oldLight && K.oldLight.modeId) ? 'Light' : 'other'; return 'Oblivion ' + a + ', old ' + b }
-async function v27Page(pageId, apply, progress) {
+async function v27Page(pageId, apply, progress, noRows) {
   var K = await v27Ctx(), C = K.C
   var page = await figma.getNodeByIdAsync(pageId); if (!page) throw new Error('Page not found')
   progress('Opening ' + page.name.trim() + '…', 5); await page.loadAsync()
   var R = { page: page.name.trim(), rows: [], opacity: 0, opacityWhere: {}, spacing: {}, unlinked2: 0, badgeText: 0, failed: [] }
   // A
-  try {
+  if (!noRows) try {
     var rows = v27Rows(page)
     rows.forEach(function (r) {
       R.rows.push({ section: r.section, light: r.light.map(function (n) { return n.name + ' (now ' + v27ModeName(K, n) + ')' }).slice(0, 8), lightItems: r.lightCount, dark: r.dark.map(function (n) { return n.name + ' (now ' + v27ModeName(K, n) + ')' }).slice(0, 8), darkItems: r.darkCount })
@@ -7360,6 +7360,68 @@ async function v27Button(apply, progress) {
   return R
 }
 // ==V27-END==
+// ==V28-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// FINAL RUN (v28)
+//  1. Removes the "Tokens - Light/Dark" example section from every documentation page
+//     (the box with the Light / Dark rows, its label pill and its sentence). Never removes
+//     anything that contains a main component.
+//  2. Re-checks every fix of v27 and finishes whatever is not done yet (double transparency,
+//     6/10 px spacing, Switch 2 px, Badge text, Button focus + sizes). Already-fixed items are skipped.
+//  Preview changes nothing. Apply saves a version first.
+// ═════════════════════════════════════════════════════════════
+function v28InComp(n) { var p = n.parent; while (p && p.type !== 'PAGE') { if (p.type === 'COMPONENT' || p.type === 'COMPONENT_SET') return true; p = p.parent } return false }
+function v28Anchor(t) { var a = t, p = t.parent; while (p && p.type !== 'PAGE') { if (p.type === 'INSTANCE') a = p; p = p.parent } return a }
+function v28HasComp(n) { return n.type === 'COMPONENT' || n.type === 'COMPONENT_SET' || !!(n.findOne && n.findOne(function (c) { return c.type === 'COMPONENT' || c.type === 'COMPONENT_SET' })) }
+function v28Sections(page) {
+  var texts = page.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) { return !v28InComp(t) })
+  var pills = texts.filter(function (t) { return /tokens\s*-\s*light\s*\/\s*dark/i.test(t.characters) }).map(v28Anchor)
+  var sentences = texts.filter(function (t) { return /used in light and dark mode/i.test(t.characters) })
+  var tags = texts.filter(function (t) { var c = t.characters.trim(); return c === 'Light' || c === 'Dark' }).map(v28Anchor)
+  var out = [], used = {}
+  pills.forEach(function (pill) {
+    if (used[pill.id]) return; used[pill.id] = 1
+    // smallest ancestor of the pill that also holds a Light and a Dark tag
+    var a = pill.parent, box = null
+    while (a && a.type !== 'PAGE') {
+      var hasL = tags.some(function (t) { return t !== pill && v27Contains(a, t) && /Light/.test((t.type === 'TEXT' ? t.characters : (t.findOne(function (x) { return x.type === 'TEXT' }) || {}).characters) || '') })
+      if (hasL) { box = a; break }
+      a = a.parent
+    }
+    if (!box) return
+    var remove = [], why = ''
+    var big = box.parent && box.parent.type === 'PAGE' || box.height > 2200 || !!box.findOne(function (x) { return x.type === 'TEXT' && /how it is built|properties|structure/i.test(x.characters) && !v27Contains(pill, x) })
+    if (!big) remove.push(box)
+    else {
+      // the pill sits on a bigger frame: remove the child that holds the tags, the pill and the sentence
+      var holder = box.children.filter(function (c) { return tags.some(function (t) { return v27Contains(c, t) }) && c !== pill })
+      holder.forEach(function (c) { if (c.height < 2200) remove.push(c) })
+      if (box.children.indexOf(pill) >= 0 || pill.parent === box) remove.push(pill)
+      sentences.forEach(function (s) { if (s.parent === box) remove.push(s) })
+      why = 'parts of ' + box.name
+    }
+    sentences.forEach(function (s) { if (remove.some(function (r) { return v27Contains(r, s) })) return; var sb = s.absoluteBoundingBox, bb = remove[0] && remove[0].absoluteBoundingBox; if (sb && bb && Math.abs(sb.y - bb.y) < 120 && s.parent === (remove[0] && remove[0].parent)) remove.push(s) })
+    remove = remove.filter(function (r, i) { return remove.indexOf(r) === i && !v28HasComp(r) })
+    if (remove.length) out.push({ box: box, remove: remove, why: why })
+  })
+  return out
+}
+async function v28Page(pageId, apply, progress) {
+  var page = await figma.getNodeByIdAsync(pageId); if (!page) throw new Error('Page not found')
+  await page.loadAsync()
+  var R = await v27Page(pageId, apply, progress, true)
+  R.rows = undefined
+  R.removedSections = []
+  try {
+    var secs = v28Sections(page)
+    secs.forEach(function (s) {
+      R.removedSections.push({ in: s.box.name, items: s.remove.map(function (r) { return r.type + ' · ' + r.name + ' (' + Math.round(r.width) + '×' + Math.round(r.height) + ')' }), note: s.why })
+      if (apply) s.remove.forEach(function (r) { try { if (!r.removed) r.remove() } catch (e) { R.failed.push('remove ' + r.name + ': ' + e.message) } })
+    })
+  } catch (e) { R.failed.push('sections: ' + e.message) }
+  return R
+}
+// ==V28-END==
 
 
 
@@ -7370,7 +7432,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '27 · final fixes'
+var OBLIVION_PLUGIN_VERSION = '28 · final run'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
@@ -7454,6 +7516,11 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v28Checkpoint') {
+      var ok28 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion final run (remove Light/Dark examples)', 'Saved by the Oblivion plugin.') } catch (e) { ok28 = false }
+      figma.ui.postMessage({ type: 'v28Checkpointed', ok: ok28 })
+    } else if (msg.type === 'v28Page') {
+      try { figma.ui.postMessage({ type: 'v28PageDone', id: msg.id, data: await v28Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v28Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v28PageDone', id: msg.id, data: { page: msg.id, removedSections: [], opacity: 0, spacing: {}, failed: [(e && e.message) || String(e)] } }) }
     } else if (msg.type === 'v27Checkpoint') {
       var ok27 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion final fixes', 'Saved by the Oblivion plugin.') } catch (e) { ok27 = false }
       figma.ui.postMessage({ type: 'v27Checkpointed', ok: ok27 })
