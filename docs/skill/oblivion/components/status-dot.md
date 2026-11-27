@@ -3,7 +3,7 @@ component: Status dot
 figma_page: "❖ Status dot"
 component_sets: ["Status dot"]
 variants_total: 108
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -83,13 +83,12 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/body/small/font-size` | oblivion | Label: font size |
 | `typography/body/small/font-weight` | oblivion | Label: font weight |
 | `typography/body/small/line-height` | oblivion | Label: line height |
-| `font-family/font-family` | legacy | Label: font family |
+| `typography/label/medium/font-family` | oblivion | Label: font family |
 
 Text styles: `Oblivion/Body/Small` **[F]**
 
 ## Known issues
 
-- Uses **legacy variables**: `font-family/font-family`. Not Oblivion tokens; do not reuse. **[!]**
 - 90 values without a token, e.g. container: padding 0 1 0 1 without token (54×); Label: text without a style (Inter Regular 4) (6×); Label: text without a style (Inter Regular 5) (6×); Label: text without a style (Inter Regular 6) (6×); Label: text without a style (Inter Regular 7) (6×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

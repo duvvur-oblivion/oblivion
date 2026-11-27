@@ -3,7 +3,7 @@ component: Sign-in form
 figma_page: "❖ Sign-in form"
 component_sets: ["Sign-in form"]
 variants_total: 1
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -80,7 +80,7 @@ From the usage notes already in Figma **[F]**:
 | `radius/card` | oblivion | container: corner radius |
 | `radius/control` | oblivion | Button / Neutral: corner radius; Button / Primary: corner radius |
 | `space/gap/extra-large` | oblivion | container: gap |
-| `space/gap/extra-small` | oblivion | Title + description: gap |
+| `space/gap/extra-small` | oblivion | Form field: gap; Title + description: gap |
 | `space/gap/medium` | oblivion | Providers: gap; Divider: gap |
 | `space/gap/small` | oblivion | Button / Neutral: gap; Header: gap; Checkbox: gap; Button / Primary: gap |
 | `space/inset/extra-large` | oblivion | container: padding left; container: padding top; container: padding right; container: padding bottom |
@@ -98,7 +98,6 @@ From the usage notes already in Figma **[F]**:
 | `typography/label/large/font-size` | oblivion | By signing in, you agree to our Terms of Service.: font size |
 | `typography/label/large/font-weight` | oblivion | By signing in, you agree to our Terms of Service.: font weight |
 | `typography/label/large/line-height` | oblivion | By signing in, you agree to our Terms of Service.: line height |
-| `external variable (not in this file)` | external | Form field: gap |
 
 Text styles: `Oblivion/Heading/Small`, `Oblivion/Body/Large`, `Oblivion/Label/Large` **[F]**
 
@@ -106,8 +105,7 @@ Built from: Button (3×), Form field (2×), user (1×), Divider (1×), Checkbox 
 
 ## Known issues
 
-- 2 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ## Where it is used
 

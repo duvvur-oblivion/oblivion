@@ -200,7 +200,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 72
+     "uses": 81
     },
     "space/gap/small": {
      "kind": "oblivion",
@@ -210,7 +210,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 288
+     "uses": 306
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -339,11 +339,11 @@
      "where": [
       "container: gap"
      ],
-     "uses": 9
+     "uses": 18
     }
    },
    "issues": [
-    "45 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+    "18 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
    ],
    "nested": {
     "search-normal": 315,
@@ -627,7 +627,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 72
+     "uses": 81
     },
     "space/gap/small": {
      "kind": "oblivion",
@@ -637,7 +637,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 288
+     "uses": 306
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -766,11 +766,11 @@
      "where": [
       "container: gap"
      ],
-     "uses": 9
+     "uses": 18
     }
    },
    "issues": [
-    "45 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+    "18 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
    ],
    "nested": {
     "search-normal": 315,
@@ -1045,7 +1045,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 48
+     "uses": 54
     },
     "space/gap/small": {
      "kind": "oblivion",
@@ -1055,7 +1055,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 192
+     "uses": 204
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -1184,11 +1184,11 @@
      "where": [
       "container: gap"
      ],
-     "uses": 6
+     "uses": 12
     }
    },
    "issues": [
-    "30 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+    "12 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
    ],
    "nested": {
     "search-normal": 210,
@@ -1455,7 +1455,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 72
+     "uses": 81
     },
     "space/gap/small": {
      "kind": "oblivion",
@@ -1465,7 +1465,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 286
+     "uses": 306
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -1594,11 +1594,11 @@
      "where": [
       "container: gap"
      ],
-     "uses": 9
+     "uses": 18
     }
    },
    "issues": [
-    "47 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+    "18 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
    ],
    "nested": {
     "search-normal": 315,
@@ -1904,7 +1904,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 71
+     "uses": 81
     },
     "space/gap/small": {
      "kind": "oblivion",
@@ -1914,7 +1914,7 @@
       "Avatar + Label: gap",
       "Span + Label: gap"
      ],
-     "uses": 288
+     "uses": 306
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -2041,14 +2041,13 @@
     "external variable (not in this file)": {
      "kind": "external",
      "where": [
-      "container: gap",
-      "Span + Label: gap"
+      "container: gap"
      ],
-     "uses": 10
+     "uses": 18
     }
    },
    "issues": [
-    "46 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+    "18 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
    ],
    "nested": {
     "search-normal": 315,

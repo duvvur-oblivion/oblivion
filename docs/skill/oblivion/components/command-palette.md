@@ -3,7 +3,7 @@ component: Command palette
 figma_page: "❖ Command palette"
 component_sets: ["Command palette"]
 variants_total: 3
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -78,19 +78,18 @@ Container and first visible text of each combination. Identical across sizes unl
 | `color/surface/raised` | oblivion | container: fill |
 | `color/text/primary` | oblivion | Label: text colour |
 | `radius/container` | oblivion | container: corner radius |
-| `radius/control` | oblivion | Command palette item: corner radius; Button / Neutral: corner radius; Text field / Plain: corner radius |
-| `space/gap/small` | oblivion | Text field / Plain: gap; Button / Neutral: gap |
+| `radius/control` | oblivion | Command palette item: corner radius; Button / Neutral: corner radius; Text field / Plain: corner radius; CommandPalette: corner radius |
+| `radius/pill` | oblivion | Drawer: corner radius |
+| `space/gap/small` | oblivion | Command palette item: gap; Text field / Plain: gap; Button / Neutral: gap |
 | `space/inset/extra-small` | oblivion | Container1: padding left; Container1: padding top; Container1: padding right; Container1: padding bottom; Container2: padding left |
+| `space/inset/large` | oblivion | Drawer: padding top; Drawer: padding bottom |
 | `space/inset/medium` | oblivion | Text field / Plain: padding left; Text field / Plain: padding right |
 | `space/inset/small` | oblivion | Command palette item: padding left; Command palette item: padding top; Command palette item: padding right; Command palette item: padding bottom; Title: padding left |
 | `typography/label/medium/font-family` | oblivion | Label: font family |
 | `typography/label/medium/font-size` | oblivion | Label: font size |
 | `typography/label/medium/font-weight` | oblivion | Label: font weight |
 | `typography/label/medium/line-height` | oblivion | Label: line height |
-| `external variable (not in this file)` | external | CommandPalette: corner radius; Drawer: corner radius |
 | `external variable (not in this file)` | external | Drawer: corner radius |
-| `external variable (not in this file)` | external | Command palette item: gap |
-| `external variable (not in this file)` | external | Drawer: padding top; Drawer: padding bottom |
 
 Text styles: `Oblivion/Label/Medium` **[F]**
 
@@ -100,7 +99,7 @@ Built from: Command palette item (36×), Text field (3×), Button (2×) **[F]**
 
 ## Known issues
 
-- 48 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
+- 2 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 
 ## Where it is used

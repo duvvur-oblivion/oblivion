@@ -176,7 +176,7 @@ An agent may never add to the system on its own. When a need is not covered:
 Documented, not fixed; each needs a human decision. Agents work around them and never "repair" them on instances.
 
 - **Double transparency** in some Soft / Subtle / Outlined variants (Button, Badge and a few others): a layer opacity is applied on top of tokens that already contain transparency, so they look fainter than intended. Each affected component file says so.
-- **External and legacy variables** still bound in about 20 components (spacing and type from the original library). Each component file lists them.
+- **External variables** remain only where Oblivion has no token with the same value (2px, 6px, 10px spacing in about 10 components); the 27 Nov relink moved 923 other values to Oblivion tokens. Each component file lists what is left.
 - **Values without tokens** in some components (e.g. 10px gaps in Tag field, 2px padding in Switch, Keyboard key and Badge Extra small text without a style). Listed per component.
 - **No Pressed / Loading states** in Button; hover is invisible in several Button combinations; Soft and Ghost buttons have no focus ring.
 - **80 Oblivion tokens are defined but not yet used by components** (`color/action/*`, `color/icon/*`, `size/*`, `motion/*`, …). They are valid for screens and code; do not rewire components to them.
@@ -197,6 +197,7 @@ Documented, not fixed; each needs a human decision. Agents work around them and 
 | Blog posts | `components/blog-posts.md` | 2 | Display a list of blog posts horizontally or vertically. |
 | Bottom sheet | `components/bottom-sheet.md` | 8 | A drawer that smoothly slides in & out of the screen. |
 | Breadcrumb | `components/breadcrumb.md` | 20 | A hierarchy of links to navigate through a website. |
+| Foundations (building blocks) | `components/foundations.md` | 1733 | Parts other components are built from (items, cells, tabs). Do not place on their own. |
 | Button | `components/button.md` | 3360 | A button element that can act as a link or trigger an action. 7 sets by intent (Primary, Neutral, Secondary, Danger, Success, Info, Warning). |
 | Button group | `components/button-group.md` | 20 | Group multiple button-like elements together. |
 | Calendar | `components/calendar.md` | 45 | A calendar component for selecting single dates, multiple dates or date ranges. |

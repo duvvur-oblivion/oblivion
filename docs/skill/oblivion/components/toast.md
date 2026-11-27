@@ -3,7 +3,7 @@ component: Toast
 figma_page: "❖ Toast"
 component_sets: ["Toast"]
 variants_total: 168
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 

@@ -118,6 +118,13 @@
      ],
      "uses": 48
     },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "ChatPromptSubmit: gap"
+     ],
+     "uses": 4
+    },
     "space/gap/small": {
      "kind": "oblivion",
      "where": [
@@ -126,6 +133,16 @@
       "textarea: gap"
      ],
      "uses": 12
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "ChatPromptSubmit: padding left",
+      "ChatPromptSubmit: padding top",
+      "ChatPromptSubmit: padding right",
+      "ChatPromptSubmit: padding bottom"
+     ],
+     "uses": 16
     },
     "space/inset/medium": {
      "kind": "oblivion",
@@ -181,17 +198,13 @@
     "external variable (not in this file)": {
      "kind": "external",
      "where": [
-      "ChatPromptSubmit: gap",
-      "ChatPromptSubmit: padding left",
-      "ChatPromptSubmit: padding top",
-      "ChatPromptSubmit: padding right",
-      "ChatPromptSubmit: padding bottom"
+      "ChatPromptSubmit: corner radius"
      ],
-     "uses": 20
+     "uses": 16
     }
    },
    "issues": [
-    "36 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
+    "16 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values.",
     "Uses **legacy variables**: `missing`. Not Oblivion tokens; do not reuse."
    ],
    "nested": {

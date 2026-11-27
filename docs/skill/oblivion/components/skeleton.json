@@ -43,17 +43,29 @@
      ],
      "uses": 16
     },
-    "external variable (not in this file)": {
-     "kind": "external",
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Circle: corner radius"
+     ],
+     "uses": 8
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
      "where": [
       "container: gap"
      ],
      "uses": 2
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Lines: gap"
+     ],
+     "uses": 2
     }
    },
-   "issues": [
-    "12 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
-   ],
+   "issues": [],
    "nested": {},
    "textStyles": {},
    "effectStyles": {},

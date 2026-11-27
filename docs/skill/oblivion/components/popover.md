@@ -3,7 +3,7 @@ component: Popover
 figma_page: "❖ Popover"
 component_sets: ["Popover"]
 variants_total: 40
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -70,10 +70,9 @@ From the usage notes already in Figma **[F]**:
 | `radius/control` | oblivion | Button / Neutral: corner radius; Popover: corner radius |
 | `space/gap/extra-small` | oblivion | Button / Neutral: gap; container: gap |
 | `space/gap/small` | oblivion | Button / Neutral: gap; container: gap; Button + arrow: gap |
-| `space/inset/extra-small` | oblivion | Button / Neutral: padding top; Button / Neutral: padding bottom |
+| `space/inset/extra-small` | oblivion | Popover: padding left; Popover: padding top; Popover: padding right; Popover: padding bottom; Button / Neutral: padding top |
 | `space/inset/medium` | oblivion | Button / Neutral: padding left; Button / Neutral: padding right |
 | `space/inset/small` | oblivion | Button / Neutral: padding top; Button / Neutral: padding bottom; Button / Neutral: padding left; Button / Neutral: padding right |
-| `external variable (not in this file)` | external | Popover: padding left; Popover: padding top; Popover: padding right; Popover: padding bottom |
 
 Effect styles: `shadows/drop-shadow` **[F]**
 
@@ -81,7 +80,6 @@ Built from: Button (40×), Slot (40×) **[F]**
 
 ## Known issues
 
-- 160 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
 - 6 values without a token, e.g. Button + arrow: gap 8 without token (6×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

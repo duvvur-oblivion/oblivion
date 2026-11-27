@@ -3,7 +3,7 @@ component: Table
 figma_page: "❖ Table"
 component_sets: ["Table"]
 variants_total: 3
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -234,7 +234,7 @@ Container and first visible text of each combination. Identical across sizes unl
 | `space/gap/extra-small` | oblivion | Pagination: gap; Button / Neutral: gap |
 | `space/gap/large` | oblivion | Table: gap |
 | `space/gap/medium` | oblivion | Table body item: gap |
-| `space/gap/small` | oblivion | Table: gap |
+| `space/gap/small` | oblivion | Combobox / Select: gap; Table: gap |
 | `space/inset/extra-small` | oblivion | Button / Neutral: padding top; Button / Neutral: padding bottom |
 | `space/inset/large` | oblivion | Table body item: padding left; Table body item: padding top; Table body item: padding bottom; Table body item: padding right; Table head item: padding top |
 | `space/inset/medium` | oblivion | Text field / Outlined: padding left; Text field / Outlined: padding right |
@@ -248,7 +248,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/label/large/font-weight` | oblivion | No items.: font weight |
 | `typography/label/large/line-height` | oblivion | No items.: line height |
 | `external variable (not in this file)` | external | Text field / Outlined: gap |
-| `external variable (not in this file)` | external | Combobox / Select: gap |
 
 Text styles: `Oblivion/Body/Medium`, `Oblivion/Label/Large` **[F]**
 
@@ -256,7 +255,7 @@ Built from: Table body item (50×), Table head item (10×), Text field (3×), Co
 
 ## Known issues
 
-- 6 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
+- 3 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 
 ## Where it is used

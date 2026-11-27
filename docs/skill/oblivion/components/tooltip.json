@@ -83,6 +83,20 @@
      ],
      "uses": 60
     },
+    "radius/fine": {
+     "kind": "oblivion",
+     "where": [
+      "Arrow: corner radius"
+     ],
+     "uses": 16
+    },
+    "radius/small": {
+     "kind": "oblivion",
+     "where": [
+      "Tooltip: corner radius"
+     ],
+     "uses": 16
+    },
     "space/inset/extra-small": {
      "kind": "oblivion",
      "where": [
@@ -118,17 +132,9 @@
       "Tooltip example ·: line height"
      ],
      "uses": 5
-    },
-    "external variable (not in this file)": {
-     "kind": "external",
-     "where": [
-      "Arrow: corner radius"
-     ],
-     "uses": 16
     }
    },
    "issues": [
-    "32 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
     "15 values without a token, e.g. Kbd: gap 2 without token (5×); Tooltip: padding 4 8 4 8 without token (4×); Tooltip: gap 4 without token (4×); container: padding 4 8 4 8 without token (1×); container: gap 4 without token (1×)."
    ],
    "nested": {

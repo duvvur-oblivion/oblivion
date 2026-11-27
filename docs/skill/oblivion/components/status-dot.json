@@ -164,8 +164,8 @@
      ],
      "uses": 18
     },
-    "font-family/font-family": {
-     "kind": "legacy",
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
      "where": [
       "Label: font family"
      ],
@@ -173,7 +173,6 @@
     }
    },
    "issues": [
-    "Uses **legacy variables**: `font-family/font-family`. Not Oblivion tokens; do not reuse.",
     "90 values without a token, e.g. container: padding 0 1 0 1 without token (54×); Label: text without a style (Inter Regular 4) (6×); Label: text without a style (Inter Regular 5) (6×); Label: text without a style (Inter Regular 6) (6×); Label: text without a style (Inter Regular 7) (6×)."
    ],
    "nested": {},

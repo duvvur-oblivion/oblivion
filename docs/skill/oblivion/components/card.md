@@ -3,7 +3,7 @@ component: Card
 figma_page: "❖ Card"
 component_sets: ["Card"]
 variants_total: 1
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -55,8 +55,8 @@ From the usage notes already in Figma **[F]**:
 | `color/surface/canvas` | oblivion | container: fill |
 | `color/surface/sunken` | oblivion | Slot: fill |
 | `radius/container` | oblivion | Slot: corner radius; container: corner radius |
-| `external variable (not in this file)` | external | Header: padding top; Header: padding bottom; Footer: padding top; Footer: padding bottom |
-| `external variable (not in this file)` | external | Header: padding left; Header: padding right; Body: padding left; Body: padding top; Body: padding right |
+| `space/inset/extra-large` | oblivion | Header: padding left; Header: padding right; Body: padding left; Body: padding top; Body: padding right |
+| `space/inset/large` | oblivion | Header: padding top; Header: padding bottom; Footer: padding top; Footer: padding bottom |
 
 Effect styles: `shadows/drop-shadow` **[F]**
 
@@ -64,8 +64,7 @@ Built from: Slot (3×) **[F]**
 
 ## Known issues
 
-- 12 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ## Where it is used
 

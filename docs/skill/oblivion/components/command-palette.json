@@ -81,17 +81,26 @@
      "where": [
       "Command palette item: corner radius",
       "Button / Neutral: corner radius",
-      "Text field / Plain: corner radius"
+      "Text field / Plain: corner radius",
+      "CommandPalette: corner radius"
      ],
-     "uses": 156
+     "uses": 160
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Drawer: corner radius"
+     ],
+     "uses": 4
     },
     "space/gap/small": {
      "kind": "oblivion",
      "where": [
+      "Command palette item: gap",
       "Text field / Plain: gap",
       "Button / Neutral: gap"
      ],
-     "uses": 5
+     "uses": 41
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -106,6 +115,14 @@
       "Container2: padding bottom"
      ],
      "uses": 20
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Drawer: padding top",
+      "Drawer: padding bottom"
+     ],
+     "uses": 2
     },
     "space/inset/medium": {
      "kind": "oblivion",
@@ -160,14 +177,13 @@
     "external variable (not in this file)": {
      "kind": "external",
      "where": [
-      "Drawer: padding top",
-      "Drawer: padding bottom"
+      "Drawer: corner radius"
      ],
      "uses": 2
     }
    },
    "issues": [
-    "48 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+    "2 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
    ],
    "nested": {
     "Text field": 3,

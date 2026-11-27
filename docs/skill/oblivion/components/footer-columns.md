@@ -3,7 +3,7 @@ component: Footer columns
 figma_page: "❖ Footer columns"
 component_sets: ["Footer columns"]
 variants_total: 2
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -95,7 +95,7 @@ From the usage notes already in Figma **[F]**:
 | `radius/control` | oblivion | Button / Neutral: corner radius |
 | `space/gap/2x-large` | oblivion | container: gap |
 | `space/gap/extra-large` | oblivion | Column 1: gap; Column 2: gap; Column 3: gap |
-| `space/gap/extra-small` | oblivion | Button / Neutral: gap |
+| `space/gap/extra-small` | oblivion | Form field: gap; Button / Neutral: gap |
 | `space/gap/large` | oblivion | Links: gap |
 | `space/gap/small` | oblivion | Footer columns link: gap |
 | `space/inset/2x-large` | oblivion | container: padding top; container: padding bottom |
@@ -107,7 +107,6 @@ From the usage notes already in Figma **[F]**:
 | `typography/label/large/font-size` | oblivion | Title: font size |
 | `typography/label/large/font-weight` | oblivion | Title: font weight |
 | `typography/label/large/line-height` | oblivion | Title: line height |
-| `external variable (not in this file)` | external | Form field: gap |
 
 Text styles: `Oblivion/Label/Large` **[F]**
 
@@ -115,8 +114,7 @@ Built from: Footer columns link (48×), Form field (2×), Button (2×) **[F]**
 
 ## Known issues
 
-- 2 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ## Where it is used
 

@@ -130,13 +130,14 @@
     "radius/pill": {
      "kind": "oblivion",
      "where": [
+      "Span: corner radius",
       "Link 1: corner radius",
       "Link 2: corner radius",
       "Link 3: corner radius",
       "Link 4: corner radius",
       "Link 5: corner radius"
      ],
-     "uses": 96
+     "uses": 144
     },
     "space/gap/small": {
      "kind": "oblivion",
@@ -154,9 +155,11 @@
       "Link 2: padding top",
       "Link 2: padding bottom",
       "Link 3: padding top",
-      "Link 3: padding bottom"
+      "Link 3: padding bottom",
+      "Link 4: padding top",
+      "Link 4: padding bottom"
      ],
-     "uses": 24
+     "uses": 48
     },
     "space/inset/small": {
      "kind": "oblivion",
@@ -166,9 +169,11 @@
       "Link 2: padding left",
       "Link 2: padding right",
       "Link 3: padding left",
-      "Link 3: padding right"
+      "Link 3: padding right",
+      "Link 4: padding left",
+      "Link 4: padding right"
      ],
-     "uses": 24
+     "uses": 48
     },
     "typography/label/large/font-family": {
      "kind": "oblivion",
@@ -201,18 +206,17 @@
     "external variable (not in this file)": {
      "kind": "external",
      "where": [
-      "Link 1: padding top",
-      "Link 1: padding bottom",
-      "Link 4: padding top",
-      "Link 4: padding bottom",
-      "Link 5: padding top",
-      "Link 5: padding bottom"
+      "Link 1: gap",
+      "Link 2: gap",
+      "Link 3: gap",
+      "Link 4: gap",
+      "Link 5: gap"
      ],
-     "uses": 24
+     "uses": 36
     }
    },
    "issues": [
-    "132 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+    "36 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
    ],
    "nested": {
     "Link": 72,

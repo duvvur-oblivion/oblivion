@@ -150,22 +150,14 @@
      "where": [
       "Slider indicator: corner radius",
       "Background: corner radius",
-      "Slider: corner radius"
-     ],
-     "uses": 3328
-    },
-    "external variable (not in this file)": {
-     "kind": "external",
-     "where": [
+      "Slider: corner radius",
       "Rectangle 1: corner radius",
       "Rectangle 2: corner radius"
      ],
-     "uses": 32
+     "uses": 3360
     }
    },
-   "issues": [
-    "32 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
-   ],
+   "issues": [],
    "nested": {
     "Slider indicator": 300
    },

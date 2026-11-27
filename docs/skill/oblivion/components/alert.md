@@ -3,7 +3,7 @@ component: Alert
 figma_page: "❖ Alert"
 component_sets: ["Alert"]
 variants_total: 224
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -154,7 +154,7 @@ Built from: Button (392×), code (112×), Avatar (112×) **[F]**
 
 ## Known issues
 
-- 27 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
+- 27 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
 - **Double transparency**: `color/accent/subtle`, `color/feedback/danger/border`, `color/feedback/danger/fill-subtle`, `color/feedback/info/border`, `color/feedback/info/fill-subtle`, `color/feedback/success/border`, `color/feedback/success/fill-subtle`, `color/feedback/warning/border`, `color/feedback/warning/fill-subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

@@ -243,7 +243,7 @@
      "where": [
       "BC: font family"
      ],
-     "uses": 10
+     "uses": 15
     },
     "typography/label/medium/font-size": {
      "kind": "oblivion",
@@ -265,17 +265,9 @@
       "BC: line height"
      ],
      "uses": 10
-    },
-    "font-family/font-family": {
-     "kind": "legacy",
-     "where": [
-      "BC: font family"
-     ],
-     "uses": 5
     }
    },
    "issues": [
-    "Uses **legacy variables**: `font-family/font-family`. Not Oblivion tokens; do not reuse.",
     "5 values without a token, e.g. BC: text without a style (Inter Medium 8) (5×)."
    ],
    "nested": {

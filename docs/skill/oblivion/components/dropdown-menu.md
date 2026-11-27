@@ -3,7 +3,7 @@ component: Dropdown menu
 figma_page: "❖ Dropdown menu"
 component_sets: ["Dropdown menu"]
 variants_total: 100
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -113,10 +113,9 @@ Container and first visible text of each combination. Identical across sizes unl
 | `space/gap/extra-small` | oblivion | Dropdown menu item: gap; Button / Neutral: gap |
 | `space/gap/medium` | oblivion | container: gap |
 | `space/gap/small` | oblivion | Dropdown menu item: gap; container: gap; Button / Neutral: gap; Avatar + arrow: gap; Button + arrow: gap |
-| `space/inset/extra-small` | oblivion | Container: padding top; Container: padding bottom; Container: padding left; Container: padding right; Dropdown menu item: padding left |
+| `space/inset/extra-small` | oblivion | Container: padding left; Container: padding top; Container: padding right; Container: padding bottom; Dropdown menu item: padding left |
 | `space/inset/medium` | oblivion | Button / Neutral: padding left; Button / Neutral: padding right |
 | `space/inset/small` | oblivion | Dropdown menu item: padding left; Dropdown menu item: padding top; Dropdown menu item: padding right; Dropdown menu item: padding bottom; Button / Neutral: padding top |
-| `external variable (not in this file)` | external | Container: padding left; Container: padding right |
 
 Effect styles: `shadows/drop-shadow-lg`, `style?` **[F]**
 
@@ -124,7 +123,6 @@ Built from: Dropdown menu item (1200×), Button (50×), Avatar (50×) **[F]**
 
 ## Known issues
 
-- 8 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
 - 7 values without a token, e.g. Button + arrow: gap 8 without token (5×); Avatar + arrow: gap 8 without token (2×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

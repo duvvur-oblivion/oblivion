@@ -3,7 +3,7 @@ component: Combobox
 figma_page: "❖ Combobox"
 component_sets: ["Combobox / Input", "Combobox / Select"]
 variants_total: 10
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -60,7 +60,7 @@ From the usage notes already in Figma **[F]**:
 | Size | Height | Padding (T R B L) | Padding tokens | Gap | Radius | Text styles |
 |---|---|---|---|---|---|---|
 | Extra small | 24 | 0 0 0 0 | — | space/gap/small | — | `Oblivion/Label/Medium` |
-| Small | 32 | 0 0 0 0 | — | missing variable VariableID:679aa20a9e306f17b1cbeef1d9a34a8ee77e9cdc/13:151 | — | `Oblivion/Label/Medium` |
+| Small | 32 | 0 0 0 0 | — | space/gap/small | — | `Oblivion/Label/Medium` |
 | Medium | 36 | 0 0 0 0 | — | space/gap/small | — | `Oblivion/Label/Medium` |
 | Large | 36 | 0 0 0 0 | — | space/gap/small | — | `Oblivion/Label/Medium` |
 | Extra large | 40 | 0 0 0 0 | — | space/gap/small | — | `Oblivion/Label/Large` |
@@ -86,7 +86,6 @@ From the usage notes already in Figma **[F]**:
 | `typography/label/medium/font-size` | oblivion | Label: font size |
 | `typography/label/medium/font-weight` | oblivion | Label: font weight |
 | `typography/label/medium/line-height` | oblivion | Label: line height |
-| `external variable (not in this file)` | external | container: gap |
 
 Text styles: `Oblivion/Label/Medium`, `Oblivion/Label/Large` **[F]**
 
@@ -96,8 +95,7 @@ Built from: Input menu item (40×), Text field (5×) **[F]**
 
 ### Known issues
 
-- 1 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 
@@ -136,11 +134,11 @@ Built from: Input menu item (40×), Text field (5×) **[F]**
 
 | Size | Height | Padding (T R B L) | Padding tokens | Gap | Radius | Text styles |
 |---|---|---|---|---|---|---|
-| Extra small | 24 | 0 0 0 0 | — | missing variable VariableID:679aa20a9e306f17b1cbeef1d9a34a8ee77e9cdc/13:151 | — | `Oblivion/Label/Medium` |
-| Small | 28 | 0 0 0 0 | — | missing variable VariableID:679aa20a9e306f17b1cbeef1d9a34a8ee77e9cdc/13:151 | — | `Oblivion/Label/Medium` |
-| Medium | 32 | 0 0 0 0 | — | missing variable VariableID:679aa20a9e306f17b1cbeef1d9a34a8ee77e9cdc/13:151 | — | `old?` |
-| Large | 36 | 0 0 0 0 | — | missing variable VariableID:679aa20a9e306f17b1cbeef1d9a34a8ee77e9cdc/13:151 | — | `old?` |
-| Extra large | 40 | 0 0 0 0 | — | missing variable VariableID:679aa20a9e306f17b1cbeef1d9a34a8ee77e9cdc/13:151 | — | `old?` |
+| Extra small | 24 | 0 0 0 0 | — | space/gap/small | — | `Oblivion/Label/Medium` |
+| Small | 28 | 0 0 0 0 | — | space/gap/small | — | `Oblivion/Label/Medium` |
+| Medium | 32 | 0 0 0 0 | — | space/gap/small | — | `old?` |
+| Large | 36 | 0 0 0 0 | — | space/gap/small | — | `old?` |
+| Extra large | 40 | 0 0 0 0 | — | space/gap/small | — | `old?` |
 
 ### Tokens used
 
@@ -152,8 +150,8 @@ Built from: Input menu item (40×), Text field (5×) **[F]**
 | `color/text/primary` | oblivion | Label: text colour |
 | `radius/control` | oblivion | Select menu item: corner radius; Select / Outlined: corner radius; SelectMenu: corner radius |
 | `space/gap/extra-small` | oblivion | Select menu item: gap |
-| `space/gap/small` | oblivion | Select menu item: gap |
-| `space/inset/extra-small` | oblivion | Select menu item: padding left; Select menu item: padding top; Select menu item: padding right; Select menu item: padding bottom; Select / Outlined: padding top |
+| `space/gap/small` | oblivion | Select menu item: gap; container: gap |
+| `space/inset/extra-small` | oblivion | Select menu item: padding left; Select menu item: padding top; Select menu item: padding right; Select menu item: padding bottom; Container: padding left |
 | `space/inset/medium` | oblivion | Select / Outlined: padding left; Select / Outlined: padding right |
 | `space/inset/small` | oblivion | Select menu item: padding left; Select menu item: padding top; Select menu item: padding right; Select menu item: padding bottom; Select / Outlined: padding top |
 | `typography/label/medium/font-family` | oblivion | Label: font family |
@@ -161,8 +159,6 @@ Built from: Input menu item (40×), Text field (5×) **[F]**
 | `typography/label/medium/font-weight` | oblivion | Label: font weight |
 | `typography/label/medium/line-height` | oblivion | Label: line height |
 | `external variable (not in this file)` | external | Title: padding left; Title: padding top; Title: padding right; Title: padding bottom |
-| `external variable (not in this file)` | external | container: gap; Title: padding left; Title: padding top; Title: padding right; Title: padding bottom |
-| `external variable (not in this file)` | external | Container: padding left; Container: padding top; Container: padding right; Container: padding bottom; Title: padding left |
 
 Text styles: `Oblivion/Label/Medium`, `old?` **[F]**
 
@@ -172,7 +168,7 @@ Built from: Select menu item (40×), Select (5×), Input (5×) **[F]**
 
 ### Known issues
 
-- 41 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
+- 8 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 
 ### Where it is used

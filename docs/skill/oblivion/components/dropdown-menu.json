@@ -151,16 +151,16 @@
     "space/inset/extra-small": {
      "kind": "oblivion",
      "where": [
-      "Container: padding top",
-      "Container: padding bottom",
       "Container: padding left",
+      "Container: padding top",
       "Container: padding right",
+      "Container: padding bottom",
       "Dropdown menu item: padding left",
       "Dropdown menu item: padding top",
       "Dropdown menu item: padding right",
       "Dropdown menu item: padding bottom"
      ],
-     "uses": 2572
+     "uses": 2580
     },
     "space/inset/medium": {
      "kind": "oblivion",
@@ -183,18 +183,9 @@
       "Button / Neutral: padding right"
      ],
      "uses": 3940
-    },
-    "external variable (not in this file)": {
-     "kind": "external",
-     "where": [
-      "Container: padding left",
-      "Container: padding right"
-     ],
-     "uses": 8
     }
    },
    "issues": [
-    "8 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
     "7 values without a token, e.g. Button + arrow: gap 8 without token (5×); Avatar + arrow: gap 8 without token (2×)."
    ],
    "nested": {

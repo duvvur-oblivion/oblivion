@@ -3,7 +3,7 @@ component: Skeleton
 figma_page: "❖ Skeleton"
 component_sets: ["Skeleton"]
 variants_total: 2
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -51,14 +51,13 @@ Container and first visible text of each combination. Identical across sizes unl
 |---|---|---|
 | `color/surface/sunken` | oblivion | Circle: fill; Line 1: fill; Line 2: fill |
 | `radius/control` | oblivion | Line 1: corner radius; Line 2: corner radius |
-| `external variable (not in this file)` | external | Circle: corner radius |
-| `external variable (not in this file)` | external | Lines: gap |
-| `external variable (not in this file)` | external | container: gap |
+| `radius/pill` | oblivion | Circle: corner radius |
+| `space/gap/large` | oblivion | container: gap |
+| `space/gap/small` | oblivion | Lines: gap |
 
 ## Known issues
 
-- 12 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ## Where it is used
 

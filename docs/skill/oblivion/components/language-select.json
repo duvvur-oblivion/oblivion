@@ -10,17 +10,15 @@
    "defaults": {},
    "properties": {},
    "tokens": {
-    "external variable (not in this file)": {
-     "kind": "external",
+    "space/gap/small": {
+     "kind": "oblivion",
      "where": [
       "Combobox / Select: gap"
      ],
      "uses": 1
     }
    },
-   "issues": [
-    "1 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
-   ],
+   "issues": [],
    "nested": {
     "Combobox": 1
    },

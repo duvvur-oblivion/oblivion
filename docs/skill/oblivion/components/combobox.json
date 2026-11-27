@@ -82,7 +82,7 @@
       "Input menu item: gap",
       "container: gap"
      ],
-     "uses": 36
+     "uses": 37
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -175,18 +175,9 @@
       "Label: line height"
      ],
      "uses": 4
-    },
-    "external variable (not in this file)": {
-     "kind": "external",
-     "where": [
-      "container: gap"
-     ],
-     "uses": 1
     }
    },
-   "issues": [
-    "1 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
-   ],
+   "issues": [],
    "nested": {
     "Text field": 5,
     "Input menu item": 40
@@ -292,9 +283,10 @@
     "space/gap/small": {
      "kind": "oblivion",
      "where": [
-      "Select menu item: gap"
+      "Select menu item: gap",
+      "container: gap"
      ],
-     "uses": 32
+     "uses": 37
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -303,10 +295,12 @@
       "Select menu item: padding top",
       "Select menu item: padding right",
       "Select menu item: padding bottom",
-      "Select / Outlined: padding top",
-      "Select / Outlined: padding bottom"
+      "Container: padding left",
+      "Container: padding top",
+      "Container: padding right",
+      "Container: padding bottom"
      ],
-     "uses": 34
+     "uses": 54
     },
     "space/inset/medium": {
      "kind": "oblivion",
@@ -325,10 +319,10 @@
       "Select menu item: padding bottom",
       "Select / Outlined: padding top",
       "Select / Outlined: padding bottom",
-      "Select / Outlined: padding left",
-      "Select / Outlined: padding right"
+      "Title: padding left",
+      "Title: padding top"
      ],
-     "uses": 138
+     "uses": 146
     },
     "typography/label/medium/font-family": {
      "kind": "oblivion",
@@ -361,20 +355,16 @@
     "external variable (not in this file)": {
      "kind": "external",
      "where": [
-      "Container: padding left",
-      "Container: padding top",
-      "Container: padding right",
-      "Container: padding bottom",
       "Title: padding left",
       "Title: padding top",
       "Title: padding right",
       "Title: padding bottom"
      ],
-     "uses": 20
+     "uses": 8
     }
    },
    "issues": [
-    "41 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
+    "8 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
    ],
    "nested": {
     "Select": 5,

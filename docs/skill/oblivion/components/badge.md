@@ -3,7 +3,7 @@ component: Badge
 figma_page: "❖ Badge"
 component_sets: ["Badge"]
 variants_total: 280
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -150,14 +150,11 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/label/medium/font-size` | oblivion | Badge: font size |
 | `typography/label/medium/font-weight` | oblivion | Badge: font weight |
 | `typography/label/medium/line-height` | oblivion | Badge: line height |
-| `font-family/font-family` | legacy | Badge: font family |
-| `font-weight/medium` | legacy | Badge: font weight |
 
 Text styles: `Oblivion/Label/Medium`, `Oblivion/Label/Large`, `Oblivion/Body/Large` **[F]**
 
 ## Known issues
 
-- Uses **legacy variables**: `font-family/font-family`, `font-weight/medium`. Not Oblivion tokens; do not reuse. **[!]**
 - **Double transparency**: `color/accent/subtle`, `color/feedback/danger/border`, `color/feedback/danger/fill-subtle`, `color/feedback/info/border`, `color/feedback/info/fill-subtle`, `color/feedback/success/border`, `color/feedback/success/fill-subtle`, `color/feedback/warning/border`, `color/feedback/warning/fill-subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1). **[!]**
 - 56 values without a token, e.g. Badge: text without a style (Inter Medium 8) (56×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**

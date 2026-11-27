@@ -3,7 +3,7 @@ component: Theme switcher
 figma_page: "❖ Theme switcher"
 component_sets: ["Theme switcher / Select", "Theme switcher / Switch"]
 variants_total: 3
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -46,14 +46,13 @@ No properties.
 
 | Token | Kind | Where in the component |
 |---|---|---|
-| `external variable (not in this file)` | external | Combobox / Select: gap |
+| `space/gap/small` | oblivion | Combobox / Select: gap |
 
 Built from: Combobox (1×) **[F]**
 
 ### Known issues
 
-- 1 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 
@@ -88,14 +87,13 @@ Container and first visible text of each combination. Identical across sizes unl
 
 | Token | Kind | Where in the component |
 |---|---|---|
-| `external variable (not in this file)` | external | Switch: gap |
+| `space/gap/small` | oblivion | Switch: gap |
 
 Built from: Switch (2×) **[F]**
 
 ### Known issues
 
-- 2 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 

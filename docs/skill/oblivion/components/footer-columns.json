@@ -109,9 +109,10 @@
     "space/gap/extra-small": {
      "kind": "oblivion",
      "where": [
+      "Form field: gap",
       "Button / Neutral: gap"
      ],
-     "uses": 2
+     "uses": 4
     },
     "space/gap/large": {
      "kind": "oblivion",
@@ -194,18 +195,9 @@
       "Title: line height"
      ],
      "uses": 8
-    },
-    "external variable (not in this file)": {
-     "kind": "external",
-     "where": [
-      "Form field: gap"
-     ],
-     "uses": 2
     }
    },
-   "issues": [
-    "2 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
-   ],
+   "issues": [],
    "nested": {
     "Footer columns link": 48,
     "Form field": 2,

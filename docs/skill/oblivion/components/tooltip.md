@@ -3,7 +3,7 @@ component: Tooltip
 figma_page: "❖ Tooltip"
 component_sets: ["Tooltip"]
 variants_total: 5
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -54,13 +54,13 @@ From the usage notes already in Figma **[F]**:
 | `color/surface/hover` | oblivion | Arrow: fill |
 | `color/text/primary` | oblivion | Tooltip example ·: text colour |
 | `radius/control` | oblivion | Keyboard key: corner radius; container: corner radius |
+| `radius/fine` | oblivion | Arrow: corner radius |
+| `radius/small` | oblivion | Tooltip: corner radius |
 | `space/inset/extra-small` | oblivion | Keyboard key: padding left; Keyboard key: padding right |
 | `typography/body/small/font-family` | oblivion | Tooltip example ·: font family |
 | `typography/body/small/font-size` | oblivion | Tooltip example ·: font size |
 | `typography/body/small/font-weight` | oblivion | Tooltip example ·: font weight |
 | `typography/body/small/line-height` | oblivion | Tooltip example ·: line height |
-| `external variable (not in this file)` | external | Tooltip: corner radius |
-| `external variable (not in this file)` | external | Arrow: corner radius |
 
 Text styles: `Oblivion/Body/Small` **[F]**
 
@@ -70,7 +70,6 @@ Built from: Keyboard key (10×) **[F]**
 
 ## Known issues
 
-- 32 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
 - 15 values without a token, e.g. Kbd: gap 2 without token (5×); Tooltip: padding 4 8 4 8 without token (4×); Tooltip: gap 4 without token (4×); container: padding 4 8 4 8 without token (1×); container: gap 4 without token (1×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

@@ -3,7 +3,7 @@ component: Slider
 figma_page: "❖ Slider"
 component_sets: ["Slider"]
 variants_total: 300
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -78,15 +78,13 @@ Container and first visible text of each combination. Identical across sizes unl
 | `color/surface/canvas` | oblivion | Slider indicator: fill |
 | `color/surface/hover` | oblivion | Background: fill; Rectangle 1: fill; Slider: fill |
 | `color/surface/inverse` | oblivion | Slider: fill; Rectangle 2: fill |
-| `radius/pill` | oblivion | Slider indicator: corner radius; Background: corner radius; Slider: corner radius |
-| `external variable (not in this file)` | external | Rectangle 1: corner radius; Rectangle 2: corner radius |
+| `radius/pill` | oblivion | Slider indicator: corner radius; Background: corner radius; Slider: corner radius; Rectangle 1: corner radius; Rectangle 2: corner radius |
 
 Built from: Slider indicator (300×) **[F]**
 
 ## Known issues
 
-- 32 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ## Where it is used
 

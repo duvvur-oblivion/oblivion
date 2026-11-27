@@ -64,8 +64,8 @@
      ],
      "uses": 16
     },
-    "external variable (not in this file)": {
-     "kind": "external",
+    "space/inset/extra-large": {
+     "kind": "oblivion",
      "where": [
       "Header: padding left",
       "Header: padding right",
@@ -77,11 +77,19 @@
       "Footer: padding right"
      ],
      "uses": 8
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Header: padding top",
+      "Header: padding bottom",
+      "Footer: padding top",
+      "Footer: padding bottom"
+     ],
+     "uses": 4
     }
    },
-   "issues": [
-    "12 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them."
-   ],
+   "issues": [],
    "nested": {
     "Slot": 3
    },

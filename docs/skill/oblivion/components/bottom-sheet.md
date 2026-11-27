@@ -3,7 +3,7 @@ component: Bottom sheet
 figma_page: "❖ Bottom sheet"
 component_sets: ["Bottom sheet"]
 variants_total: 8
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -67,11 +67,12 @@ From the usage notes already in Figma **[F]**:
 | `color/text/tertiary` | oblivion | This is a description: text colour |
 | `radius/container` | oblivion | Slot: corner radius; Drawer: corner radius |
 | `radius/control` | oblivion | Button / Neutral: corner radius |
+| `radius/pill` | oblivion | Handle: corner radius |
 | `space/gap/extra-small` | oblivion | Title + Description: gap |
 | `space/gap/large` | oblivion | Container: gap |
 | `space/gap/small` | oblivion | Button / Neutral: gap |
 | `space/inset/2x-large` | oblivion | Container: padding bottom |
-| `space/inset/large` | oblivion | Container: padding left; Container: padding right; Container: padding top; Container: padding bottom |
+| `space/inset/large` | oblivion | Handle: padding top; Handle: padding bottom; Container: padding left; Container: padding right; Container: padding top |
 | `space/inset/medium` | oblivion | Button / Neutral: padding left; Button / Neutral: padding right |
 | `space/inset/small` | oblivion | Button / Neutral: padding top; Button / Neutral: padding bottom |
 | `typography/body/large/font-family` | oblivion | This is a title: font family |
@@ -84,8 +85,6 @@ From the usage notes already in Figma **[F]**:
 | `typography/body/medium/line-height` | oblivion | This is a description: line height |
 | `external variable (not in this file)` | external | Drawer: corner radius |
 | `external variable (not in this file)` | external | Buttons: gap |
-| `external variable (not in this file)` | external | Handle: corner radius |
-| `external variable (not in this file)` | external | Handle: padding top; Handle: padding bottom |
 
 Text styles: `Oblivion/Body/Large`, `Oblivion/Body/Medium` **[F]**
 
@@ -93,7 +92,7 @@ Built from: Button (16×), Slot (8×) **[F]**
 
 ## Known issues
 
-- 62 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
+- 14 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
 - 9 values without a token, e.g. Container: gap 16 without token (4×); Drawer: padding 16 0 0 0 without token (2×); container: padding 200 0 0 0 without token (1×); container: padding 0 0 200 0 without token (1×); container: gap 10 without token (1×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

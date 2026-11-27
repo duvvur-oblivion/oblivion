@@ -3,7 +3,7 @@ component: Chat composer
 figma_page: "❖ Chat composer"
 component_sets: ["Chat composer"]
 variants_total: 4
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -78,7 +78,9 @@ Container and first visible text of each combination. Identical across sizes unl
 | `dimension/36` | oblivion | textarea: padding right |
 | `radius/container` | oblivion | container: corner radius |
 | `radius/control` | oblivion | Slot: corner radius |
+| `space/gap/extra-small` | oblivion | ChatPromptSubmit: gap |
 | `space/gap/small` | oblivion | container: gap; HeaderSlot: gap; textarea: gap |
+| `space/inset/extra-small` | oblivion | ChatPromptSubmit: padding left; ChatPromptSubmit: padding top; ChatPromptSubmit: padding right; ChatPromptSubmit: padding bottom |
 | `space/inset/medium` | oblivion | container: padding left; container: padding right |
 | `space/inset/small` | oblivion | container: padding top; container: padding bottom |
 | `typography/body/large/font-family` | oblivion | text: font family |
@@ -87,7 +89,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/body/large/line-height` | oblivion | text: line height |
 | `missing` | legacy | ChatPromptSubmit: fill |
 | `external variable (not in this file)` | external | ChatPromptSubmit: corner radius |
-| `external variable (not in this file)` | external | ChatPromptSubmit: gap; ChatPromptSubmit: padding left; ChatPromptSubmit: padding top; ChatPromptSubmit: padding right; ChatPromptSubmit: padding bottom |
 
 Text styles: `Oblivion/Body/Large` **[F]**
 
@@ -95,7 +96,7 @@ Built from: Slot (12×), ButtonPrimary (4×) **[F]**
 
 ## Known issues
 
-- 36 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them. **[!]**
+- 16 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
 - Uses **legacy variables**: `missing`. Not Oblivion tokens; do not reuse. **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

@@ -144,10 +144,14 @@
     "space/inset/extra-small": {
      "kind": "oblivion",
      "where": [
+      "Popover: padding left",
+      "Popover: padding top",
+      "Popover: padding right",
+      "Popover: padding bottom",
       "Button / Neutral: padding top",
       "Button / Neutral: padding bottom"
      ],
-     "uses": 16
+     "uses": 176
     },
     "space/inset/medium": {
      "kind": "oblivion",
@@ -166,20 +170,9 @@
       "Button / Neutral: padding right"
      ],
      "uses": 80
-    },
-    "external variable (not in this file)": {
-     "kind": "external",
-     "where": [
-      "Popover: padding left",
-      "Popover: padding top",
-      "Popover: padding right",
-      "Popover: padding bottom"
-     ],
-     "uses": 160
     }
    },
    "issues": [
-    "160 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
     "6 values without a token, e.g. Button + arrow: gap 8 without token (6×)."
    ],
    "nested": {

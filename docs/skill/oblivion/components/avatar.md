@@ -3,7 +3,7 @@ component: Avatar
 figma_page: "❖ Avatar"
 component_sets: ["Avatar", "Portrait 01", "Portrait 02", "Portrait 03", "Portrait 04", "Portrait 05", "Portrait 06", "Portrait 07", "Portrait 08", "Portrait 09", "Portrait 10", "Portrait 11", "Portrait 12", "Portrait 13", "Portrait 14", "Portrait 15", "Portrait 16"]
 variants_total: 151
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -121,7 +121,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/label/medium/font-size` | oblivion | BC: font size |
 | `typography/label/medium/font-weight` | oblivion | BC: font weight |
 | `typography/label/medium/line-height` | oblivion | BC: line height |
-| `font-family/font-family` | legacy | BC: font family |
 
 Text styles: `Oblivion/Label/Medium`, `Oblivion/Label/Large`, `Oblivion/Body/Large`, `Oblivion/Heading/Small`, `Oblivion/Heading/Medium` **[F]**
 
@@ -129,7 +128,6 @@ Built from: Status dot (108×), Portrait 01 (45×), gallery (45×) **[F]**
 
 ### Known issues
 
-- Uses **legacy variables**: `font-family/font-family`. Not Oblivion tokens; do not reuse. **[!]**
 - 5 values without a token, e.g. BC: text without a style (Inter Medium 8) (5×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

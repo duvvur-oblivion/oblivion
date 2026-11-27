@@ -158,6 +158,13 @@
      ],
      "uses": 64
     },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Handle: corner radius"
+     ],
+     "uses": 32
+    },
     "space/gap/extra-small": {
      "kind": "oblivion",
      "where": [
@@ -189,12 +196,14 @@
     "space/inset/large": {
      "kind": "oblivion",
      "where": [
+      "Handle: padding top",
+      "Handle: padding bottom",
       "Container: padding left",
       "Container: padding right",
       "Container: padding top",
       "Container: padding bottom"
      ],
-     "uses": 26
+     "uses": 42
     },
     "space/inset/medium": {
      "kind": "oblivion",
@@ -271,14 +280,13 @@
     "external variable (not in this file)": {
      "kind": "external",
      "where": [
-      "Handle: padding top",
-      "Handle: padding bottom"
+      "Buttons: gap"
      ],
-     "uses": 16
+     "uses": 8
     }
    },
    "issues": [
-    "62 bindings point to **external variables that are not in this file** (left over from the original library). The values still show, but they are not Oblivion tokens. Agents must not copy them.",
+    "14 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values.",
     "9 values without a token, e.g. Container: gap 16 without token (4×); Drawer: padding 16 0 0 0 without token (2×); container: padding 200 0 0 0 without token (1×); container: padding 0 0 200 0 without token (1×); container: gap 10 without token (1×)."
    ],
    "nested": {
