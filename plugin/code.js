@@ -7059,6 +7059,98 @@ async function v25Foundations(progress) {
   return out
 }
 // ==V25-END==
+// ==V26-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// LEGACY RELINK (v26): no visual change
+//  In every component (main components only, never inside instances), each padding, gap, radius or
+//  font value that is linked to an external (missing) or legacy variable is relinked to the Oblivion
+//  token with exactly the same value. The value is checked before and after; if anything moved, the
+//  layer is put back. Values with no exact Oblivion match (e.g. 2px, 6px, 10px) are only reported.
+//  Text layers that have a text style are left alone. Preview first; Apply saves a version.
+// ═════════════════════════════════════════════════════════════
+var V26_PAD = { paddingLeft: 1, paddingRight: 1, paddingTop: 1, paddingBottom: 1 }
+var V26_GAP = { itemSpacing: 1, counterAxisSpacing: 1 }
+var V26_RAD = { topLeftRadius: 1, topRightRadius: 1, bottomLeftRadius: 1, bottomRightRadius: 1 }
+var V26_FONT = { fontFamily: 1, fontWeight: 1, fontSize: 1, lineHeight: 1 }
+var V26_CTX = null
+async function v26Ctx() {
+  if (V26_CTX) return V26_CTX
+  var cols = await figma.variables.getLocalVariableCollectionsAsync(), ob = {}
+  cols.forEach(function (c) { if (/^Oblivion [1-4] · /.test(c.name)) ob[c.id] = c })
+  var vars = await figma.variables.getLocalVariablesAsync(), byId = {}
+  vars.forEach(function (v) { byId[v.id] = v })
+  function resolve(v, guard) {
+    if (!v || guard > 8) return undefined
+    var col = ob[v.variableCollectionId]; if (!col) return undefined
+    var x = v.valuesByMode[col.defaultModeId] !== undefined ? v.valuesByMode[col.defaultModeId] : v.valuesByMode[Object.keys(v.valuesByMode)[0]]
+    if (x && x.type === 'VARIABLE_ALIAS') return resolve(byId[x.id], (guard || 0) + 1)
+    return x
+  }
+  var list = []
+  vars.forEach(function (v) { if (ob[v.variableCollectionId] && !/^Oblivion 1 · /.test(ob[v.variableCollectionId].name)) { var val = resolve(v, 0); if (val !== undefined && typeof val !== 'object') list.push({ v: v, val: val }) } })
+  V26_CTX = { ob: ob, byId: byId, list: list }
+  return V26_CTX
+}
+function v26Target(C, field, value) {
+  var pref = V26_PAD[field] ? /^space\/inset\// : V26_GAP[field] ? /^space\/gap\// : V26_RAD[field] ? /^radius\// : null
+  var cands
+  if (pref) cands = C.list.filter(function (x) { return pref.test(x.v.name) && x.val === value })
+  else {
+    var part = { fontFamily: 'font-family', fontWeight: 'font-weight', fontSize: 'font-size', lineHeight: 'line-height' }[field]
+    cands = C.list.filter(function (x) { return x.v.name.indexOf('typography/') === 0 && x.v.name.slice(-part.length) === part && String(x.val).toLowerCase() === String(value).toLowerCase() })
+    cands.sort(function (a, b) { var r = function (n) { return /label\/medium/.test(n) ? 0 : /label\/large/.test(n) ? 1 : /body\/large/.test(n) ? 2 : /body/.test(n) ? 3 : 4 }; return r(a.v.name) - r(b.v.name) })
+    if (field === 'fontSize' || field === 'lineHeight') cands.sort(function (a, b) { return (/body\/large/.test(a.v.name) ? 0 : 1) - (/body\/large/.test(b.v.name) ? 0 : 1) })
+  }
+  return cands.length ? cands[0].v : null
+}
+function v26Value(n, field) {
+  if (field === 'fontFamily') return n.fontName === figma.mixed ? undefined : n.fontName.family
+  if (field === 'fontWeight') return n.fontWeight === figma.mixed ? undefined : n.fontWeight
+  if (field === 'lineHeight') { var lh = n.lineHeight; return lh === figma.mixed || !lh || lh.unit !== 'PIXELS' ? undefined : lh.value }
+  var x = n[field]; return x === figma.mixed ? undefined : x
+}
+async function v26Page(pageId, apply, progress) {
+  var page = await figma.getNodeByIdAsync(pageId); if (!page) throw new Error('Page not found')
+  progress('Opening ' + page.name.trim() + '…', 5); await page.loadAsync()
+  var C = await v26Ctx()
+  var R = { page: page.name.trim(), relinked: {}, noMatch: {}, reverted: [], failed: [], count: 0 }
+  var defs = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter(function (d) { return !(d.type === 'COMPONENT' && d.parent && d.parent.type === 'COMPONENT_SET') })
+  for (var di = 0; di < defs.length; di++) {
+    var d = defs[di], stack = d.type === 'COMPONENT_SET' ? d.children.slice() : [d], seen = 0
+    progress(d.name + ' (' + (di + 1) + ' / ' + defs.length + ')', 10 + Math.round(85 * di / Math.max(1, defs.length)))
+    while (stack.length) {
+      var n = stack.pop(); seen++
+      if (seen % 300 === 0) await tick()
+      if (n.type === 'INSTANCE') continue
+      if (n.children) for (var i = 0; i < n.children.length; i++) stack.push(n.children[i])
+      var bv = n.boundVariables; if (!bv) continue
+      for (var field in bv) {
+        if (!(V26_PAD[field] || V26_GAP[field] || V26_RAD[field] || V26_FONT[field])) continue
+        if (V26_FONT[field] && (n.type !== 'TEXT' || (n.textStyleId && n.textStyleId !== figma.mixed))) continue
+        var b = bv[field]; if (Array.isArray(b)) b = b[0]; if (!b || !b.id) continue
+        var cur = C.byId[b.id]
+        if (cur && C.ob[cur.variableCollectionId]) continue // already Oblivion
+        var oldName = cur ? cur.name : 'external variable'
+        var value = v26Value(n, field); if (value === undefined) continue
+        var target = v26Target(C, field, value)
+        var key = d.name + ' · ' + field.replace(/^padding/, 'padding ').replace('itemSpacing', 'gap').replace(/Radius$/, ' radius') + ' ' + value
+        if (!target) { R.noMatch[key] = (R.noMatch[key] || 0) + 1; continue }
+        var tk = d.name + ' · ' + oldName + ' → ' + target.name
+        R.relinked[tk] = (R.relinked[tk] || 0) + 1; R.count++
+        if (!apply) continue
+        try {
+          if (V26_FONT[field] && n.fontName !== figma.mixed) await figma.loadFontAsync(n.fontName)
+          n.setBoundVariable(field, target)
+          var after = v26Value(n, field)
+          if (String(after) !== String(value)) { try { n.setBoundVariable(field, null); if (!V26_FONT[field]) n[field] = value } catch (e2) {} R.reverted.push(tk + ' (value changed ' + value + ' → ' + after + ', put back)') }
+        } catch (e) { if (R.failed.length < 40) R.failed.push(tk + ': ' + ((e && e.message) || e)) }
+      }
+    }
+    await tick()
+  }
+  return R
+}
+// ==V26-END==
 
 
 
@@ -7069,7 +7161,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '25 · descriptions'
+var OBLIVION_PLUGIN_VERSION = '26 · descriptions + relink'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
@@ -7153,6 +7245,11 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v26Checkpoint') {
+      var ok26 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion legacy relink', 'Saved by the Oblivion plugin.') } catch (e) { ok26 = false }
+      figma.ui.postMessage({ type: 'v26Checkpointed', ok: ok26 })
+    } else if (msg.type === 'v26Page') {
+      try { figma.ui.postMessage({ type: 'v26PageDone', id: msg.id, data: await v26Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v26Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v26PageDone', id: msg.id, data: { page: msg.id, relinked: {}, noMatch: {}, reverted: [], failed: [(e && e.message) || String(e)], count: 0 } }) }
     } else if (msg.type === 'v25Checkpoint') {
       var ok25 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion descriptions', 'Saved by the Oblivion plugin.') } catch (e) { ok25 = false }
       figma.ui.postMessage({ type: 'v25Checkpointed', ok: ok25 })

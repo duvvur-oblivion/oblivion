@@ -177,7 +177,7 @@ Documented, not fixed; each needs a human decision. Agents work around them and 
 
 - **Double transparency** in some Soft / Subtle / Outlined variants (Button, Badge and a few others): a layer opacity is applied on top of tokens that already contain transparency, so they look fainter than intended. Each affected component file says so.
 - **External and legacy variables** still bound in about 20 components (spacing and type from the original library). Each component file lists them.
-- **Values without tokens** in some components (e.g. Tag field raw colours, Keyboard key and Badge Extra small text without a style). Listed per component.
+- **Values without tokens** in some components (e.g. 10px gaps in Tag field, 2px padding in Switch, Keyboard key and Badge Extra small text without a style). Listed per component.
 - **No Pressed / Loading states** in Button; hover is invisible in several Button combinations; Soft and Ghost buttons have no focus ring.
 - **80 Oblivion tokens are defined but not yet used by components** (`color/action/*`, `color/icon/*`, `size/*`, `motion/*`, …). They are valid for screens and code; do not rewire components to them.
 - **Legacy documentation** still exists in the Figma file (old Nuxt doc frames on component pages, the `〰️ Presets` and `〰️ Getting Started` pages). This skill supersedes them.
