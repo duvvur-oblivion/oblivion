@@ -7151,6 +7151,199 @@ async function v26Page(pageId, apply, progress) {
   return R
 }
 // ==V26-END==
+// ==V27-BEGIN==
+// ═════════════════════════════════════════════════════════════
+// FINAL FIXES (v27). Preview first; Apply saves one version first.
+//  A. Light/Dark demo rows: each "Light" / "Dark" row in the documentation gets that mode on
+//     Oblivion 2 · Theme (and on the old 3 - Tokens collection), so they stop showing the reverse.
+//  B. Double transparency: a layer opacity on top of a token that already has transparency is
+//     removed (the token's own transparency stays). All component pages.
+//  C. Remaining external spacing: 6 px and 10 px → 8 px Oblivion token (space/gap/small or
+//     space/inset/small); Switch's 2 px knob inset keeps its value but drops the external link.
+//  D. Badge: text without a style gets Oblivion/Label/Medium.
+//  E. Button: Soft and Ghost get a 2 px focus border (same token as Subtle Focused);
+//     Large becomes 40 px (today's Extra large) and Extra large becomes 48 px, so all five sizes differ.
+//  Never reads hidden instance layers; never creates variables, styles or properties.
+// ═════════════════════════════════════════════════════════════
+var V27 = null
+async function v27Ctx() {
+  if (V27) return V27
+  var C = await v26Ctx()
+  var cols = await figma.variables.getLocalVariableCollectionsAsync()
+  var theme = cols.find(function (c) { return c.name === 'Oblivion 2 · Theme' }), old = cols.find(function (c) { return c.name === '3 - Tokens' })
+  function mode(col, re) { return col ? col.modes.find(function (m) { return re.test(m.name) }) : null }
+  var alpha = {}
+  function hasAlpha(id, guard) {
+    if (alpha[id] !== undefined) return alpha[id]
+    var v = C.byId[id]; if (!v || (guard || 0) > 8) return false
+    var res = false
+    Object.keys(v.valuesByMode).forEach(function (m) { var x = v.valuesByMode[m]; if (x && x.type === 'VARIABLE_ALIAS') { if (hasAlpha(x.id, (guard || 0) + 1)) res = true } else if (x && typeof x === 'object' && 'a' in x && x.a < 0.999) res = true })
+    alpha[id] = res; return res
+  }
+  var byName = {}; Object.keys(C.byId).forEach(function (id) { var v = C.byId[id]; if (C.ob[v.variableCollectionId]) byName[v.name] = v })
+  var styles = await figma.getLocalTextStylesAsync()
+  V27 = { C: C, theme: theme, old: old, light: mode(theme, /light/i), dark: mode(theme, /dark/i), oldLight: mode(old, /light/i), oldDark: mode(old, /dark/i), hasAlpha: hasAlpha, byName: byName, label: styles.find(function (s) { return s.name === 'Oblivion/Label/Medium' }) }
+  return V27
+}
+function v27Inside(n) { var p = n.parent; while (p && p.type !== 'PAGE') { if (p.type === 'INSTANCE' || p.type === 'COMPONENT' || p.type === 'COMPONENT_SET') return true; p = p.parent } return false }
+function v27Lca(a, b) { var s = {}, p = a; while (p) { s[p.id] = 1; p = p.parent } p = b; while (p && !s[p.id]) p = p.parent; return p }
+function v27Contains(anc, n) { var p = n; while (p) { if (p === anc) return true; p = p.parent } return false }
+// A. the Light / Dark demo rows on one page
+function v27Rows(page) {
+  var tags = page.findAllWithCriteria({ types: ['TEXT'] }).filter(function (t) { var c = t.characters.trim(); return (c === 'Light' || c === 'Dark') && !v27Inside(t) })
+  var lights = tags.filter(function (t) { return t.characters.trim() === 'Light' }), darks = tags.filter(function (t) { return t.characters.trim() === 'Dark' })
+  var rows = []
+  lights.forEach(function (L) {
+    // the Dark tag that belongs with this Light tag: the closest one below it
+    var lb = L.absoluteBoundingBox; if (!lb) return
+    var D = null, best = 1e9
+    darks.forEach(function (d) { var db = d.absoluteBoundingBox; if (!db) return; var dy = db.y - lb.y, dx = Math.abs(db.x - lb.x); if (dy > 0 && dx < 60 && dy < best) { best = dy; D = d } })
+    if (!D) return
+    var sec = v27Lca(L, D); if (!sec || sec.type === 'PAGE') return
+    var host = sec; for (var up = 0; up < 3 && host.parent && host.parent.type !== 'PAGE'; up++) host = host.parent
+    if (!host.findOne(function (t) { return t.type === 'TEXT' && /light\s*\/\s*dark|light and dark/i.test(t.characters) })) return
+    var db = D.absoluteBoundingBox
+    var inst = sec.findAll(function (n) { return n.type === 'INSTANCE' && !v27Inside(n) && n.visible !== false })
+    var right = inst.filter(function (n) { var b = n.absoluteBoundingBox; return b && b.x > lb.x + lb.width })
+    var lightRow = right.filter(function (n) { var b = n.absoluteBoundingBox; return b.y + b.height / 2 >= lb.y - 12 && b.y + b.height / 2 < db.y - 12 })
+    var darkRow = right.filter(function (n) { var b = n.absoluteBoundingBox; return b.y + b.height / 2 >= db.y - 12 && b.y < db.y + best + 400 })
+    function holder(row, other) {
+      if (!row.length) return []
+      var a = row[0]; for (var i = 1; i < row.length; i++) a = v27Lca(a, row[i])
+      // climb while the ancestor contains no instance of the other row and no tag
+      while (a.parent && a.parent !== sec && !other.some(function (o) { return v27Contains(a.parent, o) }) && !v27Contains(a.parent, L) && !v27Contains(a.parent, D)) a = a.parent
+      if (other.some(function (o) { return v27Contains(a, o) }) || v27Contains(a, L) || v27Contains(a, D)) return row // fall back to each instance
+      return [a]
+    }
+    rows.push({ section: sec.name, light: holder(lightRow, darkRow), dark: holder(darkRow, lightRow), lightCount: lightRow.length, darkCount: darkRow.length })
+  })
+  return rows
+}
+function v27SetMode(K, node, dark) {
+  if (K.theme) node.setExplicitVariableModeForCollection(K.theme, (dark ? K.dark : K.light).modeId)
+  if (K.old && K.oldLight && K.oldDark) { try { node.setExplicitVariableModeForCollection(K.old, (dark ? K.oldDark : K.oldLight).modeId) } catch (e) {} }
+}
+function v27ModeName(K, node) { var m = (node.explicitVariableModes || {})[K.theme ? K.theme.id : ''] ; return !m ? 'inherits' : m === (K.dark && K.dark.modeId) ? 'Dark' : m === (K.light && K.light.modeId) ? 'Light' : 'other' }
+async function v27Page(pageId, apply, progress) {
+  var K = await v27Ctx(), C = K.C
+  var page = await figma.getNodeByIdAsync(pageId); if (!page) throw new Error('Page not found')
+  progress('Opening ' + page.name.trim() + '…', 5); await page.loadAsync()
+  var R = { page: page.name.trim(), rows: [], opacity: 0, opacityWhere: {}, spacing: {}, unlinked2: 0, badgeText: 0, failed: [] }
+  // A
+  try {
+    var rows = v27Rows(page)
+    rows.forEach(function (r) {
+      R.rows.push({ section: r.section, light: r.light.map(function (n) { return n.name + ' (now ' + v27ModeName(K, n) + ')' }).slice(0, 4), lightItems: r.lightCount, dark: r.dark.map(function (n) { return n.name + ' (now ' + v27ModeName(K, n) + ')' }).slice(0, 4), darkItems: r.darkCount })
+      if (apply) { r.light.forEach(function (n) { try { v27SetMode(K, n, false) } catch (e) { R.failed.push('mode ' + n.name + ': ' + e.message) } }); r.dark.forEach(function (n) { try { v27SetMode(K, n, true) } catch (e) { R.failed.push('mode ' + n.name + ': ' + e.message) } }) }
+    })
+  } catch (e) { R.failed.push('rows: ' + e.message) }
+  // B, C, D inside components
+  var defs = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter(function (d) { return !(d.type === 'COMPONENT' && d.parent && d.parent.type === 'COMPONENT_SET') })
+  for (var di = 0; di < defs.length; di++) {
+    var d = defs[di], stack = d.type === 'COMPONENT_SET' ? d.children.slice() : [d], seen = 0
+    if (/^Portrait \d+/.test(d.name)) continue
+    progress(d.name + ' (' + (di + 1) + ' / ' + defs.length + ')', 10 + Math.round(85 * di / Math.max(1, defs.length)))
+    while (stack.length) {
+      var n = stack.pop(); if (++seen % 300 === 0) await tick()
+      if (n.type === 'INSTANCE') continue
+      if (n.children) for (var i = 0; i < n.children.length; i++) stack.push(n.children[i])
+      try {
+        // B
+        ;['fills', 'strokes'].forEach(function (f) {
+          if (!(f in n) || !Array.isArray(n[f])) return
+          var list = n[f], hit = false
+          var next = list.map(function (p) { if (p.type === 'SOLID' && p.boundVariables && p.boundVariables.color && p.opacity !== undefined && p.opacity < 0.999 && K.hasAlpha(p.boundVariables.color.id)) { hit = true; var q = JSON.parse(JSON.stringify(p)); q.opacity = 1; return q } return p })
+          if (hit) { R.opacity++; R.opacityWhere[d.name] = (R.opacityWhere[d.name] || 0) + 1; if (apply) n[f] = next }
+        })
+        // C
+        var bv = n.boundVariables || {}
+        for (var field in bv) {
+          if (!(V26_PAD[field] || V26_GAP[field])) continue
+          var b = bv[field]; if (Array.isArray(b)) b = b[0]; if (!b || !b.id) continue
+          var cur = C.byId[b.id]; if (cur && C.ob[cur.variableCollectionId]) continue
+          var val = n[field]
+          if (val === 2) { R.unlinked2++; if (apply) { n.setBoundVariable(field, null); n[field] = 2 } continue }
+          if (val === 6 || val === 10) {
+            var t = K.byName[V26_PAD[field] ? 'space/inset/small' : 'space/gap/small']
+            var key = d.name + ' · ' + (V26_PAD[field] ? 'padding' : 'gap') + ' ' + val + ' → 8'
+            R.spacing[key] = (R.spacing[key] || 0) + 1
+            if (apply && t) n.setBoundVariable(field, t)
+          }
+        }
+        // D
+        if (/^Badge$/.test(d.name) && n.type === 'TEXT' && !n.textStyleId && K.label) {
+          R.badgeText++
+          if (apply) { await figma.loadFontAsync(K.label.fontName); ['fontFamily', 'fontWeight', 'fontSize', 'lineHeight'].forEach(function (f) { try { n.setBoundVariable(f, null) } catch (e) {} }); if (n.fontName !== figma.mixed) await figma.loadFontAsync(n.fontName); await n.setTextStyleIdAsync(K.label.id) }
+        }
+      } catch (e) { if (R.failed.length < 40) R.failed.push(d.name + ' · ' + n.name + ': ' + ((e && e.message) || e)) }
+    }
+    await tick()
+  }
+  return R
+}
+// E. Button
+function v27Props(name) { var o = {}; name.split(', ').forEach(function (p) { var kv = p.split('='); o[kv[0].trim()] = (kv[1] || '').trim() }); return o }
+function v27Key(o, skip) { return Object.keys(o).filter(function (k) { return skip.indexOf(k) < 0 }).sort().map(function (k) { return k + '=' + o[k] }).join(',') }
+async function v27Button(apply, progress) {
+  var K = await v27Ctx()
+  var page = figma.root.children.find(function (p) { return /^\s*❖\s*button\s*$/i.test(p.name) })
+  var R = { focus: 0, large: 0, xl: 0, checked: [], failed: [] }
+  if (!page) { R.failed.push('Button page not found'); return R }
+  await page.loadAsync()
+  var sets = page.findAllWithCriteria({ types: ['COMPONENT_SET'] }).filter(function (s) { return /^Button \/ /.test(s.name) })
+  var inset = function (n) { return K.byName['space/inset/' + n] }
+  for (var si = 0; si < sets.length; si++) {
+    var set = sets[si], vs = set.children.filter(function (c) { return c.type === 'COMPONENT' }), idx = {}
+    progress(set.name + '…', Math.round(100 * si / sets.length)); await tick()
+    vs.forEach(function (v) { idx[v27Key(v27Props(v.name), [])] = v })
+    for (var pass = 1; pass <= 2; pass++) for (var vi = 0; vi < vs.length; vi++) {
+      var v = vs[vi], p = v27Props(v.name)
+      if ((pass === 1) === (p.Size === 'Extra large')) continue
+      try {
+        // focus ring for Soft and Ghost: copy the border of the matching Subtle Focused variant
+        if ((p.Appearance === 'Soft' || p.Appearance === 'Ghost') && p.State === 'Focused') {
+          var q = Object.assign({}, p, { Appearance: 'Subtle' }), src = idx[v27Key(q, [])]
+          if (src && src.strokes.length && !(v.strokes.length && v.strokeWeight === src.strokeWeight)) { R.focus++; if (apply) { v.strokes = src.strokes; v.strokeWeight = src.strokeWeight; v.strokeAlign = src.strokeAlign } }
+        }
+        // sizes: Large takes today's Extra large; Extra large grows to 48
+        if (p.Size === 'Large') {
+          var x = idx[v27Key(Object.assign({}, p, { Size: 'Extra large' }), [])]
+          if (x && Math.round(v.height) !== 40) {
+            R.large++
+            if (apply) {
+              ;['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing'].forEach(function (f) { var b = x.boundVariables && x.boundVariables[f]; if (b) { var tv = K.C.byId[b.id]; if (tv) v.setBoundVariable(f, tv) } else v[f] = x[f] })
+              var vk = v.children, xk = x.children
+              for (var c = 0; c < vk.length && c < xk.length; c++) {
+                var a = vk[c], bb = xk[c]
+                if (a.type === 'TEXT' && bb.type === 'TEXT' && bb.textStyleId) { var st = await figma.getStyleByIdAsync(bb.textStyleId); if (st) { await figma.loadFontAsync(st.fontName); ['fontFamily', 'fontWeight', 'fontSize', 'lineHeight'].forEach(function (f) { try { a.setBoundVariable(f, null) } catch (e) {} }); if (a.fontName !== figma.mixed) await figma.loadFontAsync(a.fontName); await a.setTextStyleIdAsync(st.id); var bvv = bb.boundVariables || {}; for (var ff in bvv) { if (['fontFamily', 'fontWeight', 'fontSize', 'lineHeight'].indexOf(ff) >= 0) { var tv2 = K.C.byId[(Array.isArray(bvv[ff]) ? bvv[ff][0] : bvv[ff]).id]; if (tv2) a.setBoundVariable(ff, tv2) } } } }
+                else if (a.type === 'INSTANCE' && bb.type === 'INSTANCE') {
+                  var am = await a.getMainComponentAsync(), bm = await bb.getMainComponentAsync()
+                  if (bm && am && /^Avatar/.test((bm.parent && bm.parent.name) || bm.name) && am.id !== bm.id) a.swapComponent(bm)
+                  else if (Math.round(a.width) !== Math.round(bb.width) && a.width > 0) a.rescale(bb.width / a.width)
+                }
+              }
+            }
+          }
+        }
+        if (p.Size === 'Extra large' && Math.round(v.height) === 40) {
+          R.xl++
+          if (apply) {
+            var sq = p.Square === 'True'
+            v.setBoundVariable('paddingTop', inset('medium')); v.setBoundVariable('paddingBottom', inset('medium'))
+            v.setBoundVariable('paddingLeft', sq ? inset('medium') : inset('large')); v.setBoundVariable('paddingRight', sq ? inset('medium') : inset('large'))
+          }
+        }
+      } catch (e) { if (R.failed.length < 40) R.failed.push(v.name + ': ' + ((e && e.message) || e)) }
+      if (vi % 40 === 39) await tick()
+    }
+  }
+  if (apply) {
+    // check
+    sets.forEach(function (s) { var h = {}; s.children.forEach(function (v) { var p = v27Props(v.name); if (p.Square === 'False' && p.Slot === 'Icon' && p.State === 'Default' && p.Appearance === 'Filled') h[p.Size] = Math.round(v.height) }); R.checked.push(s.name + ': ' + ['Extra small', 'Small', 'Medium', 'Large', 'Extra large'].map(function (z) { return z + ' ' + h[z] }).join(', ')) })
+  }
+  return R
+}
+// ==V27-END==
 
 
 
@@ -7161,7 +7354,7 @@ function v5GetProgress() { try { return JSON.parse(figma.root.getPluginData('obl
 function v5SetProgress(p) { figma.root.setPluginData('oblivionV5', JSON.stringify(p)) }
 function v5PagesMsg(progress) { return { type: 'v5Pages', pages: figma.root.children.map(function (p) { return { id: p.id, name: p.name.trim() } }), progress: progress, current: figma.currentPage.id } }
 
-var OBLIVION_PLUGIN_VERSION = '26 · descriptions + relink'
+var OBLIVION_PLUGIN_VERSION = '27 · final fixes'
 figma.ui.onmessage = async function (msg) {
   if (msg && msg.type === 'ping') { figma.ui.postMessage({ type: 'pong', version: OBLIVION_PLUGIN_VERSION }); return }
   if (msg && /^v(9|11|14|15|16|17|18|19)[A-Z]/.test(msg.type)) { console.log('[Oblivion] received', msg.type); figma.ui.postMessage({ type: msg.type.indexOf('v11') === 0 ? 'v11Ack' : msg.type.indexOf('v14') === 0 ? 'v14Ack' : msg.type.indexOf('v15') === 0 ? 'v15Ack' : msg.type.indexOf('v16') === 0 ? 'v16Ack' : msg.type.indexOf('v17') === 0 ? 'v17Ack' : msg.type.indexOf('v18') === 0 ? 'v18Ack' : msg.type.indexOf('v19') === 0 ? 'v19Ack' : 'v9Ack', of: msg.type }) }
@@ -7245,6 +7438,13 @@ figma.ui.onmessage = async function (msg) {
         if (msg.apply) figma.notify('Oblivion foundations: ' + (r10.failed.length ? 'done with ' + r10.failed.length + ' issue(s)' : 'done ✓'))
         figma.ui.postMessage({ type: 'v10Done', data: r10 })
       } catch (e) { figma.ui.postMessage({ type: 'v10Error', message: (e && e.message) || String(e) }) }
+    } else if (msg.type === 'v27Checkpoint') {
+      var ok27 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion final fixes', 'Saved by the Oblivion plugin.') } catch (e) { ok27 = false }
+      figma.ui.postMessage({ type: 'v27Checkpointed', ok: ok27 })
+    } else if (msg.type === 'v27Page') {
+      try { figma.ui.postMessage({ type: 'v27PageDone', id: msg.id, data: await v27Page(msg.id, !!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v27Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v27PageDone', id: msg.id, data: { page: msg.id, rows: [], opacity: 0, spacing: {}, failed: [(e && e.message) || String(e)] } }) }
+    } else if (msg.type === 'v27Button') {
+      try { figma.ui.postMessage({ type: 'v27ButtonDone', data: await v27Button(!!msg.apply, function (t, pct) { figma.ui.postMessage({ type: 'v27Step', text: t, pct: pct }) }) }) } catch (e) { figma.ui.postMessage({ type: 'v27ButtonDone', data: { failed: [(e && e.message) || String(e)] } }) }
     } else if (msg.type === 'v26Checkpoint') {
       var ok26 = true; try { await figma.saveVersionHistoryAsync('Before Oblivion legacy relink', 'Saved by the Oblivion plugin.') } catch (e) { ok26 = false }
       figma.ui.postMessage({ type: 'v26Checkpointed', ok: ok26 })

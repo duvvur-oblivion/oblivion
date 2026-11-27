@@ -47,7 +47,54 @@
   <b>Oblivion</b>
   <span id="ver" style="font-size:11px;color:#858585;margin-left:6px">engine…</span><span class="conn"><span id="dot" class="dot"></span><span id="conn">Checking…</span></span>
 </div>
-<style>.tabs, .card:not(#pLast):not(#pLast2) { display: none !important; }</style>
+<style>.tabs, .card:not(#pFinal) { display: none !important; }</style>
+<div id="pFinal" class="card">
+  <div class="title">Final fixes</div>
+  <div class="sub">One run for everything that is left:<br>• <b>Light / Dark demo rows</b> on every documentation page get the right mode (they show the reverse today).<br>• <b>Double transparency</b> removed: Soft, Subtle and Outlined fills/borders show the token's real strength.<br>• <b>Last old spacing</b>: 6 and 10 px → 8 px Oblivion token; Switch's 2 px keeps its size but drops the external link.<br>• <b>Badge</b> tiny text gets the Oblivion Label style.<br>• <b>Button</b>: Soft and Ghost get a focus border; Large becomes 40 px and Extra large 48 px so every size is different.<br><b>Preview</b> changes nothing and downloads one file. <b>Apply</b> saves a version first and downloads one file at the end.</div>
+  <label class="cb"><input type="checkbox" id="f27Ok"> I've checked the preview</label>
+  <div class="row2" style="margin-top:10px"><button id="f27Prev" class="ghost">Preview</button><button id="f27Apply" disabled>Apply</button></div>
+  <div class="bar"><i id="f27Bar"></i></div>
+  <div class="meta"><span id="f27Count">–</span><span></span></div>
+  <div class="now hidden" id="f27Now"></div>
+  <div class="checks hidden" id="f27Tot"></div>
+  <div class="msg" id="f27Msg"></div>
+</div>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var S = { busy: false, apply: false, previewed: false, pages: [], queue: [], res: [], btn: null, listing: false }
+    function row(a, b, c) { return '<div><span>' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></div>' }
+    function render() { $('f27Prev').disabled = S.busy; $('f27Apply').disabled = S.busy || !S.previewed || !$('f27Ok').checked; var n = S.pages.length - S.queue.length; $('f27Count').textContent = S.pages.length ? n + ' / ' + S.pages.length + ' pages' : '–'; $('f27Bar').style.width = (S.pages.length ? Math.round(100 * n / S.pages.length) : 0) + '%' }
+    function start(apply) { S.busy = true; S.apply = apply; S.res = []; S.btn = null; $('f27Msg').textContent = ''; $('f27Now').className = 'now'; render(); if (apply) { $('f27Now').textContent = 'Saving a version first…'; post({ type: 'v27Checkpoint' }) } else { S.listing = true; $('f27Now').textContent = 'Listing pages…'; post({ type: 'v24List' }) } }
+    function next() { render(); if (S.queue.length) { post({ type: 'v27Page', id: S.queue[0], apply: S.apply }); return } $('f27Now').textContent = 'Button sizes and focus…'; post({ type: 'v27Button', apply: S.apply }) }
+    function finish() {
+      S.busy = false; S.previewed = true
+      var rows = 0, op = 0, sp = 0, u2 = 0, bt = 0, fl = 0
+      S.res.forEach(function (r) { r.rows.forEach(function (x) { rows += (x.light.length ? 1 : 0) + (x.dark.length ? 1 : 0) }); op += r.opacity || 0; for (var k in (r.spacing || {})) sp += r.spacing[k]; u2 += r.unlinked2 || 0; bt += r.badgeText || 0; fl += (r.failed || []).length })
+      var b = S.btn || { failed: [] }; fl += (b.failed || []).length
+      var w = S.apply ? '' : ' (to fix)'
+      $('f27Tot').className = 'checks'; $('f27Tot').innerHTML = row('Light/Dark demo rows' + w, rows, 'ok') + row('Double transparency' + w, op, 'ok') + row('6/10 px → 8 px' + w, sp, 'ok') + row('Switch 2 px unlinked' + w, u2) + row('Badge texts' + w, bt) + row('Button focus borders' + w, b.focus || 0) + row('Button Large → 40 / Extra large → 48' + w, (b.large || 0) + ' / ' + (b.xl || 0)) + (fl ? row('Problems (see file)', fl, 'bad') : '')
+      $('f27Now').textContent = S.apply ? 'Done. The file is downloading — send it to me.' : 'Preview finished. Nothing has changed. The file is downloading — send it to me.'
+      try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tool: 'Oblivion final fixes v27 (' + (S.apply ? 'after apply' : 'preview, nothing changed') + ')', date: new Date().toISOString(), pages: S.res, button: S.btn })], { type: 'application/json' })); a.download = 'oblivion-final-fixes-' + (S.apply ? 'applied' : 'preview') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      render()
+    }
+    $('f27Ok').onchange = render
+    $('f27Prev').onclick = function () { start(false) }
+    $('f27Apply').onclick = function () { start(true) }
+    window.addEventListener('message', function (event) {
+      var m = event.data && event.data.pluginMessage
+      if (!m) return
+      if (m.type === 'v24Listed') { if (!S.busy || !S.listing) return; S.listing = false; S.pages = m.data.pages; S.queue = S.pages.map(function (p) { return p.id }); next(); return }
+      if (!/^v27/.test(m.type)) return
+      if (m.type === 'v27Checkpointed') { $('f27Msg').textContent = m.ok ? 'Version saved: "Before Oblivion final fixes".' : 'Could not save a version automatically; your own saved version is the backup.'; S.listing = true; post({ type: 'v24List' }) }
+      else if (m.type === 'v27Step') { $('f27Now').textContent = m.text }
+      else if (m.type === 'v27PageDone') { S.res.push(m.data); S.queue.shift(); next() }
+      else if (m.type === 'v27ButtonDone') { S.btn = m.data; finish() }
+    })
+    render()
+  })()
+</script>
 <div id="pLast" class="card">
   <div class="title">Step 1 · Write descriptions into Figma</div>
   <div class="sub">Adds the documentation to the file's own description fields: every component (when to use, when not to, where its spec is), the 51 legacy variables without a description ("legacy, use X instead") and 13 legacy effect styles. <b>No names, values, variants or Oblivion tokens change.</b><br>1. Press <b>Preview</b>: nothing changes, a report downloads.<br>2. Tick the box and press <b>Apply</b>: a version is saved first, then the descriptions are written.</div>
