@@ -3,7 +3,7 @@ component: Form field
 figma_page: "❖ Form field"
 component_sets: ["Form field"]
 variants_total: 80
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -99,7 +99,7 @@ Container and first visible text of each combination. Identical across sizes unl
 | `radius/control` | oblivion | Text field / Outlined: corner radius; Text area: corner radius; Number field: corner radius |
 | `space/gap/2x-large` | oblivion | container: gap |
 | `space/gap/extra-small` | oblivion | container: gap; Text field / Outlined: gap; Number field: gap |
-| `space/gap/small` | oblivion | Input + help: gap; Code field: gap; Number field: gap; Text field / Outlined: gap |
+| `space/gap/small` | oblivion | Input + help: gap; Code field: gap; Text field / Outlined: gap; Number field: gap |
 | `space/inset/extra-small` | oblivion | Input + help: padding top; Text field / Outlined: padding top; Text field / Outlined: padding bottom; Text area: padding top; Text area: padding bottom |
 | `space/inset/medium` | oblivion | Text field / Outlined: padding left; Text field / Outlined: padding right; Text area: padding left; Text area: padding right; Number field: padding left |
 | `space/inset/small` | oblivion | Text field / Outlined: padding top; Text field / Outlined: padding bottom; Text area: padding top; Text area: padding bottom; Number field: padding top |
@@ -123,7 +123,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/label/medium/font-size` | oblivion | Label: font size; *: font size |
 | `typography/label/medium/font-weight` | oblivion | Label: font weight; *: font weight |
 | `typography/label/medium/line-height` | oblivion | Label: line height; *: line height |
-| `external variable (not in this file)` | external | Text field / Outlined: gap |
 
 Text styles: `Oblivion/Label/Medium`, `Oblivion/Body/Small`, `Oblivion/Label/Large`, `Oblivion/Body/Medium`, `Oblivion/Body/Large` **[F]**
 
@@ -131,7 +130,6 @@ Built from: Text field (20×), Text area (20×), Code field (20×), Number field
 
 ## Known issues
 
-- 8 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
 - 2 values without a token, e.g. Input + help: gap 8 without token (2×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

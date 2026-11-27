@@ -3,7 +3,7 @@ component: Chat composer
 figma_page: "❖ Chat composer"
 component_sets: ["Chat composer"]
 variants_total: 4
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -96,7 +96,7 @@ Built from: Slot (12×), ButtonPrimary (4×) **[F]**
 
 ## Known issues
 
-- 16 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
+- 16 bindings still point to **external variables that are not in this file**. Agents must not copy these values. **[!]**
 - Uses **legacy variables**: `missing`. Not Oblivion tokens; do not reuse. **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

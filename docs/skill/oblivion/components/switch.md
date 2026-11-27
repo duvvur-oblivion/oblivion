@@ -3,7 +3,7 @@ component: Switch
 figma_page: "❖ Switch"
 component_sets: ["Switch"]
 variants_total: 140
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -139,7 +139,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/label/medium/font-size` | oblivion | Switch me: font size; *: font size |
 | `typography/label/medium/font-weight` | oblivion | Switch me: font weight; *: font weight |
 | `typography/label/medium/line-height` | oblivion | Switch me: line height; *: line height |
-| `external variable (not in this file)` | external | Switch: padding left; Switch: padding top; Switch: padding right; Switch: padding bottom |
 
 Text styles: `Oblivion/Label/Large`, `Oblivion/Body/Small`, `Oblivion/Body/Medium`, `Oblivion/Body/Large`, `Oblivion/Label/Medium` **[F]**
 
@@ -149,8 +148,7 @@ Built from: close-circle (70×), check (70×) **[F]**
 
 ## Known issues
 
-- 560 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
-- 56 values without a token, e.g. Label + Description: padding 1 0 0 0 without token (56×). **[!]**
+- 196 values without a token, e.g. Switch: padding 2 2 2 2 without token (140×); Label + Description: padding 1 0 0 0 without token (56×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 
 ## Where it is used

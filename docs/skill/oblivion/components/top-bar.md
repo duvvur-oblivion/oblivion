@@ -3,7 +3,7 @@ component: Top bar
 figma_page: "❖ Top bar"
 component_sets: ["Top bar"]
 variants_total: 1
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -57,7 +57,7 @@ From the usage notes already in Figma **[F]**:
 
 | Token | Kind | Where in the component |
 |---|---|---|
-| `color/accent/subtle` | oblivion | Badge: fill (layer opacity 0.16); Badge: border (layer opacity 0.16) |
+| `color/accent/subtle` | oblivion | Badge: fill; Badge: border |
 | `color/border/default` | oblivion | container: border |
 | `color/border/strong` | oblivion | Slot: border |
 | `color/surface/sunken` | oblivion | Slot: fill |
@@ -80,8 +80,7 @@ Built from: Slot (2×), Button (1×), Badge (1×) **[F]**
 
 ## Known issues
 
-- **Double transparency**: `color/accent/subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1). **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ## Where it is used
 

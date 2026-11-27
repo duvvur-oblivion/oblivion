@@ -3,7 +3,7 @@ component: Toast
 figma_page: "❖ Toast"
 component_sets: ["Toast"]
 variants_total: 168
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -82,17 +82,17 @@ Container and first visible text of each combination. Identical across sizes unl
 | Token | Kind | Where in the component |
 |---|---|---|
 | `color/accent/default` | oblivion | Progress: fill; Button / Primary: fill |
-| `color/accent/subtle` | oblivion | Button / Primary: border (layer opacity 0.16) |
+| `color/accent/subtle` | oblivion | Button / Primary: border |
 | `color/border/default` | oblivion | container: border |
 | `color/border/inverse` | oblivion | Progress: fill |
 | `color/border/strong` | oblivion | Button / Neutral: border |
-| `color/feedback/danger/border` | oblivion | Button / Danger: border (layer opacity 0.4) |
+| `color/feedback/danger/border` | oblivion | Button / Danger: border |
 | `color/feedback/danger/fill` | oblivion | Progress: fill; Button / Danger: fill |
-| `color/feedback/info/border` | oblivion | Button / Info: border (layer opacity 0.4) |
+| `color/feedback/info/border` | oblivion | Button / Info: border |
 | `color/feedback/info/fill` | oblivion | Progress: fill; Button / Info: fill |
-| `color/feedback/success/border` | oblivion | Button / Success: border (layer opacity 0.4) |
+| `color/feedback/success/border` | oblivion | Button / Success: border |
 | `color/feedback/success/fill` | oblivion | Progress: fill; Button / Success: fill |
-| `color/feedback/warning/border` | oblivion | Button / Warning: border (layer opacity 0.4) |
+| `color/feedback/warning/border` | oblivion | Button / Warning: border |
 | `color/feedback/warning/fill` | oblivion | Progress: fill; Button / Warning: fill |
 | `color/surface/canvas` | oblivion | container: fill; Button / Neutral: fill |
 | `color/surface/hover` | oblivion | Button / Secondary: border |
@@ -128,7 +128,6 @@ Built from: Button (336×), tick-circle (56×), Avatar (56×) **[F]**
 
 ## Known issues
 
-- **Double transparency**: `color/accent/subtle`, `color/feedback/danger/border`, `color/feedback/info/border`, `color/feedback/success/border`, `color/feedback/warning/border` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1). **[!]**
 - 49 values without a token, e.g. container: gap 12 without token (35×); Content: gap 12 without token (14×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

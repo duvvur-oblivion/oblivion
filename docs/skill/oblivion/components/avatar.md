@@ -3,7 +3,7 @@ component: Avatar
 figma_page: "❖ Avatar"
 component_sets: ["Avatar", "Portrait 01", "Portrait 02", "Portrait 03", "Portrait 04", "Portrait 05", "Portrait 06", "Portrait 07", "Portrait 08", "Portrait 09", "Portrait 10", "Portrait 11", "Portrait 12", "Portrait 13", "Portrait 14", "Portrait 15", "Portrait 16"]
 variants_total: 151
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 

@@ -3,7 +3,7 @@ component: Bottom sheet
 figma_page: "❖ Bottom sheet"
 component_sets: ["Bottom sheet"]
 variants_total: 8
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -70,7 +70,7 @@ From the usage notes already in Figma **[F]**:
 | `radius/pill` | oblivion | Handle: corner radius |
 | `space/gap/extra-small` | oblivion | Title + Description: gap |
 | `space/gap/large` | oblivion | Container: gap |
-| `space/gap/small` | oblivion | Button / Neutral: gap |
+| `space/gap/small` | oblivion | Button / Neutral: gap; Buttons: gap |
 | `space/inset/2x-large` | oblivion | Container: padding bottom |
 | `space/inset/large` | oblivion | Handle: padding top; Handle: padding bottom; Container: padding left; Container: padding right; Container: padding top |
 | `space/inset/medium` | oblivion | Button / Neutral: padding left; Button / Neutral: padding right |
@@ -84,7 +84,6 @@ From the usage notes already in Figma **[F]**:
 | `typography/body/medium/font-weight` | oblivion | This is a description: font weight |
 | `typography/body/medium/line-height` | oblivion | This is a description: line height |
 | `external variable (not in this file)` | external | Drawer: corner radius |
-| `external variable (not in this file)` | external | Buttons: gap |
 
 Text styles: `Oblivion/Body/Large`, `Oblivion/Body/Medium` **[F]**
 
@@ -92,7 +91,7 @@ Built from: Button (16×), Slot (8×) **[F]**
 
 ## Known issues
 
-- 14 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
+- 6 bindings still point to **external variables that are not in this file**. Agents must not copy these values. **[!]**
 - 9 values without a token, e.g. Container: gap 16 without token (4×); Drawer: padding 16 0 0 0 without token (2×); container: padding 200 0 0 0 without token (1×); container: padding 0 0 200 0 without token (1×); container: gap 10 without token (1×). **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 

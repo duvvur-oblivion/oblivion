@@ -4,7 +4,7 @@ figma_page: "❖ Button"
 figma_sets: ["Button / Primary", "Button / Neutral", "Button / Secondary", "Button / Danger", "Button / Success", "Button / Info", "Button / Warning"]
 variants_per_set: 480
 total_variants: 3360
-spec_version: 1.0 (draft for review)
+spec_version: 1.1 (27 Nov 2026: final fixes applied)
 source: Read-only export of "Oblivion Design System V1", 26 Nov 2026 (plugin v23). Every token, value and count below was read from the file; nothing is assumed.
 machine_readable: button.json (same folder)
 read_first: ../Oblivion.md
@@ -96,12 +96,12 @@ Icons: every icon is an Iconsax set with six styles (Linear, Outline, Bold, Bulk
 | Extra small | 24 | 8 `space/inset/small` / 4 `space/inset/extra-small` | 4 `space/inset/extra-small` | 4 `space/gap/extra-small` | `Oblivion/Label/Medium` (12/16, 500) | 16 | Avatar 3x small |
 | Small | 32 | 12 `space/inset/medium` / 8 `space/inset/small` | 8 `space/inset/small` | 8 `space/gap/small` | `Oblivion/Label/Medium` (12/16, 500) | 16 | Avatar 3x small |
 | Medium | 36 | 12 `space/inset/medium` / 8 `space/inset/small` | 8 `space/inset/small` | 8 `space/gap/small` | `Oblivion/Label/Large` (14/20, 500) | 20 | Avatar 2x small |
-| Large | 36 | 12 `space/inset/medium` / 8 `space/inset/small` | 8 `space/inset/small` | 8 `space/gap/small` | `Oblivion/Label/Large` (14/20, 500) | 20 | Avatar 2x small |
-| Extra large | 40 | 12 `space/inset/medium` / 8 `space/inset/small` | 8 `space/inset/small` | 8 `space/gap/small` | `Oblivion/Body/Large` (16/24, **400**) | 24 | Avatar Extra small |
+| Large | 40 | 12 `space/inset/medium` / 8 `space/inset/small` | 8 `space/inset/small` | 8 `space/gap/small` | `Oblivion/Body/Large` (16/24, **400**) | 24 | Avatar Extra small |
+| Extra large | 48 | 16 `space/inset/large` / 12 `space/inset/medium` | 12 `space/inset/medium` | 8 `space/gap/small` | `Oblivion/Body/Large` (16/24, **400**) | 24 | Avatar Extra small |
 
 All sizes use `radius/control` (8 px) for all four corners. **[F]**
 
-**[!] Medium and Large are identical** (same height, padding, text and icon). Treat them as one size. Use Medium; use Large only to match an existing Large next to it. **[F]**
+Since 27 Nov 2026 every size has its own height: 24 · 32 · 36 · 40 · 48. (Large used to equal Medium; it now uses what was Extra large, and Extra large grew to 48.) **[F]**
 
 **[!] Extra large drops to weight 400** (`Oblivion/Body/Large`), while every other size uses a 500-weight label style. This is the current component; do not override the text style. **[F]**
 
@@ -123,7 +123,7 @@ The complete per-intent, per-state token tables are in section 3.3 (and in `butt
 ### 1.7 Behaviour and interaction
 
 - **Hover** changes fill (and sometimes label) as listed in 3.3. **[F]** **[!]** In several combinations Hover is identical to Default, so there is no visible hover: Filled in Neutral, Secondary, Success, Info, Warning and Danger; Soft and Subtle in Primary, Secondary and all feedback intents; Link in Secondary and all feedback intents. Only Primary Filled (`accent/hover`), Ghost, Outlined and some Neutral variants change on hover.
-- **Focused** shows a focus indicator. Filled uses the effect style `focus/<intent>` (a double ring: spread 2 + 4). Outlined, Subtle and Link use a 2px border in the intent's strong colour. **[F]** **[!]** Soft and Ghost have **no focus ring**; Focused only changes the fill. This fails WCAG 2.4.7 Focus Visible on its own.
+- **Focused** shows a focus indicator. Filled uses the effect style `focus/<intent>` (a double ring: spread 2 + 4). Outlined, Subtle, Soft, Ghost and Link use a 2px border in the intent's strong colour (Soft and Ghost got it on 27 Nov 2026). **[F]**
 - **Disabled** is the same colours at **75% layer opacity**. No disabled token is used (`color/text/disabled` exists but the Button does not use it). **[F]** **[!]** 75% is a weak signal; disabled buttons can look enabled.
 - **Pressed / Active**: not available. **[F][!]**
 - **Loading**: not available (no spinner property or variant). **[F][!]**
@@ -138,7 +138,7 @@ The complete per-intent, per-state token tables are in section 3.3 (and in `butt
 | Icon-only buttons | Need an accessible name. Keep `Label` filled with the action name even when `Show label = false`, so developers have the text for `aria-label`. | [P] |
 | Contrast, Filled | Label uses `color/surface/canvas` on the intent fill. The token descriptions guarantee AA only for `…/text` tokens on neutral or subtle backgrounds; the Filled pairing is not described as AA-checked. | [T] |
 | Contrast, other appearances | Label uses `color/accent/text` or `color/feedback/*/text`: "AA in both themes" / "(AA)". | [T] |
-| Focus visible | Present on Filled, Outlined, Subtle, Link. Missing on Soft and Ghost. Do not use Soft or Ghost as the only control in a keyboard-critical flow until fixed. | [F][!] |
+| Focus visible | Present on every appearance (Filled: effect style; all others: 2px border). | [F] |
 | Disabled | Opacity-only. Never rely on a disabled button alone to explain why an action is unavailable; add helper text nearby. | [F][P] |
 | Colour meaning | Danger / Success / Warning / Info colour must be backed by the label text (e.g. "Delete project"), never by colour alone. | [P] |
 
@@ -155,12 +155,12 @@ These are documented, not fixed: this is a documentation exercise. Each needs a 
 
 | # | Defect | Effect | Agent rule until fixed |
 |---|---|---|---|
-| D1 | **Double transparency.** Soft, Subtle, Outlined and Ghost-hover in Primary and the four feedback intents apply a 16% (fills) or 40% (borders) *layer opacity* on top of tokens that already contain that transparency (`color/accent/subtle` is 12% / 16%, `…/fill-subtle` 12% / 16%, `…/border` 40%). Effective result: about 2–3% fill and 16% border. | Soft/Subtle fills and Outlined borders are close to invisible, especially in Dark. | Prefer Filled, Ghost or Link in Primary and feedback intents when the button must be clearly visible; for a medium-emphasis button prefer `Button / Neutral` Outlined or Subtle (no double opacity). |
+| D1 | ~~Double transparency~~ **Fixed 27 Nov 2026.** The extra layer opacity was removed; Soft, Subtle, Outlined and Ghost-hover now show their token at its intended strength. | — | — |
 | D2 | `Button / Secondary` Filled uses `color/text/secondary` (a text token) as its fill. | Works visually, but the token role is wrong. | Use as is. Never copy this pairing into new components. |
 | D3 | No visible hover in many combinations (list in 1.7). | Users get no hover feedback. | Nothing to do in design files; note it in handoff. |
-| D4 | No focus ring on Soft and Ghost. | Fails WCAG 2.4.7 on its own. | Avoid Soft/Ghost as the only control in keyboard-critical flows. |
+| D4 | ~~No focus ring on Soft and Ghost~~ **Fixed 27 Nov 2026** (2px border, same token as Subtle). | — | — |
 | D5 | Disabled = 75% opacity only, no disabled token. | Weak disabled signal. | Pair a disabled button with helper text explaining why. |
-| D6 | Medium = Large. | Redundant size. | Use Medium. |
+| D6 | ~~Medium = Large~~ **Fixed 27 Nov 2026**: Large = 40, Extra large = 48. | — | — |
 | D7 | No Pressed, Loading or full-width variant. | — | Do not imitate them with overrides. Flag the need. |
 | D8 | The old documentation frames on this page (`Button - Usage`, `- Structure`, `- Documentation`) still use the old Nuxt names: "Solid", "Outline", "Focus", `--ui-bg-inverted`, "3-TOKENS". The real values are Filled, Outlined, Focused, Oblivion tokens. | Conflicting docs. | This file and the new Figma documentation frames win. |
 | D9 | The legacy style-guide pages (`〰️ Presets`, `〰️ Getting Started`) describe the old Nuxt colour collections (switchable Primary green/sky/purple/teal). The Button uses only Oblivion 2 · Theme and Oblivion 3 · Scale. | Conflicting docs. | The Oblivion collections and their descriptions are authoritative. |
@@ -178,7 +178,7 @@ There are 3,360 variants, but they come from five independent choices. An agent 
 - **Purpose:** the main action of the current view, dialog or step. Uses Oblivion green, "the one accent" **[T]**.
 - **Use when:** the action completes the user's task (Save, Create, Continue, Send, Confirm a non-destructive action).
 - **Do not use when:** the action is destructive (→ Danger); there is already a Primary Filled in the same view or region **[P]**; the action is a utility (close, more, copy) (→ Neutral).
-- **Typical appearances:** Filled for the main action; Link for an inline accent action. Avoid Soft/Subtle/Outlined until D1 is fixed.
+- **Typical appearances:** Filled for the main action; Link for an inline accent action; Soft or Subtle for a quieter accent action.
 
 #### Button / Neutral
 - **Purpose:** actions without brand emphasis and all utility controls.
@@ -207,10 +207,10 @@ There are 3,360 variants, but they come from five independent choices. An agent 
 | Appearance | Purpose | Use when | Do not use when |
 |---|---|---|---|
 | **Filled** | Highest emphasis. Solid intent fill, inverted label (`color/surface/canvas`). | The single most important action in a region (Primary), a destructive confirmation (Danger), the action of a feedback message (Success/Info/Warning). | More than one Filled of the same intent in one region **[P]**; dense lists or table rows. |
-| **Outlined** | Medium emphasis with a clear edge. | Secondary action next to a Filled (Neutral Outlined is the default "Cancel") **[P]**; standalone actions on busy backgrounds (Neutral Outlined is opaque). | Primary/feedback Outlined until D1 is fixed (border nearly invisible). |
-| **Subtle** | Medium emphasis: soft fill + border. | Neutral Subtle for a secondary action that needs a filled look. | Primary/feedback Subtle until D1 is fixed. |
-| **Soft** | Medium-low emphasis: soft fill, no border. | Neutral Soft in toolbars or chips-like actions **[P]**. | Keyboard-critical flows (D4); Primary/feedback Soft (D1). |
-| **Ghost** | Low emphasis; no fill until hover. | Toolbars, icon-only actions inside components, row actions, repeated actions. ~1,000 real uses as icon-only **[F]**. | As the main action; keyboard-critical flows (D4). |
+| **Outlined** | Medium emphasis with a clear edge. | Secondary action next to a Filled (Neutral Outlined is the default "Cancel") **[P]**; standalone actions on busy backgrounds (Neutral Outlined is opaque). | Two Outlined buttons as the only actions of a dialog (one must lead). **[P]** |
+| **Subtle** | Medium emphasis: soft fill + border. | Neutral Subtle for a secondary action that needs a filled look; Primary Subtle for a quieter accent action. | More than one Subtle group competing with a Filled. |
+| **Soft** | Medium-low emphasis: soft fill, no border. | Toolbars, chips-like actions, quiet accent actions **[P]**. | The single main action of a view. |
+| **Ghost** | Low emphasis; no fill until hover. | Toolbars, icon-only actions inside components, row actions, repeated actions. ~1,000 real uses as icon-only **[F]**. | As the main action. |
 | **Link** | Lowest emphasis; looks like text, no underline. | Icon-only dismiss / close (`Link + Square` is the file's most common button, ~3,500 uses, mostly close buttons in Alert, Toast, Banner) **[F]**; inline "Learn more" style actions **[P]**. | Navigation to another page inside body text: use a text link, not a Button **[P]**. |
 
 ### 2.3 Size
@@ -220,8 +220,8 @@ There are 3,360 variants, but they come from five independent choices. An agent 
 | Extra small | 24 | Inside dense components: alerts, toasts, table rows, chips, calendar, input adornments. Matches the real usage **[F]**. |
 | Small | 32 | Compact forms, card actions, toolbars **[P]**. |
 | Medium | 36 | Default for page-level and dialog actions **[P]**. |
-| Large | 36 | Same as Medium (D6). Only to match existing Large buttons. |
-| Extra large | 40 | Hero / marketing call-to-action sections; never in dense UI **[P]**. |
+| Large | 40 | Prominent actions in roomy layouts (empty states, onboarding) **[P]**. |
+| Extra large | 48 | Hero / marketing call-to-action sections; never in dense UI **[P]**. |
 
 Rule: buttons placed side by side must have the **same Size** **[P]**.
 
@@ -243,7 +243,7 @@ States are **for documentation and prototypes only**. In a real screen an agent 
 
 ### 2.6 Full token map per intent × appearance × state
 
-Read from every variant at Medium / Icon / Square = False. Colours are identical across all sizes, slots and square options (verified: 0 differences across all 3,360 variants) **[F]**. `@0.16` means a layer opacity of 16% on top of the token (see D1).
+Read from every variant at Medium / Icon / Square = False. Colours are identical across all sizes, slots and square options (verified: 0 differences across all 3,360 variants) **[F]**. Since 27 Nov 2026 no layer opacity is added on top of the tokens.
 
 #### Primary
 
@@ -253,21 +253,21 @@ Read from every variant at Medium / Icon / Square = False. Colours are identical
 | Filled | Hover | `color/accent/hover` | — | `color/surface/canvas` | — | 1 |
 | Filled | Focused | `color/accent/default` | — | `color/surface/canvas` | effect style `focus/primary` | 1 |
 | Filled | Disabled | `color/accent/default` | — | `color/surface/canvas` | — | 0.75 |
-| Outlined | Default | — | `color/accent/subtle @0.16` (1px) | `color/accent/text` | — | 1 |
-| Outlined | Hover | `color/accent/subtle @0.16` | `color/accent/subtle @0.16` (1px) | `color/accent/text` | — | 1 |
+| Outlined | Default | — | `color/accent/subtle` (1px) | `color/accent/text` | — | 1 |
+| Outlined | Hover | `color/accent/subtle` | `color/accent/subtle` (1px) | `color/accent/text` | — | 1 |
 | Outlined | Focused | — | `color/accent/default` (2px) | `color/accent/text` | 2px border | 1 |
-| Outlined | Disabled | — | `color/accent/subtle @0.16` (1px) | `color/accent/text` | — | 0.75 |
-| Subtle | Default | `color/accent/subtle @0.16` | `color/accent/subtle @0.16` (1px) | `color/accent/text` | — | 1 |
-| Subtle | Hover | `color/accent/subtle @0.16` | `color/accent/subtle @0.16` (1px) | `color/accent/text` | — | 1 |
-| Subtle | Focused | `color/accent/subtle @0.16` | `color/accent/default` (2px) | `color/accent/text` | 2px border | 1 |
-| Subtle | Disabled | `color/accent/subtle @0.16` | `color/accent/subtle @0.16` (1px) | `color/accent/text` | — | 0.75 |
-| Soft | Default | `color/accent/subtle @0.16` | — | `color/accent/text` | — | 1 |
-| Soft | Hover | `color/accent/subtle @0.16` | — | `color/accent/text` | — | 1 |
-| Soft | Focused | `color/accent/subtle @0.16` | — | `color/accent/text` | **none** | 1 |
-| Soft | Disabled | `color/accent/subtle @0.16` | — | `color/accent/text` | — | 0.75 |
+| Outlined | Disabled | — | `color/accent/subtle` (1px) | `color/accent/text` | — | 0.75 |
+| Subtle | Default | `color/accent/subtle` | `color/accent/subtle` (1px) | `color/accent/text` | — | 1 |
+| Subtle | Hover | `color/accent/subtle` | `color/accent/subtle` (1px) | `color/accent/text` | — | 1 |
+| Subtle | Focused | `color/accent/subtle` | `color/accent/default` (2px) | `color/accent/text` | 2px border | 1 |
+| Subtle | Disabled | `color/accent/subtle` | `color/accent/subtle` (1px) | `color/accent/text` | — | 0.75 |
+| Soft | Default | `color/accent/subtle` | — | `color/accent/text` | — | 1 |
+| Soft | Hover | `color/accent/subtle` | — | `color/accent/text` | — | 1 |
+| Soft | Focused | `color/accent/subtle` | `color/accent/default` (2px) | `color/accent/text` | 2px border | 1 |
+| Soft | Disabled | `color/accent/subtle` | — | `color/accent/text` | — | 0.75 |
 | Ghost | Default | — | — | `color/accent/text` | — | 1 |
-| Ghost | Hover | `color/accent/subtle @0.16` | — | `color/accent/text` | — | 1 |
-| Ghost | Focused | `color/accent/subtle @0.16` | — | `color/accent/text` | **none** | 1 |
+| Ghost | Hover | `color/accent/subtle` | — | `color/accent/text` | — | 1 |
+| Ghost | Focused | `color/accent/subtle` | `color/accent/default` (2px) | `color/accent/text` | 2px border | 1 |
 | Ghost | Disabled | — | — | `color/accent/text` | — | 0.75 |
 | Link | Default | — | — | `color/accent/text` | — | 1 |
 | Link | Hover | — | — | `color/accent/hover` | — | 1 |
@@ -292,11 +292,11 @@ Read from every variant at Medium / Icon / Square = False. Colours are identical
 | Subtle | Disabled | `color/surface/sunken` | `color/border/strong` (1px) | `color/text/secondary` | — | 0.75 |
 | Soft | Default | `color/surface/sunken` | — | `color/text/secondary` | — | 1 |
 | Soft | Hover | `color/surface/hover` | — | `color/text/secondary` | — | 1 |
-| Soft | Focused | `color/surface/hover` | — | `color/text/secondary` | **none** | 1 |
+| Soft | Focused | `color/surface/hover` | `color/border/inverse` (2px) | `color/text/secondary` | 2px border | 1 |
 | Soft | Disabled | `color/surface/sunken` | — | `color/text/secondary` | — | 0.75 |
 | Ghost | Default | — | — | `color/text/secondary` | — | 1 |
 | Ghost | Hover | `color/surface/sunken` | — | `color/text/secondary` | — | 1 |
-| Ghost | Focused | `color/surface/sunken` | — | `color/text/secondary` | **none** | 1 |
+| Ghost | Focused | `color/surface/sunken` | `color/border/inverse` (2px) | `color/text/secondary` | 2px border | 1 |
 | Ghost | Disabled | — | — | `color/text/secondary` | — | 0.75 |
 | Link | Default | — | — | `color/text/tertiary` | — | 1 |
 | Link | Hover | — | — | `color/text/secondary` | — | 1 |
@@ -321,11 +321,11 @@ Read from every variant at Medium / Icon / Square = False. Colours are identical
 | Subtle | Disabled | `color/surface/hover` | `color/surface/hover` (1px) | `color/text/secondary` | — | 0.75 |
 | Soft | Default | `color/surface/hover` | — | `color/text/secondary` | — | 1 |
 | Soft | Hover | `color/surface/hover` | — | `color/text/secondary` | — | 1 |
-| Soft | Focused | `color/surface/hover` | — | `color/text/secondary` | **none** | 1 |
+| Soft | Focused | `color/surface/hover` | `color/text/secondary` (2px) | `color/text/secondary` | 2px border | 1 |
 | Soft | Disabled | `color/surface/hover` | — | `color/text/secondary` | — | 0.75 |
 | Ghost | Default | — | — | `color/text/secondary` | — | 1 |
 | Ghost | Hover | `color/surface/hover` | — | `color/text/secondary` | — | 1 |
-| Ghost | Focused | `color/surface/hover` | — | `color/text/secondary` | **none** | 1 |
+| Ghost | Focused | `color/surface/hover` | `color/text/secondary` (2px) | `color/text/secondary` | 2px border | 1 |
 | Ghost | Disabled | — | — | `color/text/secondary` | — | 0.75 |
 | Link | Default | — | — | `color/text/secondary` | — | 1 |
 | Link | Hover | — | — | `color/text/secondary` | — | 1 |
@@ -340,21 +340,21 @@ Read from every variant at Medium / Icon / Square = False. Colours are identical
 | Filled | Hover | `color/feedback/danger/fill` | — | `color/surface/canvas` | — | 1 |
 | Filled | Focused | `color/feedback/danger/fill` | — | `color/surface/canvas` | effect style `focus/error` | 1 |
 | Filled | Disabled | `color/feedback/danger/fill` | — | `color/surface/canvas` | — | 0.75 |
-| Outlined | Default | — | `color/feedback/danger/border @0.4` (1px) | `color/feedback/danger/text` | — | 1 |
-| Outlined | Hover | `color/feedback/danger/fill-subtle @0.16` | `color/feedback/danger/border @0.4` (1px) | `color/feedback/danger/text` | — | 1 |
+| Outlined | Default | — | `color/feedback/danger/border` (1px) | `color/feedback/danger/text` | — | 1 |
+| Outlined | Hover | `color/feedback/danger/fill-subtle` | `color/feedback/danger/border` (1px) | `color/feedback/danger/text` | — | 1 |
 | Outlined | Focused | — | `color/feedback/danger/fill` (2px) | `color/feedback/danger/text` | 2px border | 1 |
-| Outlined | Disabled | — | `color/feedback/danger/border @0.4` (1px) | `color/feedback/danger/text` | — | 0.75 |
-| Subtle | Default | `color/feedback/danger/fill-subtle @0.16` | `color/feedback/danger/border @0.4` (1px) | `color/feedback/danger/text` | — | 1 |
-| Subtle | Hover | `color/feedback/danger/fill-subtle @0.16` | `color/feedback/danger/border @0.4` (1px) | `color/feedback/danger/text` | — | 1 |
-| Subtle | Focused | `color/feedback/danger/fill-subtle @0.16` | `color/feedback/danger/fill` (2px) | `color/feedback/danger/text` | 2px border | 1 |
-| Subtle | Disabled | `color/feedback/danger/fill-subtle @0.16` | `color/feedback/danger/border @0.4` (1px) | `color/feedback/danger/text` | — | 0.75 |
-| Soft | Default | `color/feedback/danger/fill-subtle @0.16` | — | `color/feedback/danger/text` | — | 1 |
-| Soft | Hover | `color/feedback/danger/fill-subtle @0.16` | — | `color/feedback/danger/text` | — | 1 |
-| Soft | Focused | `color/feedback/danger/fill-subtle @0.16` | — | `color/feedback/danger/text` | **none** | 1 |
-| Soft | Disabled | `color/feedback/danger/fill-subtle @0.16` | — | `color/feedback/danger/text` | — | 0.75 |
+| Outlined | Disabled | — | `color/feedback/danger/border` (1px) | `color/feedback/danger/text` | — | 0.75 |
+| Subtle | Default | `color/feedback/danger/fill-subtle` | `color/feedback/danger/border` (1px) | `color/feedback/danger/text` | — | 1 |
+| Subtle | Hover | `color/feedback/danger/fill-subtle` | `color/feedback/danger/border` (1px) | `color/feedback/danger/text` | — | 1 |
+| Subtle | Focused | `color/feedback/danger/fill-subtle` | `color/feedback/danger/fill` (2px) | `color/feedback/danger/text` | 2px border | 1 |
+| Subtle | Disabled | `color/feedback/danger/fill-subtle` | `color/feedback/danger/border` (1px) | `color/feedback/danger/text` | — | 0.75 |
+| Soft | Default | `color/feedback/danger/fill-subtle` | — | `color/feedback/danger/text` | — | 1 |
+| Soft | Hover | `color/feedback/danger/fill-subtle` | — | `color/feedback/danger/text` | — | 1 |
+| Soft | Focused | `color/feedback/danger/fill-subtle` | `color/feedback/danger/fill` (2px) | `color/feedback/danger/text` | 2px border | 1 |
+| Soft | Disabled | `color/feedback/danger/fill-subtle` | — | `color/feedback/danger/text` | — | 0.75 |
 | Ghost | Default | — | — | `color/feedback/danger/text` | — | 1 |
-| Ghost | Hover | `color/feedback/danger/fill-subtle @0.16` | — | `color/feedback/danger/text` | — | 1 |
-| Ghost | Focused | `color/feedback/danger/fill-subtle @0.16` | — | `color/feedback/danger/text` | **none** | 1 |
+| Ghost | Hover | `color/feedback/danger/fill-subtle` | — | `color/feedback/danger/text` | — | 1 |
+| Ghost | Focused | `color/feedback/danger/fill-subtle` | `color/feedback/danger/fill` (2px) | `color/feedback/danger/text` | 2px border | 1 |
 | Ghost | Disabled | — | — | `color/feedback/danger/text` | — | 0.75 |
 | Link | Default | — | — | `color/feedback/danger/text` | — | 1 |
 | Link | Hover | — | — | `color/feedback/danger/text` | — | 1 |
@@ -369,21 +369,21 @@ Read from every variant at Medium / Icon / Square = False. Colours are identical
 | Filled | Hover | `color/feedback/success/fill` | — | `color/surface/canvas` | — | 1 |
 | Filled | Focused | `color/feedback/success/fill` | — | `color/surface/canvas` | effect style `focus/success` | 1 |
 | Filled | Disabled | `color/feedback/success/fill` | — | `color/surface/canvas` | — | 0.75 |
-| Outlined | Default | — | `color/feedback/success/border @0.4` (1px) | `color/feedback/success/text` | — | 1 |
-| Outlined | Hover | `color/feedback/success/fill-subtle @0.16` | `color/feedback/success/border @0.4` (1px) | `color/feedback/success/text` | — | 1 |
+| Outlined | Default | — | `color/feedback/success/border` (1px) | `color/feedback/success/text` | — | 1 |
+| Outlined | Hover | `color/feedback/success/fill-subtle` | `color/feedback/success/border` (1px) | `color/feedback/success/text` | — | 1 |
 | Outlined | Focused | — | `color/feedback/success/fill` (2px) | `color/feedback/success/text` | 2px border | 1 |
-| Outlined | Disabled | — | `color/feedback/success/border @0.4` (1px) | `color/feedback/success/text` | — | 0.75 |
-| Subtle | Default | `color/feedback/success/fill-subtle @0.16` | `color/feedback/success/border @0.4` (1px) | `color/feedback/success/text` | — | 1 |
-| Subtle | Hover | `color/feedback/success/fill-subtle @0.16` | `color/feedback/success/border @0.4` (1px) | `color/feedback/success/text` | — | 1 |
-| Subtle | Focused | `color/feedback/success/fill-subtle @0.16` | `color/feedback/success/fill` (2px) | `color/feedback/success/text` | 2px border | 1 |
-| Subtle | Disabled | `color/feedback/success/fill-subtle @0.16` | `color/feedback/success/border @0.4` (1px) | `color/feedback/success/text` | — | 0.75 |
-| Soft | Default | `color/feedback/success/fill-subtle @0.16` | — | `color/feedback/success/text` | — | 1 |
-| Soft | Hover | `color/feedback/success/fill-subtle @0.16` | — | `color/feedback/success/text` | — | 1 |
-| Soft | Focused | `color/feedback/success/fill-subtle @0.16` | — | `color/feedback/success/text` | **none** | 1 |
-| Soft | Disabled | `color/feedback/success/fill-subtle @0.16` | — | `color/feedback/success/text` | — | 0.75 |
+| Outlined | Disabled | — | `color/feedback/success/border` (1px) | `color/feedback/success/text` | — | 0.75 |
+| Subtle | Default | `color/feedback/success/fill-subtle` | `color/feedback/success/border` (1px) | `color/feedback/success/text` | — | 1 |
+| Subtle | Hover | `color/feedback/success/fill-subtle` | `color/feedback/success/border` (1px) | `color/feedback/success/text` | — | 1 |
+| Subtle | Focused | `color/feedback/success/fill-subtle` | `color/feedback/success/fill` (2px) | `color/feedback/success/text` | 2px border | 1 |
+| Subtle | Disabled | `color/feedback/success/fill-subtle` | `color/feedback/success/border` (1px) | `color/feedback/success/text` | — | 0.75 |
+| Soft | Default | `color/feedback/success/fill-subtle` | — | `color/feedback/success/text` | — | 1 |
+| Soft | Hover | `color/feedback/success/fill-subtle` | — | `color/feedback/success/text` | — | 1 |
+| Soft | Focused | `color/feedback/success/fill-subtle` | `color/feedback/success/fill` (2px) | `color/feedback/success/text` | 2px border | 1 |
+| Soft | Disabled | `color/feedback/success/fill-subtle` | — | `color/feedback/success/text` | — | 0.75 |
 | Ghost | Default | — | — | `color/feedback/success/text` | — | 1 |
-| Ghost | Hover | `color/feedback/success/fill-subtle @0.16` | — | `color/feedback/success/text` | — | 1 |
-| Ghost | Focused | `color/feedback/success/fill-subtle @0.16` | — | `color/feedback/success/text` | **none** | 1 |
+| Ghost | Hover | `color/feedback/success/fill-subtle` | — | `color/feedback/success/text` | — | 1 |
+| Ghost | Focused | `color/feedback/success/fill-subtle` | `color/feedback/success/fill` (2px) | `color/feedback/success/text` | 2px border | 1 |
 | Ghost | Disabled | — | — | `color/feedback/success/text` | — | 0.75 |
 | Link | Default | — | — | `color/feedback/success/text` | — | 1 |
 | Link | Hover | — | — | `color/feedback/success/text` | — | 1 |
@@ -398,21 +398,21 @@ Read from every variant at Medium / Icon / Square = False. Colours are identical
 | Filled | Hover | `color/feedback/info/fill` | — | `color/surface/canvas` | — | 1 |
 | Filled | Focused | `color/feedback/info/fill` | — | `color/surface/canvas` | effect style `focus/info` | 1 |
 | Filled | Disabled | `color/feedback/info/fill` | — | `color/surface/canvas` | — | 0.75 |
-| Outlined | Default | — | `color/feedback/info/border @0.4` (1px) | `color/feedback/info/text` | — | 1 |
-| Outlined | Hover | `color/feedback/info/fill-subtle @0.16` | `color/feedback/info/border @0.4` (1px) | `color/feedback/info/text` | — | 1 |
+| Outlined | Default | — | `color/feedback/info/border` (1px) | `color/feedback/info/text` | — | 1 |
+| Outlined | Hover | `color/feedback/info/fill-subtle` | `color/feedback/info/border` (1px) | `color/feedback/info/text` | — | 1 |
 | Outlined | Focused | — | `color/feedback/info/fill` (2px) | `color/feedback/info/text` | 2px border | 1 |
-| Outlined | Disabled | — | `color/feedback/info/border @0.4` (1px) | `color/feedback/info/text` | — | 0.75 |
-| Subtle | Default | `color/feedback/info/fill-subtle @0.16` | `color/feedback/info/border @0.4` (1px) | `color/feedback/info/text` | — | 1 |
-| Subtle | Hover | `color/feedback/info/fill-subtle @0.16` | `color/feedback/info/border @0.4` (1px) | `color/feedback/info/text` | — | 1 |
-| Subtle | Focused | `color/feedback/info/fill-subtle @0.16` | `color/feedback/info/fill` (2px) | `color/feedback/info/text` | 2px border | 1 |
-| Subtle | Disabled | `color/feedback/info/fill-subtle @0.16` | `color/feedback/info/border @0.4` (1px) | `color/feedback/info/text` | — | 0.75 |
-| Soft | Default | `color/feedback/info/fill-subtle @0.16` | — | `color/feedback/info/text` | — | 1 |
-| Soft | Hover | `color/feedback/info/fill-subtle @0.16` | — | `color/feedback/info/text` | — | 1 |
-| Soft | Focused | `color/feedback/info/fill-subtle @0.16` | — | `color/feedback/info/text` | **none** | 1 |
-| Soft | Disabled | `color/feedback/info/fill-subtle @0.16` | — | `color/feedback/info/text` | — | 0.75 |
+| Outlined | Disabled | — | `color/feedback/info/border` (1px) | `color/feedback/info/text` | — | 0.75 |
+| Subtle | Default | `color/feedback/info/fill-subtle` | `color/feedback/info/border` (1px) | `color/feedback/info/text` | — | 1 |
+| Subtle | Hover | `color/feedback/info/fill-subtle` | `color/feedback/info/border` (1px) | `color/feedback/info/text` | — | 1 |
+| Subtle | Focused | `color/feedback/info/fill-subtle` | `color/feedback/info/fill` (2px) | `color/feedback/info/text` | 2px border | 1 |
+| Subtle | Disabled | `color/feedback/info/fill-subtle` | `color/feedback/info/border` (1px) | `color/feedback/info/text` | — | 0.75 |
+| Soft | Default | `color/feedback/info/fill-subtle` | — | `color/feedback/info/text` | — | 1 |
+| Soft | Hover | `color/feedback/info/fill-subtle` | — | `color/feedback/info/text` | — | 1 |
+| Soft | Focused | `color/feedback/info/fill-subtle` | `color/feedback/info/fill` (2px) | `color/feedback/info/text` | 2px border | 1 |
+| Soft | Disabled | `color/feedback/info/fill-subtle` | — | `color/feedback/info/text` | — | 0.75 |
 | Ghost | Default | — | — | `color/feedback/info/text` | — | 1 |
-| Ghost | Hover | `color/feedback/info/fill-subtle @0.16` | — | `color/feedback/info/text` | — | 1 |
-| Ghost | Focused | `color/feedback/info/fill-subtle @0.16` | — | `color/feedback/info/text` | **none** | 1 |
+| Ghost | Hover | `color/feedback/info/fill-subtle` | — | `color/feedback/info/text` | — | 1 |
+| Ghost | Focused | `color/feedback/info/fill-subtle` | `color/feedback/info/fill` (2px) | `color/feedback/info/text` | 2px border | 1 |
 | Ghost | Disabled | — | — | `color/feedback/info/text` | — | 0.75 |
 | Link | Default | — | — | `color/feedback/info/text` | — | 1 |
 | Link | Hover | — | — | `color/feedback/info/text` | — | 1 |
@@ -427,21 +427,21 @@ Read from every variant at Medium / Icon / Square = False. Colours are identical
 | Filled | Hover | `color/feedback/warning/fill` | — | `color/surface/canvas` | — | 1 |
 | Filled | Focused | `color/feedback/warning/fill` | — | `color/surface/canvas` | effect style `focus/warning` | 1 |
 | Filled | Disabled | `color/feedback/warning/fill` | — | `color/surface/canvas` | — | 0.75 |
-| Outlined | Default | — | `color/feedback/warning/border @0.4` (1px) | `color/feedback/warning/text` | — | 1 |
-| Outlined | Hover | `color/feedback/warning/fill-subtle @0.16` | `color/feedback/warning/border @0.4` (1px) | `color/feedback/warning/text` | — | 1 |
+| Outlined | Default | — | `color/feedback/warning/border` (1px) | `color/feedback/warning/text` | — | 1 |
+| Outlined | Hover | `color/feedback/warning/fill-subtle` | `color/feedback/warning/border` (1px) | `color/feedback/warning/text` | — | 1 |
 | Outlined | Focused | — | `color/feedback/warning/fill` (2px) | `color/feedback/warning/text` | 2px border | 1 |
-| Outlined | Disabled | — | `color/feedback/warning/border @0.4` (1px) | `color/feedback/warning/text` | — | 0.75 |
-| Subtle | Default | `color/feedback/warning/fill-subtle @0.16` | `color/feedback/warning/border @0.4` (1px) | `color/feedback/warning/text` | — | 1 |
-| Subtle | Hover | `color/feedback/warning/fill-subtle @0.16` | `color/feedback/warning/border @0.4` (1px) | `color/feedback/warning/text` | — | 1 |
-| Subtle | Focused | `color/feedback/warning/fill-subtle @0.16` | `color/feedback/warning/fill` (2px) | `color/feedback/warning/text` | 2px border | 1 |
-| Subtle | Disabled | `color/feedback/warning/fill-subtle @0.16` | `color/feedback/warning/border @0.4` (1px) | `color/feedback/warning/text` | — | 0.75 |
-| Soft | Default | `color/feedback/warning/fill-subtle @0.16` | — | `color/feedback/warning/text` | — | 1 |
-| Soft | Hover | `color/feedback/warning/fill-subtle @0.16` | — | `color/feedback/warning/text` | — | 1 |
-| Soft | Focused | `color/feedback/warning/fill-subtle @0.16` | — | `color/feedback/warning/text` | **none** | 1 |
-| Soft | Disabled | `color/feedback/warning/fill-subtle @0.16` | — | `color/feedback/warning/text` | — | 0.75 |
+| Outlined | Disabled | — | `color/feedback/warning/border` (1px) | `color/feedback/warning/text` | — | 0.75 |
+| Subtle | Default | `color/feedback/warning/fill-subtle` | `color/feedback/warning/border` (1px) | `color/feedback/warning/text` | — | 1 |
+| Subtle | Hover | `color/feedback/warning/fill-subtle` | `color/feedback/warning/border` (1px) | `color/feedback/warning/text` | — | 1 |
+| Subtle | Focused | `color/feedback/warning/fill-subtle` | `color/feedback/warning/fill` (2px) | `color/feedback/warning/text` | 2px border | 1 |
+| Subtle | Disabled | `color/feedback/warning/fill-subtle` | `color/feedback/warning/border` (1px) | `color/feedback/warning/text` | — | 0.75 |
+| Soft | Default | `color/feedback/warning/fill-subtle` | — | `color/feedback/warning/text` | — | 1 |
+| Soft | Hover | `color/feedback/warning/fill-subtle` | — | `color/feedback/warning/text` | — | 1 |
+| Soft | Focused | `color/feedback/warning/fill-subtle` | `color/feedback/warning/fill` (2px) | `color/feedback/warning/text` | 2px border | 1 |
+| Soft | Disabled | `color/feedback/warning/fill-subtle` | — | `color/feedback/warning/text` | — | 0.75 |
 | Ghost | Default | — | — | `color/feedback/warning/text` | — | 1 |
-| Ghost | Hover | `color/feedback/warning/fill-subtle @0.16` | — | `color/feedback/warning/text` | — | 1 |
-| Ghost | Focused | `color/feedback/warning/fill-subtle @0.16` | — | `color/feedback/warning/text` | **none** | 1 |
+| Ghost | Hover | `color/feedback/warning/fill-subtle` | — | `color/feedback/warning/text` | — | 1 |
+| Ghost | Focused | `color/feedback/warning/fill-subtle` | `color/feedback/warning/fill` (2px) | `color/feedback/warning/text` | 2px border | 1 |
 | Ghost | Disabled | — | — | `color/feedback/warning/text` | — | 0.75 |
 | Link | Default | — | — | `color/feedback/warning/text` | — | 1 |
 | Link | Hover | — | — | `color/feedback/warning/text` | — | 1 |
@@ -526,8 +526,6 @@ Visual examples for each row are built from real Button instances in the Figma d
 | Case | Rule |
 |---|---|
 | A needed variant does not exist (Pressed, Loading, full-width style, a new intent, a new size) | Do not build it. Use the closest existing variant and **flag the limitation** in the handoff. |
-| Soft / Ghost in keyboard-critical flows | Not allowed until D4 is fixed (no focus ring). |
-| Primary / feedback Soft, Subtle, Outlined | Avoid until D1 is fixed (near-invisible fill and border). |
 | Very long labels | The label never wraps. Shorten the label (verb + noun, ≤ 3 words); never resize the text. [P] |
 | Two equal-weight actions (e.g. "Sign in with Google / with GitHub") | Two `Neutral / Outlined`, same size, full width in a column. [P] |
 | Destructive action in a menu or row | `Danger / Ghost` or `Danger / Link`, then a confirmation dialog with `Danger / Filled`. [P] |
@@ -556,7 +554,7 @@ Restrictions agents must not override: token bindings, text styles, corner radiu
 
 ## 3 · Token documentation
 
-### 3.1 Tokens used by the Button (47)
+### 3.1 Tokens used by the Button (48)
 
 All are **semantic (global) tokens** from the Oblivion collections, shared by many components. The Button has **no component-specific tokens** (no `button/*` variables exist). **[F]** `Oblivion 2 · Theme` tokens change between Light and Dark; `Oblivion 3 · Scale` tokens have one value. All alias primitives in `Oblivion 1 · Primitives`.
 
@@ -595,30 +593,31 @@ All are **semantic (global) tokens** from the Oblivion collections, shared by ma
 | `space/gap/extra-small` | Oblivion 3 · Scale | → dimension/4 | same | Gap between icon/avatar and label at Extra small. | Space between items inside a component (4px). |
 | `space/gap/small` | Oblivion 3 · Scale | → dimension/8 | same | Gap between icon/avatar and label at Small–Extra large. | Space between items inside a component (8px). |
 | `space/inset/extra-small` | Oblivion 3 · Scale | → dimension/4 | same | Vertical padding at Extra small; all padding at Extra small + Square. | Padding inside a component (4px). |
-| `space/inset/medium` | Oblivion 3 · Scale | → dimension/12 | same | Horizontal padding at Small–Extra large (Square = False). | Padding inside a component (12px). |
+| `space/inset/large` | Oblivion 3 · Scale | → dimension/16 | same | Horizontal padding at Extra large (Square = False). | Padding inside a component (16px). |
+| `space/inset/medium` | Oblivion 3 · Scale | → dimension/12 | same | Horizontal padding at Small–Large; vertical padding and Square padding at Extra large. | Padding inside a component (12px). |
 | `space/inset/small` | Oblivion 3 · Scale | → dimension/8 | same | Horizontal padding at Extra small; vertical padding at Small–Extra large; all padding with Square at Small–Extra large. | Padding inside a component (8px). |
 | `typography/body/large/font-family` | Oblivion 3 · Scale | → font-family/inter | same | Label font family at Extra large (through the text style). | Font of body large text. |
 | `typography/body/large/font-size` | Oblivion 3 · Scale | → font-size/16 | same | Label font size at Extra large (through the text style). | Size of body large text. |
 | `typography/body/large/font-weight` | Oblivion 3 · Scale | → font-weight/400 | same | Label font weight at Extra large (through the text style). | Weight of body large text. |
 | `typography/body/large/line-height` | Oblivion 3 · Scale | → line-height/24 | same | Label line height at Extra large (through the text style). | Line height of body large text. |
-| `typography/label/large/font-family` | Oblivion 3 · Scale | → font-family/inter | same | Label font family at Medium and Large (through the text style). | Font of label large text. |
-| `typography/label/large/font-size` | Oblivion 3 · Scale | → font-size/14 | same | Label font size at Medium and Large (through the text style). | Size of label large text. |
-| `typography/label/large/font-weight` | Oblivion 3 · Scale | → font-weight/500 | same | Label font weight at Medium and Large (through the text style). | Weight of label large text. |
-| `typography/label/large/line-height` | Oblivion 3 · Scale | → line-height/20 | same | Label line height at Medium and Large (through the text style). | Line height of label large text. |
+| `typography/label/large/font-family` | Oblivion 3 · Scale | → font-family/inter | same | Label font family at Medium (through the text style). | Font of label large text. |
+| `typography/label/large/font-size` | Oblivion 3 · Scale | → font-size/14 | same | Label font size at Medium (through the text style). | Size of label large text. |
+| `typography/label/large/font-weight` | Oblivion 3 · Scale | → font-weight/500 | same | Label font weight at Medium (through the text style). | Weight of label large text. |
+| `typography/label/large/line-height` | Oblivion 3 · Scale | → line-height/20 | same | Label line height at Medium (through the text style). | Line height of label large text. |
 | `typography/label/medium/font-family` | Oblivion 3 · Scale | → font-family/inter | same | Label font family at Extra small and Small (through the text style). | Font of label medium text. |
 | `typography/label/medium/font-size` | Oblivion 3 · Scale | → font-size/12 | same | Label font size at Extra small and Small (through the text style). | Size of label medium text. |
 | `typography/label/medium/font-weight` | Oblivion 3 · Scale | → font-weight/500 | same | Label font weight at Extra small and Small (through the text style). | Weight of label medium text. |
 | `typography/label/medium/line-height` | Oblivion 3 · Scale | → line-height/16 | same | Label line height at Extra small and Small (through the text style). | Line height of label medium text. |
 
-**When to use.** On a Button these tokens are never applied by hand: they arrive with the chosen variant. The column "Controls in Button" is therefore also the rule for *when*: a token is correct on a Button only in the appearance / state / intent listed. Outside the Button, follow the token's own description. **Scope:** all 47 are global semantic tokens; none is Button-specific. [F]
+**When to use.** On a Button these tokens are never applied by hand: they arrive with the chosen variant. The column "Controls in Button" is therefore also the rule for *when*: a token is correct on a Button only in the appearance / state / intent listed. Outside the Button, follow the token's own description. **Scope:** all 48 are global semantic tokens; none is Button-specific. [F]
 
 ### 3.2 Styles used by the Button
 
 | Style | Type | Used for | Current description |
 |---|---|---|---|
 | `Oblivion/Label/Medium` | Text | Label, Extra small and Small | "Oblivion text style: label medium. Built from typography/label/medium/* tokens." |
-| `Oblivion/Label/Large` | Text | Label, Medium and Large | "… label large …" |
-| `Oblivion/Body/Large` | Text | Label, Extra large | "… body large …" |
+| `Oblivion/Label/Large` | Text | Label, Medium | "… label large …" |
+| `Oblivion/Body/Large` | Text | Label, Large and Extra large | "… body large …" |
 | `focus/neutral`, `focus/primary`, `focus/secondary`, `focus/success`, `focus/info`, `focus/warning`, `focus/error` | Effect | Focus ring of Filled buttons (double ring: spread 2 and 4) | **empty** → will be filled (see 3.4). These are legacy styles from the original kit, still used by the Button. |
 
 ### 3.3 Variable descriptions: what will change in Figma
@@ -635,7 +634,7 @@ All are **semantic (global) tokens** from the Oblivion collections, shared by ma
 | Check | Status |
 |---|---|
 | Every variant documented | ✅ 7 sets × 480 variants, documented by axis (2.1–2.5) with the full token map (2.6); colours verified identical across sizes / slots / square |
-| All tokens mapped | ✅ 47 variables + 3 text styles + 7 effect styles |
+| All tokens mapped | ✅ 48 variables + 3 text styles + 7 effect styles |
 | No new tokens | ✅ none created; none renamed; no values changed |
 | All variables have descriptions | ⏳ 51 legacy variables and 13 effect styles get descriptions in Figma run 2 |
 | Documentation beside the Button | ⏳ Figma run 2 |

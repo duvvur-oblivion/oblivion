@@ -619,7 +619,7 @@ Every row quotes the token's own description. The spacing tiers in the "stack" r
 
 - **Defined but not used by any component yet** (80 tokens): e.g. `color/action/*` (button-specific fills incl. pressed states), `color/icon/*` except `color/icon/primary`, `color/focus/ring`, `color/text/disabled`, `size/*`, `radius/small|large|overlay|fine`, `border-width/*`, `opacity/*`, `motion/*`, `space/layout/*`. They are valid for composing screens and for code. Components currently use `color/accent/*`, `color/feedback/*`, `color/surface/*` and `color/text/*` instead. Agents must not "upgrade" a component to the action tokens.
 - **No component-specific tokens** exist (no `button/*`, `card/*`). Components bind the shared semantic tokens directly.
-- Several components still bind **external variables that are not in this file** or legacy variables; each component file lists them under "Known issues".
+- After the 27 Nov 2026 relink only three components still bind a few external variables (radii with no exact Oblivion value); each component file lists them under "Known issues".
 
 ## Legacy collections: never use
 

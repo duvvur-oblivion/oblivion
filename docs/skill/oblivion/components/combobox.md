@@ -3,7 +3,7 @@ component: Combobox
 figma_page: "❖ Combobox"
 component_sets: ["Combobox / Input", "Combobox / Select"]
 variants_total: 10
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -158,7 +158,6 @@ Built from: Input menu item (40×), Text field (5×) **[F]**
 | `typography/label/medium/font-size` | oblivion | Label: font size |
 | `typography/label/medium/font-weight` | oblivion | Label: font weight |
 | `typography/label/medium/line-height` | oblivion | Label: line height |
-| `external variable (not in this file)` | external | Title: padding left; Title: padding top; Title: padding right; Title: padding bottom |
 
 Text styles: `Oblivion/Label/Medium`, `old?` **[F]**
 
@@ -168,8 +167,7 @@ Built from: Select menu item (40×), Select (5×), Input (5×) **[F]**
 
 ### Known issues
 
-- 8 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 

@@ -3,7 +3,7 @@ component: Breadcrumb
 figma_page: "❖ Breadcrumb"
 component_sets: ["Breadcrumb "]
 variants_total: 20
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -76,14 +76,13 @@ Container and first visible text of each combination. Identical across sizes unl
 | `color/surface/sunken` | oblivion | Link 1: fill; Span: fill; Link 2: fill; Link 4: fill |
 | `color/text/tertiary` | oblivion | /: text colour |
 | `radius/pill` | oblivion | Span: corner radius; Link 1: corner radius; Link 2: corner radius; Link 3: corner radius; Link 4: corner radius |
-| `space/gap/small` | oblivion | container: gap; Dropdown menu: gap |
+| `space/gap/small` | oblivion | container: gap; Link 1: gap; Dropdown menu: gap; Link 2: gap; Link 3: gap |
 | `space/inset/extra-small` | oblivion | Link 1: padding top; Link 1: padding bottom; Link 2: padding top; Link 2: padding bottom; Link 3: padding top |
 | `space/inset/small` | oblivion | Link 1: padding left; Link 1: padding right; Link 2: padding left; Link 2: padding right; Link 3: padding left |
 | `typography/label/large/font-family` | oblivion | /: font family |
 | `typography/label/large/font-size` | oblivion | /: font size |
 | `typography/label/large/font-weight` | oblivion | /: font weight |
 | `typography/label/large/line-height` | oblivion | /: line height |
-| `external variable (not in this file)` | external | Link 1: gap; Link 2: gap; Link 3: gap; Link 4: gap; Link 5: gap |
 
 Text styles: `Oblivion/Label/Large` **[F]**
 
@@ -91,8 +90,7 @@ Built from: Link (72×), arrow-right (25×), home (24×), Dropdown menu (10×) *
 
 ## Known issues
 
-- 36 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ## Where it is used
 

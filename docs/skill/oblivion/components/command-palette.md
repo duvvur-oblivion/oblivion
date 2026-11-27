@@ -3,7 +3,7 @@ component: Command palette
 figma_page: "❖ Command palette"
 component_sets: ["Command palette"]
 variants_total: 3
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -99,7 +99,7 @@ Built from: Command palette item (36×), Text field (3×), Button (2×) **[F]**
 
 ## Known issues
 
-- 2 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
+- 2 bindings still point to **external variables that are not in this file**. Agents must not copy these values. **[!]**
 - Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
 
 ## Where it is used

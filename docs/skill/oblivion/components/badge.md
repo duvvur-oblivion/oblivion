@@ -3,7 +3,7 @@ component: Badge
 figma_page: "❖ Badge"
 component_sets: ["Badge"]
 variants_total: 280
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -52,16 +52,16 @@ From the usage notes already in Figma **[F]**:
 
 ## Anatomy (default variant)
 
-- **Container** (component, 33x20): horizontal auto layout
+- **Container** (component, 33x24): horizontal auto layout
   - **line-arrow-right** (instance): → line-arrow-right / Style=Linear; props: shown by:Show leading icon,swap:Leading icon; hidden by default
-  - **Badge** (text): props: text:Label; style none:Inter Medium 8
+  - **Badge** (text): props: text:Label; style Oblivion/Label/Medium
   - **line-arrow-right** (instance): → line-arrow-right / Style=Linear; props: shown by:Show trailing icon,swap:Trailing icon; hidden by default
 
 ## Sizes
 
 | Size | Height | Padding (T R B L) | Padding tokens | Gap | Radius | Text styles |
 |---|---|---|---|---|---|---|
-| Extra small | 20 | 4 4 4 4 | space/inset/extra-small | space/gap/extra-small | radius/control | `none:Inter Medium 8` |
+| Extra small | 24 | 4 4 4 4 | space/inset/extra-small | space/gap/extra-small | radius/control | `Oblivion/Label/Medium` |
 | Small | 24 | 4 8 4 8 | space/inset/extra-small / space/inset/small | space/gap/extra-small | radius/control | `Oblivion/Label/Medium` |
 | Medium | 24 | 4 8 4 8 | space/inset/extra-small / space/inset/small | space/gap/extra-small | radius/control | `Oblivion/Label/Medium` |
 | Large | 28 | 4 8 4 8 | space/inset/extra-small / space/inset/small | space/gap/small | radius/control | `Oblivion/Label/Large` |
@@ -80,26 +80,26 @@ Container and first visible text of each combination. Identical across sizes unl
 | Warning | Filled | `color/feedback/warning/fill` | — | `color/surface/canvas` | — | 1 |
 | Danger | Filled | `color/feedback/danger/fill` | — | `color/surface/canvas` | — | 1 |
 | Neutral | Filled | `color/surface/inverse` | — | `color/surface/canvas` | — | 1 |
-| Accent | Soft | `color/accent/subtle` @0.16 | — | `color/accent/text` | — | 1 |
+| Accent | Soft | `color/accent/subtle` | — | `color/accent/text` | — | 1 |
 | Secondary | Soft | `color/surface/hover` | — | `color/text/secondary` | — | 1 |
-| Success | Soft | `color/feedback/success/fill-subtle` @0.16 | — | `color/feedback/success/text` | — | 1 |
-| Info | Soft | `color/feedback/info/fill-subtle` @0.16 | — | `color/feedback/info/text` | — | 1 |
-| Warning | Soft | `color/feedback/warning/fill-subtle` @0.16 | — | `color/feedback/warning/text` | — | 1 |
-| Danger | Soft | `color/feedback/danger/fill-subtle` @0.16 | — | `color/feedback/danger/text` | — | 1 |
+| Success | Soft | `color/feedback/success/fill-subtle` | — | `color/feedback/success/text` | — | 1 |
+| Info | Soft | `color/feedback/info/fill-subtle` | — | `color/feedback/info/text` | — | 1 |
+| Warning | Soft | `color/feedback/warning/fill-subtle` | — | `color/feedback/warning/text` | — | 1 |
+| Danger | Soft | `color/feedback/danger/fill-subtle` | — | `color/feedback/danger/text` | — | 1 |
 | Neutral | Soft | `color/surface/sunken` | — | `color/text/secondary` | — | 1 |
-| Accent | Subtle | `color/accent/subtle` @0.16 | `color/accent/subtle` @0.16 (1px) | `color/accent/text` | — | 1 |
+| Accent | Subtle | `color/accent/subtle` | `color/accent/subtle` (1px) | `color/accent/text` | — | 1 |
 | Secondary | Subtle | `color/surface/hover` | `color/surface/hover` (1px) | `color/text/secondary` | — | 1 |
-| Success | Subtle | `color/feedback/success/fill-subtle` @0.16 | `color/feedback/success/border` @0.4 (1px) | `color/feedback/success/text` | — | 1 |
-| Info | Subtle | `color/feedback/info/fill-subtle` @0.16 | `color/feedback/info/border` @0.4 (1px) | `color/feedback/info/text` | — | 1 |
-| Warning | Subtle | `color/feedback/warning/fill-subtle` @0.16 | `color/feedback/warning/border` @0.4 (1px) | `color/feedback/warning/text` | — | 1 |
-| Danger | Subtle | `color/feedback/danger/fill-subtle` @0.16 | `color/feedback/danger/border` @0.4 (1px) | `color/feedback/danger/text` | — | 1 |
+| Success | Subtle | `color/feedback/success/fill-subtle` | `color/feedback/success/border` (1px) | `color/feedback/success/text` | — | 1 |
+| Info | Subtle | `color/feedback/info/fill-subtle` | `color/feedback/info/border` (1px) | `color/feedback/info/text` | — | 1 |
+| Warning | Subtle | `color/feedback/warning/fill-subtle` | `color/feedback/warning/border` (1px) | `color/feedback/warning/text` | — | 1 |
+| Danger | Subtle | `color/feedback/danger/fill-subtle` | `color/feedback/danger/border` (1px) | `color/feedback/danger/text` | — | 1 |
 | Neutral | Subtle | `color/surface/sunken` | `color/border/strong` (1px) | `color/text/secondary` | — | 1 |
-| Accent | Outlined | — | `color/accent/subtle` @0.16 (1px) | `color/accent/text` | — | 1 |
+| Accent | Outlined | — | `color/accent/subtle` (1px) | `color/accent/text` | — | 1 |
 | Secondary | Outlined | — | `color/surface/hover` (1px) | `color/text/secondary` | — | 1 |
-| Success | Outlined | — | `color/feedback/success/border` @0.4 (1px) | `color/feedback/success/text` | — | 1 |
-| Info | Outlined | — | `color/feedback/info/border` @0.4 (1px) | `color/feedback/info/text` | — | 1 |
-| Warning | Outlined | — | `color/feedback/warning/border` @0.4 (1px) | `color/feedback/warning/text` | — | 1 |
-| Danger | Outlined | — | `color/feedback/danger/border` @0.4 (1px) | `color/feedback/danger/text` | — | 1 |
+| Success | Outlined | — | `color/feedback/success/border` (1px) | `color/feedback/success/text` | — | 1 |
+| Info | Outlined | — | `color/feedback/info/border` (1px) | `color/feedback/info/text` | — | 1 |
+| Warning | Outlined | — | `color/feedback/warning/border` (1px) | `color/feedback/warning/text` | — | 1 |
+| Danger | Outlined | — | `color/feedback/danger/border` (1px) | `color/feedback/danger/text` | — | 1 |
 | Neutral | Outlined | `color/surface/canvas` | `color/border/strong` (1px) | `color/text/secondary` | — | 1 |
 
 ## Tokens used
@@ -107,24 +107,24 @@ Container and first visible text of each combination. Identical across sizes unl
 | Token | Kind | Where in the component |
 |---|---|---|
 | `color/accent/default` | oblivion | container: fill |
-| `color/accent/subtle` | oblivion | container: fill (layer opacity 0.16); container: border (layer opacity 0.16) |
+| `color/accent/subtle` | oblivion | container: fill; container: border |
 | `color/accent/text` | oblivion | Badge: text colour |
 | `color/border/strong` | oblivion | container: border |
-| `color/feedback/danger/border` | oblivion | container: border (layer opacity 0.4) |
+| `color/feedback/danger/border` | oblivion | container: border |
 | `color/feedback/danger/fill` | oblivion | container: fill |
-| `color/feedback/danger/fill-subtle` | oblivion | container: fill (layer opacity 0.16) |
+| `color/feedback/danger/fill-subtle` | oblivion | container: fill |
 | `color/feedback/danger/text` | oblivion | Badge: text colour |
-| `color/feedback/info/border` | oblivion | container: border (layer opacity 0.4) |
+| `color/feedback/info/border` | oblivion | container: border |
 | `color/feedback/info/fill` | oblivion | container: fill |
-| `color/feedback/info/fill-subtle` | oblivion | container: fill (layer opacity 0.16) |
+| `color/feedback/info/fill-subtle` | oblivion | container: fill |
 | `color/feedback/info/text` | oblivion | Badge: text colour |
-| `color/feedback/success/border` | oblivion | container: border (layer opacity 0.4) |
+| `color/feedback/success/border` | oblivion | container: border |
 | `color/feedback/success/fill` | oblivion | container: fill |
-| `color/feedback/success/fill-subtle` | oblivion | container: fill (layer opacity 0.16) |
+| `color/feedback/success/fill-subtle` | oblivion | container: fill |
 | `color/feedback/success/text` | oblivion | Badge: text colour |
-| `color/feedback/warning/border` | oblivion | container: border (layer opacity 0.4) |
+| `color/feedback/warning/border` | oblivion | container: border |
 | `color/feedback/warning/fill` | oblivion | container: fill |
-| `color/feedback/warning/fill-subtle` | oblivion | container: fill (layer opacity 0.16) |
+| `color/feedback/warning/fill-subtle` | oblivion | container: fill |
 | `color/feedback/warning/text` | oblivion | Badge: text colour |
 | `color/surface/canvas` | oblivion | Badge: text colour; container: fill |
 | `color/surface/hover` | oblivion | container: fill; container: border |
@@ -155,9 +155,7 @@ Text styles: `Oblivion/Label/Medium`, `Oblivion/Label/Large`, `Oblivion/Body/Lar
 
 ## Known issues
 
-- **Double transparency**: `color/accent/subtle`, `color/feedback/danger/border`, `color/feedback/danger/fill-subtle`, `color/feedback/info/border`, `color/feedback/info/fill-subtle`, `color/feedback/success/border`, `color/feedback/success/fill-subtle`, `color/feedback/warning/border`, `color/feedback/warning/fill-subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1). **[!]**
-- 56 values without a token, e.g. Badge: text without a style (Inter Medium 8) (56×). **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ## Where it is used
 

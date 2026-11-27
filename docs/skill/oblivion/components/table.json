@@ -128,10 +128,11 @@
     "space/gap/small": {
      "kind": "oblivion",
      "where": [
+      "Text field / Outlined: gap",
       "Combobox / Select: gap",
       "Table: gap"
      ],
-     "uses": 4
+     "uses": 7
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -230,18 +231,9 @@
       "No items.: line height"
      ],
      "uses": 2
-    },
-    "external variable (not in this file)": {
-     "kind": "external",
-     "where": [
-      "Text field / Outlined: gap"
-     ],
-     "uses": 3
     }
    },
-   "issues": [
-    "3 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values."
-   ],
+   "issues": [],
    "nested": {
     "Text field": 3,
     "Combobox": 3,

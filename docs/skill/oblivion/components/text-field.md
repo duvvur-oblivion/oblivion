@@ -3,7 +3,7 @@ component: Text field
 figma_page: "❖ Text field"
 component_sets: ["Text field / Subtle", "Text field / Ghost", "Text field / Plain", "Text field / Soft", "Text field / Outlined"]
 variants_total: 2310
-source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the legacy relink of 27 Nov 2026 (plugin v26)
+source: read-only export of "Oblivion Design System V1" (plugin v24, 27 Nov 2026), updated for the relink and final fixes of 27 Nov 2026 (plugins v26–v28)
 tags: "[F] read from Figma · [T] from a token description · [P] approved convention · [!] known issue"
 ---
 
@@ -120,7 +120,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/body/small/font-size` | oblivion | Placeholder: font size; EUR: font size |
 | `typography/body/small/font-weight` | oblivion | Placeholder: font weight; EUR: font weight |
 | `typography/body/small/line-height` | oblivion | Placeholder: line height; EUR: line height |
-| `external variable (not in this file)` | external | container: gap |
 
 Text styles: `Oblivion/Body/Small`, `Oblivion/Body/Medium`, `Oblivion/Body/Large` **[F]**
 
@@ -128,8 +127,7 @@ Built from: search-normal (315×), Avatar (141×) **[F]**
 
 ### Known issues
 
-- 18 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 
@@ -219,7 +217,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/body/small/font-size` | oblivion | Placeholder: font size; EUR: font size |
 | `typography/body/small/font-weight` | oblivion | Placeholder: font weight; EUR: font weight |
 | `typography/body/small/line-height` | oblivion | Placeholder: line height; EUR: line height |
-| `external variable (not in this file)` | external | container: gap |
 
 Text styles: `Oblivion/Body/Small`, `Oblivion/Body/Medium`, `Oblivion/Body/Large` **[F]**
 
@@ -227,8 +224,7 @@ Built from: search-normal (315×), Avatar (141×) **[F]**
 
 ### Known issues
 
-- 18 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 
@@ -314,7 +310,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/body/small/font-size` | oblivion | Placeholder: font size; EUR: font size |
 | `typography/body/small/font-weight` | oblivion | Placeholder: font weight; EUR: font weight |
 | `typography/body/small/line-height` | oblivion | Placeholder: line height; EUR: line height |
-| `external variable (not in this file)` | external | container: gap |
 
 Text styles: `Oblivion/Body/Small`, `old?`, `Oblivion/Body/Medium`, `Oblivion/Body/Large` **[F]**
 
@@ -322,8 +317,7 @@ Built from: search-normal (210×), Avatar (93×) **[F]**
 
 ### Known issues
 
-- 12 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 
@@ -414,7 +408,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/body/small/font-size` | oblivion | Placeholder: font size; EUR: font size |
 | `typography/body/small/font-weight` | oblivion | Placeholder: font weight; EUR: font weight |
 | `typography/body/small/line-height` | oblivion | Placeholder: line height; EUR: line height |
-| `external variable (not in this file)` | external | container: gap |
 
 Text styles: `old?`, `Oblivion/Body/Small`, `Oblivion/Body/Medium`, `Oblivion/Body/Large` **[F]**
 
@@ -422,8 +415,7 @@ Built from: search-normal (315×), Avatar (141×) **[F]**
 
 ### Known issues
 
-- 18 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 
@@ -516,7 +508,6 @@ Container and first visible text of each combination. Identical across sizes unl
 | `typography/body/small/font-size` | oblivion | Placeholder: font size; EUR: font size |
 | `typography/body/small/font-weight` | oblivion | Placeholder: font weight; EUR: font weight |
 | `typography/body/small/line-height` | oblivion | Placeholder: line height; EUR: line height |
-| `external variable (not in this file)` | external | container: gap |
 
 Text styles: `Oblivion/Body/Small`, `Oblivion/Body/Medium`, `Oblivion/Body/Large` **[F]**
 
@@ -524,8 +515,7 @@ Built from: search-normal (315×), Avatar (141×) **[F]**
 
 ### Known issues
 
-- 18 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values. **[!]**
-- Agents: use the component as it is; never reproduce these values elsewhere and never "fix" them on an instance. **[!]**
+- None found. Every colour, spacing, radius and text value is linked to an Oblivion token or style. **[F]**
 
 ### Where it is used
 

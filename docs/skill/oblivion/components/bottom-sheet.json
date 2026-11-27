@@ -182,9 +182,10 @@
     "space/gap/small": {
      "kind": "oblivion",
      "where": [
-      "Button / Neutral: gap"
+      "Button / Neutral: gap",
+      "Buttons: gap"
      ],
-     "uses": 16
+     "uses": 24
     },
     "space/inset/2x-large": {
      "kind": "oblivion",
@@ -280,13 +281,13 @@
     "external variable (not in this file)": {
      "kind": "external",
      "where": [
-      "Buttons: gap"
+      "Drawer: corner radius"
      ],
-     "uses": 8
+     "uses": 6
     }
    },
    "issues": [
-    "14 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values.",
+    "6 bindings still point to **external variables that are not in this file**. Agents must not copy these values.",
     "9 values without a token, e.g. Container: gap 16 without token (4×); Drawer: padding 16 0 0 0 without token (2×); container: padding 200 0 0 0 without token (1×); container: padding 0 0 200 0 without token (1×); container: gap 10 without token (1×)."
    ],
    "nested": {

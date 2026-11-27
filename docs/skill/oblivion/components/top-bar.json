@@ -45,8 +45,8 @@
     "color/accent/subtle": {
      "kind": "oblivion",
      "where": [
-      "Badge: fill (layer opacity 0.16)",
-      "Badge: border (layer opacity 0.16)"
+      "Badge: fill",
+      "Badge: border"
      ],
      "uses": 2
     },
@@ -166,9 +166,7 @@
      "uses": 1
     }
    },
-   "issues": [
-    "**Double transparency**: `color/accent/subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1)."
-   ],
+   "issues": [],
    "nested": {
     "Button": 1,
     "Badge": 1,

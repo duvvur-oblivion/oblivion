@@ -135,8 +135,8 @@
     "color/accent/subtle": {
      "kind": "oblivion",
      "where": [
-      "container: border (layer opacity 0.16)",
-      "container: fill (layer opacity 0.16)"
+      "container: border",
+      "container: fill"
      ],
      "uses": 32
     },
@@ -165,7 +165,7 @@
     "color/feedback/danger/border": {
      "kind": "oblivion",
      "where": [
-      "container: border (layer opacity 0.4)"
+      "container: border"
      ],
      "uses": 16
     },
@@ -179,7 +179,7 @@
     "color/feedback/danger/fill-subtle": {
      "kind": "oblivion",
      "where": [
-      "container: fill (layer opacity 0.16)"
+      "container: fill"
      ],
      "uses": 16
     },
@@ -194,7 +194,7 @@
     "color/feedback/info/border": {
      "kind": "oblivion",
      "where": [
-      "container: border (layer opacity 0.4)"
+      "container: border"
      ],
      "uses": 16
     },
@@ -208,7 +208,7 @@
     "color/feedback/info/fill-subtle": {
      "kind": "oblivion",
      "where": [
-      "container: fill (layer opacity 0.16)"
+      "container: fill"
      ],
      "uses": 16
     },
@@ -223,7 +223,7 @@
     "color/feedback/success/border": {
      "kind": "oblivion",
      "where": [
-      "container: border (layer opacity 0.4)"
+      "container: border"
      ],
      "uses": 16
     },
@@ -237,7 +237,7 @@
     "color/feedback/success/fill-subtle": {
      "kind": "oblivion",
      "where": [
-      "container: fill (layer opacity 0.16)"
+      "container: fill"
      ],
      "uses": 16
     },
@@ -252,7 +252,7 @@
     "color/feedback/warning/border": {
      "kind": "oblivion",
      "where": [
-      "container: border (layer opacity 0.4)"
+      "container: border"
      ],
      "uses": 16
     },
@@ -266,7 +266,7 @@
     "color/feedback/warning/fill-subtle": {
      "kind": "oblivion",
      "where": [
-      "container: fill (layer opacity 0.16)"
+      "container: fill"
      ],
      "uses": 16
     },
@@ -372,9 +372,11 @@
      "where": [
       "Content: gap",
       "Actions: gap",
-      "Trailing : gap"
+      "Trailing : gap",
+      "container: gap",
+      "Leading: gap"
      ],
-     "uses": 162
+     "uses": 189
     },
     "space/inset/extra-small": {
      "kind": "oblivion",
@@ -463,20 +465,9 @@
       "Heads up!: line height"
      ],
      "uses": 224
-    },
-    "external variable (not in this file)": {
-     "kind": "external",
-     "where": [
-      "container: gap",
-      "Leading: gap"
-     ],
-     "uses": 21
     }
    },
-   "issues": [
-    "27 bindings still point to **external variables that are not in this file** (left over from the original library). The 27 Nov relink moved every value that has an exact Oblivion token; these remaining ones have none (2px, 6px or 10px spacing). A human must decide whether to round them to an Oblivion token. Agents must not copy these values.",
-    "**Double transparency**: `color/accent/subtle`, `color/feedback/danger/border`, `color/feedback/danger/fill-subtle`, `color/feedback/info/border`, `color/feedback/info/fill-subtle`, `color/feedback/success/border`, `color/feedback/success/fill-subtle`, `color/feedback/warning/border`, `color/feedback/warning/fill-subtle` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1)."
-   ],
+   "issues": [],
    "nested": {
     "code": 112,
     "Button": 392,
@@ -589,7 +580,7 @@
      "Intent": "Accent",
      "Appearance": "Outlined",
      "fill": "—",
-     "border": "`color/accent/subtle` @0.16 (1px)",
+     "border": "`color/accent/subtle` (1px)",
      "text": "`color/accent/text`",
      "effect": "—",
      "opacity": 1
@@ -598,7 +589,7 @@
      "Intent": "Success",
      "Appearance": "Outlined",
      "fill": "—",
-     "border": "`color/feedback/success/border` @0.4 (1px)",
+     "border": "`color/feedback/success/border` (1px)",
      "text": "`color/feedback/success/text`",
      "effect": "—",
      "opacity": 1
@@ -607,7 +598,7 @@
      "Intent": "Info",
      "Appearance": "Outlined",
      "fill": "—",
-     "border": "`color/feedback/info/border` @0.4 (1px)",
+     "border": "`color/feedback/info/border` (1px)",
      "text": "`color/feedback/info/text`",
      "effect": "—",
      "opacity": 1
@@ -616,7 +607,7 @@
      "Intent": "Warning",
      "Appearance": "Outlined",
      "fill": "—",
-     "border": "`color/feedback/warning/border` @0.4 (1px)",
+     "border": "`color/feedback/warning/border` (1px)",
      "text": "`color/feedback/warning/text`",
      "effect": "—",
      "opacity": 1
@@ -625,7 +616,7 @@
      "Intent": "Danger",
      "Appearance": "Outlined",
      "fill": "—",
-     "border": "`color/feedback/danger/border` @0.4 (1px)",
+     "border": "`color/feedback/danger/border` (1px)",
      "text": "`color/feedback/danger/text`",
      "effect": "—",
      "opacity": 1
@@ -642,7 +633,7 @@
     {
      "Intent": "Accent",
      "Appearance": "Soft",
-     "fill": "`color/accent/subtle` @0.16",
+     "fill": "`color/accent/subtle`",
      "border": "—",
      "text": "`color/accent/text`",
      "effect": "—",
@@ -651,7 +642,7 @@
     {
      "Intent": "Success",
      "Appearance": "Soft",
-     "fill": "`color/feedback/success/fill-subtle` @0.16",
+     "fill": "`color/feedback/success/fill-subtle`",
      "border": "—",
      "text": "`color/feedback/success/text`",
      "effect": "—",
@@ -660,7 +651,7 @@
     {
      "Intent": "Info",
      "Appearance": "Soft",
-     "fill": "`color/feedback/info/fill-subtle` @0.16",
+     "fill": "`color/feedback/info/fill-subtle`",
      "border": "—",
      "text": "`color/feedback/info/text`",
      "effect": "—",
@@ -669,7 +660,7 @@
     {
      "Intent": "Warning",
      "Appearance": "Soft",
-     "fill": "`color/feedback/warning/fill-subtle` @0.16",
+     "fill": "`color/feedback/warning/fill-subtle`",
      "border": "—",
      "text": "`color/feedback/warning/text`",
      "effect": "—",
@@ -678,7 +669,7 @@
     {
      "Intent": "Danger",
      "Appearance": "Soft",
-     "fill": "`color/feedback/danger/fill-subtle` @0.16",
+     "fill": "`color/feedback/danger/fill-subtle`",
      "border": "—",
      "text": "`color/feedback/danger/text`",
      "effect": "—",
@@ -696,8 +687,8 @@
     {
      "Intent": "Accent",
      "Appearance": "Subtle",
-     "fill": "`color/accent/subtle` @0.16",
-     "border": "`color/accent/subtle` @0.16 (1px)",
+     "fill": "`color/accent/subtle`",
+     "border": "`color/accent/subtle` (1px)",
      "text": "`color/accent/text`",
      "effect": "—",
      "opacity": 1
@@ -705,8 +696,8 @@
     {
      "Intent": "Success",
      "Appearance": "Subtle",
-     "fill": "`color/feedback/success/fill-subtle` @0.16",
-     "border": "`color/feedback/success/border` @0.4 (1px)",
+     "fill": "`color/feedback/success/fill-subtle`",
+     "border": "`color/feedback/success/border` (1px)",
      "text": "`color/feedback/success/text`",
      "effect": "—",
      "opacity": 1
@@ -714,8 +705,8 @@
     {
      "Intent": "Info",
      "Appearance": "Subtle",
-     "fill": "`color/feedback/info/fill-subtle` @0.16",
-     "border": "`color/feedback/info/border` @0.4 (1px)",
+     "fill": "`color/feedback/info/fill-subtle`",
+     "border": "`color/feedback/info/border` (1px)",
      "text": "`color/feedback/info/text`",
      "effect": "—",
      "opacity": 1
@@ -723,8 +714,8 @@
     {
      "Intent": "Warning",
      "Appearance": "Subtle",
-     "fill": "`color/feedback/warning/fill-subtle` @0.16",
-     "border": "`color/feedback/warning/border` @0.4 (1px)",
+     "fill": "`color/feedback/warning/fill-subtle`",
+     "border": "`color/feedback/warning/border` (1px)",
      "text": "`color/feedback/warning/text`",
      "effect": "—",
      "opacity": 1
@@ -732,8 +723,8 @@
     {
      "Intent": "Danger",
      "Appearance": "Subtle",
-     "fill": "`color/feedback/danger/fill-subtle` @0.16",
-     "border": "`color/feedback/danger/border` @0.4 (1px)",
+     "fill": "`color/feedback/danger/fill-subtle`",
+     "border": "`color/feedback/danger/border` (1px)",
      "text": "`color/feedback/danger/text`",
      "effect": "—",
      "opacity": 1

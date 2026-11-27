@@ -116,7 +116,7 @@
     "color/accent/subtle": {
      "kind": "oblivion",
      "where": [
-      "Button / Primary: border (layer opacity 0.16)"
+      "Button / Primary: border"
      ],
      "uses": 6
     },
@@ -144,7 +144,7 @@
     "color/feedback/danger/border": {
      "kind": "oblivion",
      "where": [
-      "Button / Danger: border (layer opacity 0.4)"
+      "Button / Danger: border"
      ],
      "uses": 6
     },
@@ -159,7 +159,7 @@
     "color/feedback/info/border": {
      "kind": "oblivion",
      "where": [
-      "Button / Info: border (layer opacity 0.4)"
+      "Button / Info: border"
      ],
      "uses": 6
     },
@@ -174,7 +174,7 @@
     "color/feedback/success/border": {
      "kind": "oblivion",
      "where": [
-      "Button / Success: border (layer opacity 0.4)"
+      "Button / Success: border"
      ],
      "uses": 6
     },
@@ -189,7 +189,7 @@
     "color/feedback/warning/border": {
      "kind": "oblivion",
      "where": [
-      "Button / Warning: border (layer opacity 0.4)"
+      "Button / Warning: border"
      ],
      "uses": 6
     },
@@ -423,7 +423,6 @@
     }
    },
    "issues": [
-    "**Double transparency**: `color/accent/subtle`, `color/feedback/danger/border`, `color/feedback/info/border`, `color/feedback/success/border`, `color/feedback/warning/border` already contain transparency, and the component adds a layer opacity on top, so these fills/borders are much fainter than the token intends (see Button D1).",
     "49 values without a token, e.g. container: gap 12 without token (35×); Content: gap 12 without token (14×)."
    ],
    "nested": {

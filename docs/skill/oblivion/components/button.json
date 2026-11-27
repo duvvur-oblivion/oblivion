@@ -1,6 +1,6 @@
 {
  "$schema": "oblivion-component-spec/1",
- "status": "draft — rules with source \"P\" need approval",
+ "status": "approved; final fixes applied 27 Nov 2026",
  "source": "Read-only Figma export 2026-11-26 (plugin v23)",
  "sourceTags": {
   "F": "read from Figma",
@@ -192,33 +192,6 @@
   },
   "Large": {
    "standard": {
-    "height": 36,
-    "paddingX": 12,
-    "paddingY": 8,
-    "gap": 8,
-    "paddingXToken": "space/inset/medium",
-    "paddingYToken": "space/inset/small",
-    "gapToken": "space/gap/small",
-    "radiusToken": "radius/control",
-    "labelTextStyle": "Oblivion/Label/Large",
-    "iconSize": 20
-   },
-   "square": {
-    "height": 36,
-    "paddingX": 8,
-    "paddingY": 8,
-    "gap": 8,
-    "paddingXToken": "space/inset/small",
-    "paddingYToken": "space/inset/small",
-    "gapToken": "space/gap/small",
-    "radiusToken": "radius/control",
-    "labelTextStyle": "Oblivion/Label/Large",
-    "iconSize": 20
-   },
-   "avatar": "Size=2x small, Appearance=Photo, Status=None"
-  },
-  "Extra large": {
-   "standard": {
     "height": 40,
     "paddingX": 12,
     "paddingY": 8,
@@ -237,6 +210,33 @@
     "gap": 8,
     "paddingXToken": "space/inset/small",
     "paddingYToken": "space/inset/small",
+    "gapToken": "space/gap/small",
+    "radiusToken": "radius/control",
+    "labelTextStyle": "Oblivion/Body/Large",
+    "iconSize": 24
+   },
+   "avatar": "Size=Extra small, Appearance=Photo, Status=None"
+  },
+  "Extra large": {
+   "standard": {
+    "height": 48,
+    "paddingX": 16,
+    "paddingY": 12,
+    "gap": 8,
+    "paddingXToken": "space/inset/large",
+    "paddingYToken": "space/inset/medium",
+    "gapToken": "space/gap/small",
+    "radiusToken": "radius/control",
+    "labelTextStyle": "Oblivion/Body/Large",
+    "iconSize": 24
+   },
+   "square": {
+    "height": 48,
+    "paddingX": 12,
+    "paddingY": 12,
+    "gap": 8,
+    "paddingXToken": "space/inset/medium",
+    "paddingYToken": "space/inset/medium",
     "gapToken": "space/gap/small",
     "radiusToken": "radius/control",
     "labelTextStyle": "Oblivion/Body/Large",
@@ -287,7 +287,7 @@
    },
    "Soft": {
     "Default": {
-     "container": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/accent/text",
@@ -296,7 +296,7 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/accent/text",
@@ -305,7 +305,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/accent/text",
@@ -314,9 +314,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/accent/subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/accent/subtle",
+     "border": "color/accent/default",
+     "borderWidth": 2,
      "label": "color/accent/text",
      "icon": "color/accent/text",
      "focusEffectStyle": null,
@@ -325,8 +325,8 @@
    },
    "Subtle": {
     "Default": {
-     "container": "color/accent/subtle @0.16",
-     "border": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
+     "border": "color/accent/subtle",
      "borderWidth": 1,
      "label": "color/accent/text",
      "icon": "color/accent/text",
@@ -334,8 +334,8 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/accent/subtle @0.16",
-     "border": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
+     "border": "color/accent/subtle",
      "borderWidth": 1,
      "label": "color/accent/text",
      "icon": "color/accent/text",
@@ -343,8 +343,8 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/accent/subtle @0.16",
-     "border": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
+     "border": "color/accent/subtle",
      "borderWidth": 1,
      "label": "color/accent/text",
      "icon": "color/accent/text",
@@ -352,7 +352,7 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
      "border": "color/accent/default",
      "borderWidth": 2,
      "label": "color/accent/text",
@@ -381,7 +381,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/accent/text",
@@ -390,9 +390,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/accent/subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/accent/subtle",
+     "border": "color/accent/default",
+     "borderWidth": 2,
      "label": "color/accent/text",
      "icon": "color/accent/text",
      "focusEffectStyle": null,
@@ -440,7 +440,7 @@
    "Outlined": {
     "Default": {
      "container": null,
-     "border": "color/accent/subtle @0.16",
+     "border": "color/accent/subtle",
      "borderWidth": 1,
      "label": "color/accent/text",
      "icon": "color/accent/text",
@@ -449,7 +449,7 @@
     },
     "Disabled": {
      "container": null,
-     "border": "color/accent/subtle @0.16",
+     "border": "color/accent/subtle",
      "borderWidth": 1,
      "label": "color/accent/text",
      "icon": "color/accent/text",
@@ -466,8 +466,8 @@
      "layerOpacity": null
     },
     "Hover": {
-     "container": "color/accent/subtle @0.16",
-     "border": "color/accent/subtle @0.16",
+     "container": "color/accent/subtle",
+     "border": "color/accent/subtle",
      "borderWidth": 1,
      "label": "color/accent/text",
      "icon": "color/accent/text",
@@ -545,8 +545,8 @@
     },
     "Focused": {
      "container": "color/surface/hover",
-     "border": null,
-     "borderWidth": null,
+     "border": "color/border/inverse",
+     "borderWidth": 2,
      "label": "color/text/secondary",
      "icon": "color/text/secondary",
      "focusEffectStyle": null,
@@ -621,8 +621,8 @@
     },
     "Focused": {
      "container": "color/surface/sunken",
-     "border": null,
-     "borderWidth": null,
+     "border": "color/border/inverse",
+     "borderWidth": 2,
      "label": "color/text/secondary",
      "icon": "color/text/secondary",
      "focusEffectStyle": null,
@@ -775,8 +775,8 @@
     },
     "Focused": {
      "container": "color/surface/hover",
-     "border": null,
-     "borderWidth": null,
+     "border": "color/text/secondary",
+     "borderWidth": 2,
      "label": "color/text/secondary",
      "icon": "color/text/secondary",
      "focusEffectStyle": null,
@@ -851,8 +851,8 @@
     },
     "Focused": {
      "container": "color/surface/hover",
-     "border": null,
-     "borderWidth": null,
+     "border": "color/text/secondary",
+     "borderWidth": 2,
      "label": "color/text/secondary",
      "icon": "color/text/secondary",
      "focusEffectStyle": null,
@@ -977,7 +977,7 @@
    },
    "Soft": {
     "Default": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
+     "container": "color/feedback/danger/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/danger/text",
@@ -986,7 +986,7 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
+     "container": "color/feedback/danger/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/danger/text",
@@ -995,7 +995,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
+     "container": "color/feedback/danger/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/danger/text",
@@ -1004,9 +1004,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/feedback/danger/fill-subtle",
+     "border": "color/feedback/danger/fill",
+     "borderWidth": 2,
      "label": "color/feedback/danger/text",
      "icon": "color/feedback/danger/text",
      "focusEffectStyle": null,
@@ -1015,8 +1015,8 @@
    },
    "Subtle": {
     "Default": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
-     "border": "color/feedback/danger/border @0.4",
+     "container": "color/feedback/danger/fill-subtle",
+     "border": "color/feedback/danger/border",
      "borderWidth": 1,
      "label": "color/feedback/danger/text",
      "icon": "color/feedback/danger/text",
@@ -1024,8 +1024,8 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
-     "border": "color/feedback/danger/border @0.4",
+     "container": "color/feedback/danger/fill-subtle",
+     "border": "color/feedback/danger/border",
      "borderWidth": 1,
      "label": "color/feedback/danger/text",
      "icon": "color/feedback/danger/text",
@@ -1033,8 +1033,8 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
-     "border": "color/feedback/danger/border @0.4",
+     "container": "color/feedback/danger/fill-subtle",
+     "border": "color/feedback/danger/border",
      "borderWidth": 1,
      "label": "color/feedback/danger/text",
      "icon": "color/feedback/danger/text",
@@ -1042,7 +1042,7 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
+     "container": "color/feedback/danger/fill-subtle",
      "border": "color/feedback/danger/fill",
      "borderWidth": 2,
      "label": "color/feedback/danger/text",
@@ -1071,7 +1071,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
+     "container": "color/feedback/danger/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/danger/text",
@@ -1080,9 +1080,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/feedback/danger/fill-subtle",
+     "border": "color/feedback/danger/fill",
+     "borderWidth": 2,
      "label": "color/feedback/danger/text",
      "icon": "color/feedback/danger/text",
      "focusEffectStyle": null,
@@ -1130,7 +1130,7 @@
    "Outlined": {
     "Default": {
      "container": null,
-     "border": "color/feedback/danger/border @0.4",
+     "border": "color/feedback/danger/border",
      "borderWidth": 1,
      "label": "color/feedback/danger/text",
      "icon": "color/feedback/danger/text",
@@ -1139,7 +1139,7 @@
     },
     "Disabled": {
      "container": null,
-     "border": "color/feedback/danger/border @0.4",
+     "border": "color/feedback/danger/border",
      "borderWidth": 1,
      "label": "color/feedback/danger/text",
      "icon": "color/feedback/danger/text",
@@ -1156,8 +1156,8 @@
      "layerOpacity": null
     },
     "Hover": {
-     "container": "color/feedback/danger/fill-subtle @0.16",
-     "border": "color/feedback/danger/border @0.4",
+     "container": "color/feedback/danger/fill-subtle",
+     "border": "color/feedback/danger/border",
      "borderWidth": 1,
      "label": "color/feedback/danger/text",
      "icon": "color/feedback/danger/text",
@@ -1207,7 +1207,7 @@
    },
    "Soft": {
     "Default": {
-     "container": "color/feedback/success/fill-subtle @0.16",
+     "container": "color/feedback/success/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/success/text",
@@ -1216,7 +1216,7 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/feedback/success/fill-subtle @0.16",
+     "container": "color/feedback/success/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/success/text",
@@ -1225,7 +1225,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/success/fill-subtle @0.16",
+     "container": "color/feedback/success/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/success/text",
@@ -1234,9 +1234,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/success/fill-subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/feedback/success/fill-subtle",
+     "border": "color/feedback/success/fill",
+     "borderWidth": 2,
      "label": "color/feedback/success/text",
      "icon": "color/feedback/success/text",
      "focusEffectStyle": null,
@@ -1245,8 +1245,8 @@
    },
    "Subtle": {
     "Default": {
-     "container": "color/feedback/success/fill-subtle @0.16",
-     "border": "color/feedback/success/border @0.4",
+     "container": "color/feedback/success/fill-subtle",
+     "border": "color/feedback/success/border",
      "borderWidth": 1,
      "label": "color/feedback/success/text",
      "icon": "color/feedback/success/text",
@@ -1254,8 +1254,8 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/feedback/success/fill-subtle @0.16",
-     "border": "color/feedback/success/border @0.4",
+     "container": "color/feedback/success/fill-subtle",
+     "border": "color/feedback/success/border",
      "borderWidth": 1,
      "label": "color/feedback/success/text",
      "icon": "color/feedback/success/text",
@@ -1263,8 +1263,8 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/success/fill-subtle @0.16",
-     "border": "color/feedback/success/border @0.4",
+     "container": "color/feedback/success/fill-subtle",
+     "border": "color/feedback/success/border",
      "borderWidth": 1,
      "label": "color/feedback/success/text",
      "icon": "color/feedback/success/text",
@@ -1272,7 +1272,7 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/success/fill-subtle @0.16",
+     "container": "color/feedback/success/fill-subtle",
      "border": "color/feedback/success/fill",
      "borderWidth": 2,
      "label": "color/feedback/success/text",
@@ -1301,7 +1301,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/success/fill-subtle @0.16",
+     "container": "color/feedback/success/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/success/text",
@@ -1310,9 +1310,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/success/fill-subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/feedback/success/fill-subtle",
+     "border": "color/feedback/success/fill",
+     "borderWidth": 2,
      "label": "color/feedback/success/text",
      "icon": "color/feedback/success/text",
      "focusEffectStyle": null,
@@ -1360,7 +1360,7 @@
    "Outlined": {
     "Default": {
      "container": null,
-     "border": "color/feedback/success/border @0.4",
+     "border": "color/feedback/success/border",
      "borderWidth": 1,
      "label": "color/feedback/success/text",
      "icon": "color/feedback/success/text",
@@ -1369,7 +1369,7 @@
     },
     "Disabled": {
      "container": null,
-     "border": "color/feedback/success/border @0.4",
+     "border": "color/feedback/success/border",
      "borderWidth": 1,
      "label": "color/feedback/success/text",
      "icon": "color/feedback/success/text",
@@ -1386,8 +1386,8 @@
      "layerOpacity": null
     },
     "Hover": {
-     "container": "color/feedback/success/fill-subtle @0.16",
-     "border": "color/feedback/success/border @0.4",
+     "container": "color/feedback/success/fill-subtle",
+     "border": "color/feedback/success/border",
      "borderWidth": 1,
      "label": "color/feedback/success/text",
      "icon": "color/feedback/success/text",
@@ -1437,7 +1437,7 @@
    },
    "Soft": {
     "Default": {
-     "container": "color/feedback/info/fill-subtle @0.16",
+     "container": "color/feedback/info/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/info/text",
@@ -1446,7 +1446,7 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/feedback/info/fill-subtle @0.16",
+     "container": "color/feedback/info/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/info/text",
@@ -1455,7 +1455,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/info/fill-subtle @0.16",
+     "container": "color/feedback/info/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/info/text",
@@ -1464,9 +1464,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/info/fill-subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/feedback/info/fill-subtle",
+     "border": "color/feedback/info/fill",
+     "borderWidth": 2,
      "label": "color/feedback/info/text",
      "icon": "color/feedback/info/text",
      "focusEffectStyle": null,
@@ -1475,8 +1475,8 @@
    },
    "Subtle": {
     "Default": {
-     "container": "color/feedback/info/fill-subtle @0.16",
-     "border": "color/feedback/info/border @0.4",
+     "container": "color/feedback/info/fill-subtle",
+     "border": "color/feedback/info/border",
      "borderWidth": 1,
      "label": "color/feedback/info/text",
      "icon": "color/feedback/info/text",
@@ -1484,8 +1484,8 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/feedback/info/fill-subtle @0.16",
-     "border": "color/feedback/info/border @0.4",
+     "container": "color/feedback/info/fill-subtle",
+     "border": "color/feedback/info/border",
      "borderWidth": 1,
      "label": "color/feedback/info/text",
      "icon": "color/feedback/info/text",
@@ -1493,8 +1493,8 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/info/fill-subtle @0.16",
-     "border": "color/feedback/info/border @0.4",
+     "container": "color/feedback/info/fill-subtle",
+     "border": "color/feedback/info/border",
      "borderWidth": 1,
      "label": "color/feedback/info/text",
      "icon": "color/feedback/info/text",
@@ -1502,7 +1502,7 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/info/fill-subtle @0.16",
+     "container": "color/feedback/info/fill-subtle",
      "border": "color/feedback/info/fill",
      "borderWidth": 2,
      "label": "color/feedback/info/text",
@@ -1531,7 +1531,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/info/fill-subtle @0.16",
+     "container": "color/feedback/info/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/info/text",
@@ -1540,9 +1540,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/info/fill-subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/feedback/info/fill-subtle",
+     "border": "color/feedback/info/fill",
+     "borderWidth": 2,
      "label": "color/feedback/info/text",
      "icon": "color/feedback/info/text",
      "focusEffectStyle": null,
@@ -1590,7 +1590,7 @@
    "Outlined": {
     "Default": {
      "container": null,
-     "border": "color/feedback/info/border @0.4",
+     "border": "color/feedback/info/border",
      "borderWidth": 1,
      "label": "color/feedback/info/text",
      "icon": "color/feedback/info/text",
@@ -1599,7 +1599,7 @@
     },
     "Disabled": {
      "container": null,
-     "border": "color/feedback/info/border @0.4",
+     "border": "color/feedback/info/border",
      "borderWidth": 1,
      "label": "color/feedback/info/text",
      "icon": "color/feedback/info/text",
@@ -1616,8 +1616,8 @@
      "layerOpacity": null
     },
     "Hover": {
-     "container": "color/feedback/info/fill-subtle @0.16",
-     "border": "color/feedback/info/border @0.4",
+     "container": "color/feedback/info/fill-subtle",
+     "border": "color/feedback/info/border",
      "borderWidth": 1,
      "label": "color/feedback/info/text",
      "icon": "color/feedback/info/text",
@@ -1667,7 +1667,7 @@
    },
    "Soft": {
     "Default": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
+     "container": "color/feedback/warning/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/warning/text",
@@ -1676,7 +1676,7 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
+     "container": "color/feedback/warning/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/warning/text",
@@ -1685,7 +1685,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
+     "container": "color/feedback/warning/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/warning/text",
@@ -1694,9 +1694,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/feedback/warning/fill-subtle",
+     "border": "color/feedback/warning/fill",
+     "borderWidth": 2,
      "label": "color/feedback/warning/text",
      "icon": "color/feedback/warning/text",
      "focusEffectStyle": null,
@@ -1705,8 +1705,8 @@
    },
    "Subtle": {
     "Default": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
-     "border": "color/feedback/warning/border @0.4",
+     "container": "color/feedback/warning/fill-subtle",
+     "border": "color/feedback/warning/border",
      "borderWidth": 1,
      "label": "color/feedback/warning/text",
      "icon": "color/feedback/warning/text",
@@ -1714,8 +1714,8 @@
      "layerOpacity": null
     },
     "Disabled": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
-     "border": "color/feedback/warning/border @0.4",
+     "container": "color/feedback/warning/fill-subtle",
+     "border": "color/feedback/warning/border",
      "borderWidth": 1,
      "label": "color/feedback/warning/text",
      "icon": "color/feedback/warning/text",
@@ -1723,8 +1723,8 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
-     "border": "color/feedback/warning/border @0.4",
+     "container": "color/feedback/warning/fill-subtle",
+     "border": "color/feedback/warning/border",
      "borderWidth": 1,
      "label": "color/feedback/warning/text",
      "icon": "color/feedback/warning/text",
@@ -1732,7 +1732,7 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
+     "container": "color/feedback/warning/fill-subtle",
      "border": "color/feedback/warning/fill",
      "borderWidth": 2,
      "label": "color/feedback/warning/text",
@@ -1761,7 +1761,7 @@
      "layerOpacity": 0.75
     },
     "Hover": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
+     "container": "color/feedback/warning/fill-subtle",
      "border": null,
      "borderWidth": null,
      "label": "color/feedback/warning/text",
@@ -1770,9 +1770,9 @@
      "layerOpacity": null
     },
     "Focused": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
-     "border": null,
-     "borderWidth": null,
+     "container": "color/feedback/warning/fill-subtle",
+     "border": "color/feedback/warning/fill",
+     "borderWidth": 2,
      "label": "color/feedback/warning/text",
      "icon": "color/feedback/warning/text",
      "focusEffectStyle": null,
@@ -1820,7 +1820,7 @@
    "Outlined": {
     "Default": {
      "container": null,
-     "border": "color/feedback/warning/border @0.4",
+     "border": "color/feedback/warning/border",
      "borderWidth": 1,
      "label": "color/feedback/warning/text",
      "icon": "color/feedback/warning/text",
@@ -1829,7 +1829,7 @@
     },
     "Disabled": {
      "container": null,
-     "border": "color/feedback/warning/border @0.4",
+     "border": "color/feedback/warning/border",
      "borderWidth": 1,
      "label": "color/feedback/warning/text",
      "icon": "color/feedback/warning/text",
@@ -1846,8 +1846,8 @@
      "layerOpacity": null
     },
     "Hover": {
-     "container": "color/feedback/warning/fill-subtle @0.16",
-     "border": "color/feedback/warning/border @0.4",
+     "container": "color/feedback/warning/fill-subtle",
+     "border": "color/feedback/warning/border",
      "borderWidth": 1,
      "label": "color/feedback/warning/text",
      "icon": "color/feedback/warning/text",
@@ -2691,12 +2691,6 @@
  },
  "defects": [
   {
-   "id": "D1",
-   "what": "layer opacity 16% (fills) / 40% (borders) applied on top of tokens that already carry that alpha, in Primary and feedback Soft, Subtle, Outlined and Ghost-hover",
-   "effect": "near-invisible fill and border",
-   "agentRule": "avoid these combinations; prefer Filled/Ghost/Link, or Neutral Outlined/Subtle"
-  },
-  {
    "id": "D2",
    "what": "Secondary Filled uses color/text/secondary as fill",
    "agentRule": "use as is; do not copy the pairing"
@@ -2707,19 +2701,9 @@
    "agentRule": "note in handoff"
   },
   {
-   "id": "D4",
-   "what": "No focus ring on Soft and Ghost",
-   "agentRule": "not as the only control in keyboard-critical flows"
-  },
-  {
    "id": "D5",
    "what": "Disabled = 75% opacity, no disabled token",
    "agentRule": "add helper text explaining why"
-  },
-  {
-   "id": "D6",
-   "what": "Medium and Large identical",
-   "agentRule": "use Medium"
   },
   {
    "id": "D7",
@@ -2775,5 +2759,10 @@
  ],
  "unclear": [
   "Oblivion · Primitives (40 variables): not used by the Button; status to be confirmed by a human"
+ ],
+ "fixed": [
+  "D1 double transparency (27 Nov 2026)",
+  "D4 focus border on Soft and Ghost (27 Nov 2026)",
+  "D6 Large=40 / Extra large=48 (27 Nov 2026)"
  ]
 }

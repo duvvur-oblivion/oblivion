@@ -1,6 +1,6 @@
 ---
 title: Oblivion Design System
-version: 1.0 (draft for review, 27 Nov 2026)
+version: 1.1 (27 Nov 2026, matches the Figma file after the final fixes)
 source: read-only exports of the Figma file "Oblivion Design System V1" (plugin v23 + v24). Facts are tagged [F]; proposals [P].
 files: Oblivion.md (this file) · OblivionTokens.md · components/<name>.md + components/<name>.json · index.json
 ---
@@ -171,16 +171,23 @@ An agent may never add to the system on its own. When a need is not covered:
 5. **Hand it to a human for review.** Nothing is added to Figma, code or this skill until a human approves it. Mark everything in the proposal as "proposed".
 6. In the current screen, use the closest existing solution and leave a visible note naming the gap.
 
-## 9. System-wide known issues [!]
+## 9. State of the file and known issues
 
-Documented, not fixed; each needs a human decision. Agents work around them and never "repair" them on instances.
+**Fixed on 27 Nov 2026** (plugins v25–v28) [F]
+- Every component set carries a Figma description (Use for / Not for / spec file); all legacy variables and legacy effect styles are labelled "Legacy, use X instead".
+- 923 paddings, gaps, radii and fonts moved from external/legacy variables to the Oblivion token with the same value; the last 6 px and 10 px values were rounded to 8 px (`space/gap/small`, `space/inset/small`).
+- Double transparency removed everywhere (Soft, Subtle, Outlined, Ghost-hover now show their token at its intended strength).
+- Badge Extra small text now uses `Oblivion/Label/Medium` (Badge Extra small is 24 px tall).
+- Button: Soft and Ghost have a 2 px focus border; sizes are 24 · 32 · 36 · 40 · 48 (Large and Extra large are no longer duplicates).
+- The old "Tokens - Light/Dark" demo sections were removed from the documentation pages.
 
-- **Double transparency** in some Soft / Subtle / Outlined variants (Button, Badge and a few others): a layer opacity is applied on top of tokens that already contain transparency, so they look fainter than intended. Each affected component file says so.
-- **External variables** remain only where Oblivion has no token with the same value (2px, 6px, 10px spacing in about 10 components); the 27 Nov relink moved 923 other values to Oblivion tokens. Each component file lists what is left.
-- **Values without tokens** in some components (e.g. 10px gaps in Tag field, 2px padding in Switch, Keyboard key and Badge Extra small text without a style). Listed per component.
-- **No Pressed / Loading states** in Button; hover is invisible in several Button combinations; Soft and Ghost buttons have no focus ring.
-- **80 Oblivion tokens are defined but not yet used by components** (`color/action/*`, `color/icon/*`, `size/*`, `motion/*`, …). They are valid for screens and code; do not rewire components to them.
-- **Legacy documentation** still exists in the Figma file (old Nuxt doc frames on component pages, the `〰️ Presets` and `〰️ Getting Started` pages). This skill supersedes them.
+**Still open** — documented, needs a human decision; agents work around them and never "repair" them on instances.
+- **No visible hover** in several Button combinations (most Filled, Soft and Subtle in colour intents): fixing it needs hover tokens that do not exist yet. Token request, not an agent task.
+- **No Pressed / Loading state** in Button.
+- **Deliberate exceptions without tokens:** Switch knob inset (2 px), Keyboard key symbols (SF Pro), Status dot numbers (too small for any text style), Portrait illustrations (artwork colours).
+- **A few external variables** remain in Bottom sheet, Chat composer and Command palette (radii with no exact Oblivion value). Listed in those files.
+- **80 Oblivion tokens are defined but not yet used by components** (`color/action/*`, `color/icon/*`, `size/*`, `motion/*`, …). Valid for screens and code; do not rewire components to them.
+- **Legacy documentation** still exists on component pages (old Usage / Structure / Documentation frames) and on the `〰️ Presets` and `〰️ Getting Started` pages. This skill supersedes them.
 
 ## 10. Component catalogue
 
