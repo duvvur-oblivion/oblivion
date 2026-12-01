@@ -528,5 +528,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Form field",
+   "nodeId": "1715:6797",
+   "key": "b08dfb416e0a5c393656e7a24ec5dee21358d444",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1715-6797"
+  }
+ ],
+ "code": [
+  {
+   "react": "FormField",
+   "import": "import {FormField} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
 }

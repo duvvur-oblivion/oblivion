@@ -263,5 +263,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Chat composer",
+   "nodeId": "4180:53742",
+   "key": "672ce72da9293ae1d62e47543f9c53b71b8d2d64",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4180-53742"
+  }
+ ],
+ "code": [
+  {
+   "react": "ChatComposer",
+   "import": "import {ChatComposer} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
 }

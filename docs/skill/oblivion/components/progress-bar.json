@@ -607,5 +607,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Progress bar",
+   "nodeId": "1806:93187",
+   "key": "778ee58ed1f37c12231f10d27de759b47f4c405c",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1806-93187"
+  }
+ ],
+ "code": [
+  {
+   "react": "ProgressBar",
+   "import": "import {ProgressBar} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+  }
+ ]
 }

@@ -164,5 +164,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Footer",
+   "nodeId": "3620:25846",
+   "key": "90589390a23627514aec4865ab1b71f02a75664d",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3620-25846"
+  }
+ ],
+ "code": [
+  {
+   "react": "Footer",
+   "import": "import {Footer} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

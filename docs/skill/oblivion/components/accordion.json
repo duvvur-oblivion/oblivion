@@ -66,5 +66,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Accordion",
+   "nodeId": "1700:34359",
+   "key": "d18f15a4116d1d111c3671dd87aacc2c54b73d07",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1700-34359"
+  }
+ ],
+ "code": [
+  {
+   "react": "Accordion",
+   "import": "import {Accordion} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

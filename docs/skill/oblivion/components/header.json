@@ -304,5 +304,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Header",
+   "nodeId": "3622:16298",
+   "key": "d434c794fcb08c04971868da49f4344439a06ff5",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3622-16298"
+  }
+ ],
+ "code": [
+  {
+   "react": "Header",
+   "import": "import {Header} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

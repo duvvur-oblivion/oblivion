@@ -1,0 +1,40 @@
+<div id="pV29" class="card">
+  <div class="title">New tokens · v29</div>
+  <div class="sub">Adds what you approved on 30 Nov: <b>20 chart colours</b>, <b>motion</b> (2 durations, 5 easings), <b>density modes</b> on Scale (Default keeps today's values) and a <b>Brand</b> collection with Green, Blue and Purple themes. Theme accent and primary-action tokens are re-pointed to Brand. Preview first: nothing changes until Apply.</div>
+  <label class="cb"><input type="checkbox" id="g29Ok"> I've checked the preview</label>
+  <div class="row2" style="margin-top:10px"><button id="g29Prev" class="ghost">Preview</button><button id="g29Apply" disabled>Apply</button></div>
+  <div class="bar"><i id="g29Bar"></i></div>
+  <div class="now hidden" id="g29Now"></div>
+  <div class="list hidden" id="g29List"></div>
+  <div class="msg" id="g29Msg"></div>
+</div>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var S = { busy: false, previewed: false }
+    function render() { $('g29Prev').disabled = S.busy; $('g29Apply').disabled = S.busy || !S.previewed || !$('g29Ok').checked }
+    function go(apply) { S.busy = true; $('g29Msg').textContent = ''; $('g29Now').className = 'now'; $('g29Now').textContent = apply ? 'Saving a version first…' : 'Checking…'; render(); post({ type: apply ? 'v29Checkpoint' : 'v29Run', apply: false }) }
+    $('g29Prev').onclick = function () { go(false) }
+    $('g29Apply').onclick = function () { go(true) }
+    $('g29Ok').onchange = render
+    window.addEventListener('message', function (e) {
+      var m = e.data && e.data.pluginMessage; if (!m) return
+      if (m.type === 'v29Checkpointed') { $('g29Msg').textContent = m.ok ? 'Version saved: "Before Oblivion v29 tokens".' : 'Could not save a version automatically; your own saved version is the backup.'; post({ type: 'v29Run', apply: true }) }
+      else if (m.type === 'v29Step') { $('g29Now').textContent = m.text; $('g29Bar').style.width = m.pct + '%' }
+      else if (m.type === 'v29Done') {
+        S.busy = false; var d = m.data
+        if (d.error) { $('g29Msg').className = 'msg err'; $('g29Msg').textContent = d.error; render(); return }
+        if (!d.applied) S.previewed = true
+        var bad = d.changes.filter(function (c) { return c.action.indexOf('missing') === 0 }).length
+        $('g29List').className = 'list'
+        $('g29List').innerHTML = d.changes.map(function (c) { return '<div class="pg' + (c.action.indexOf('missing') === 0 ? ' error' : ' done') + '"><span class="nm">' + c.name + '</span><span class="st">' + c.action + '</span></div>' }).join('')
+        $('g29Now').textContent = (d.applied ? 'Applied: ' : 'Preview: ') + d.changes.length + ' changes' + (bad ? ' · ' + bad + ' problems (red)' : ' · no problems')
+        $('g29Msg').className = 'msg ok'; $('g29Msg').textContent = d.applied ? 'Done. Check the variables panel: Oblivion 1b · Brand, Scale modes, color/chart/*.' : 'Nothing changed yet. Tick the box, then Apply.'
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tool: 'Oblivion v29 tokens', date: new Date().toISOString(), result: d })], { type: 'application/json' })); a.download = 'oblivion-v29-' + (d.applied ? 'applied' : 'preview') + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+        render()
+      }
+    })
+    render()
+  })()
+</script>

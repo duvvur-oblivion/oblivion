@@ -111,3 +111,8 @@ Inside: Blog post (20), Changelog versions (14), Changelog version (6), Table bo
 - Change it only through the properties above (and icon/avatar swaps). Never override colours, spacing, radius, text styles or effects.
 - Never detach. If a needed variant or property does not exist, stop and report it (see "Missing component workflow" in `Oblivion.md`).
 - Choose values by meaning (Intent, Appearance, Size) using the rules in `Oblivion.md`, not by look.
+
+## Figma and code
+
+- Figma: [Identity](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3570-10005)
+- Code: `import {Identity} from '@oblivion/react';` ([source](https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx))

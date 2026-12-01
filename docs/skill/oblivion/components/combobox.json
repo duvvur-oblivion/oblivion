@@ -385,5 +385,26 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Combobox / Input",
+   "nodeId": "1714:72957",
+   "key": "ca0d5978ffebf41508951b11d128fa436022b398",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-72957"
+  },
+  {
+   "set": "Combobox / Select",
+   "nodeId": "1706:44169",
+   "key": "27dbfa84580a139869b82bf1bb393b6405d73578",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-44169"
+  }
+ ],
+ "code": [
+  {
+   "react": "Combobox",
+   "import": "import {Combobox} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
 }

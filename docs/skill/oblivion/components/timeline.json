@@ -128,5 +128,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Timeline",
+   "nodeId": "4209:64664",
+   "key": "33ce4edf038298247c2a9289ee23af9ea5bc665f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4209-64664"
+  }
+ ],
+ "code": [
+  {
+   "react": "Timeline",
+   "import": "import {Timeline} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
 }

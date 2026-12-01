@@ -824,5 +824,26 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Radio",
+   "nodeId": "1714:41261",
+   "key": "57cb3ffed3e7dec5e8c2c546758019b24a35f365",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-41261"
+  },
+  {
+   "set": "Radio group",
+   "nodeId": "1714:41973",
+   "key": "d195ddd1f9cb8b803e1fc34caed5a27224f3053f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-41973"
+  }
+ ],
+ "code": [
+  {
+   "react": "RadioGroup",
+   "import": "import {RadioGroup} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
 }

@@ -576,5 +576,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Toast",
+   "nodeId": "1815:17791",
+   "key": "c4b55072266edeeffc3cf0ec16fd197698bd67e1",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1815-17791"
+  }
+ ],
+ "code": [
+  {
+   "react": "Toast",
+   "import": "import {Toast} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/feedback.tsx"
+  }
+ ]
 }

@@ -1,0 +1,25 @@
+<div id="pV30" class="card">
+  <div class="title">Component map · v30</div>
+  <div class="sub">Reads every component set (name, key, node id, properties) and downloads one JSON. <b>Read-only: nothing in the file changes.</b> This links Figma to the React package (Code Connect) and lets agents place real instances.</div>
+  <button id="h30Run">Export component map</button>
+  <div class="bar"><i id="h30Bar"></i></div>
+  <div class="now hidden" id="h30Now"></div>
+  <div class="msg" id="h30Msg"></div>
+</div>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    $('h30Run').onclick = function () { $('h30Run').disabled = true; $('h30Now').className = 'now'; $('h30Now').textContent = 'Reading pages…'; parent.postMessage({ pluginMessage: { type: 'v30Map' } }, '*') }
+    window.addEventListener('message', function (e) {
+      var m = e.data && e.data.pluginMessage; if (!m) return
+      if (m.type === 'v30Step') { $('h30Now').textContent = m.text; $('h30Bar').style.width = m.pct + '%' }
+      else if (m.type === 'v30Done') {
+        $('h30Run').disabled = false; var d = m.data
+        if (d.error) { $('h30Msg').className = 'msg err'; $('h30Msg').textContent = d.error; return }
+        $('h30Now').textContent = d.count + ' components read' + (d.fileKey ? '' : ' · file key not available, paste the file link in chat')
+        $('h30Msg').className = 'msg ok'; $('h30Msg').textContent = 'Downloaded oblivion-component-map.json. Send it to Claude.'
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = 'oblivion-component-map.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      }
+    })
+  })()
+</script>

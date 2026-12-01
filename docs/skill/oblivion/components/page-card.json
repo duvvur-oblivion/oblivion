@@ -530,5 +530,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Page card",
+   "nodeId": "3637:254726",
+   "key": "752292adadad3dd1838f5023eef22d13a1916f93",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3637-254726"
+  }
+ ],
+ "code": [
+  {
+   "react": "PageCard",
+   "import": "import {PageCard} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

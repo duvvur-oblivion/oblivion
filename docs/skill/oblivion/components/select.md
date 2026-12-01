@@ -512,3 +512,12 @@ Inside: Combobox / Select (2), Select (1) (sampled) **[F]**
 - Change it only through the properties above (and icon/avatar swaps). Never override colours, spacing, radius, text styles or effects.
 - Never detach. If a needed variant or property does not exist, stop and report it (see "Missing component workflow" in `Oblivion.md`).
 - Choose values by meaning (Intent, Appearance, Size) using the rules in `Oblivion.md`, not by look.
+
+## Figma and code
+
+- Figma: [Select / Ghost](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-6282)
+- Figma: [Select / Plain](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-8053)
+- Figma: [Select / Subtle](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-4415)
+- Figma: [Select / Soft](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-2548)
+- Figma: [Select / Outlined](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-681)
+- Code: `import {Select} from '@oblivion/react';` ([source](https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx))

@@ -80,5 +80,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Previous and next links",
+   "nodeId": "3660:12050",
+   "key": "b1eaedc7ee492a330f8b81c3bf0c7d765df54b40",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3660-12050"
+  }
+ ],
+ "code": [
+  {
+   "react": "PreviousAndNextLinks",
+   "import": "import {PreviousAndNextLinks} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

@@ -135,5 +135,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Page grid",
+   "nodeId": "3638:258421",
+   "key": "67a4fb430670b274f5d795cc1938c643b871ea92",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3638-258421"
+  }
+ ],
+ "code": [
+  {
+   "react": "PageGrid",
+   "import": "import {PageGrid} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

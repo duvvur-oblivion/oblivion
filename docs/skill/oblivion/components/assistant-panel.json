@@ -114,5 +114,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Assistant panel",
+   "nodeId": "4200:41965",
+   "key": "e763a72e4047e1d412b12c19ccafa8ef3d5fcac5",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4200-41965"
+  }
+ ],
+ "code": [
+  {
+   "react": "AssistantPanel",
+   "import": "import {AssistantPanel} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
 }

@@ -156,5 +156,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Button group",
+   "nodeId": "1762:39292",
+   "key": "2552f03ab42c9e4013e25bc746cbb25884bb7fa6",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-39292"
+  }
+ ],
+ "code": [
+  {
+   "react": "ButtonGroup",
+   "import": "import {ButtonGroup} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+  }
+ ]
 }

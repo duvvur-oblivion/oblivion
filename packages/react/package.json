@@ -1,0 +1,1 @@
+{"name":"@oblivion/react","version":"1.0.0","description":"All 89 Oblivion components for React, built only from Oblivion tokens.","main":"src/index.ts","peerDependencies":{"react":">=18","@oblivion/tokens":"^1.0.0"},"exports":{".":"./src/index.ts","./styles.css":"./src/styles.css"}}

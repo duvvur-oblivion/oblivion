@@ -284,5 +284,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Side sheet",
+   "nodeId": "1719:6414",
+   "key": "21572782afac1c2284d8def56818e8de0a1561d0",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1719-6414"
+  }
+ ],
+ "code": [
+  {
+   "react": "SideSheet",
+   "import": "import {SideSheet} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
 }

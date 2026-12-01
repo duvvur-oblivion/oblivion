@@ -706,5 +706,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Badge",
+   "nodeId": "1702:33714",
+   "key": "27dd0787203263c5ae196b9c4d471907e699cc16",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1702-33714"
+  }
+ ],
+ "code": [
+  {
+   "react": "Badge",
+   "import": "import {Badge} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+  }
+ ]
 }

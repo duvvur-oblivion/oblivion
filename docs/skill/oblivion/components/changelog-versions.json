@@ -83,5 +83,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Changelog versions",
+   "nodeId": "4201:101939",
+   "key": "3ac6c16f11d82f677140066e4793571855e0aebc",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4201-101939"
+  }
+ ],
+ "code": [
+  {
+   "react": "ChangelogVersions",
+   "import": "import {ChangelogVersions} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

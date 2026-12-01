@@ -90,5 +90,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Tree",
+   "nodeId": "4040:160733",
+   "key": "a8f722817ff1960390798fc1e7c7cf247a82ad2a",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4040-160733"
+  }
+ ],
+ "code": [
+  {
+   "react": "Tree",
+   "import": "import {Tree} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
 }

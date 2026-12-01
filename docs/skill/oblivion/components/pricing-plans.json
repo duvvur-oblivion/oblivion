@@ -137,5 +137,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Pricing plans",
+   "nodeId": "3633:33181",
+   "key": "96e462ee7069d44c05ca9d110a8e26ae9658ced1",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3633-33181"
+  }
+ ],
+ "code": [
+  {
+   "react": "PricingPlans",
+   "import": "import {PricingPlans} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

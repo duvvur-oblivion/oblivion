@@ -841,5 +841,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Text area",
+   "nodeId": "1703:817",
+   "key": "6cb6bbc00d332776ce983d394e0ad2e7e7a967da",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1703-817"
+  }
+ ],
+ "code": [
+  {
+   "react": "TextArea",
+   "import": "import {TextArea} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
 }

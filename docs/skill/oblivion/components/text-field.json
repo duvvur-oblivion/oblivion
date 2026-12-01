@@ -2117,5 +2117,44 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Text field / Subtle",
+   "nodeId": "1707:8411",
+   "key": "31940b1c2b6b1a0c06a3f9df0eede43294715f9f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-8411"
+  },
+  {
+   "set": "Text field / Ghost",
+   "nodeId": "1707:20639",
+   "key": "dd8557e714b822e64aac5e3ed6f4e20dfdc3742e",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-20639"
+  },
+  {
+   "set": "Text field / Plain",
+   "nodeId": "1707:26366",
+   "key": "611f0ece0084c8d467bd80d6f8588676103cd0c8",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-26366"
+  },
+  {
+   "set": "Text field / Soft",
+   "nodeId": "1707:14525",
+   "key": "8b30a17d86140caa44f46c11efb76a705332eacc",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-14525"
+  },
+  {
+   "set": "Text field / Outlined",
+   "nodeId": "1707:2297",
+   "key": "e84aa925afc11b272c19ffff2270a900bf9ddd7e",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-2297"
+  }
+ ],
+ "code": [
+  {
+   "react": "TextField",
+   "import": "import {TextField} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
 }

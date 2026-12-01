@@ -107,3 +107,8 @@ Built from: Tab (120×) **[F]**
 - Change it only through the properties above (and icon/avatar swaps). Never override colours, spacing, radius, text styles or effects.
 - Never detach. If a needed variant or property does not exist, stop and report it (see "Missing component workflow" in `Oblivion.md`).
 - Choose values by meaning (Intent, Appearance, Size) using the rules in `Oblivion.md`, not by look.
+
+## Figma and code
+
+- Figma: [Tabs](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1703-3995)
+- Code: `import {Tabs} from '@oblivion/react';` ([source](https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx))

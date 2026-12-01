@@ -1971,5 +1971,44 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Select / Ghost",
+   "nodeId": "1706:6282",
+   "key": "c826cbf01edfd31cb2dd519410a78f851e8deb99",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-6282"
+  },
+  {
+   "set": "Select / Plain",
+   "nodeId": "1706:8053",
+   "key": "afa1930ccfd61aead0004cf444070597bc49c7b9",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-8053"
+  },
+  {
+   "set": "Select / Subtle",
+   "nodeId": "1706:4415",
+   "key": "cbc8ef47b358c53ce1834f3f0b9bfbedd7ea28fa",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-4415"
+  },
+  {
+   "set": "Select / Soft",
+   "nodeId": "1706:2548",
+   "key": "a2a9884dbb1ff65e3b0adce5f56c9e364510c54c",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-2548"
+  },
+  {
+   "set": "Select / Outlined",
+   "nodeId": "1706:681",
+   "key": "001ed9d9f85b10efcb622213fc4333dc7e760b27",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-681"
+  }
+ ],
+ "code": [
+  {
+   "react": "Select",
+   "import": "import {Select} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
 }

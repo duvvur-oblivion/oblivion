@@ -527,3 +527,12 @@ Inside: Form field (4), Button group (2), Input (1), Combobox / Input (1) (sampl
 - Change it only through the properties above (and icon/avatar swaps). Never override colours, spacing, radius, text styles or effects.
 - Never detach. If a needed variant or property does not exist, stop and report it (see "Missing component workflow" in `Oblivion.md`).
 - Choose values by meaning (Intent, Appearance, Size) using the rules in `Oblivion.md`, not by look.
+
+## Figma and code
+
+- Figma: [Text field / Subtle](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-8411)
+- Figma: [Text field / Ghost](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-20639)
+- Figma: [Text field / Plain](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-26366)
+- Figma: [Text field / Soft](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-14525)
+- Figma: [Text field / Outlined](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-2297)
+- Code: `import {TextField} from '@oblivion/react';` ([source](https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx))

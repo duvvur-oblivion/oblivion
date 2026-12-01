@@ -1,0 +1,1 @@
+{"name":"@oblivion/tokens","version":"1.0.0","description":"Oblivion design tokens: CSS variables + JSON (Light/Dark, Green/Blue/Purple brand, 3 densities).","main":"tokens.json","files":["oblivion.css","tokens.json"],"exports":{".":"./tokens.json","./oblivion.css":"./oblivion.css"},"scripts":{"build":"python3 build_tokens.py ../../docs/skill/oblivion/OblivionTokens.md ."}}

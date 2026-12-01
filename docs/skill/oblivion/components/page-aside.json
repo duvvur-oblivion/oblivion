@@ -79,5 +79,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Page aside",
+   "nodeId": "3682:47688",
+   "key": "2f7d80e51c11a1535b8a9f1915c023233eff5062",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3682-47688"
+  }
+ ],
+ "code": [
+  {
+   "react": "PageAside",
+   "import": "import {PageAside} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

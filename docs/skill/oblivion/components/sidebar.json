@@ -220,5 +220,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Sidebar",
+   "nodeId": "3984:199993",
+   "key": "1d6acef2a9c4ed145cf1060a93e07ad7dff33ed6",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3984-199993"
+  }
+ ],
+ "code": [
+  {
+   "react": "Sidebar",
+   "import": "import {Sidebar} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

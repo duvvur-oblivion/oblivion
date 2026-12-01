@@ -641,3 +641,14 @@ All are **semantic (global) tokens** from the Oblivion collections, shared by ma
 | Examples use real components | ⏳ Figma run 2 places real `Button / *` instances only |
 | No contradiction with the Style Guide | ✅ with the Oblivion tokens; ⚠️ the legacy style-guide pages contradict them (D9) |
 | Composition rules and exceptions | ✅ Layer 3 B and D; [P] rules await approval |
+
+## Figma and code
+
+- Figma: [Button / Neutral](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-64123)
+- Figma: [Button / Primary](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-59037)
+- Figma: [Button / Secondary](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-144929)
+- Figma: [Button / Success](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-147810)
+- Figma: [Button / Info](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-150691)
+- Figma: [Button / Warning](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-153572)
+- Figma: [Button / Danger](https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-156453)
+- Code: `import {Button} from '@oblivion/react';` ([source](https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx))

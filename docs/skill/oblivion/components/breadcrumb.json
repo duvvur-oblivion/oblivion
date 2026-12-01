@@ -249,5 +249,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Breadcrumb ",
+   "nodeId": "1762:26090",
+   "key": "12b7a3ab717bc97815c7896078211f2f87c6ab24",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-26090"
+  }
+ ],
+ "code": [
+  {
+   "react": "Breadcrumb",
+   "import": "import {Breadcrumb} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

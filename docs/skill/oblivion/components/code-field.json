@@ -1294,5 +1294,26 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Code field",
+   "nodeId": "2096:297591",
+   "key": "9cdc2a702a5824eedeaaa7ad007081035f8973b1",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=2096-297591"
+  },
+  {
+   "set": "_Part / Code field / Cell",
+   "nodeId": "2082:2",
+   "key": "1a5edcbd52d32654a370dd3907b694e4b18c3017",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=2082-2"
+  }
+ ],
+ "code": [
+  {
+   "react": "CodeField",
+   "import": "import {CodeField} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
 }

@@ -37,5 +37,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Search dialog",
+   "nodeId": "3980:33161",
+   "key": "5028600d435979469850f8c2f7282216bd916ed2",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3980-33161"
+  }
+ ],
+ "code": [
+  {
+   "react": "SearchDialog",
+   "import": "import {SearchDialog} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
 }

@@ -303,5 +303,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Sign-in form",
+   "nodeId": "4034:46022",
+   "key": "5fae954a7ce7fa3fc8eb0b0dbf6e17d57ad4b39a",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4034-46022"
+  }
+ ],
+ "code": [
+  {
+   "react": "SignInForm",
+   "import": "import {SignInForm} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

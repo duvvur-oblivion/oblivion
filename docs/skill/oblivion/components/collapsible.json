@@ -139,5 +139,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Collapsible",
+   "nodeId": "1717:41836",
+   "key": "dc430b2c93fe83f5d4b83a5aa9111849fc8eaf52",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-41836"
+  }
+ ],
+ "code": [
+  {
+   "react": "Collapsible",
+   "import": "import {Collapsible} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

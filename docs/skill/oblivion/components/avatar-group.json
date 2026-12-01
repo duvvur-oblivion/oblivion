@@ -87,5 +87,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Avatar group",
+   "nodeId": "1701:57125",
+   "key": "2b0d32afbaea460b62f4104760d61ceb5915c0c7",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-57125"
+  }
+ ],
+ "code": [
+  {
+   "react": "AvatarGroup",
+   "import": "import {AvatarGroup} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+  }
+ ]
 }

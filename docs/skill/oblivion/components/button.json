@@ -2764,5 +2764,56 @@
   "D1 double transparency (27 Nov 2026)",
   "D4 focus border on Soft and Ghost (27 Nov 2026)",
   "D6 Large=40 / Extra large=48 (27 Nov 2026)"
+ ],
+ "figma": [
+  {
+   "set": "Button / Neutral",
+   "nodeId": "1701:64123",
+   "key": "996f9bf3d0737ca5c965093cf4495b15992203b7",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-64123"
+  },
+  {
+   "set": "Button / Primary",
+   "nodeId": "1701:59037",
+   "key": "17b4f81aac9670141cd433c4906b7e2d65b4ccaa",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-59037"
+  },
+  {
+   "set": "Button / Secondary",
+   "nodeId": "1933:144929",
+   "key": "bf7a264823f169919852da48c36828ca9a2d9824",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-144929"
+  },
+  {
+   "set": "Button / Success",
+   "nodeId": "1933:147810",
+   "key": "eb3198f41f23c68f09dea22e05ce0e8d1e72f45f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-147810"
+  },
+  {
+   "set": "Button / Info",
+   "nodeId": "1933:150691",
+   "key": "6772f5b608995f2a81f00b56e5b37442250f3589",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-150691"
+  },
+  {
+   "set": "Button / Warning",
+   "nodeId": "1933:153572",
+   "key": "37cd219f0f4f5f4ae649f7e9b576f2a29fc5f3c0",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-153572"
+  },
+  {
+   "set": "Button / Danger",
+   "nodeId": "1933:156453",
+   "key": "19f6055dba520f4ac3ec25e1188fb9c2dd3068cb",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-156453"
+  }
+ ],
+ "code": [
+  {
+   "react": "Button",
+   "import": "import {Button} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+  }
  ]
 }

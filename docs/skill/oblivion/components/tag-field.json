@@ -1821,5 +1821,44 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Tag field / Outlined",
+   "nodeId": "4198:90028",
+   "key": "ab9b7db39ecd614ddb99a475ed8406e1fc652b45",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4198-90028"
+  },
+  {
+   "set": "Tag field / Soft",
+   "nodeId": "4199:90118",
+   "key": "1202761bad8d6316b4e0e19be294d71d16ed7482",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-90118"
+  },
+  {
+   "set": "Tag field / Subtle",
+   "nodeId": "4199:91799",
+   "key": "5544476aae19820c42399fb36bac2ec7e3bf32d6",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-91799"
+  },
+  {
+   "set": "Tag field / Ghost",
+   "nodeId": "4199:93480",
+   "key": "c40f09d13dfe0efe3e52dfc4280599a820105a3e",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-93480"
+  },
+  {
+   "set": "Tag field / Plain",
+   "nodeId": "4199:95161",
+   "key": "bc0b288d97fcca0f3779c618b36826d971d3ff7f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-95161"
+  }
+ ],
+ "code": [
+  {
+   "react": "TagField",
+   "import": "import {TagField} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
 }

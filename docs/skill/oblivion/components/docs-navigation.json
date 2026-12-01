@@ -30,5 +30,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Docs navigation",
+   "nodeId": "3658:32341",
+   "key": "9f986640cfcdb4de87efd6a5f5d3aea069cf782e",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3658-32341"
+  }
+ ],
+ "code": [
+  {
+   "react": "DocsNavigation",
+   "import": "import {DocsNavigation} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

@@ -101,5 +101,26 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Theme switcher / Select",
+   "nodeId": "3578:5973",
+   "key": "f67b4a3f0fbfcd33f1ed5ec05b932302c8f3e848",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3578-5973"
+  },
+  {
+   "set": "Theme switcher / Switch",
+   "nodeId": "3578:11044",
+   "key": "efb018000803cf41701e4fce5cb706d9eeb84885",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3578-11044"
+  }
+ ],
+ "code": [
+  {
+   "react": "ThemeSwitcher",
+   "import": "import {ThemeSwitcher} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

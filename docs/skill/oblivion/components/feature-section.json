@@ -388,5 +388,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Feature section",
+   "nodeId": "3644:279361",
+   "key": "d0f1f48a94c4c8398aeb102cd85b780d9ef0ebdb",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3644-279361"
+  }
+ ],
+ "code": [
+  {
+   "react": "FeatureSection",
+   "import": "import {FeatureSection} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

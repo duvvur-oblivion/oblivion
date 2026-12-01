@@ -218,5 +218,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Footer columns",
+   "nodeId": "3762:22980",
+   "key": "f12acf68f593dffab5170a9c3f64c981efe20d18",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3762-22980"
+  }
+ ],
+ "code": [
+  {
+   "react": "FooterColumns",
+   "import": "import {FooterColumns} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

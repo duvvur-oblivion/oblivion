@@ -315,5 +315,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Bottom sheet",
+   "nodeId": "1717:39905",
+   "key": "4cc4f7b39d1410e0c73b2f79b65dbce35cf16ba4",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-39905"
+  }
+ ],
+ "code": [
+  {
+   "react": "BottomSheet",
+   "import": "import {BottomSheet} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
 }

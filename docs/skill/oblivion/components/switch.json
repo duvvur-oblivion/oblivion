@@ -653,5 +653,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Switch",
+   "nodeId": "1705:14673",
+   "key": "c44c0783b2e2dafe50834b2729775125dfd663e1",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1705-14673"
+  }
+ ],
+ "code": [
+  {
+   "react": "Switch",
+   "import": "import {Switch} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
 }

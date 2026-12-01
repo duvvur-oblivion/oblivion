@@ -392,5 +392,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Hero section",
+   "nodeId": "3685:48287",
+   "key": "75831769813d4427df65d668e7498a67a4a832f2",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3685-48287"
+  }
+ ],
+ "code": [
+  {
+   "react": "HeroSection",
+   "import": "import {HeroSection} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

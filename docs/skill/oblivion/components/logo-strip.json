@@ -203,5 +203,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Logo strip",
+   "nodeId": "3814:158981",
+   "key": "ab82dffbfb8a9922d7c73163fa1c0449f2cc543d",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3814-158981"
+  }
+ ],
+ "code": [
+  {
+   "react": "LogoStrip",
+   "import": "import {LogoStrip} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
 }

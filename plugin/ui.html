@@ -47,7 +47,74 @@
   <b>Oblivion</b>
   <span id="ver" style="font-size:11px;color:#858585;margin-left:6px">engine…</span><span class="conn"><span id="dot" class="dot"></span><span id="conn">Checking…</span></span>
 </div>
-<style>.tabs, .card:not(#pFinal) { display: none !important; }</style>
+<style>.tabs, .card:not(#pV30) { display: none !important; }</style>
+<div id="pV30" class="card">
+  <div class="title">Component map · v30</div>
+  <div class="sub">Reads every component set (name, key, node id, properties) and downloads one JSON. <b>Read-only: nothing in the file changes.</b> This links Figma to the React package (Code Connect) and lets agents place real instances.</div>
+  <button id="h30Run">Export component map</button>
+  <div class="bar"><i id="h30Bar"></i></div>
+  <div class="now hidden" id="h30Now"></div>
+  <div class="msg" id="h30Msg"></div>
+</div>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    $('h30Run').onclick = function () { $('h30Run').disabled = true; $('h30Now').className = 'now'; $('h30Now').textContent = 'Reading pages…'; parent.postMessage({ pluginMessage: { type: 'v30Map' } }, '*') }
+    window.addEventListener('message', function (e) {
+      var m = e.data && e.data.pluginMessage; if (!m) return
+      if (m.type === 'v30Step') { $('h30Now').textContent = m.text; $('h30Bar').style.width = m.pct + '%' }
+      else if (m.type === 'v30Done') {
+        $('h30Run').disabled = false; var d = m.data
+        if (d.error) { $('h30Msg').className = 'msg err'; $('h30Msg').textContent = d.error; return }
+        $('h30Now').textContent = d.count + ' components read' + (d.fileKey ? '' : ' · file key not available, paste the file link in chat')
+        $('h30Msg').className = 'msg ok'; $('h30Msg').textContent = 'Downloaded oblivion-component-map.json. Send it to Claude.'
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = 'oblivion-component-map.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+      }
+    })
+  })()
+</script>
+
+<div id="pV29" class="card">
+  <div class="title">New tokens · v29</div>
+  <div class="sub">Adds what you approved on 30 Nov: <b>20 chart colours</b>, <b>motion</b> (2 durations, 5 easings), <b>density modes</b> on Scale (Default keeps today's values) and a <b>Brand</b> collection with Green, Blue and Purple themes. Theme accent and primary-action tokens are re-pointed to Brand. Preview first: nothing changes until Apply.</div>
+  <label class="cb"><input type="checkbox" id="g29Ok"> I've checked the preview</label>
+  <div class="row2" style="margin-top:10px"><button id="g29Prev" class="ghost">Preview</button><button id="g29Apply" disabled>Apply</button></div>
+  <div class="bar"><i id="g29Bar"></i></div>
+  <div class="now hidden" id="g29Now"></div>
+  <div class="list hidden" id="g29List"></div>
+  <div class="msg" id="g29Msg"></div>
+</div>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id) }
+    var post = function (m) { parent.postMessage({ pluginMessage: m }, '*') }
+    var S = { busy: false, previewed: false }
+    function render() { $('g29Prev').disabled = S.busy; $('g29Apply').disabled = S.busy || !S.previewed || !$('g29Ok').checked }
+    function go(apply) { S.busy = true; $('g29Msg').textContent = ''; $('g29Now').className = 'now'; $('g29Now').textContent = apply ? 'Saving a version first…' : 'Checking…'; render(); post({ type: apply ? 'v29Checkpoint' : 'v29Run', apply: false }) }
+    $('g29Prev').onclick = function () { go(false) }
+    $('g29Apply').onclick = function () { go(true) }
+    $('g29Ok').onchange = render
+    window.addEventListener('message', function (e) {
+      var m = e.data && e.data.pluginMessage; if (!m) return
+      if (m.type === 'v29Checkpointed') { $('g29Msg').textContent = m.ok ? 'Version saved: "Before Oblivion v29 tokens".' : 'Could not save a version automatically; your own saved version is the backup.'; post({ type: 'v29Run', apply: true }) }
+      else if (m.type === 'v29Step') { $('g29Now').textContent = m.text; $('g29Bar').style.width = m.pct + '%' }
+      else if (m.type === 'v29Done') {
+        S.busy = false; var d = m.data
+        if (d.error) { $('g29Msg').className = 'msg err'; $('g29Msg').textContent = d.error; render(); return }
+        if (!d.applied) S.previewed = true
+        var bad = d.changes.filter(function (c) { return c.action.indexOf('missing') === 0 }).length
+        $('g29List').className = 'list'
+        $('g29List').innerHTML = d.changes.map(function (c) { return '<div class="pg' + (c.action.indexOf('missing') === 0 ? ' error' : ' done') + '"><span class="nm">' + c.name + '</span><span class="st">' + c.action + '</span></div>' }).join('')
+        $('g29Now').textContent = (d.applied ? 'Applied: ' : 'Preview: ') + d.changes.length + ' changes' + (bad ? ' · ' + bad + ' problems (red)' : ' · no problems')
+        $('g29Msg').className = 'msg ok'; $('g29Msg').textContent = d.applied ? 'Done. Check the variables panel: Oblivion 1b · Brand, Scale modes, color/chart/*.' : 'Nothing changed yet. Tick the box, then Apply.'
+        try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ tool: 'Oblivion v29 tokens', date: new Date().toISOString(), result: d })], { type: 'application/json' })); a.download = 'oblivion-v29-' + (d.applied ? 'applied' : 'preview') + '.json'; document.body.appendChild(a); a.click(); a.remove() } catch (e) {}
+        render()
+      }
+    })
+    render()
+  })()
+</script>
+
 <div id="pFinal" class="card">
   <div class="title">Final run</div>
   <div class="sub">The last run:<br>• <b>Removes the "Tokens - Light/Dark" example section</b> from every documentation page (the box with the Light / Dark rows, its label and its sentence). Nothing that contains a main component is touched.<br>• <b>Re-checks and finishes the earlier fixes</b> (double transparency, 6/10 px → 8 px, Switch 2 px, Badge text, Button focus borders and sizes). Anything already fixed is skipped.<br><b>Preview</b> changes nothing. <b>Apply</b> saves a version first. One file each.</div>

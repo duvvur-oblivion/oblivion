@@ -603,5 +603,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Keyboard key",
+   "nodeId": "1714:71849",
+   "key": "1aca1973221951b60d6961b4fe7798ce06306686",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-71849"
+  }
+ ],
+ "code": [
+  {
+   "react": "KeyboardKey",
+   "import": "import {KeyboardKey} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+  }
+ ]
 }

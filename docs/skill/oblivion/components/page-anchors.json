@@ -46,5 +46,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Page anchors",
+   "nodeId": "3628:12180",
+   "key": "46d0bcf868106352ce7a85649bfa4c2dcd7458e4",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3628-12180"
+  }
+ ],
+ "code": [
+  {
+   "react": "PageAnchors",
+   "import": "import {PageAnchors} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

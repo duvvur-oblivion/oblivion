@@ -6,7 +6,22 @@
    "Accordion"
   ],
   "description": "A stacked set of collapsible panels.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Accordion",
+    "nodeId": "1700:34359",
+    "key": "d18f15a4116d1d111c3671dd87aacc2c54b73d07",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1700-34359"
+   }
+  ],
+  "code": [
+   {
+    "react": "Accordion",
+    "import": "import {Accordion} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/alert.md",
@@ -15,7 +30,22 @@
    "Alert"
   ],
   "description": "A callout to draw user's attention.",
-  "variants": 224
+  "variants": 224,
+  "figma": [
+   {
+    "set": "Alert",
+    "nodeId": "1762:13256",
+    "key": "188e1325ecb54aeb86cb6662dd437f9c1886382e",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-13256"
+   }
+  ],
+  "code": [
+   {
+    "react": "Alert",
+    "import": "import {Alert} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/feedback.tsx"
+   }
+  ]
  },
  {
   "file": "components/assistant-panel.md",
@@ -24,7 +54,22 @@
    "Assistant panel"
   ],
   "description": "Assistant panel (Oblivion). Properties: Show background (False, True). Uses Oblivion tokens only. Code: <AssistantPanel />",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Assistant panel",
+    "nodeId": "4200:41965",
+    "key": "e763a72e4047e1d412b12c19ccafa8ef3d5fcac5",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4200-41965"
+   }
+  ],
+  "code": [
+   {
+    "react": "AssistantPanel",
+    "import": "import {AssistantPanel} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/avatar.md",
@@ -49,7 +94,22 @@
    "Portrait 16"
   ],
   "description": "Avatar: a person as a vector portrait (Photo), Initials or an Icon. Sizes 3x small (16) to 3x large (48). Status puts a presence dot in a corner. Change the face with the Portrait property (16 original Oblivion portraits), the letters with Initials. Code: <Avatar size=\"medium\" appearance=\"photo\" status=\"bottom-right\" />",
-  "variants": 151
+  "variants": 151,
+  "figma": [
+   {
+    "set": "Avatar",
+    "nodeId": "1701:56179",
+    "key": "ffa4d6f94e445ec4e222d4b813815bf3485961a2",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-56179"
+   }
+  ],
+  "code": [
+   {
+    "react": "Avatar",
+    "import": "import {Avatar} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+   }
+  ]
  },
  {
   "file": "components/avatar-group.md",
@@ -58,7 +118,22 @@
    "Avatar group"
   ],
   "description": "Avatar group: overlapping avatars of one size. Change a face by selecting that avatar and picking a Portrait. Code: <AvatarGroup size=\"medium\" max={4} />",
-  "variants": 9
+  "variants": 9,
+  "figma": [
+   {
+    "set": "Avatar group",
+    "nodeId": "1701:57125",
+    "key": "2b0d32afbaea460b62f4104760d61ceb5915c0c7",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-57125"
+   }
+  ],
+  "code": [
+   {
+    "react": "AvatarGroup",
+    "import": "import {AvatarGroup} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+   }
+  ]
  },
  {
   "file": "components/badge.md",
@@ -67,7 +142,22 @@
    "Badge"
   ],
   "description": "A short text to represent a status or a category.",
-  "variants": 280
+  "variants": 280,
+  "figma": [
+   {
+    "set": "Badge",
+    "nodeId": "1702:33714",
+    "key": "27dd0787203263c5ae196b9c4d471907e699cc16",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1702-33714"
+   }
+  ],
+  "code": [
+   {
+    "react": "Badge",
+    "import": "import {Badge} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+   }
+  ]
  },
  {
   "file": "components/banner.md",
@@ -76,7 +166,22 @@
    "Banner"
   ],
   "description": "Display a banner at the top of your website to inform users about important information.",
-  "variants": 28
+  "variants": 28,
+  "figma": [
+   {
+    "set": "Banner",
+    "nodeId": "3540:221570",
+    "key": "59c4e56a2a2c726f802473d22e2fcc11fe32c7f8",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3540-221570"
+   }
+  ],
+  "code": [
+   {
+    "react": "Banner",
+    "import": "import {Banner} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/feedback.tsx"
+   }
+  ]
  },
  {
   "file": "components/blog-post.md",
@@ -85,7 +190,22 @@
    "Blog post"
   ],
   "description": "A customizable article to display in a blog.",
-  "variants": 40
+  "variants": 40,
+  "figma": [
+   {
+    "set": "Blog post",
+    "nodeId": "3570:17197",
+    "key": "a5c7e0b915afb1ecfa374d2eb1c1ca7ffeb30f52",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3570-17197"
+   }
+  ],
+  "code": [
+   {
+    "react": "BlogPost",
+    "import": "import {BlogPost} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/blog-posts.md",
@@ -94,7 +214,22 @@
    "Blog posts"
   ],
   "description": "Display a list of blog posts horizontally or vertically.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Blog posts",
+    "nodeId": "3576:5499",
+    "key": "b19729f22b3944f76b74eb9c119d3186f0053e6c",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3576-5499"
+   }
+  ],
+  "code": [
+   {
+    "react": "BlogPosts",
+    "import": "import {BlogPosts} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/bottom-sheet.md",
@@ -103,7 +238,22 @@
    "Bottom sheet"
   ],
   "description": "A drawer that smoothly slides in & out of the screen.",
-  "variants": 8
+  "variants": 8,
+  "figma": [
+   {
+    "set": "Bottom sheet",
+    "nodeId": "1717:39905",
+    "key": "4cc4f7b39d1410e0c73b2f79b65dbce35cf16ba4",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-39905"
+   }
+  ],
+  "code": [
+   {
+    "react": "BottomSheet",
+    "import": "import {BottomSheet} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/breadcrumb.md",
@@ -112,13 +262,79 @@
    "Breadcrumb "
   ],
   "description": "A hierarchy of links to navigate through a website.",
-  "variants": 20
+  "variants": 20,
+  "figma": [
+   {
+    "set": "Breadcrumb ",
+    "nodeId": "1762:26090",
+    "key": "12b7a3ab717bc97815c7896078211f2f87c6ab24",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-26090"
+   }
+  ],
+  "code": [
+   {
+    "react": "Breadcrumb",
+    "import": "import {Breadcrumb} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/button.md",
   "name": "Button",
   "variants": 3360,
-  "description": "A button element that can act as a link or trigger an action. 7 sets by intent (Primary, Neutral, Secondary, Danger, Success, Info, Warning)."
+  "description": "A button element that can act as a link or trigger an action. 7 sets by intent (Primary, Neutral, Secondary, Danger, Success, Info, Warning).",
+  "figma": [
+   {
+    "set": "Button / Neutral",
+    "nodeId": "1701:64123",
+    "key": "996f9bf3d0737ca5c965093cf4495b15992203b7",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-64123"
+   },
+   {
+    "set": "Button / Primary",
+    "nodeId": "1701:59037",
+    "key": "17b4f81aac9670141cd433c4906b7e2d65b4ccaa",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-59037"
+   },
+   {
+    "set": "Button / Secondary",
+    "nodeId": "1933:144929",
+    "key": "bf7a264823f169919852da48c36828ca9a2d9824",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-144929"
+   },
+   {
+    "set": "Button / Success",
+    "nodeId": "1933:147810",
+    "key": "eb3198f41f23c68f09dea22e05ce0e8d1e72f45f",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-147810"
+   },
+   {
+    "set": "Button / Info",
+    "nodeId": "1933:150691",
+    "key": "6772f5b608995f2a81f00b56e5b37442250f3589",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-150691"
+   },
+   {
+    "set": "Button / Warning",
+    "nodeId": "1933:153572",
+    "key": "37cd219f0f4f5f4ae649f7e9b576f2a29fc5f3c0",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-153572"
+   },
+   {
+    "set": "Button / Danger",
+    "nodeId": "1933:156453",
+    "key": "19f6055dba520f4ac3ec25e1188fb9c2dd3068cb",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1933-156453"
+   }
+  ],
+  "code": [
+   {
+    "react": "Button",
+    "import": "import {Button} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+   }
+  ]
  },
  {
   "file": "components/button-group.md",
@@ -127,7 +343,22 @@
    "Button group"
   ],
   "description": "Group multiple button-like elements together.",
-  "variants": 20
+  "variants": 20,
+  "figma": [
+   {
+    "set": "Button group",
+    "nodeId": "1762:39292",
+    "key": "2552f03ab42c9e4013e25bc746cbb25884bb7fa6",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-39292"
+   }
+  ],
+  "code": [
+   {
+    "react": "ButtonGroup",
+    "import": "import {ButtonGroup} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+   }
+  ]
  },
  {
   "file": "components/calendar.md",
@@ -136,7 +367,22 @@
    "Calendar"
   ],
   "description": "A calendar component for selecting single dates, multiple dates or date ranges.",
-  "variants": 45
+  "variants": 45,
+  "figma": [
+   {
+    "set": "Calendar",
+    "nodeId": "2110:28665",
+    "key": "c86de8be1402d009a676783a20d06df9bb90c915",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=2110-28665"
+   }
+  ],
+  "code": [
+   {
+    "react": "Calendar",
+    "import": "import {Calendar} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/call-to-action-section.md",
@@ -145,7 +391,22 @@
    "Call-to-action section"
   ],
   "description": "A call to action section to display in your pages.",
-  "variants": 40
+  "variants": 40,
+  "figma": [
+   {
+    "set": "Call-to-action section",
+    "nodeId": "3762:87007",
+    "key": "b9b3474f960131c5ee9867c3a2d01698cb15cdad",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3762-87007"
+   }
+  ],
+  "code": [
+   {
+    "react": "CallToActionSection",
+    "import": "import {CallToActionSection} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/card.md",
@@ -154,7 +415,22 @@
    "Card"
   ],
   "description": "Display content in a card with a header, body and footer.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Card",
+    "nodeId": "1762:41303",
+    "key": "62bd1c04d73117cdbf613607af10cfc945ee6312",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-41303"
+   }
+  ],
+  "code": [
+   {
+    "react": "Card",
+    "import": "import {Card} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+   }
+  ]
  },
  {
   "file": "components/carousel.md",
@@ -163,7 +439,22 @@
    "Carousel"
   ],
   "description": "A carousel with motion and swipe built using Embla.",
-  "variants": 12
+  "variants": 12,
+  "figma": [
+   {
+    "set": "Carousel",
+    "nodeId": "1940:8374",
+    "key": "39765d301708f120010ba3ae303a51477da28dac",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1940-8374"
+   }
+  ],
+  "code": [
+   {
+    "react": "Carousel",
+    "import": "import {Carousel} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/changelog-version.md",
@@ -172,7 +463,22 @@
    "Changelog version"
   ],
   "description": "A customizable article to display in a changelog.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Changelog version",
+    "nodeId": "4201:36612",
+    "key": "60aaf9e5fd1857a7e94cc4ac1b694d7964d8552b",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4201-36612"
+   }
+  ],
+  "code": [
+   {
+    "react": "ChangelogVersion",
+    "import": "import {ChangelogVersion} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/changelog-versions.md",
@@ -181,7 +487,22 @@
    "Changelog versions"
   ],
   "description": "Display a list of changelog versions in a timeline.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Changelog versions",
+    "nodeId": "4201:101939",
+    "key": "3ac6c16f11d82f677140066e4793571855e0aebc",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4201-101939"
+   }
+  ],
+  "code": [
+   {
+    "react": "ChangelogVersions",
+    "import": "import {ChangelogVersions} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/chat-composer.md",
@@ -190,7 +511,22 @@
    "Chat composer"
   ],
   "description": "Chat composer (Oblivion). Properties: Appearance (Naked, Outlined, Soft, Subtle); Show header; Show footer; Show leading; Chat prompt submit; Text. Uses Oblivion tokens only. Code: <ChatComposer />",
-  "variants": 4
+  "variants": 4,
+  "figma": [
+   {
+    "set": "Chat composer",
+    "nodeId": "4180:53742",
+    "key": "672ce72da9293ae1d62e47543f9c53b71b8d2d64",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4180-53742"
+   }
+  ],
+  "code": [
+   {
+    "react": "ChatComposer",
+    "import": "import {ChatComposer} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/chat-message.md",
@@ -199,7 +535,22 @@
    "Chat message"
   ],
   "description": "Display a chat message with icon, avatar, and actions.",
-  "variants": 20
+  "variants": 20,
+  "figma": [
+   {
+    "set": "Chat message",
+    "nodeId": "4171:112893",
+    "key": "ae5646b47f0d2819e93a900d45ed612ecae9eab3",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4171-112893"
+   }
+  ],
+  "code": [
+   {
+    "react": "ChatMessage",
+    "import": "import {ChatMessage} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/chat-thread.md",
@@ -208,7 +559,22 @@
    "Chat thread"
   ],
   "description": "Chat thread (Oblivion). Uses Oblivion tokens only. Code: <ChatThread />",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Chat thread",
+    "nodeId": "4180:27685",
+    "key": "402bf508bbcc85ba814b9d61bb204c3c5595fdc6",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4180-27685"
+   }
+  ],
+  "code": [
+   {
+    "react": "ChatThread",
+    "import": "import {ChatThread} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/checkbox.md",
@@ -217,7 +583,22 @@
    "Checkbox"
   ],
   "description": "An input element to toggle between checked and unchecked states.",
-  "variants": 60
+  "variants": 60,
+  "figma": [
+   {
+    "set": "Checkbox",
+    "nodeId": "1762:41526",
+    "key": "0ea23c6485f32afff18414d7cb5d6991f3194685",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-41526"
+   }
+  ],
+  "code": [
+   {
+    "react": "Checkbox",
+    "import": "import {Checkbox} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/code-field.md",
@@ -227,7 +608,28 @@
    "_Part / Code field / Cell"
   ],
   "description": "An input element to enter a pin.",
-  "variants": 425
+  "variants": 425,
+  "figma": [
+   {
+    "set": "Code field",
+    "nodeId": "2096:297591",
+    "key": "9cdc2a702a5824eedeaaa7ad007081035f8973b1",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=2096-297591"
+   },
+   {
+    "set": "_Part / Code field / Cell",
+    "nodeId": "2082:2",
+    "key": "1a5edcbd52d32654a370dd3907b694e4b18c3017",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=2082-2"
+   }
+  ],
+  "code": [
+   {
+    "react": "CodeField",
+    "import": "import {CodeField} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/collapsible.md",
@@ -236,7 +638,22 @@
    "Collapsible"
   ],
   "description": "A collapsible element to toggle visibility of its content.",
-  "variants": 5
+  "variants": 5,
+  "figma": [
+   {
+    "set": "Collapsible",
+    "nodeId": "1717:41836",
+    "key": "dc430b2c93fe83f5d4b83a5aa9111849fc8eaf52",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-41836"
+   }
+  ],
+  "code": [
+   {
+    "react": "Collapsible",
+    "import": "import {Collapsible} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/color-picker.md",
@@ -245,7 +662,22 @@
    "Color picker"
   ],
   "description": "A component to select a color.",
-  "variants": 10
+  "variants": 10,
+  "figma": [
+   {
+    "set": "Color picker",
+    "nodeId": "3593:3375",
+    "key": "390947735845897e4a029c82211a9b5e88a72711",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3593-3375"
+   }
+  ],
+  "code": [
+   {
+    "react": "ColorPicker",
+    "import": "import {ColorPicker} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/combobox.md",
@@ -255,7 +687,28 @@
    "Combobox / Select"
   ],
   "description": "An autocomplete input with real-time suggestions.",
-  "variants": 10
+  "variants": 10,
+  "figma": [
+   {
+    "set": "Combobox / Input",
+    "nodeId": "1714:72957",
+    "key": "ca0d5978ffebf41508951b11d128fa436022b398",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-72957"
+   },
+   {
+    "set": "Combobox / Select",
+    "nodeId": "1706:44169",
+    "key": "27dbfa84580a139869b82bf1bb393b6405d73578",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-44169"
+   }
+  ],
+  "code": [
+   {
+    "react": "Combobox",
+    "import": "import {Combobox} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/command-palette.md",
@@ -264,7 +717,22 @@
    "Command palette"
   ],
   "description": "A command palette to search and execute commands with full-text search.",
-  "variants": 3
+  "variants": 3,
+  "figma": [
+   {
+    "set": "Command palette",
+    "nodeId": "1717:40351",
+    "key": "bd0b36c4859c2bd4561af0f8a141c164d9531054",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-40351"
+   }
+  ],
+  "code": [
+   {
+    "react": "CommandPalette",
+    "import": "import {CommandPalette} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/dialog.md",
@@ -273,7 +741,22 @@
    "Dialog"
   ],
   "description": "A dialog window that can be used to display a message or request user input.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Dialog",
+    "nodeId": "1714:71268",
+    "key": "6d54d419396c857a37bea85a6091d76c343ef76c",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-71268"
+   }
+  ],
+  "code": [
+   {
+    "react": "Dialog",
+    "import": "import {Dialog} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/divider.md",
@@ -282,7 +765,22 @@
    "Divider"
   ],
   "description": "Separates content horizontally or vertically.",
-  "variants": 180
+  "variants": 180,
+  "figma": [
+   {
+    "set": "Divider",
+    "nodeId": "1705:24026",
+    "key": "5eaa285c883ff71d256d387046b347959b81255f",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1705-24026"
+   }
+  ],
+  "code": [
+   {
+    "react": "Divider",
+    "import": "import {Divider} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+   }
+  ]
  },
  {
   "file": "components/docs-navigation.md",
@@ -291,7 +789,22 @@
    "Docs navigation"
   ],
   "description": "An accordion-style navigation component for organizing page links.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Docs navigation",
+    "nodeId": "3658:32341",
+    "key": "9f986640cfcdb4de87efd6a5f5d3aea069cf782e",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3658-32341"
+   }
+  ],
+  "code": [
+   {
+    "react": "DocsNavigation",
+    "import": "import {DocsNavigation} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/docs-search.md",
@@ -300,7 +813,22 @@
    "Docs search"
   ],
   "description": "Docs search (Oblivion). Uses Oblivion tokens only. Code: <DocsSearch />",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Docs search",
+    "nodeId": "3660:11856",
+    "key": "e34d142bf871010f796dcb4c816a9e57c6d266bb",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3660-11856"
+   }
+  ],
+  "code": [
+   {
+    "react": "DocsSearch",
+    "import": "import {DocsSearch} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/docs-search-button.md",
@@ -309,7 +837,22 @@
    "Docs search button"
   ],
   "description": "A pre-styled Button to open the ContentSearch modal.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Docs search button",
+    "nodeId": "3660:11761",
+    "key": "9487fa53408b62ee796aeef71e65127482b45fa3",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3660-11761"
+   }
+  ],
+  "code": [
+   {
+    "react": "DocsSearchButton",
+    "import": "import {DocsSearchButton} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/dropdown-menu.md",
@@ -318,7 +861,22 @@
    "Dropdown menu"
   ],
   "description": "A menu to display actions when clicking on an element.",
-  "variants": 100
+  "variants": 100,
+  "figma": [
+   {
+    "set": "Dropdown menu",
+    "nodeId": "1717:7787",
+    "key": "a2f8a272caf8883b1001887a5430215bdac336bf",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-7787"
+   }
+  ],
+  "code": [
+   {
+    "react": "DropdownMenu",
+    "import": "import {DropdownMenu} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/error-page.md",
@@ -327,7 +885,22 @@
    "Error page"
   ],
   "description": "A pre-built error component with OblivionError support.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Error page",
+    "nodeId": "3620:1054",
+    "key": "f22345cb7ce8088150c8183fc049f9c725ba8d72",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3620-1054"
+   }
+  ],
+  "code": [
+   {
+    "react": "ErrorPage",
+    "import": "import {ErrorPage} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/faq.md",
@@ -336,7 +909,22 @@
    "FAQ"
   ],
   "description": "A pre-styled Accordion to display in your pages.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "FAQ",
+    "nodeId": "3653:8263",
+    "key": "706f90820feaf73e1b57843400ed5f7b28426d72",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3653-8263"
+   }
+  ],
+  "code": [
+   {
+    "react": "FAQ",
+    "import": "import {FAQ} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/feature-section.md",
@@ -345,7 +933,22 @@
    "Feature section"
   ],
   "description": "A responsive section for your pages.",
-  "variants": 6
+  "variants": 6,
+  "figma": [
+   {
+    "set": "Feature section",
+    "nodeId": "3644:279361",
+    "key": "d0f1f48a94c4c8398aeb102cd85b780d9ef0ebdb",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3644-279361"
+   }
+  ],
+  "code": [
+   {
+    "react": "FeatureSection",
+    "import": "import {FeatureSection} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/footer.md",
@@ -354,7 +957,22 @@
    "Footer"
   ],
   "description": "A responsive footer component.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Footer",
+    "nodeId": "3620:25846",
+    "key": "90589390a23627514aec4865ab1b71f02a75664d",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3620-25846"
+   }
+  ],
+  "code": [
+   {
+    "react": "Footer",
+    "import": "import {Footer} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/footer-columns.md",
@@ -363,7 +981,22 @@
    "Footer columns"
   ],
   "description": "A list of links as columns to display in your Footer.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Footer columns",
+    "nodeId": "3762:22980",
+    "key": "f12acf68f593dffab5170a9c3f64c981efe20d18",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3762-22980"
+   }
+  ],
+  "code": [
+   {
+    "react": "FooterColumns",
+    "import": "import {FooterColumns} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/form-field.md",
@@ -372,7 +1005,22 @@
    "Form field"
   ],
   "description": "A wrapper for form elements that provides validation and error handling.",
-  "variants": 80
+  "variants": 80,
+  "figma": [
+   {
+    "set": "Form field",
+    "nodeId": "1715:6797",
+    "key": "b08dfb416e0a5c393656e7a24ec5dee21358d444",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1715-6797"
+   }
+  ],
+  "code": [
+   {
+    "react": "FormField",
+    "import": "import {FormField} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/header.md",
@@ -381,7 +1029,22 @@
    "Header"
   ],
   "description": "A responsive header component.",
-  "variants": 10
+  "variants": 10,
+  "figma": [
+   {
+    "set": "Header",
+    "nodeId": "3622:16298",
+    "key": "d434c794fcb08c04971868da49f4344439a06ff5",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3622-16298"
+   }
+  ],
+  "code": [
+   {
+    "react": "Header",
+    "import": "import {Header} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/hero-section.md",
@@ -390,7 +1053,22 @@
    "Hero section"
   ],
   "description": "A responsive hero for your pages.",
-  "variants": 4
+  "variants": 4,
+  "figma": [
+   {
+    "set": "Hero section",
+    "nodeId": "3685:48287",
+    "key": "75831769813d4427df65d668e7498a67a4a832f2",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3685-48287"
+   }
+  ],
+  "code": [
+   {
+    "react": "HeroSection",
+    "import": "import {HeroSection} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/identity.md",
@@ -399,7 +1077,22 @@
    "Identity"
   ],
   "description": "Identity: an avatar with a name and an optional description (role, email). Horizontal or vertical. Code: <Identity name=\"Alex Morgan\" description=\"Product designer\" size=\"medium\" />",
-  "variants": 36
+  "variants": 36,
+  "figma": [
+   {
+    "set": "Identity",
+    "nodeId": "3570:10005",
+    "key": "cab5d9399ac76e53ccb94aca348a4b8a17b47691",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3570-10005"
+   }
+  ],
+  "code": [
+   {
+    "react": "Identity",
+    "import": "import {Identity} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/keyboard-key.md",
@@ -408,7 +1101,22 @@
    "Keyboard key"
   ],
   "description": "A kbd element to display a keyboard key.",
-  "variants": 135
+  "variants": 135,
+  "figma": [
+   {
+    "set": "Keyboard key",
+    "nodeId": "1714:71849",
+    "key": "1aca1973221951b60d6961b4fe7798ce06306686",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-71849"
+   }
+  ],
+  "code": [
+   {
+    "react": "KeyboardKey",
+    "import": "import {KeyboardKey} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+   }
+  ]
  },
  {
   "file": "components/language-select.md",
@@ -417,7 +1125,22 @@
    "Language select"
   ],
   "description": "Language select (Oblivion). Uses Oblivion tokens only. Code: <LanguageSelect />",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Language select",
+    "nodeId": "3584:16890",
+    "key": "1878131778def573de6d9369aa7c2031a6393f4e",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3584-16890"
+   }
+  ],
+  "code": [
+   {
+    "react": "LanguageSelect",
+    "import": "import {LanguageSelect} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/link.md",
@@ -426,7 +1149,22 @@
    "Link"
   ],
   "description": "A wrapper around with extra props.",
-  "variants": 6
+  "variants": 6,
+  "figma": [
+   {
+    "set": "Link",
+    "nodeId": "1714:71399",
+    "key": "269a2a6d5f7d5e8be0a56e2db78db81b9e57e875",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-71399"
+   }
+  ],
+  "code": [
+   {
+    "react": "Link",
+    "import": "import {Link} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+   }
+  ]
  },
  {
   "file": "components/logo-strip.md",
@@ -435,7 +1173,22 @@
    "Logo strip"
   ],
   "description": "A list of logos or images to display on your pages.",
-  "variants": 4
+  "variants": 4,
+  "figma": [
+   {
+    "set": "Logo strip",
+    "nodeId": "3814:158981",
+    "key": "ab82dffbfb8a9922d7c73163fa1c0449f2cc543d",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3814-158981"
+   }
+  ],
+  "code": [
+   {
+    "react": "LogoStrip",
+    "import": "import {LogoStrip} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/navigation-menu.md",
@@ -444,7 +1197,22 @@
    "Navigation menu"
   ],
   "description": "A list of links that can be displayed horizontally or vertically.",
-  "variants": 4
+  "variants": 4,
+  "figma": [
+   {
+    "set": "Navigation menu",
+    "nodeId": "1714:64873",
+    "key": "47a106274eeeb12f61171005d1c555d0f18d445f",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-64873"
+   }
+  ],
+  "code": [
+   {
+    "react": "NavigationMenu",
+    "import": "import {NavigationMenu} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/number-field.md",
@@ -453,7 +1221,22 @@
    "Number field"
   ],
   "description": "Input numerical values with a customizable range.",
-  "variants": 690
+  "variants": 690,
+  "figma": [
+   {
+    "set": "Number field",
+    "nodeId": "2091:41011",
+    "key": "481f7d99bd29b4f2327df0a382193c018db57842",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=2091-41011"
+   }
+  ],
+  "code": [
+   {
+    "react": "NumberField",
+    "import": "import {NumberField} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/page-anchors.md",
@@ -462,7 +1245,22 @@
    "Page anchors"
   ],
   "description": "A list of anchors to be displayed in the page.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Page anchors",
+    "nodeId": "3628:12180",
+    "key": "46d0bcf868106352ce7a85649bfa4c2dcd7458e4",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3628-12180"
+   }
+  ],
+  "code": [
+   {
+    "react": "PageAnchors",
+    "import": "import {PageAnchors} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/page-aside.md",
@@ -471,7 +1269,22 @@
    "Page aside"
   ],
   "description": "A sticky aside to display your page navigation.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Page aside",
+    "nodeId": "3682:47688",
+    "key": "2f7d80e51c11a1535b8a9f1915c023233eff5062",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3682-47688"
+   }
+  ],
+  "code": [
+   {
+    "react": "PageAside",
+    "import": "import {PageAside} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/page-card.md",
@@ -480,7 +1293,22 @@
    "Page card"
   ],
   "description": "A pre-styled card component that displays a title, description and optional link.",
-  "variants": 44
+  "variants": 44,
+  "figma": [
+   {
+    "set": "Page card",
+    "nodeId": "3637:254726",
+    "key": "752292adadad3dd1838f5023eef22d13a1916f93",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3637-254726"
+   }
+  ],
+  "code": [
+   {
+    "react": "PageCard",
+    "import": "import {PageCard} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/page-columns.md",
@@ -489,7 +1317,22 @@
    "Page columns"
   ],
   "description": "A responsive multi-column layout system for organizing content side-by-side.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Page columns",
+    "nodeId": "3692:82827",
+    "key": "0b38d4d8e98a4454a178d78de04d29544a0acf89",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3692-82827"
+   }
+  ],
+  "code": [
+   {
+    "react": "PageColumns",
+    "import": "import {PageColumns} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/page-feature.md",
@@ -498,7 +1341,22 @@
    "Page feature"
   ],
   "description": "A component to showcase key features of your application.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Page feature",
+    "nodeId": "3682:80068",
+    "key": "9aae77a53f0011702de81b26f77002080999694e",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3682-80068"
+   }
+  ],
+  "code": [
+   {
+    "react": "PageFeature",
+    "import": "import {PageFeature} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/page-grid.md",
@@ -507,7 +1365,22 @@
    "Page grid"
   ],
   "description": "A responsive grid system for displaying content in a flexible layout.",
-  "variants": 4
+  "variants": 4,
+  "figma": [
+   {
+    "set": "Page grid",
+    "nodeId": "3638:258421",
+    "key": "67a4fb430670b274f5d795cc1938c643b871ea92",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3638-258421"
+   }
+  ],
+  "code": [
+   {
+    "react": "PageGrid",
+    "import": "import {PageGrid} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/page-header.md",
@@ -516,7 +1389,22 @@
    "Page header"
   ],
   "description": "A responsive page header with title, description and actions.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Page header",
+    "nodeId": "3591:577",
+    "key": "15e04479a653a48e2772e020b842f302cfa02c95",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3591-577"
+   }
+  ],
+  "code": [
+   {
+    "react": "PageHeader",
+    "import": "import {PageHeader} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/page-links.md",
@@ -525,7 +1413,22 @@
    "Page links"
   ],
   "description": "A list of links to be displayed in the page.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Page links",
+    "nodeId": "3631:37079",
+    "key": "c64d75794add6006dacd31a5c74f5e02d34218b4",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3631-37079"
+   }
+  ],
+  "code": [
+   {
+    "react": "PageLinks",
+    "import": "import {PageLinks} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/pagination.md",
@@ -534,7 +1437,22 @@
    "Pagination"
   ],
   "description": "A list of buttons or links to navigate through pages.",
-  "variants": 5
+  "variants": 5,
+  "figma": [
+   {
+    "set": "Pagination",
+    "nodeId": "1714:59321",
+    "key": "887a8b4c298f895f76b2bfd485e273a03ced68ef",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-59321"
+   }
+  ],
+  "code": [
+   {
+    "react": "Pagination",
+    "import": "import {Pagination} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/panel.md",
@@ -543,7 +1461,22 @@
    "Panel"
   ],
   "description": "A resizable panel to display in a dashboard.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Panel",
+    "nodeId": "3979:24542",
+    "key": "ab3cf160683edc6fb9b9edf7f4c3e694d0c2d059",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3979-24542"
+   }
+  ],
+  "code": [
+   {
+    "react": "Panel",
+    "import": "import {Panel} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+   }
+  ]
  },
  {
   "file": "components/popover.md",
@@ -552,7 +1485,22 @@
    "Popover"
   ],
   "description": "A non-modal dialog that floats around a trigger element.",
-  "variants": 40
+  "variants": 40,
+  "figma": [
+   {
+    "set": "Popover",
+    "nodeId": "1714:47395",
+    "key": "2759ea7823b296aff2235dd626454a78fa561cd3",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-47395"
+   }
+  ],
+  "code": [
+   {
+    "react": "Popover",
+    "import": "import {Popover} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/previous-and-next-links.md",
@@ -561,7 +1509,22 @@
    "Previous and next links"
   ],
   "description": "Previous and next links (Oblivion). Uses Oblivion tokens only. Code: <PreviousAndNextLinks />",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Previous and next links",
+    "nodeId": "3660:12050",
+    "key": "b1eaedc7ee492a330f8b81c3bf0c7d765df54b40",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3660-12050"
+   }
+  ],
+  "code": [
+   {
+    "react": "PreviousAndNextLinks",
+    "import": "import {PreviousAndNextLinks} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/pricing-plan.md",
@@ -570,7 +1533,22 @@
    "Pricing plan"
   ],
   "description": "A customizable pricing plan to display in a pricing page.",
-  "variants": 24
+  "variants": 24,
+  "figma": [
+   {
+    "set": "Pricing plan",
+    "nodeId": "3631:52790",
+    "key": "e51bc5c99e4bbad4b9597151b3e78c8556ea3aa5",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3631-52790"
+   }
+  ],
+  "code": [
+   {
+    "react": "PricingPlan",
+    "import": "import {PricingPlan} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/pricing-plans.md",
@@ -579,7 +1557,22 @@
    "Pricing plans"
   ],
   "description": "Display a list of pricing plans in a responsive grid layout.",
-  "variants": 3
+  "variants": 3,
+  "figma": [
+   {
+    "set": "Pricing plans",
+    "nodeId": "3633:33181",
+    "key": "96e462ee7069d44c05ca9d110a8e26ae9658ced1",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3633-33181"
+   }
+  ],
+  "code": [
+   {
+    "react": "PricingPlans",
+    "import": "import {PricingPlans} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/pricing-table.md",
@@ -588,7 +1581,22 @@
    "Pricing table"
   ],
   "description": "Pricing table (Oblivion). Uses Oblivion tokens only. Code: <PricingTable />",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Pricing table",
+    "nodeId": "4090:14727",
+    "key": "2a8799c13b3cc858b1dffe80646f299ffbf2fa2a",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4090-14727"
+   }
+  ],
+  "code": [
+   {
+    "react": "PricingTable",
+    "import": "import {PricingTable} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/progress-bar.md",
@@ -597,7 +1605,22 @@
    "Progress bar"
   ],
   "description": "An indicator showing the progress of a task.",
-  "variants": 490
+  "variants": 490,
+  "figma": [
+   {
+    "set": "Progress bar",
+    "nodeId": "1806:93187",
+    "key": "778ee58ed1f37c12231f10d27de759b47f4c405c",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1806-93187"
+   }
+  ],
+  "code": [
+   {
+    "react": "ProgressBar",
+    "import": "import {ProgressBar} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+   }
+  ]
  },
  {
   "file": "components/radio-group.md",
@@ -607,7 +1630,28 @@
    "Radio group"
   ],
   "description": "A set of radio buttons to select a single option from a list.",
-  "variants": 150
+  "variants": 150,
+  "figma": [
+   {
+    "set": "Radio",
+    "nodeId": "1714:41261",
+    "key": "57cb3ffed3e7dec5e8c2c546758019b24a35f365",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-41261"
+   },
+   {
+    "set": "Radio group",
+    "nodeId": "1714:41973",
+    "key": "d195ddd1f9cb8b803e1fc34caed5a27224f3053f",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-41973"
+   }
+  ],
+  "code": [
+   {
+    "react": "RadioGroup",
+    "import": "import {RadioGroup} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/search-button.md",
@@ -616,7 +1660,22 @@
    "Search button"
   ],
   "description": "A pre-styled Button to open the ContentSearch modal.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Search button",
+    "nodeId": "3981:35325",
+    "key": "c52c13c824e49b97aa74434f22d62c51d249929f",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3981-35325"
+   }
+  ],
+  "code": [
+   {
+    "react": "SearchButton",
+    "import": "import {SearchButton} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/search-dialog.md",
@@ -625,7 +1684,22 @@
    "Search dialog"
   ],
   "description": "Search dialog (Oblivion). Uses Oblivion tokens only. Code: <SearchDialog />",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Search dialog",
+    "nodeId": "3980:33161",
+    "key": "5028600d435979469850f8c2f7282216bd916ed2",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3980-33161"
+   }
+  ],
+  "code": [
+   {
+    "react": "SearchDialog",
+    "import": "import {SearchDialog} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/select.md",
@@ -638,7 +1712,46 @@
    "Select / Outlined"
   ],
   "description": "A select element to choose from a list of options.",
-  "variants": 840
+  "variants": 840,
+  "figma": [
+   {
+    "set": "Select / Ghost",
+    "nodeId": "1706:6282",
+    "key": "c826cbf01edfd31cb2dd519410a78f851e8deb99",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-6282"
+   },
+   {
+    "set": "Select / Plain",
+    "nodeId": "1706:8053",
+    "key": "afa1930ccfd61aead0004cf444070597bc49c7b9",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-8053"
+   },
+   {
+    "set": "Select / Subtle",
+    "nodeId": "1706:4415",
+    "key": "cbc8ef47b358c53ce1834f3f0b9bfbedd7ea28fa",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-4415"
+   },
+   {
+    "set": "Select / Soft",
+    "nodeId": "1706:2548",
+    "key": "a2a9884dbb1ff65e3b0adce5f56c9e364510c54c",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-2548"
+   },
+   {
+    "set": "Select / Outlined",
+    "nodeId": "1706:681",
+    "key": "001ed9d9f85b10efcb622213fc4333dc7e760b27",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-681"
+   }
+  ],
+  "code": [
+   {
+    "react": "Select",
+    "import": "import {Select} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/side-sheet.md",
@@ -647,7 +1760,22 @@
    "Side sheet"
   ],
   "description": "A dialog that slides in from any side of the screen.",
-  "variants": 8
+  "variants": 8,
+  "figma": [
+   {
+    "set": "Side sheet",
+    "nodeId": "1719:6414",
+    "key": "21572782afac1c2284d8def56818e8de0a1561d0",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1719-6414"
+   }
+  ],
+  "code": [
+   {
+    "react": "SideSheet",
+    "import": "import {SideSheet} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+   }
+  ]
  },
  {
   "file": "components/sidebar.md",
@@ -656,7 +1784,22 @@
    "Sidebar"
   ],
   "description": "A resizable and collapsible sidebar to display in a dashboard.",
-  "variants": 5
+  "variants": 5,
+  "figma": [
+   {
+    "set": "Sidebar",
+    "nodeId": "3984:199993",
+    "key": "1d6acef2a9c4ed145cf1060a93e07ad7dff33ed6",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3984-199993"
+   }
+  ],
+  "code": [
+   {
+    "react": "Sidebar",
+    "import": "import {Sidebar} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/sign-in-form.md",
@@ -665,7 +1808,22 @@
    "Sign-in form"
   ],
   "description": "A customizable Form to create login, register or password reset forms.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Sign-in form",
+    "nodeId": "4034:46022",
+    "key": "5fae954a7ce7fa3fc8eb0b0dbf6e17d57ad4b39a",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4034-46022"
+   }
+  ],
+  "code": [
+   {
+    "react": "SignInForm",
+    "import": "import {SignInForm} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+   }
+  ]
  },
  {
   "file": "components/skeleton.md",
@@ -674,7 +1832,22 @@
    "Skeleton"
   ],
   "description": "A placeholder to show while content is loading.",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Skeleton",
+    "nodeId": "1705:19780",
+    "key": "3c8a9aac334564b4489c04d56018299220423b73",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1705-19780"
+   }
+  ],
+  "code": [
+   {
+    "react": "Skeleton",
+    "import": "import {Skeleton} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+   }
+  ]
  },
  {
   "file": "components/slider.md",
@@ -683,7 +1856,22 @@
    "Slider"
   ],
   "description": "An input to select a numeric value within a range.",
-  "variants": 300
+  "variants": 300,
+  "figma": [
+   {
+    "set": "Slider",
+    "nodeId": "1705:16781",
+    "key": "2f46d231ab801521316b473f51d09d977c6de8c8",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1705-16781"
+   }
+  ],
+  "code": [
+   {
+    "react": "Slider",
+    "import": "import {Slider} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/status-dot.md",
@@ -692,7 +1880,22 @@
    "Status dot"
   ],
   "description": "An indicator of a numeric value or a state.",
-  "variants": 108
+  "variants": 108,
+  "figma": [
+   {
+    "set": "Status dot",
+    "nodeId": "1702:31068",
+    "key": "78560983d87fea0972bce8a9c341b3601804a008",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1702-31068"
+   }
+  ],
+  "code": [
+   {
+    "react": "StatusDot",
+    "import": "import {StatusDot} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+   }
+  ]
  },
  {
   "file": "components/stepper.md",
@@ -701,7 +1904,22 @@
    "Stepper"
   ],
   "description": "A set of steps that are used to indicate progress through a multi-step process.",
-  "variants": 210
+  "variants": 210,
+  "figma": [
+   {
+    "set": "Stepper",
+    "nodeId": "3599:18151",
+    "key": "d36ca6db51440eb3982aea00f1737b6b52cb4921",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3599-18151"
+   }
+  ],
+  "code": [
+   {
+    "react": "Stepper",
+    "import": "import {Stepper} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/switch.md",
@@ -710,7 +1928,22 @@
    "Switch"
   ],
   "description": "A control that toggles between two states.",
-  "variants": 140
+  "variants": 140,
+  "figma": [
+   {
+    "set": "Switch",
+    "nodeId": "1705:14673",
+    "key": "c44c0783b2e2dafe50834b2729775125dfd663e1",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1705-14673"
+   }
+  ],
+  "code": [
+   {
+    "react": "Switch",
+    "import": "import {Switch} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/table.md",
@@ -719,7 +1952,22 @@
    "Table"
   ],
   "description": "A responsive table element to display data in rows and columns.",
-  "variants": 3
+  "variants": 3,
+  "figma": [
+   {
+    "set": "Table",
+    "nodeId": "1944:54437",
+    "key": "f4e30b9e1e294a90cfcfef9c37ffd5482564cdc7",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1944-54437"
+   }
+  ],
+  "code": [
+   {
+    "react": "Table",
+    "import": "import {Table} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/table-of-contents.md",
@@ -728,7 +1976,22 @@
    "Table of contents"
   ],
   "description": "Table of contents (Oblivion). Properties: Breakpoint (Desktop, Mobile); Title. Uses Oblivion tokens only. Code: <TableOfContents />",
-  "variants": 2
+  "variants": 2,
+  "figma": [
+   {
+    "set": "Table of contents",
+    "nodeId": "3664:14587",
+    "key": "bd1e63be446c1db6f12dcbb0908273e606a814b0",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3664-14587"
+   }
+  ],
+  "code": [
+   {
+    "react": "TableOfContents",
+    "import": "import {TableOfContents} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/tabs.md",
@@ -737,7 +2000,22 @@
    "Tabs"
   ],
   "description": "A set of tab panels that are displayed one at a time.",
-  "variants": 40
+  "variants": 40,
+  "figma": [
+   {
+    "set": "Tabs",
+    "nodeId": "1703:3995",
+    "key": "098bd12fb4e868c10253920abe43d6048b838033",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1703-3995"
+   }
+  ],
+  "code": [
+   {
+    "react": "Tabs",
+    "import": "import {Tabs} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/tag-field.md",
@@ -750,7 +2028,46 @@
    "Tag field / Plain"
   ],
   "description": "Tag field / Outlined (Oblivion). Properties: Size (Medium, Extra small, Small, Large, Extra large); Leading content (Icon, Avatar, False); Trailing content (Icon, False); Highlight (False, True); Intent (Default, Accent, Danger, Neutral); Show leading content; Show trailing content; Trailing content 2. Uses Oblivion tokens only. Code: <TagField />",
-  "variants": 500
+  "variants": 500,
+  "figma": [
+   {
+    "set": "Tag field / Outlined",
+    "nodeId": "4198:90028",
+    "key": "ab9b7db39ecd614ddb99a475ed8406e1fc652b45",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4198-90028"
+   },
+   {
+    "set": "Tag field / Soft",
+    "nodeId": "4199:90118",
+    "key": "1202761bad8d6316b4e0e19be294d71d16ed7482",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-90118"
+   },
+   {
+    "set": "Tag field / Subtle",
+    "nodeId": "4199:91799",
+    "key": "5544476aae19820c42399fb36bac2ec7e3bf32d6",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-91799"
+   },
+   {
+    "set": "Tag field / Ghost",
+    "nodeId": "4199:93480",
+    "key": "c40f09d13dfe0efe3e52dfc4280599a820105a3e",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-93480"
+   },
+   {
+    "set": "Tag field / Plain",
+    "nodeId": "4199:95161",
+    "key": "bc0b288d97fcca0f3779c618b36826d971d3ff7f",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-95161"
+   }
+  ],
+  "code": [
+   {
+    "react": "TagField",
+    "import": "import {TagField} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/text-area.md",
@@ -759,7 +2076,22 @@
    "Text area"
   ],
   "description": "A textarea element to input multi-line text.",
-  "variants": 270
+  "variants": 270,
+  "figma": [
+   {
+    "set": "Text area",
+    "nodeId": "1703:817",
+    "key": "6cb6bbc00d332776ce983d394e0ad2e7e7a967da",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1703-817"
+   }
+  ],
+  "code": [
+   {
+    "react": "TextArea",
+    "import": "import {TextArea} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/text-field.md",
@@ -772,7 +2104,46 @@
    "Text field / Outlined"
   ],
   "description": "An input element to enter text.",
-  "variants": 2310
+  "variants": 2310,
+  "figma": [
+   {
+    "set": "Text field / Subtle",
+    "nodeId": "1707:8411",
+    "key": "31940b1c2b6b1a0c06a3f9df0eede43294715f9f",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-8411"
+   },
+   {
+    "set": "Text field / Ghost",
+    "nodeId": "1707:20639",
+    "key": "dd8557e714b822e64aac5e3ed6f4e20dfdc3742e",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-20639"
+   },
+   {
+    "set": "Text field / Plain",
+    "nodeId": "1707:26366",
+    "key": "611f0ece0084c8d467bd80d6f8588676103cd0c8",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-26366"
+   },
+   {
+    "set": "Text field / Soft",
+    "nodeId": "1707:14525",
+    "key": "8b30a17d86140caa44f46c11efb76a705332eacc",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-14525"
+   },
+   {
+    "set": "Text field / Outlined",
+    "nodeId": "1707:2297",
+    "key": "e84aa925afc11b272c19ffff2270a900bf9ddd7e",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1707-2297"
+   }
+  ],
+  "code": [
+   {
+    "react": "TextField",
+    "import": "import {TextField} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+   }
+  ]
  },
  {
   "file": "components/theme-switcher.md",
@@ -782,7 +2153,28 @@
    "Theme switcher / Switch"
   ],
   "description": "A Select to switch between system, dark & light mode.",
-  "variants": 3
+  "variants": 3,
+  "figma": [
+   {
+    "set": "Theme switcher / Select",
+    "nodeId": "3578:5973",
+    "key": "f67b4a3f0fbfcd33f1ed5ec05b932302c8f3e848",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3578-5973"
+   },
+   {
+    "set": "Theme switcher / Switch",
+    "nodeId": "3578:11044",
+    "key": "efb018000803cf41701e4fce5cb706d9eeb84885",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3578-11044"
+   }
+  ],
+  "code": [
+   {
+    "react": "ThemeSwitcher",
+    "import": "import {ThemeSwitcher} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/timeline.md",
@@ -791,7 +2183,22 @@
    "Timeline"
   ],
   "description": "A component that displays a sequence of events with dates, titles, icons or avatars.",
-  "variants": 40
+  "variants": 40,
+  "figma": [
+   {
+    "set": "Timeline",
+    "nodeId": "4209:64664",
+    "key": "33ce4edf038298247c2a9289ee23af9ea5bc665f",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4209-64664"
+   }
+  ],
+  "code": [
+   {
+    "react": "Timeline",
+    "import": "import {Timeline} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/toast.md",
@@ -800,7 +2207,22 @@
    "Toast"
   ],
   "description": "A succinct message to provide information or feedback to the user.",
-  "variants": 168
+  "variants": 168,
+  "figma": [
+   {
+    "set": "Toast",
+    "nodeId": "1815:17791",
+    "key": "c4b55072266edeeffc3cf0ec16fd197698bd67e1",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1815-17791"
+   }
+  ],
+  "code": [
+   {
+    "react": "Toast",
+    "import": "import {Toast} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/feedback.tsx"
+   }
+  ]
  },
  {
   "file": "components/toolbar.md",
@@ -809,7 +2231,22 @@
    "Toolbar"
   ],
   "description": "A toolbar to display under the navbar in a dashboard.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Toolbar",
+    "nodeId": "3985:299239",
+    "key": "e7c43672b23ab05c66f5ff8787e37feb665e95ff",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3985-299239"
+   }
+  ],
+  "code": [
+   {
+    "react": "Toolbar",
+    "import": "import {Toolbar} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/tooltip.md",
@@ -818,7 +2255,22 @@
    "Tooltip"
   ],
   "description": "A popup that reveals information when hovering over an element.",
-  "variants": 5
+  "variants": 5,
+  "figma": [
+   {
+    "set": "Tooltip",
+    "nodeId": "1815:29303",
+    "key": "a7c5f5a2e4a20f6db658411592c955f17240553b",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1815-29303"
+   }
+  ],
+  "code": [
+   {
+    "react": "Tooltip",
+    "import": "import {Tooltip} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/feedback.tsx"
+   }
+  ]
  },
  {
   "file": "components/top-bar.md",
@@ -827,7 +2279,22 @@
    "Top bar"
   ],
   "description": "A responsive navbar to display in a dashboard.",
-  "variants": 1
+  "variants": 1,
+  "figma": [
+   {
+    "set": "Top bar",
+    "nodeId": "3975:15941",
+    "key": "a1719b63ac5574f3925ae5a252d2982205e5ca06",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3975-15941"
+   }
+  ],
+  "code": [
+   {
+    "react": "TopBar",
+    "import": "import {TopBar} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+   }
+  ]
  },
  {
   "file": "components/tree.md",
@@ -836,7 +2303,22 @@
    "Tree"
   ],
   "description": "A tree view component to display and interact with hierarchical data structures.",
-  "variants": 15
+  "variants": 15,
+  "figma": [
+   {
+    "set": "Tree",
+    "nodeId": "4040:160733",
+    "key": "a8f722817ff1960390798fc1e7c7cf247a82ad2a",
+    "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4040-160733"
+   }
+  ],
+  "code": [
+   {
+    "react": "Tree",
+    "import": "import {Tree} from '@oblivion/react';",
+    "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+   }
+  ]
  },
  {
   "file": "components/foundations.md",

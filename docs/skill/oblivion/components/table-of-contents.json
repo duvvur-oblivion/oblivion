@@ -160,5 +160,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Table of contents",
+   "nodeId": "3664:14587",
+   "key": "bd1e63be446c1db6f12dcbb0908273e606a814b0",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3664-14587"
+  }
+ ],
+ "code": [
+  {
+   "react": "TableOfContents",
+   "import": "import {TableOfContents} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

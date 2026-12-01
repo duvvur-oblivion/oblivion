@@ -648,5 +648,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Stepper",
+   "nodeId": "3599:18151",
+   "key": "d36ca6db51440eb3982aea00f1737b6b52cb4921",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3599-18151"
+  }
+ ],
+ "code": [
+  {
+   "react": "Stepper",
+   "import": "import {Stepper} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
 }

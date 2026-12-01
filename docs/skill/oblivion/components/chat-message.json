@@ -363,5 +363,20 @@
    ]
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Chat message",
+   "nodeId": "4171:112893",
+   "key": "ae5646b47f0d2819e93a900d45ed612ecae9eab3",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4171-112893"
+  }
+ ],
+ "code": [
+  {
+   "react": "ChatMessage",
+   "import": "import {ChatMessage} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
 }

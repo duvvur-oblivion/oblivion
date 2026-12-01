@@ -196,5 +196,20 @@
    }
   }
  ],
- "status": "generated from read-only Figma export 2026-11-27 (plugin v24)"
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Popover",
+   "nodeId": "1714:47395",
+   "key": "2759ea7823b296aff2235dd626454a78fa561cd3",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-47395"
+  }
+ ],
+ "code": [
+  {
+   "react": "Popover",
+   "import": "import {Popover} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
 }
