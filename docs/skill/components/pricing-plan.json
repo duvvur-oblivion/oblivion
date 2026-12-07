@@ -1,0 +1,671 @@
+{
+ "component": "Pricing plan",
+ "figmaPage": "❖ Pricing plan",
+ "sets": [
+  {
+   "name": "Pricing plan",
+   "description": "A customizable pricing plan to display in a pricing page.",
+   "variants": 24,
+   "axes": {
+    "Appearance": [
+     "Outlined",
+     "Soft",
+     "Subtle",
+     "Filled"
+    ],
+    "Orientation": [
+     "Vertical",
+     "Horizontal",
+     "Horizontal (mobile)"
+    ],
+    "Highlight": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Title": "Title",
+    "Show badge": true,
+    "Description": "For bootstrappers and indie hackers.",
+    "Discount": "$249",
+    "Show discount": true,
+    "Price": "$199",
+    "Show billing period": true,
+    "Show billing cycle": true,
+    "Show features": true,
+    "Tagline": "Pay once, own it forever",
+    "Show tagline": true,
+    "Terms": "Invoices and receipts available.",
+    "Show terms": true,
+    "Appearance": "Outlined",
+    "Orientation": "Vertical",
+    "Highlight": "False"
+   },
+   "properties": {
+    "Title": {
+     "type": "TEXT",
+     "default": "Title"
+    },
+    "Show badge": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "For bootstrappers and indie hackers."
+    },
+    "Discount": {
+     "type": "TEXT",
+     "default": "$249"
+    },
+    "Show discount": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Price": {
+     "type": "TEXT",
+     "default": "$199"
+    },
+    "Show billing period": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show billing cycle": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show features": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Tagline": {
+     "type": "TEXT",
+     "default": "Pay once, own it forever"
+    },
+    "Show tagline": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Terms": {
+     "type": "TEXT",
+     "default": "Invoices and receipts available."
+    },
+    "Show terms": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Outlined",
+     "options": [
+      "Outlined",
+      "Soft",
+      "Subtle",
+      "Filled"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Vertical",
+     "options": [
+      "Vertical",
+      "Horizontal",
+      "Horizontal (mobile)"
+     ]
+    },
+    "Highlight": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: fill",
+      "container: border"
+     ],
+     "uses": 36
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 3
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: border",
+      "container: border"
+     ],
+     "uses": 9
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "Title: text colour",
+      "Badge: fill",
+      "Pay once, own it forever: text colour",
+      "$199: text colour"
+     ],
+     "uses": 30
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: fill",
+      "container: fill"
+     ],
+     "uses": 24
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 10
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "One developer: text colour",
+      "For bootstrappers and indie hackers.: text colour",
+      "$249: text colour",
+      "billed annually: text colour",
+      "/month: text colour",
+      "Invoices and receipts available.: text colour"
+     ],
+     "uses": 90
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Title: text colour",
+      "$199: text colour"
+     ],
+     "uses": 36
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "One developer: text colour",
+      "billed annually: text colour",
+      "Pay once, own it forever: text colour",
+      "For bootstrappers and indie hackers.: text colour"
+     ],
+     "uses": 148
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "One developer: text colour",
+      "$249: text colour",
+      "/month: text colour",
+      "Invoices and receipts available.: text colour",
+      "For bootstrappers and indie hackers.: text colour"
+     ],
+     "uses": 140
+    },
+    "dimension/384": {
+     "kind": "oblivion",
+     "where": [
+      "container: width"
+     ],
+     "uses": 8
+    },
+    "radius/card": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 96
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: corner radius",
+      "Button / Primary: corner radius"
+     ],
+     "uses": 192
+    },
+    "space/gap/3x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Left: gap"
+     ],
+     "uses": 16
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Header: gap"
+     ],
+     "uses": 32
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: gap",
+      "PricingInfos: gap"
+     ],
+     "uses": 48
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Title + badge: gap",
+      "Features: gap",
+      "Divider: gap",
+      "Right: gap",
+      "Footer: gap",
+      "Row 1: gap",
+      "Row 2: gap"
+     ],
+     "uses": 104
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Title + description: gap",
+      "Feature 1: gap",
+      "Feature 2: gap",
+      "Feature 3: gap",
+      "Feature 4: gap",
+      "Feature 5: gap",
+      "Button / Primary: gap",
+      "Feature 6: gap"
+     ],
+     "uses": 248
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding top",
+      "container: padding right",
+      "container: padding bottom"
+     ],
+     "uses": 96
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Right: padding left",
+      "Right: padding top",
+      "Right: padding right",
+      "Right: padding bottom"
+     ],
+     "uses": 32
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Badge: padding top",
+      "Badge: padding bottom",
+      "Badge: padding left",
+      "Badge: padding right"
+     ],
+     "uses": 80
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: padding left",
+      "Button / Primary: padding right"
+     ],
+     "uses": 48
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: padding top",
+      "Button / Primary: padding bottom",
+      "Badge: padding left",
+      "Badge: padding right"
+     ],
+     "uses": 64
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "For bootstrappers and indie hackers.: font family",
+      "Pay once, own it forever: font family"
+     ],
+     "uses": 48
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "For bootstrappers and indie hackers.: font size",
+      "Pay once, own it forever: font size"
+     ],
+     "uses": 48
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "For bootstrappers and indie hackers.: font weight",
+      "Pay once, own it forever: font weight"
+     ],
+     "uses": 48
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "For bootstrappers and indie hackers.: line height",
+      "Pay once, own it forever: line height"
+     ],
+     "uses": 48
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "One developer: font family"
+     ],
+     "uses": 240
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "One developer: font size"
+     ],
+     "uses": 240
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "One developer: font weight"
+     ],
+     "uses": 240
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "One developer: line height"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Invoices and receipts available.: font family"
+     ],
+     "uses": 24
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Invoices and receipts available.: font size"
+     ],
+     "uses": 24
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Invoices and receipts available.: font weight"
+     ],
+     "uses": 24
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Invoices and receipts available.: line height"
+     ],
+     "uses": 24
+    },
+    "typography/heading/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "$199: font family"
+     ],
+     "uses": 24
+    },
+    "typography/heading/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "$199: font size"
+     ],
+     "uses": 24
+    },
+    "typography/heading/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "$199: font weight"
+     ],
+     "uses": 24
+    },
+    "typography/heading/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "$199: line height"
+     ],
+     "uses": 24
+    },
+    "typography/heading/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font family"
+     ],
+     "uses": 24
+    },
+    "typography/heading/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font size"
+     ],
+     "uses": 24
+    },
+    "typography/heading/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font weight"
+     ],
+     "uses": 24
+    },
+    "typography/heading/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Title: line height"
+     ],
+     "uses": 24
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "$249: font family"
+     ],
+     "uses": 24
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "$249: font size"
+     ],
+     "uses": 24
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "$249: font weight"
+     ],
+     "uses": 24
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "$249: line height"
+     ],
+     "uses": 24
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "billed annually: font family",
+      "/month: font family"
+     ],
+     "uses": 48
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "billed annually: font size",
+      "/month: font size"
+     ],
+     "uses": 48
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "billed annually: font weight",
+      "/month: font weight"
+     ],
+     "uses": 48
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "billed annually: line height",
+      "/month: line height"
+     ],
+     "uses": 48
+    }
+   },
+   "issues": [
+    "15 values without a token, e.g. BillingInfos: gap 4 without token (15×)."
+   ],
+   "nested": {
+    "Badge": 24,
+    "tick-circle": 240,
+    "Button": 24,
+    "Divider": 16
+   },
+   "textStyles": {
+    "Oblivion/Heading/Medium": 24,
+    "Oblivion/Body/Large": 48,
+    "Oblivion/Heading/Small": 24,
+    "Oblivion/Heading/Large": 24,
+    "Oblivion/Label/Medium": 48,
+    "Oblivion/Body/Medium": 240,
+    "Oblivion/Body/Small": 24
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 75,
+    "inComponents": {
+     "Pricing plans": 21
+    },
+    "pages": {
+     "❖ Pricing plan": 33,
+     "❖ Pricing plans": 42
+    },
+    "sampled": 24,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Outlined",
+     "Highlight": "False",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "Highlight": "False",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Highlight": "False",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Highlight": "True",
+     "fill": "`color/surface/raised`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "Highlight": "True",
+     "fill": "`color/surface/raised`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Highlight": "False",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Highlight": "True",
+     "fill": "`color/surface/inverse`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Highlight": "True",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Pricing plan",
+   "nodeId": "3631:52790",
+   "key": "e51bc5c99e4bbad4b9597151b3e78c8556ea3aa5",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3631-52790"
+  }
+ ],
+ "code": [
+  {
+   "react": "PricingPlan",
+   "import": "import {PricingPlan} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

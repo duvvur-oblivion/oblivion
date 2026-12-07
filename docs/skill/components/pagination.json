@@ -1,0 +1,155 @@
+{
+ "component": "Pagination",
+ "figmaPage": "❖ Pagination",
+ "sets": [
+  {
+   "name": "Pagination",
+   "description": "A list of buttons or links to navigate through pages.",
+   "variants": 5,
+   "axes": {
+    "Size": [
+     "Small",
+     "Extra small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ]
+   },
+   "defaults": {
+    "Size": "Extra small"
+   },
+   "properties": {
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Small",
+      "Extra small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: fill"
+     ],
+     "uses": 5
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border"
+     ],
+     "uses": 50
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 50
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius",
+      "Button / Primary: corner radius"
+     ],
+     "uses": 220
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "container: gap",
+      "Button / Primary: gap"
+     ],
+     "uses": 16
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Button / Primary: gap"
+     ],
+     "uses": 44
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Button / Primary: padding top",
+      "Button / Primary: padding bottom"
+     ],
+     "uses": 34
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Button / Primary: padding left",
+      "Button / Primary: padding right"
+     ],
+     "uses": 40
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Button / Primary: padding top",
+      "Button / Primary: padding bottom",
+      "Button / Primary: padding left",
+      "Button / Primary: padding right"
+     ],
+     "uses": 146
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 55
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 29,
+    "inComponents": {
+     "Table": 3
+    },
+    "pages": {
+     "❖ Table": 18,
+     "👋 Welcome": 1,
+     "❖ Pagination": 10
+    },
+    "sampled": 5,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Pagination",
+   "nodeId": "1714:59321",
+   "key": "887a8b4c298f895f76b2bfd485e273a03ced68ef",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-59321"
+  }
+ ],
+ "code": [
+  {
+   "react": "Pagination",
+   "import": "import {Pagination} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "component": "Command palette",
+ "figmaPage": "❖ Command palette",
+ "sets": [
+  {
+   "name": "Command palette",
+   "description": "A command palette to search and execute commands with full-text search.",
+   "variants": 3,
+   "axes": {
+    "Open": [
+     "Drawer",
+     "Modal",
+     "Default"
+    ]
+   },
+   "defaults": {
+    "Open": "Modal"
+   },
+   "properties": {
+    "Open": {
+     "type": "VARIANT",
+     "default": "Modal",
+     "options": [
+      "Drawer",
+      "Modal",
+      "Default"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Plain: border",
+      "Container1: border",
+      "CommandPalette: border",
+      "Drawer: border",
+      "container: border"
+     ],
+     "uses": 10
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "CommandPalette: fill",
+      "Drawer: fill",
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Drawer: fill"
+     ],
+     "uses": 1
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 6
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 4
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Command palette item: corner radius",
+      "Button / Neutral: corner radius",
+      "Text field / Plain: corner radius",
+      "CommandPalette: corner radius"
+     ],
+     "uses": 160
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Drawer: corner radius"
+     ],
+     "uses": 4
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Command palette item: gap",
+      "Text field / Plain: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 41
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Container1: padding left",
+      "Container1: padding top",
+      "Container1: padding right",
+      "Container1: padding bottom",
+      "Container2: padding left",
+      "Container2: padding top",
+      "Container2: padding right",
+      "Container2: padding bottom"
+     ],
+     "uses": 20
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Drawer: padding top",
+      "Drawer: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Text field / Plain: padding left",
+      "Text field / Plain: padding right"
+     ],
+     "uses": 6
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Command palette item: padding left",
+      "Command palette item: padding top",
+      "Command palette item: padding right",
+      "Command palette item: padding bottom",
+      "Title: padding left",
+      "Title: padding top",
+      "Title: padding right",
+      "Title: padding bottom"
+     ],
+     "uses": 182
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family"
+     ],
+     "uses": 6
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size"
+     ],
+     "uses": 6
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight"
+     ],
+     "uses": 6
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height"
+     ],
+     "uses": 6
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Drawer: corner radius"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [
+    "2 bindings still point to **external variables that are not in this file**. Agents must not copy these values."
+   ],
+   "nested": {
+    "Text field": 3,
+    "Command palette item": 36,
+    "Button": 2
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 6
+   },
+   "effectStyles": {
+    "Oblivion/Elevation/Raised": 1,
+    "Oblivion/Elevation/Raised": 1
+   },
+   "usage": {
+    "count": 15,
+    "inComponents": {
+     "Docs search": 1,
+     "Search dialog": 1
+    },
+    "pages": {
+     "❖ Command palette": 10,
+     "❖ Docs search": 2,
+     "❖ Search dialog": 2,
+     "❖ Popover": 1
+    },
+    "sampled": 3,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Open": "Drawer",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Open": "Modal",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Open": "Default",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Command palette",
+   "nodeId": "1717:40351",
+   "key": "bd0b36c4859c2bd4561af0f8a141c164d9531054",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-40351"
+  }
+ ],
+ "code": [
+  {
+   "react": "CommandPalette",
+   "import": "import {CommandPalette} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
+}

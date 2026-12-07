@@ -1,0 +1,322 @@
+{
+ "component": "Sign-in form",
+ "figmaPage": "❖ Sign-in form",
+ "sets": [
+  {
+   "name": "Sign-in form",
+   "description": "A customizable Form to create login, register or password reset forms.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {
+    "Icon": "user / Style=Linear",
+    "Title": "Login",
+    "Show description": true,
+    "Description": "Enter your credentials to access your account.",
+    "Show providers": true,
+    "Show separator": true,
+    "Show terms": true,
+    "Terms": " By signing in, you agree to our Terms of Service.",
+    "Show icon": true
+   },
+   "properties": {
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "user / Style=Linear"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Login"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Enter your credentials to access your account."
+    },
+    "Show providers": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show separator": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show terms": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Terms": {
+     "type": "TEXT",
+     "default": " By signing in, you agree to our Terms of Service."
+    },
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: fill"
+     ],
+     "uses": 1
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 1
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border"
+     ],
+     "uses": 2
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 1
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Login: text colour"
+     ],
+     "uses": 1
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Enter your credentials to access your account.: text colour",
+      "By signing in, you agree to our Terms of Service.: text colour"
+     ],
+     "uses": 2
+    },
+    "dimension/20": {
+     "kind": "oblivion",
+     "where": [
+      "Fields: gap",
+      "Footer: gap"
+     ],
+     "uses": 2
+    },
+    "radius/card": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 4
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius",
+      "Button / Primary: corner radius"
+     ],
+     "uses": 12
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Form field: gap",
+      "Title + description: gap"
+     ],
+     "uses": 3
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Providers: gap",
+      "Divider: gap"
+     ],
+     "uses": 2
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Header: gap",
+      "Checkbox: gap",
+      "Button / Primary: gap"
+     ],
+     "uses": 5
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding top",
+      "container: padding right",
+      "container: padding bottom"
+     ],
+     "uses": 4
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Button / Primary: padding left",
+      "Button / Primary: padding right"
+     ],
+     "uses": 6
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Primary: padding top",
+      "Button / Primary: padding bottom"
+     ],
+     "uses": 6
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Enter your credentials to access your account.: font family"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Enter your credentials to access your account.: font size"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Enter your credentials to access your account.: font weight"
+     ],
+     "uses": 1
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Enter your credentials to access your account.: line height"
+     ],
+     "uses": 1
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Login: font family"
+     ],
+     "uses": 1
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Login: font size"
+     ],
+     "uses": 1
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Login: font weight"
+     ],
+     "uses": 1
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Login: line height"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "By signing in, you agree to our Terms of Service.: font family"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "By signing in, you agree to our Terms of Service.: font size"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "By signing in, you agree to our Terms of Service.: font weight"
+     ],
+     "uses": 1
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "By signing in, you agree to our Terms of Service.: line height"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [],
+   "nested": {
+    "user": 1,
+    "Button": 3,
+    "Divider": 1,
+    "Form field": 2,
+    "Checkbox": 1
+   },
+   "textStyles": {
+    "Oblivion/Heading/Small": 1,
+    "Oblivion/Body/Large": 1,
+    "Oblivion/Label/Large": 1
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 15,
+    "inComponents": {},
+    "pages": {
+     "❖ Sign-in form": 15
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Sign-in form",
+   "nodeId": "4034:46022",
+   "key": "5fae954a7ce7fa3fc8eb0b0dbf6e17d57ad4b39a",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4034-46022"
+  }
+ ],
+ "code": [
+  {
+   "react": "SignInForm",
+   "import": "import {SignInForm} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

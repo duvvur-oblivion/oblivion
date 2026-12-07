@@ -1,0 +1,672 @@
+{
+ "component": "Switch",
+ "figmaPage": "❖ Switch",
+ "sets": [
+  {
+   "name": "Switch",
+   "description": "A control that toggles between two states.",
+   "variants": 140,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Accent",
+     "Secondary",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger"
+    ],
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Active",
+     "Focused"
+    ]
+   },
+   "defaults": {
+    "Default icon": "close-circle / Style=Linear",
+    "Show default icon": true,
+    "Active icon": "check / Style=Linear",
+    "Active icon 2": true,
+    "Required": true,
+    "Title": "Switch me",
+    "Show description": true,
+    "Description": "This is a description",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "State": "Default"
+   },
+   "properties": {
+    "Default icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "close-circle / Style=Linear"
+    },
+    "Show default icon": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Active icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "check / Style=Linear"
+    },
+    "Active icon 2": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Required": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Switch me"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "This is a description"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent",
+      "Secondary",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Active",
+      "Focused"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Switch: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Switch: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/danger/text": {
+     "kind": "oblivion",
+     "where": [
+      "*: text colour"
+     ],
+     "uses": 140
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Switch: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Switch: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Switch: fill"
+     ],
+     "uses": 10
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Button: fill"
+     ],
+     "uses": 140
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Switch: fill"
+     ],
+     "uses": 70
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Switch: fill"
+     ],
+     "uses": 10
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: text colour",
+      "Switch: fill"
+     ],
+     "uses": 150
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: text colour"
+     ],
+     "uses": 140
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Switch: corner radius",
+      "Button: corner radius"
+     ],
+     "uses": 1120
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 140
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font family",
+      "*: font family",
+      "This is a description: font family"
+     ],
+     "uses": 84
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font size",
+      "*: font size",
+      "This is a description: font size"
+     ],
+     "uses": 84
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font weight",
+      "*: font weight",
+      "This is a description: font weight"
+     ],
+     "uses": 84
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: line height",
+      "*: line height",
+      "This is a description: line height"
+     ],
+     "uses": 84
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font family"
+     ],
+     "uses": 28
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font size"
+     ],
+     "uses": 28
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font weight"
+     ],
+     "uses": 28
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: line height"
+     ],
+     "uses": 28
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font family"
+     ],
+     "uses": 84
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font size"
+     ],
+     "uses": 84
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font weight"
+     ],
+     "uses": 84
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: line height"
+     ],
+     "uses": 84
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font family",
+      "*: font family"
+     ],
+     "uses": 112
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font size",
+      "*: font size"
+     ],
+     "uses": 112
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font weight",
+      "*: font weight"
+     ],
+     "uses": 112
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: line height",
+      "*: line height"
+     ],
+     "uses": 112
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font family",
+      "*: font family"
+     ],
+     "uses": 112
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font size",
+      "*: font size"
+     ],
+     "uses": 112
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: font weight",
+      "*: font weight"
+     ],
+     "uses": 112
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Switch me: line height",
+      "*: line height"
+     ],
+     "uses": 112
+    }
+   },
+   "issues": [
+    "196 values without a token, e.g. Switch: padding 2 2 2 2 without token (140×); Label + Description: padding 1 0 0 0 without token (56×)."
+   ],
+   "nested": {
+    "close-circle": 70,
+    "check": 70
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 112,
+    "Oblivion/Body/Small": 84,
+    "Oblivion/Body/Medium": 28,
+    "Oblivion/Body/Large": 84,
+    "Oblivion/Label/Medium": 112
+   },
+   "effectStyles": {
+    "raw:2": 84,
+    "Oblivion/Focus/Neutral": 5,
+    "Oblivion/Focus/Primary": 5,
+    "Oblivion/Focus/Secondary": 5,
+    "Oblivion/Focus/Success": 5,
+    "Oblivion/Focus/Info": 5,
+    "Oblivion/Focus/Warning": 5,
+    "Oblivion/Focus/Error": 5,
+    "style?": 56
+   },
+   "usage": {
+    "count": 28,
+    "inComponents": {},
+    "pages": {
+     "❖ Switch": 27,
+     "❖ Theme switcher": 1
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Success",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Info",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Warning",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Active",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Active",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Active",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "State": "Active",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "State": "Active",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "State": "Active",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Active",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Switch",
+   "nodeId": "1705:14673",
+   "key": "c44c0783b2e2dafe50834b2729775125dfd663e1",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1705-14673"
+  }
+ ],
+ "code": [
+  {
+   "react": "Switch",
+   "import": "import {Switch} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
+}

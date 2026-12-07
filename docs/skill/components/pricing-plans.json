@@ -1,0 +1,156 @@
+{
+ "component": "Pricing plans",
+ "figmaPage": "❖ Pricing plans",
+ "sets": [
+  {
+   "name": "Pricing plans",
+   "description": "Display a list of pricing plans in a responsive grid layout.",
+   "variants": 3,
+   "axes": {
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "Compact": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Orientation": "Horizontal",
+    "Compact": "False"
+   },
+   "properties": {
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    },
+    "Compact": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing plan: border"
+     ],
+     "uses": 18
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing plan: fill"
+     ],
+     "uses": 18
+    },
+    "dimension/384": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing plan: width"
+     ],
+     "uses": 12
+    },
+    "dimension/44": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing plan: padding top",
+      "Pricing plan: padding bottom"
+     ],
+     "uses": 2
+    },
+    "radius/card": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing plan: corner radius"
+     ],
+     "uses": 68
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Row1: gap",
+      "Row2: gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing plan: gap"
+     ],
+     "uses": 18
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing plan: padding left",
+      "Pricing plan: padding right",
+      "Pricing plan: padding top",
+      "Pricing plan: padding bottom"
+     ],
+     "uses": 70
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Pricing plan": 18
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 7,
+    "inComponents": {},
+    "pages": {
+     "❖ Pricing plans": 7
+    },
+    "sampled": 3,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Compact": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Compact": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Pricing plans",
+   "nodeId": "3633:33181",
+   "key": "96e462ee7069d44c05ca9d110a8e26ae9658ced1",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3633-33181"
+  }
+ ],
+ "code": [
+  {
+   "react": "PricingPlans",
+   "import": "import {PricingPlans} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

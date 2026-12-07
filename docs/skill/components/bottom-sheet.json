@@ -1,0 +1,334 @@
+{
+ "component": "Bottom sheet",
+ "figmaPage": "❖ Bottom sheet",
+ "sets": [
+  {
+   "name": "Bottom sheet",
+   "description": "A drawer that smoothly slides in & out of the screen.",
+   "variants": 8,
+   "axes": {
+    "Direction": [
+     "Bottom",
+     "Right",
+     "Left",
+     "Top"
+    ],
+    "Show overlay": [
+     "True",
+     "False"
+    ]
+   },
+   "defaults": {
+    "Show buttons": true,
+    "Title": "This is a title",
+    "Show description": true,
+    "Description": "This is a description",
+    "Container slot": "Slot",
+    "Show handle": true,
+    "Show heading": true,
+    "Direction": "Bottom",
+    "Show overlay": "True"
+   },
+   "properties": {
+    "Show buttons": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "This is a title"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "This is a description"
+    },
+    "Container slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Show handle": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show heading": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Direction": {
+     "type": "VARIANT",
+     "default": "Bottom",
+     "options": [
+      "Bottom",
+      "Right",
+      "Left",
+      "Top"
+     ]
+    },
+    "Show overlay": {
+     "type": "VARIANT",
+     "default": "True",
+     "options": [
+      "True",
+      "False"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Drawer: border"
+     ],
+     "uses": 8
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border",
+      "Button / Neutral: border"
+     ],
+     "uses": 16
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Drawer: fill",
+      "Button / Neutral: fill"
+     ],
+     "uses": 16
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Handle: fill"
+     ],
+     "uses": 8
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 8
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 8
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "This is a title: text colour"
+     ],
+     "uses": 8
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: text colour"
+     ],
+     "uses": 8
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius",
+      "Drawer: corner radius"
+     ],
+     "uses": 50
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 64
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Handle: corner radius"
+     ],
+     "uses": 32
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Title + Description: gap"
+     ],
+     "uses": 8
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Container: gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Buttons: gap"
+     ],
+     "uses": 24
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Container: padding bottom"
+     ],
+     "uses": 4
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Handle: padding top",
+      "Handle: padding bottom",
+      "Container: padding left",
+      "Container: padding right",
+      "Container: padding top",
+      "Container: padding bottom"
+     ],
+     "uses": 42
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 32
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 32
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a title: font family"
+     ],
+     "uses": 8
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a title: font size"
+     ],
+     "uses": 8
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a title: font weight"
+     ],
+     "uses": 8
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a title: line height"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font family"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font size"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font weight"
+     ],
+     "uses": 8
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: line height"
+     ],
+     "uses": 8
+    },
+    "external variable (not in this file)": {
+     "kind": "external",
+     "where": [
+      "Drawer: corner radius"
+     ],
+     "uses": 6
+    }
+   },
+   "issues": [
+    "6 bindings still point to **external variables that are not in this file**. Agents must not copy these values.",
+    "9 values without a token, e.g. Container: gap 16 without token (4×); Drawer: padding 16 0 0 0 without token (2×); container: padding 200 0 0 0 without token (1×); container: padding 0 0 200 0 without token (1×); container: gap 10 without token (1×)."
+   ],
+   "nested": {
+    "Slot": 8,
+    "Button": 16
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 8,
+    "Oblivion/Body/Medium": 8
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 24,
+    "inComponents": {
+     "Sidebar": 1,
+     "Header": 2
+    },
+    "pages": {
+     "❖ Bottom sheet": 19,
+     "❖ Sidebar": 2,
+     "❖ Header": 3
+    },
+    "sampled": 8,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Bottom sheet",
+   "nodeId": "1717:39905",
+   "key": "4cc4f7b39d1410e0c73b2f79b65dbce35cf16ba4",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-39905"
+  }
+ ],
+ "code": [
+  {
+   "react": "BottomSheet",
+   "import": "import {BottomSheet} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
+}

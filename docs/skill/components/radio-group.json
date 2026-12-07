@@ -1,0 +1,849 @@
+{
+ "component": "Radio group",
+ "figmaPage": "❖ Radio group",
+ "sets": [
+  {
+   "name": "Radio",
+   "description": "A set of radio buttons to select a single option from a list.",
+   "variants": 140,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Accent",
+     "Secondary",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Selected",
+     "Focused"
+    ]
+   },
+   "defaults": {
+    "Description": "Description 1",
+    "Show description": true,
+    "Label": "Option 1",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "State": "Default"
+   },
+   "properties": {
+    "Description": {
+     "type": "TEXT",
+     "default": "Description 1"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Option 1"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent",
+      "Secondary",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Selected",
+      "Focused"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: fill"
+     ],
+     "uses": 10
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: border"
+     ],
+     "uses": 70
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: fill"
+     ],
+     "uses": 10
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: fill",
+      "Dot: fill"
+     ],
+     "uses": 140
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: fill"
+     ],
+     "uses": 10
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: text colour",
+      "Radio: fill"
+     ],
+     "uses": 150
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: text colour"
+     ],
+     "uses": 140
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Radio: corner radius",
+      "Dot: corner radius"
+     ],
+     "uses": 840
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Label + description: padding left"
+     ],
+     "uses": 140
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font family",
+      "Description 1: font family"
+     ],
+     "uses": 56
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font size",
+      "Description 1: font size"
+     ],
+     "uses": 56
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font weight",
+      "Description 1: font weight"
+     ],
+     "uses": 56
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: line height",
+      "Description 1: line height"
+     ],
+     "uses": 56
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: font family"
+     ],
+     "uses": 56
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: font size"
+     ],
+     "uses": 56
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: font weight"
+     ],
+     "uses": 56
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: line height"
+     ],
+     "uses": 56
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: font family"
+     ],
+     "uses": 56
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: font size"
+     ],
+     "uses": 56
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: font weight"
+     ],
+     "uses": 56
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Description 1: line height"
+     ],
+     "uses": 56
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font family"
+     ],
+     "uses": 56
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font size"
+     ],
+     "uses": 56
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font weight"
+     ],
+     "uses": 56
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: line height"
+     ],
+     "uses": 56
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font family"
+     ],
+     "uses": 56
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font size"
+     ],
+     "uses": 56
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: font weight"
+     ],
+     "uses": 56
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Option 1: line height"
+     ],
+     "uses": 56
+    }
+   },
+   "issues": [],
+   "nested": {},
+   "textStyles": {
+    "Oblivion/Label/Medium": 56,
+    "Oblivion/Body/Small": 56,
+    "Oblivion/Label/Large": 56,
+    "Oblivion/Body/Medium": 56,
+    "Oblivion/Body/Large": 56
+   },
+   "effectStyles": {
+    "Oblivion/Focus/Neutral": 5,
+    "Oblivion/Focus/Primary": 5,
+    "Oblivion/Focus/Secondary": 5,
+    "Oblivion/Focus/Success": 5,
+    "Oblivion/Focus/Info": 5,
+    "Oblivion/Focus/Warning": 5,
+    "Oblivion/Focus/Error": 5
+   },
+   "usage": {
+    "count": 117,
+    "inComponents": {
+     "Radio group": 60
+    },
+    "pages": {
+     "❖ Radio group": 117
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Success",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Info",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Warning",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Selected",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Selected",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Selected",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "State": "Selected",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "State": "Selected",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "State": "Selected",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Selected",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Radio group",
+   "description": "A set of radio buttons to select a single option from a list.",
+   "variants": 10,
+   "axes": {
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Align": [
+     "Vertical",
+     "Horizontal"
+    ]
+   },
+   "defaults": {
+    "Required": true,
+    "Legend": "Legend",
+    "Size": "Extra small",
+    "Align": "Vertical"
+   },
+   "properties": {
+    "Required": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Legend": {
+     "type": "TEXT",
+     "default": "Legend"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Align": {
+     "type": "VARIANT",
+     "default": "Vertical",
+     "options": [
+      "Vertical",
+      "Horizontal"
+     ]
+    }
+   },
+   "tokens": {
+    "color/feedback/danger/text": {
+     "kind": "oblivion",
+     "where": [
+      "*: text colour"
+     ],
+     "uses": 10
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: text colour"
+     ],
+     "uses": 10
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "List: gap"
+     ],
+     "uses": 18
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "List: gap"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font family",
+      "*: font family"
+     ],
+     "uses": 4
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font size",
+      "*: font size"
+     ],
+     "uses": 4
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font weight",
+      "*: font weight"
+     ],
+     "uses": 4
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: line height",
+      "*: line height"
+     ],
+     "uses": 4
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font family",
+      "*: font family"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font size",
+      "*: font size"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font weight",
+      "*: font weight"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: line height",
+      "*: line height"
+     ],
+     "uses": 8
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font family",
+      "*: font family"
+     ],
+     "uses": 4
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font size",
+      "*: font size"
+     ],
+     "uses": 4
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: font weight",
+      "*: font weight"
+     ],
+     "uses": 4
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Legend: line height",
+      "*: line height"
+     ],
+     "uses": 4
+    }
+   },
+   "issues": [
+    "10 values without a token, e.g. Legend: gap 4 without token (10×)."
+   ],
+   "nested": {
+    "Radio": 60
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 4,
+    "old?": 4,
+    "Oblivion/Label/Large": 8,
+    "Oblivion/Body/Large": 4
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 12,
+    "inComponents": {},
+    "pages": {
+     "❖ Radio group": 12
+    },
+    "sampled": 10,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Align": "Vertical",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Align": "Horizontal",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Radio",
+   "nodeId": "1714:41261",
+   "key": "57cb3ffed3e7dec5e8c2c546758019b24a35f365",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-41261"
+  },
+  {
+   "set": "Radio group",
+   "nodeId": "1714:41973",
+   "key": "d195ddd1f9cb8b803e1fc34caed5a27224f3053f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-41973"
+  }
+ ],
+ "code": [
+  {
+   "react": "RadioGroup",
+   "import": "import {RadioGroup} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "component": "Collapsible",
+ "figmaPage": "❖ Collapsible",
+ "sets": [
+  {
+   "name": "Collapsible",
+   "description": "A collapsible element to toggle visibility of its content.",
+   "variants": 5,
+   "axes": {
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ]
+   },
+   "defaults": {
+    "Open": true,
+    "Slot": "Slot",
+    "Size": "Extra small"
+   },
+   "properties": {
+    "Open": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border",
+      "Slot: border"
+     ],
+     "uses": 10
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill",
+      "Slot: fill"
+     ],
+     "uses": 10
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 20
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 20
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 9
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 8
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 10
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 5,
+    "Slot": 5
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 187,
+    "inComponents": {
+     "Sidebar": 28,
+     "Header": 48,
+     "Navigation menu": 16
+    },
+    "pages": {
+     "❖ Sidebar": 80,
+     "❖ Header": 72,
+     "❖ Navigation menu": 24,
+     "❖ Collapsible": 11
+    },
+    "sampled": 5,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Collapsible",
+   "nodeId": "1717:41836",
+   "key": "dc430b2c93fe83f5d4b83a5aa9111849fc8eaf52",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1717-41836"
+  }
+ ],
+ "code": [
+  {
+   "react": "Collapsible",
+   "import": "import {Collapsible} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
+}

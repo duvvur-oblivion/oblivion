@@ -1,0 +1,27 @@
+# Oblivion Design System
+
+> Oblivion (ODS) is a dark-first design system: 89 components, 336 tokens, three brand themes (Green, Blue, Purple), Light and Dark, three densities, and React code for every component. These files tell an AI agent how to design and build with it without breaking it.
+
+Read in this order before designing or writing any UI with Oblivion:
+
+- [SKILL.md](https://duvvur-oblivion.github.io/oblivion/skill/SKILL.md): entry point and reading order
+- [Oblivion.md](https://duvvur-oblivion.github.io/oblivion/skill/Oblivion.md): what Oblivion is, guidelines, guardrails, composition rules, self-check, approval workflow, component catalogue
+- [OblivionTokens.md](https://duvvur-oblivion.github.io/oblivion/skill/OblivionTokens.md): every token, brand themes, density, motion, chart colours, CSS variable names
+
+## Components
+
+- [index.json](https://duvvur-oblivion.github.io/oblivion/skill/index.json): every component, its file, Figma link and React import
+- Component files: https://duvvur-oblivion.github.io/oblivion/skill/components/<name>.md (and .json)
+- [figma-map.json](https://duvvur-oblivion.github.io/oblivion/skill/figma-map.json): Figma component sets mapped to React components
+
+## Code and downloads
+
+- [Oblivion Kit](https://duvvur-oblivion.github.io/oblivion/download/Oblivion-Kit.zip): skill, tokens (CSS + JSON), 90 React components, offline docs, examples, START-HERE.md
+- [Docs site](https://duvvur-oblivion.github.io/oblivion/): live demos of every component and pattern
+
+## Rules that matter most
+
+- Use existing components only; never draw or restyle one by hand
+- No raw values: every colour, space, radius, font and duration comes from a token
+- Never hard-code a brand colour; use color/accent/* and color/action/primary/*
+- Never create a token, component or variant; if something is missing, stop and ask a human

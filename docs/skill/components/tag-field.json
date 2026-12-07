@@ -1,0 +1,1864 @@
+{
+ "component": "Tag field",
+ "figmaPage": "❖ Tag field",
+ "sets": [
+  {
+   "name": "Tag field / Outlined",
+   "description": "Tag field / Outlined (Oblivion). Properties: Size (Medium, Extra small, Small, Large, Extra large); Leading content (Icon, Avatar, False); Trailing content (Icon, False); Highlight (False, True); Intent (Default, Accent, Danger, Neutral); Show leading content; Show trailing content; Trailing content 2. Uses Oblivion tokens only. Code: <TagField />",
+   "variants": 100,
+   "axes": {
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ],
+    "Leading content": [
+     "Icon",
+     "False",
+     "Avatar"
+    ],
+    "Trailing content": [
+     "Icon",
+     "False"
+    ],
+    "Highlight": [
+     "False",
+     "True"
+    ],
+    "Intent": [
+     "Default",
+     "Accent",
+     "Danger",
+     "Neutral"
+    ]
+   },
+   "defaults": {
+    "Show leading content": true,
+    "Show trailing content": true,
+    "Trailing content 2": "Avatar / Size=2x small, Appearance=Photo, Status=None",
+    "Size": "Extra small",
+    "Leading content": "Icon",
+    "Trailing content": "Icon",
+    "Highlight": "False",
+    "Intent": "Default"
+   },
+   "properties": {
+    "Show leading content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show trailing content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Trailing content 2": {
+     "type": "INSTANCE_SWAP",
+     "default": "Avatar / Size=2x small, Appearance=Photo, Status=None"
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False",
+      "Avatar"
+     ]
+    },
+    "Trailing content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False"
+     ]
+    },
+    "Highlight": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Accent",
+      "Danger",
+      "Neutral"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "item: border",
+      "container: border"
+     ],
+     "uses": 325
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 100
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "item: fill"
+     ],
+     "uses": 300
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: text colour"
+     ],
+     "uses": 300
+    },
+    "dimension/14": {
+     "kind": "oblivion",
+     "where": [
+      "itemDelete: width",
+      "itemDelete: height"
+     ],
+     "uses": 600
+    },
+    "dimension/28": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/36": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/40": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 56
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "item: corner radius",
+      "container: corner radius"
+     ],
+     "uses": 1600
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 160
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: gap",
+      "container: gap"
+     ],
+     "uses": 320
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 80
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding top",
+      "item: padding bottom",
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 640
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 160
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding left",
+      "item: padding right",
+      "container: padding top",
+      "container: padding bottom",
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 800
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 240
+    }
+   },
+   "issues": [
+    "140 values without a token, e.g. leading: gap 10 without token (80×); trailing: gap 10 without token (60×)."
+   ],
+   "nested": {
+    "x": 300,
+    "search-normal": 100,
+    "Avatar": 40
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 240,
+    "Oblivion/Body/Medium": 60
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 7,
+    "inComponents": {},
+    "pages": {
+     "❖ Tag field": 7
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Highlight": "False",
+     "Intent": "Default",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Accent",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Danger",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Neutral",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/text/primary` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Tag field / Soft",
+   "description": "Tag field / Soft (Oblivion). Properties: Size (Medium, Extra small, Small, Large, Extra large); Leading content (Icon, Avatar, False); Trailing content (Icon, False); Highlight (False, True); Intent (Default, Accent, Danger, Neutral); Show leading content; Show trailing content. Uses Oblivion tokens only. Code: <TagField />",
+   "variants": 100,
+   "axes": {
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ],
+    "Leading content": [
+     "Icon",
+     "False",
+     "Avatar"
+    ],
+    "Trailing content": [
+     "Icon",
+     "False"
+    ],
+    "Highlight": [
+     "False",
+     "True"
+    ],
+    "Intent": [
+     "Default",
+     "Accent",
+     "Danger",
+     "Neutral"
+    ]
+   },
+   "defaults": {
+    "Show leading content": true,
+    "Show trailing content": true,
+    "Size": "Extra small",
+    "Leading content": "Icon",
+    "Trailing content": "Icon",
+    "Highlight": "False",
+    "Intent": "Default"
+   },
+   "properties": {
+    "Show leading content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show trailing content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False",
+      "Avatar"
+     ]
+    },
+    "Trailing content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False"
+     ]
+    },
+    "Highlight": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Accent",
+      "Danger",
+      "Neutral"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "item: border"
+     ],
+     "uses": 300
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "item: fill",
+      "container: fill"
+     ],
+     "uses": 400
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: text colour"
+     ],
+     "uses": 300
+    },
+    "dimension/14": {
+     "kind": "oblivion",
+     "where": [
+      "itemDelete: width",
+      "itemDelete: height"
+     ],
+     "uses": 600
+    },
+    "dimension/28": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/36": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/40": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 56
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "item: corner radius",
+      "container: corner radius"
+     ],
+     "uses": 1600
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 160
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: gap",
+      "container: gap"
+     ],
+     "uses": 320
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 80
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding top",
+      "item: padding bottom",
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 640
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 160
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding left",
+      "item: padding right",
+      "container: padding top",
+      "container: padding bottom",
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 800
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 240
+    }
+   },
+   "issues": [
+    "140 values without a token, e.g. leading: gap 10 without token (80×); trailing: gap 10 without token (60×)."
+   ],
+   "nested": {
+    "x": 300,
+    "search-normal": 100,
+    "Avatar": 40
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 240,
+    "Oblivion/Body/Medium": 60
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 0,
+    "inComponents": {},
+    "pages": {},
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Highlight": "False",
+     "Intent": "Default",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Accent",
+     "fill": "`color/surface/raised`",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Danger",
+     "fill": "`color/surface/raised`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Neutral",
+     "fill": "`color/surface/raised`",
+     "border": "`color/text/primary` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Tag field / Subtle",
+   "description": "Tag field / Subtle (Oblivion). Properties: Size (Medium, Extra small, Small, Large, Extra large); Leading content (Icon, Avatar, False); Trailing content (Icon, False); Highlight (False, True); Intent (Default, Accent, Danger, Neutral); Show leading content; Show trailing content. Uses Oblivion tokens only. Code: <TagField />",
+   "variants": 100,
+   "axes": {
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ],
+    "Leading content": [
+     "Icon",
+     "False",
+     "Avatar"
+    ],
+    "Trailing content": [
+     "Icon",
+     "False"
+    ],
+    "Highlight": [
+     "False",
+     "True"
+    ],
+    "Intent": [
+     "Default",
+     "Accent",
+     "Danger",
+     "Neutral"
+    ]
+   },
+   "defaults": {
+    "Show leading content": true,
+    "Show trailing content": true,
+    "Size": "Extra small",
+    "Leading content": "Icon",
+    "Trailing content": "Icon",
+    "Highlight": "False",
+    "Intent": "Default"
+   },
+   "properties": {
+    "Show leading content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show trailing content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False",
+      "Avatar"
+     ]
+    },
+    "Trailing content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False"
+     ]
+    },
+    "Highlight": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Accent",
+      "Danger",
+      "Neutral"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "item: border",
+      "container: border"
+     ],
+     "uses": 325
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "item: fill",
+      "container: fill"
+     ],
+     "uses": 400
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: text colour"
+     ],
+     "uses": 300
+    },
+    "dimension/14": {
+     "kind": "oblivion",
+     "where": [
+      "itemDelete: width",
+      "itemDelete: height"
+     ],
+     "uses": 600
+    },
+    "dimension/28": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/36": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/40": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 56
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "item: corner radius",
+      "container: corner radius"
+     ],
+     "uses": 1600
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 160
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: gap",
+      "container: gap"
+     ],
+     "uses": 320
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 80
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding top",
+      "item: padding bottom",
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 640
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 160
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding left",
+      "item: padding right",
+      "container: padding top",
+      "container: padding bottom",
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 800
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 240
+    }
+   },
+   "issues": [
+    "140 values without a token, e.g. leading: gap 10 without token (80×); trailing: gap 10 without token (60×)."
+   ],
+   "nested": {
+    "x": 300,
+    "search-normal": 100,
+    "Avatar": 40
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 240,
+    "Oblivion/Body/Medium": 60
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 0,
+    "inComponents": {},
+    "pages": {},
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Highlight": "False",
+     "Intent": "Default",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Accent",
+     "fill": "`color/surface/raised`",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Danger",
+     "fill": "`color/surface/raised`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Neutral",
+     "fill": "`color/surface/raised`",
+     "border": "`color/text/primary` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Tag field / Ghost",
+   "description": "Tag field / Ghost (Oblivion). Properties: Size (Medium, Extra small, Small, Large, Extra large); Leading content (Icon, Avatar, False); Trailing content (Icon, False); Highlight (False, True); Intent (Default, Accent, Danger, Neutral); Show leading content; Show trailing content. Uses Oblivion tokens only. Code: <TagField />",
+   "variants": 100,
+   "axes": {
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ],
+    "Leading content": [
+     "Icon",
+     "False",
+     "Avatar"
+    ],
+    "Trailing content": [
+     "Icon",
+     "False"
+    ],
+    "Highlight": [
+     "False",
+     "True"
+    ],
+    "Intent": [
+     "Default",
+     "Accent",
+     "Danger",
+     "Neutral"
+    ]
+   },
+   "defaults": {
+    "Show leading content": true,
+    "Show trailing content": true,
+    "Size": "Extra small",
+    "Leading content": "Icon",
+    "Trailing content": "Icon",
+    "Highlight": "False",
+    "Intent": "Default"
+   },
+   "properties": {
+    "Show leading content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show trailing content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False",
+      "Avatar"
+     ]
+    },
+    "Trailing content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False"
+     ]
+    },
+    "Highlight": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Accent",
+      "Danger",
+      "Neutral"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "item: border"
+     ],
+     "uses": 300
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "item: fill"
+     ],
+     "uses": 300
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: text colour"
+     ],
+     "uses": 300
+    },
+    "dimension/14": {
+     "kind": "oblivion",
+     "where": [
+      "itemDelete: width",
+      "itemDelete: height"
+     ],
+     "uses": 600
+    },
+    "dimension/28": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/36": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/40": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 56
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "item: corner radius",
+      "container: corner radius"
+     ],
+     "uses": 1600
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 160
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: gap",
+      "container: gap"
+     ],
+     "uses": 320
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 80
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding top",
+      "item: padding bottom",
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 640
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 160
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding left",
+      "item: padding right",
+      "container: padding top",
+      "container: padding bottom",
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 800
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 240
+    }
+   },
+   "issues": [
+    "140 values without a token, e.g. leading: gap 10 without token (80×); trailing: gap 10 without token (60×)."
+   ],
+   "nested": {
+    "x": 300,
+    "search-normal": 100,
+    "Avatar": 40
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 240,
+    "Oblivion/Body/Medium": 60
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 0,
+    "inComponents": {},
+    "pages": {},
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Highlight": "False",
+     "Intent": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Accent",
+     "fill": "—",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Danger",
+     "fill": "—",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Neutral",
+     "fill": "—",
+     "border": "`color/text/primary` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Tag field / Plain",
+   "description": "Tag field / Plain (Oblivion). Properties: Size (Medium, Extra small, Small, Large, Extra large); Leading content (Icon, Avatar, False); Trailing content (Icon, False); Highlight (False, True); Intent (Default, Accent, Danger, Neutral); Show leading content; Show trailing content. Uses Oblivion tokens only. Code: <TagField />",
+   "variants": 100,
+   "axes": {
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ],
+    "Leading content": [
+     "Icon",
+     "False",
+     "Avatar"
+    ],
+    "Trailing content": [
+     "Icon",
+     "False"
+    ],
+    "Highlight": [
+     "False",
+     "True"
+    ],
+    "Intent": [
+     "Default",
+     "Accent",
+     "Danger",
+     "Neutral"
+    ]
+   },
+   "defaults": {
+    "Show leading content": true,
+    "Show trailing content": true,
+    "Size": "Extra small",
+    "Leading content": "Icon",
+    "Trailing content": "Icon",
+    "Highlight": "False",
+    "Intent": "Default"
+   },
+   "properties": {
+    "Show leading content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show trailing content": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False",
+      "Avatar"
+     ]
+    },
+    "Trailing content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "False"
+     ]
+    },
+    "Highlight": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Accent",
+      "Danger",
+      "Neutral"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "item: border"
+     ],
+     "uses": 300
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "item: fill"
+     ],
+     "uses": 300
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 25
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: text colour"
+     ],
+     "uses": 300
+    },
+    "dimension/14": {
+     "kind": "oblivion",
+     "where": [
+      "itemDelete: width",
+      "itemDelete: height"
+     ],
+     "uses": 600
+    },
+    "dimension/28": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/36": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "dimension/40": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 56
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "item: corner radius",
+      "container: corner radius"
+     ],
+     "uses": 1600
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 160
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: gap",
+      "container: gap"
+     ],
+     "uses": 320
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 80
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 28
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding top",
+      "item: padding bottom",
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 640
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 160
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "item: padding left",
+      "item: padding right",
+      "container: padding top",
+      "container: padding bottom",
+      "leading: padding left",
+      "trailing: padding right",
+      "container: padding right",
+      "container: padding left"
+     ],
+     "uses": 800
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font family"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font size"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: font weight"
+     ],
+     "uses": 240
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "itemText: line height"
+     ],
+     "uses": 240
+    }
+   },
+   "issues": [
+    "140 values without a token, e.g. leading: gap 10 without token (80×); trailing: gap 10 without token (60×)."
+   ],
+   "nested": {
+    "x": 300,
+    "search-normal": 100,
+    "Avatar": 40
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 240,
+    "Oblivion/Body/Medium": 60
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 0,
+    "inComponents": {},
+    "pages": {},
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Highlight": "False",
+     "Intent": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Accent",
+     "fill": "—",
+     "border": "`color/accent/default` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Danger",
+     "fill": "—",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Highlight": "True",
+     "Intent": "Neutral",
+     "fill": "—",
+     "border": "`color/text/primary` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Tag field / Outlined",
+   "nodeId": "4198:90028",
+   "key": "ab9b7db39ecd614ddb99a475ed8406e1fc652b45",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4198-90028"
+  },
+  {
+   "set": "Tag field / Soft",
+   "nodeId": "4199:90118",
+   "key": "1202761bad8d6316b4e0e19be294d71d16ed7482",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-90118"
+  },
+  {
+   "set": "Tag field / Subtle",
+   "nodeId": "4199:91799",
+   "key": "5544476aae19820c42399fb36bac2ec7e3bf32d6",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-91799"
+  },
+  {
+   "set": "Tag field / Ghost",
+   "nodeId": "4199:93480",
+   "key": "c40f09d13dfe0efe3e52dfc4280599a820105a3e",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-93480"
+  },
+  {
+   "set": "Tag field / Plain",
+   "nodeId": "4199:95161",
+   "key": "bc0b288d97fcca0f3779c618b36826d971d3ff7f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4199-95161"
+  }
+ ],
+ "code": [
+  {
+   "react": "TagField",
+   "import": "import {TagField} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
+}

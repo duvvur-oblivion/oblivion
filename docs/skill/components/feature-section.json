@@ -1,0 +1,407 @@
+{
+ "component": "Feature section",
+ "figmaPage": "❖ Feature section",
+ "sets": [
+  {
+   "name": "Feature section",
+   "description": "A responsive section for your pages.",
+   "variants": 6,
+   "axes": {
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ],
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ],
+    "Reverse": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Headline": "Features",
+    "Show headline": true,
+    "Icon": "shapes / Style=Linear",
+    "Title": "Kickstart with Oblivion DS in seconds",
+    "Description": "Oblivion DS is designed to be used with Oblivion and Vue. It comes with a set of components that are fully styled and accessible out of the box.",
+    "Show features": true,
+    "Slot": "Slot",
+    "Show slot": true,
+    "Show links": true,
+    "Show icon": false,
+    "Breakpoint": "Desktop",
+    "Orientation": "Horizontal",
+    "Reverse": "False"
+   },
+   "properties": {
+    "Headline": {
+     "type": "TEXT",
+     "default": "Features"
+    },
+    "Show headline": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "shapes / Style=Linear"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Kickstart with Oblivion DS in seconds"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Oblivion DS is designed to be used with Oblivion and Vue. It comes with a set of components that are fully styled and accessible out of the box."
+    },
+    "Show features": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Show slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show links": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    },
+    "Reverse": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/text": {
+     "kind": "oblivion",
+     "where": [
+      "Features: text colour"
+     ],
+     "uses": 6
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border",
+      "Slot: border"
+     ],
+     "uses": 12
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 6
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 6
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 6
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: text colour"
+     ],
+     "uses": 6
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Oblivion DS is designed to be used with Oblivion and Vue. It comes with a set of components that are fully styled and accessible out of the box.: text colour"
+     ],
+     "uses": 6
+    },
+    "dimension/112": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 8
+    },
+    "dimension/128": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 8
+    },
+    "dimension/64": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Content: gap",
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 12
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius"
+     ],
+     "uses": 24
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 48
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Page grid: gap",
+      "Content: gap",
+      "Top: gap",
+      "Features + links: gap",
+      "Left: gap",
+      "Right: gap"
+     ],
+     "uses": 14
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Title and description: gap",
+      "Links: gap"
+     ],
+     "uses": 12
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Features: gap"
+     ],
+     "uses": 6
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Header: gap"
+     ],
+     "uses": 6
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 12
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 4
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 24
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 24
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Features: font family",
+      "Oblivion DS is designed to be used with Oblivion and Vue. It comes with a set of components that are fully styled and accessible out of the box.: font family"
+     ],
+     "uses": 12
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Features: font size",
+      "Oblivion DS is designed to be used with Oblivion and Vue. It comes with a set of components that are fully styled and accessible out of the box.: font size"
+     ],
+     "uses": 12
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Features: font weight",
+      "Oblivion DS is designed to be used with Oblivion and Vue. It comes with a set of components that are fully styled and accessible out of the box.: font weight"
+     ],
+     "uses": 12
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Features: line height",
+      "Oblivion DS is designed to be used with Oblivion and Vue. It comes with a set of components that are fully styled and accessible out of the box.: line height"
+     ],
+     "uses": 12
+    },
+    "typography/display/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: font family"
+     ],
+     "uses": 4
+    },
+    "typography/display/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: font size"
+     ],
+     "uses": 4
+    },
+    "typography/display/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: font weight"
+     ],
+     "uses": 4
+    },
+    "typography/display/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: line height"
+     ],
+     "uses": 4
+    },
+    "typography/heading/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: font family"
+     ],
+     "uses": 2
+    },
+    "typography/heading/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: font size"
+     ],
+     "uses": 2
+    },
+    "typography/heading/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/heading/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Kickstart with Oblivion DS in seconds: line height"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Page grid": 6,
+    "Button": 12,
+    "Slot": 6
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 12,
+    "Oblivion/Display/Medium": 4,
+    "Oblivion/Heading/Large": 2
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 33,
+    "inComponents": {},
+    "pages": {
+     "👋 Welcome": 7,
+     "❖ Feature section": 26
+    },
+    "sampled": 6,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Reverse": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Reverse": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Feature section",
+   "nodeId": "3644:279361",
+   "key": "d0f1f48a94c4c8398aeb102cd85b780d9ef0ebdb",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3644-279361"
+  }
+ ],
+ "code": [
+  {
+   "react": "FeatureSection",
+   "import": "import {FeatureSection} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

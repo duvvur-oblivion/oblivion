@@ -1,0 +1,274 @@
+{
+ "component": "Page header",
+ "figmaPage": "❖ Page header",
+ "sets": [
+  {
+   "name": "Page header",
+   "description": "A responsive page header with title, description and actions.",
+   "variants": 2,
+   "axes": {
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ]
+   },
+   "defaults": {
+    "Show headline": true,
+    "Headline": "Headline",
+    "Title": "PageHeader",
+    "Description": "A responsive page header with title, description and actions.",
+    "Show links": true,
+    "Breakpoint": "Desktop"
+   },
+   "properties": {
+    "Show headline": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Headline": {
+     "type": "TEXT",
+     "default": "Headline"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "PageHeader"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "A responsive page header with title, description and actions."
+    },
+    "Show links": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/text": {
+     "kind": "oblivion",
+     "where": [
+      "Headline: text colour"
+     ],
+     "uses": 2
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 2
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border"
+     ],
+     "uses": 4
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 4
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "PageHeader: text colour"
+     ],
+     "uses": 2
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "A responsive page header with title, description and actions.: text colour"
+     ],
+     "uses": 2
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 16
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Title and description: gap",
+      "Title + links: row gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 2
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Links: gap"
+     ],
+     "uses": 6
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 4
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 8
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 8
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "A responsive page header with title, description and actions.: font family"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "A responsive page header with title, description and actions.: font size"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "A responsive page header with title, description and actions.: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "A responsive page header with title, description and actions.: line height"
+     ],
+     "uses": 2
+    },
+    "typography/heading/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "PageHeader: font family"
+     ],
+     "uses": 2
+    },
+    "typography/heading/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "PageHeader: font size"
+     ],
+     "uses": 2
+    },
+    "typography/heading/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "PageHeader: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/heading/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "PageHeader: line height"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Headline: font family"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Headline: font size"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Headline: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Headline: line height"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [
+    "1 values without a token, e.g. Title + links: gap 16 without token (1×)."
+   ],
+   "nested": {
+    "Button": 4
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 2,
+    "Oblivion/Heading/Large": 2,
+    "Oblivion/Body/Large": 2
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 13,
+    "inComponents": {},
+    "pages": {
+     "❖ Page header": 13
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Page header",
+   "nodeId": "3591:577",
+   "key": "15e04479a653a48e2772e020b842f302cfa02c95",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3591-577"
+  }
+ ],
+ "code": [
+  {
+   "react": "PageHeader",
+   "import": "import {PageHeader} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

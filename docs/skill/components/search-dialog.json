@@ -1,0 +1,56 @@
+{
+ "component": "Search dialog",
+ "figmaPage": "❖ Search dialog",
+ "sets": [
+  {
+   "name": "Search dialog",
+   "description": "Search dialog (Oblivion). Uses Oblivion tokens only. Code: <SearchDialog />",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "Command palette: fill"
+     ],
+     "uses": 1
+    }
+   },
+   "issues": [
+    "1 values without a token, e.g. container: gap 10 without token (1×)."
+   ],
+   "nested": {
+    "Command palette": 1
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 1,
+    "inComponents": {},
+    "pages": {
+     "❖ Search dialog": 1
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Search dialog",
+   "nodeId": "3980:33161",
+   "key": "5028600d435979469850f8c2f7282216bd916ed2",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3980-33161"
+  }
+ ],
+ "code": [
+  {
+   "react": "SearchDialog",
+   "import": "import {SearchDialog} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
+}

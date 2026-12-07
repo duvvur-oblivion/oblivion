@@ -1,0 +1,147 @@
+{
+ "component": "Timeline",
+ "figmaPage": "❖ Timeline",
+ "sets": [
+  {
+   "name": "Timeline",
+   "description": "A component that displays a sequence of events with dates, titles, icons or avatars.",
+   "variants": 40,
+   "axes": {
+    "Orientation": [
+     "Vertical",
+     "Horizontal"
+    ],
+    "Size": [
+     "Medium",
+     "Small",
+     "Extra small",
+     "Large",
+     "Extra large"
+    ],
+    "Intent": [
+     "Accent",
+     "Secondary",
+     "Danger",
+     "Neutral"
+    ]
+   },
+   "defaults": {
+    "Orientation": "Vertical",
+    "Size": "Extra small",
+    "Intent": "Accent"
+   },
+   "properties": {
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Vertical",
+     "options": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Small",
+      "Extra small",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Accent",
+     "options": [
+      "Accent",
+      "Secondary",
+      "Danger",
+      "Neutral"
+     ]
+    }
+   },
+   "tokens": {
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Timeline item: gap"
+     ],
+     "uses": 160
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 40
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Timeline item": 160
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 16,
+    "inComponents": {},
+    "pages": {
+     "❖ Timeline": 16
+    },
+    "sampled": 40,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Timeline",
+   "nodeId": "4209:64664",
+   "key": "33ce4edf038298247c2a9289ee23af9ea5bc665f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4209-64664"
+  }
+ ],
+ "code": [
+  {
+   "react": "Timeline",
+   "import": "import {Timeline} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
+}

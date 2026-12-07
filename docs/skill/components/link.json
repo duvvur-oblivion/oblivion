@@ -1,0 +1,202 @@
+{
+ "component": "Link",
+ "figmaPage": "❖  Link",
+ "sets": [
+  {
+   "name": "Link",
+   "description": "A wrapper around with extra props.",
+   "variants": 6,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Accent"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Hover"
+    ]
+   },
+   "defaults": {
+    "Label": "Label",
+    "Intent": "Neutral",
+    "State": "Default"
+   },
+   "properties": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Hover"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 1
+    },
+    "color/accent/text": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 2
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 1
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Label: text colour"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family"
+     ],
+     "uses": 6
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size"
+     ],
+     "uses": 6
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight"
+     ],
+     "uses": 6
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height"
+     ],
+     "uses": 6
+    }
+   },
+   "issues": [],
+   "nested": {},
+   "textStyles": {
+    "Oblivion/Body/Medium": 6
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 279,
+    "inComponents": {
+     "Breadcrumb ": 216,
+     "Breadcrumb /Dark/Span/Icon/False/True": 3,
+     "Breadcrumb /Dark/Span/Icon/False/False": 3,
+     "Breadcrumb /Dark/Span/Span/False/False": 3,
+     "Breadcrumb /Dark/Span/Span/False/True": 3
+    },
+    "pages": {
+     "❖ Breadcrumb": 117,
+     "❖  Link": 6
+    },
+    "sampled": 6,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/tertiary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/tertiary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Hover",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Hover",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/accent/hover`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Link",
+   "nodeId": "1714:71399",
+   "key": "269a2a6d5f7d5e8be0a56e2db78db81b9e57e875",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-71399"
+  }
+ ],
+ "code": [
+  {
+   "react": "Link",
+   "import": "import {Link} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+  }
+ ]
+}

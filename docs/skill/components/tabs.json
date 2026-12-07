@@ -1,0 +1,294 @@
+{
+ "component": "Tabs",
+ "figmaPage": "❖ Tabs",
+ "sets": [
+  {
+   "name": "Tabs",
+   "description": "A set of tab panels that are displayed one at a time.",
+   "variants": 40,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Accent"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Appearance": [
+     "Pill",
+     "Link"
+    ],
+    "Align": [
+     "Horizontal",
+     "Vertical"
+    ]
+   },
+   "defaults": {
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "Appearance": "Pill",
+    "Align": "Horizontal"
+   },
+   "properties": {
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Pill",
+     "options": [
+      "Pill",
+      "Link"
+     ]
+    },
+    "Align": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: fill",
+      "Tab: border"
+     ],
+     "uses": 20
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: border"
+     ],
+     "uses": 20
+    },
+    "color/border/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: border"
+     ],
+     "uses": 10
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: border"
+     ],
+     "uses": 20
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: fill"
+     ],
+     "uses": 10
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 20
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 160
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: corner radius"
+     ],
+     "uses": 240
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: gap"
+     ],
+     "uses": 12
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: gap"
+     ],
+     "uses": 48
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: padding bottom",
+      "container: padding left",
+      "container: padding top",
+      "container: padding right",
+      "container: padding bottom",
+      "Tab: padding left",
+      "Tab: padding top"
+     ],
+     "uses": 244
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: padding left",
+      "Tab: padding right"
+     ],
+     "uses": 96
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Tab: padding top",
+      "Tab: padding bottom",
+      "Tab: padding left",
+      "Tab: padding right"
+     ],
+     "uses": 120
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Tab": 120
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 26,
+    "inComponents": {},
+    "pages": {
+     "👋 Welcome": 1,
+     "❖ Tabs": 24,
+     "❖ Top bar": 1
+    },
+    "sampled": 40,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "Appearance": "Pill",
+     "Align": "Horizontal",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Link",
+     "Align": "Horizontal",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Pill",
+     "Align": "Vertical",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Link",
+     "Align": "Vertical",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Pill",
+     "Align": "Horizontal",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Link",
+     "Align": "Horizontal",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Pill",
+     "Align": "Vertical",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Link",
+     "Align": "Vertical",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Tabs",
+   "nodeId": "1703:3995",
+   "key": "098bd12fb4e868c10253920abe43d6048b838033",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1703-3995"
+  }
+ ],
+ "code": [
+  {
+   "react": "Tabs",
+   "import": "import {Tabs} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
+}

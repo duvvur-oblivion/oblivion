@@ -1,0 +1,456 @@
+{
+ "component": "Calendar",
+ "figmaPage": "❖ Calendar",
+ "sets": [
+  {
+   "name": "Calendar",
+   "description": "A calendar component for selecting single dates, multiple dates or date ranges.",
+   "variants": 45,
+   "axes": {
+    "Intent": [
+     "Accent",
+     "Neutral",
+     "Secondary"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "Number of months": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "defaults": {
+    "Show month controls": true,
+    "Show year controls": true,
+    "Intent": "Accent",
+    "Size": "Extra small",
+    "Number of months": "1"
+   },
+   "properties": {
+    "Show month controls": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show year controls": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Accent",
+     "options": [
+      "Accent",
+      "Neutral",
+      "Secondary"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "Number of months": {
+     "type": "VARIANT",
+     "default": "1",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "calendar-item: fill"
+     ],
+     "uses": 16
+    },
+    "color/accent/text": {
+     "kind": "oblivion",
+     "where": [
+      "S: text colour",
+      "T: text colour",
+      "M: text colour",
+      "W: text colour",
+      "F: text colour"
+     ],
+     "uses": 210
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "S: text colour",
+      "T: text colour",
+      "M: text colour",
+      "W: text colour",
+      "F: text colour",
+      "calendar-item: fill"
+     ],
+     "uses": 226
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "S: text colour",
+      "T: text colour",
+      "M: text colour",
+      "W: text colour",
+      "F: text colour",
+      "calendar-item: fill",
+      "November 2024: text colour",
+      "November - December 2024: text colour"
+     ],
+     "uses": 271
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 720
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "calendar-item: corner radius"
+     ],
+     "uses": 12600
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 36
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Months: gap"
+     ],
+     "uses": 30
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 144
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "calendar-item: padding left",
+      "calendar-item: padding top",
+      "calendar-item: padding right",
+      "calendar-item: padding bottom",
+      "Days: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 12834
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Container: padding top"
+     ],
+     "uses": 72
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom",
+      "Container: padding top"
+     ],
+     "uses": 594
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "S: font family",
+      "T: font family",
+      "M: font family",
+      "W: font family",
+      "F: font family",
+      "November 2024: font family",
+      "November - December 2024: font family",
+      "November 2024 - January 2025: font family"
+     ],
+     "uses": 135
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "S: font size",
+      "T: font size",
+      "M: font size",
+      "W: font size",
+      "F: font size",
+      "November 2024: font size",
+      "November - December 2024: font size",
+      "November 2024 - January 2025: font size"
+     ],
+     "uses": 135
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "S: font weight",
+      "T: font weight",
+      "M: font weight",
+      "W: font weight",
+      "F: font weight",
+      "November 2024: font weight",
+      "November - December 2024: font weight",
+      "November 2024 - January 2025: font weight"
+     ],
+     "uses": 135
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "S: line height",
+      "T: line height",
+      "M: line height",
+      "W: line height",
+      "F: line height",
+      "November 2024: line height",
+      "November - December 2024: line height",
+      "November 2024 - January 2025: line height"
+     ],
+     "uses": 135
+    },
+    "typography/heading/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "S: font family",
+      "T: font family",
+      "M: font family",
+      "W: font family",
+      "F: font family",
+      "November 2024: font family",
+      "November - December 2024: font family",
+      "November 2024 - January 2025: font family"
+     ],
+     "uses": 135
+    },
+    "typography/heading/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "S: font size",
+      "T: font size",
+      "M: font size",
+      "W: font size",
+      "F: font size",
+      "November 2024: font size",
+      "November - December 2024: font size",
+      "November 2024 - January 2025: font size"
+     ],
+     "uses": 135
+    },
+    "typography/heading/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "S: font weight",
+      "T: font weight",
+      "M: font weight",
+      "W: font weight",
+      "F: font weight",
+      "November 2024: font weight",
+      "November - December 2024: font weight",
+      "November 2024 - January 2025: font weight"
+     ],
+     "uses": 135
+    },
+    "typography/heading/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "S: line height",
+      "T: line height",
+      "M: line height",
+      "W: line height",
+      "F: line height",
+      "November 2024: line height",
+      "November - December 2024: line height",
+      "November 2024 - January 2025: line height"
+     ],
+     "uses": 135
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "November 2024: font family",
+      "November - December 2024: font family",
+      "November 2024 - January 2025: font family"
+     ],
+     "uses": 9
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "November 2024: font size",
+      "November - December 2024: font size",
+      "November 2024 - January 2025: font size"
+     ],
+     "uses": 9
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "November 2024: font weight",
+      "November - December 2024: font weight",
+      "November 2024 - January 2025: font weight"
+     ],
+     "uses": 9
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "November 2024: line height",
+      "November - December 2024: line height",
+      "November 2024 - January 2025: line height"
+     ],
+     "uses": 9
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "S: font family",
+      "T: font family",
+      "M: font family",
+      "W: font family",
+      "F: font family",
+      "November 2024: font family",
+      "November - December 2024: font family",
+      "November 2024 - January 2025: font family"
+     ],
+     "uses": 396
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "S: font size",
+      "T: font size",
+      "M: font size",
+      "W: font size",
+      "F: font size",
+      "November 2024: font size",
+      "November - December 2024: font size",
+      "November 2024 - January 2025: font size"
+     ],
+     "uses": 396
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "S: font weight",
+      "T: font weight",
+      "M: font weight",
+      "W: font weight",
+      "F: font weight",
+      "November 2024: font weight",
+      "November - December 2024: font weight",
+      "November 2024 - January 2025: font weight"
+     ],
+     "uses": 396
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "S: line height",
+      "T: line height",
+      "M: line height",
+      "W: line height",
+      "F: line height",
+      "November 2024: line height",
+      "November - December 2024: line height",
+      "November 2024 - January 2025: line height"
+     ],
+     "uses": 396
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Button": 180,
+    "calendar-item": 3150
+   },
+   "textStyles": {
+    "Oblivion/Label/Medium": 396,
+    "Oblivion/Label/Large": 9,
+    "Oblivion/Body/Large": 135,
+    "Oblivion/Heading/Small": 135
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 23,
+    "inComponents": {},
+    "pages": {
+     "❖ Calendar": 23
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Calendar",
+   "nodeId": "2110:28665",
+   "key": "c86de8be1402d009a676783a20d06df9bb90c915",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=2110-28665"
+  }
+ ],
+ "code": [
+  {
+   "react": "Calendar",
+   "import": "import {Calendar} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
+}

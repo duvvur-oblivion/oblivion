@@ -1,0 +1,69 @@
+{
+ "component": "FAQ",
+ "figmaPage": "❖ FAQ",
+ "sets": [
+  {
+   "name": "FAQ",
+   "description": "A pre-styled Accordion to display in your pages.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Page accordion item: border"
+     ],
+     "uses": 6
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Page accordion item: fill"
+     ],
+     "uses": 6
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Page accordion item: padding top",
+      "Page accordion item: padding bottom"
+     ],
+     "uses": 12
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Page accordion item": 6
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 3,
+    "inComponents": {},
+    "pages": {
+     "❖ FAQ": 3
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "FAQ",
+   "nodeId": "3653:8263",
+   "key": "706f90820feaf73e1b57843400ed5f7b28426d72",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3653-8263"
+  }
+ ],
+ "code": [
+  {
+   "react": "FAQ",
+   "import": "import {FAQ} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

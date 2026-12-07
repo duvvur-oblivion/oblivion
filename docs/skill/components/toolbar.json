@@ -1,0 +1,86 @@
+{
+ "component": "Toolbar",
+ "figmaPage": "❖ Toolbar",
+ "sets": [
+  {
+   "name": "Toolbar",
+   "description": "A toolbar to display under the navbar in a dashboard.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {
+    "Left slot": "Navigation menu / Orientation=Horizontal, Highlight=False",
+    "Right slot": "Navigation menu / Orientation=Horizontal, Highlight=False",
+    "Show right slot": true
+   },
+   "properties": {
+    "Left slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Navigation menu / Orientation=Horizontal, Highlight=False"
+    },
+    "Right slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Navigation menu / Orientation=Horizontal, Highlight=False"
+    },
+    "Show right slot": {
+     "type": "BOOLEAN",
+     "default": true
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Navigation menu: gap"
+     ],
+     "uses": 2
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Navigation menu": 2
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 5,
+    "inComponents": {},
+    "pages": {
+     "❖ Toolbar": 5
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Toolbar",
+   "nodeId": "3985:299239",
+   "key": "e7c43672b23ab05c66f5ff8787e37feb665e95ff",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3985-299239"
+  }
+ ],
+ "code": [
+  {
+   "react": "Toolbar",
+   "import": "import {Toolbar} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
+}

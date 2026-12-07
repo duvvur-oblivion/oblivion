@@ -1,0 +1,382 @@
+{
+ "component": "Chat message",
+ "figmaPage": "❖ Chat message",
+ "sets": [
+  {
+   "name": "Chat message",
+   "description": "Display a chat message with icon, avatar, and actions.",
+   "variants": 20,
+   "axes": {
+    "Appearance": [
+     "Soft",
+     "Filled",
+     "Subtle",
+     "Outlined",
+     "Naked"
+    ],
+    "Compact": [
+     "False",
+     "True"
+    ],
+    "Slot": [
+     "Avatar",
+     "Icon"
+    ]
+   },
+   "defaults": {
+    "Content": "Hello! Tell me more about building AI chatbots with Oblivion DS.",
+    "Avatar": "Avatar / Size=Medium, Appearance=Photo, Status=None",
+    "Icon": "user / Style=Linear",
+    "Show actions": true,
+    "Appearance": "Soft",
+    "Compact": "False",
+    "Slot": "Avatar"
+   },
+   "properties": {
+    "Content": {
+     "type": "TEXT",
+     "default": "Hello! Tell me more about building AI chatbots with Oblivion DS."
+    },
+    "Avatar": {
+     "type": "INSTANCE_SWAP",
+     "default": "Avatar / Size=Medium, Appearance=Photo, Status=None"
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "user / Style=Linear"
+    },
+    "Show actions": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Soft",
+     "options": [
+      "Soft",
+      "Filled",
+      "Subtle",
+      "Outlined",
+      "Naked"
+     ]
+    },
+    "Compact": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    },
+    "Slot": {
+     "type": "VARIANT",
+     "default": "Avatar",
+     "options": [
+      "Avatar",
+      "Icon"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "content: border"
+     ],
+     "uses": 8
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "content: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "content: fill"
+     ],
+     "uses": 4
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "content: fill"
+     ],
+     "uses": 8
+    },
+    "color/text/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Hello! Tell me more about building AI chatbots with Oblivion DS.: text colour"
+     ],
+     "uses": 4
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Hello! Tell me more about building AI chatbots with Oblivion DS.: text colour"
+     ],
+     "uses": 16
+    },
+    "dimension/32": {
+     "kind": "oblivion",
+     "where": [
+      "user: width"
+     ],
+     "uses": 5
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "content: corner radius",
+      "Frame 3: corner radius"
+     ],
+     "uses": 84
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 80
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 40
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 20
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 10
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 10
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding bottom"
+     ],
+     "uses": 10
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom",
+      "content: padding top",
+      "content: padding bottom"
+     ],
+     "uses": 96
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "content: padding left",
+      "content: padding right"
+     ],
+     "uses": 16
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding bottom",
+      "content: padding top",
+      "content: padding bottom"
+     ],
+     "uses": 26
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "content: padding left",
+      "content: padding right"
+     ],
+     "uses": 16
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Hello! Tell me more about building AI chatbots with Oblivion DS.: font family"
+     ],
+     "uses": 20
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Hello! Tell me more about building AI chatbots with Oblivion DS.: font size"
+     ],
+     "uses": 20
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Hello! Tell me more about building AI chatbots with Oblivion DS.: font weight"
+     ],
+     "uses": 20
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Hello! Tell me more about building AI chatbots with Oblivion DS.: line height"
+     ],
+     "uses": 20
+    }
+   },
+   "issues": [
+    "60 values without a token, e.g. Frame 3: gap 2 without token (20×); content: gap 10 without token (20×); actions: gap 2 without token (20×)."
+   ],
+   "nested": {
+    "Avatar": 10,
+    "Button": 20,
+    "user": 10
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 20
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 86,
+    "inComponents": {
+     "Chat thread": 6,
+     "Assistant panel": 8
+    },
+    "pages": {
+     "❖ Chat message": 36,
+     "❖ Chat thread": 14,
+     "❖ Assistant panel": 36
+    },
+    "sampled": 20,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Appearance": "Soft",
+     "Compact": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Soft",
+     "Compact": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Compact": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/inverse`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Compact": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/inverse`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Compact": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Compact": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Compact": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Compact": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "Compact": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Naked",
+     "Compact": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Chat message",
+   "nodeId": "4171:112893",
+   "key": "ae5646b47f0d2819e93a900d45ed612ecae9eab3",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4171-112893"
+  }
+ ],
+ "code": [
+  {
+   "react": "ChatMessage",
+   "import": "import {ChatMessage} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/data.tsx"
+  }
+ ]
+}

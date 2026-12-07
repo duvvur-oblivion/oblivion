@@ -1,0 +1,176 @@
+{
+ "component": "Tooltip",
+ "figmaPage": "❖ Tooltip",
+ "sets": [
+  {
+   "name": "Tooltip",
+   "description": "A popup that reveals information when hovering over an element.",
+   "variants": 5,
+   "axes": {
+    "Arrow placement": [
+     "None",
+     "Left",
+     "Right",
+     "Bottom",
+     "Top"
+    ]
+   },
+   "defaults": {
+    "Label": "Tooltip example · ",
+    "Arrow placement": "None"
+   },
+   "properties": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Tooltip example · "
+    },
+    "Arrow placement": {
+     "type": "VARIANT",
+     "default": "None",
+     "options": [
+      "None",
+      "Left",
+      "Right",
+      "Bottom",
+      "Top"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Tooltip: border",
+      "container: border"
+     ],
+     "uses": 5
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: border"
+     ],
+     "uses": 10
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: fill",
+      "Tooltip: fill",
+      "container: fill"
+     ],
+     "uses": 15
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "Arrow: fill"
+     ],
+     "uses": 4
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Tooltip example ·: text colour"
+     ],
+     "uses": 5
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: corner radius",
+      "container: corner radius"
+     ],
+     "uses": 60
+    },
+    "radius/fine": {
+     "kind": "oblivion",
+     "where": [
+      "Arrow: corner radius"
+     ],
+     "uses": 16
+    },
+    "radius/small": {
+     "kind": "oblivion",
+     "where": [
+      "Tooltip: corner radius"
+     ],
+     "uses": 16
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: padding left",
+      "Keyboard key: padding right"
+     ],
+     "uses": 20
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Tooltip example ·: font family"
+     ],
+     "uses": 5
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Tooltip example ·: font size"
+     ],
+     "uses": 5
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Tooltip example ·: font weight"
+     ],
+     "uses": 5
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Tooltip example ·: line height"
+     ],
+     "uses": 5
+    }
+   },
+   "issues": [
+    "15 values without a token, e.g. Kbd: gap 2 without token (5×); Tooltip: padding 4 8 4 8 without token (4×); Tooltip: gap 4 without token (4×); container: padding 4 8 4 8 without token (1×); container: gap 4 without token (1×)."
+   ],
+   "nested": {
+    "Keyboard key": 10
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 5
+   },
+   "effectStyles": {
+    "Oblivion/Elevation/Raised": 5
+   },
+   "usage": {
+    "count": 8,
+    "inComponents": {},
+    "pages": {
+     "❖ Tooltip": 8
+    },
+    "sampled": 5,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Tooltip",
+   "nodeId": "1815:29303",
+   "key": "a7c5f5a2e4a20f6db658411592c955f17240553b",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1815-29303"
+  }
+ ],
+ "code": [
+  {
+   "react": "Tooltip",
+   "import": "import {Tooltip} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/feedback.tsx"
+  }
+ ]
+}

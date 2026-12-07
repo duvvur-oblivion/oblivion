@@ -1,0 +1,107 @@
+{
+ "component": "Search button",
+ "figmaPage": "❖ Search button",
+ "sets": [
+  {
+   "name": "Search button",
+   "description": "A pre-styled Button to open the ContentSearch modal.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: border",
+      "Button / Neutral: border"
+     ],
+     "uses": 3
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: fill",
+      "Button / Neutral: fill"
+     ],
+     "uses": 3
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: corner radius",
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 12
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap"
+     ],
+     "uses": 1
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Keyboard key: padding left",
+      "Keyboard key: padding right"
+     ],
+     "uses": 4
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [
+    "1 values without a token, e.g. Kbd: gap 4 without token (1×)."
+   ],
+   "nested": {
+    "Button": 1,
+    "Keyboard key": 2
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 8,
+    "inComponents": {
+     "Sidebar": 2
+    },
+    "pages": {
+     "❖ Sidebar": 8
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Search button",
+   "nodeId": "3981:35325",
+   "key": "c52c13c824e49b97aa74434f22d62c51d249929f",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3981-35325"
+  }
+ ],
+ "code": [
+  {
+   "react": "SearchButton",
+   "import": "import {SearchButton} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
+}

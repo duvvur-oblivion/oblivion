@@ -1,0 +1,2014 @@
+{
+ "component": "Select",
+ "figmaPage": "❖ Select",
+ "sets": [
+  {
+   "name": "Select / Ghost",
+   "description": "A select element to choose from a list of options.",
+   "variants": 180,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Danger",
+     "Accent"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Hover"
+    ],
+    "Leading content": [
+     "Icon",
+     "Text",
+     "Avatar",
+     "None"
+    ]
+   },
+   "defaults": {
+    "Placeholder": "Placeholder",
+    "Show placeholder": true,
+    "Completed label": "Completed",
+    "Completed": false,
+    "Leading icon": "search-normal / Style=Linear",
+    "Trailing icon": "arrow-down / Style=Linear",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "State": "Default",
+    "Leading content": "Icon"
+   },
+   "properties": {
+    "Placeholder": {
+     "type": "TEXT",
+     "default": "Placeholder"
+    },
+    "Show placeholder": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Completed label": {
+     "type": "TEXT",
+     "default": "Completed"
+    },
+    "Completed": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "search-normal / Style=Linear"
+    },
+    "Trailing icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "arrow-down / Style=Linear"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Danger",
+      "Accent"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Hover"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "Text",
+      "Avatar",
+      "None"
+     ]
+    }
+   },
+   "tokens": {
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 60
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 60
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: text colour",
+      "🇫🇷: text colour"
+     ],
+     "uses": 225
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 720
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 180
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 27
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 108
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 72
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 288
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom",
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 360
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 45
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 90
+    }
+   },
+   "issues": [],
+   "nested": {
+    "search-normal": 45,
+    "arrow-down": 180,
+    "Avatar": 45
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 90,
+    "Oblivion/Body/Medium": 90,
+    "Oblivion/Body/Large": 45
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 3,
+    "inComponents": {
+     "Select": 1
+    },
+    "pages": {
+     "❖ Select": 2
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "—",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Hover",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Hover",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Hover",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Select / Plain",
+   "description": "A select element to choose from a list of options.",
+   "variants": 120,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Danger",
+     "Accent"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "State": [
+     "Default",
+     "Disabled"
+    ],
+    "Leading content": [
+     "Icon",
+     "Text",
+     "Avatar",
+     "None"
+    ]
+   },
+   "defaults": {
+    "Placeholder": "Placeholder",
+    "Show placeholder": true,
+    "Completed label": "Completed",
+    "Completed": false,
+    "Leading icon": "search-normal / Style=Linear",
+    "Trailing icon": "arrow-down / Style=Linear",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "State": "Default",
+    "Leading content": "Icon"
+   },
+   "properties": {
+    "Placeholder": {
+     "type": "TEXT",
+     "default": "Placeholder"
+    },
+    "Show placeholder": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Completed label": {
+     "type": "TEXT",
+     "default": "Completed"
+    },
+    "Completed": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "search-normal / Style=Linear"
+    },
+    "Trailing icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "arrow-down / Style=Linear"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Danger",
+      "Accent"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "Text",
+      "Avatar",
+      "None"
+     ]
+    }
+   },
+   "tokens": {
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 40
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: text colour",
+      "🇫🇷: text colour"
+     ],
+     "uses": 150
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 480
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 120
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 18
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 72
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 48
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 192
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom",
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 240
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 30
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 30
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 30
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 30
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 60
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 60
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 60
+    }
+   },
+   "issues": [],
+   "nested": {
+    "search-normal": 30,
+    "arrow-down": 120,
+    "Avatar": 30
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 60,
+    "Oblivion/Body/Medium": 60,
+    "Oblivion/Body/Large": 30
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 1,
+    "inComponents": {
+     "Select": 1
+    },
+    "pages": {},
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "—",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    }
+   ]
+  },
+  {
+   "name": "Select / Subtle",
+   "description": "A select element to choose from a list of options.",
+   "variants": 180,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Danger",
+     "Accent"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Focused"
+    ],
+    "Leading content": [
+     "Icon",
+     "Text",
+     "Avatar",
+     "None"
+    ]
+   },
+   "defaults": {
+    "Placeholder": "Placeholder",
+    "Show placeholder": true,
+    "Completed label": "Completed",
+    "Completed": false,
+    "Leading icon": "search-normal / Style=Linear",
+    "Trailing icon": "arrow-down / Style=Linear",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "State": "Default",
+    "Leading content": "Icon"
+   },
+   "properties": {
+    "Placeholder": {
+     "type": "TEXT",
+     "default": "Placeholder"
+    },
+    "Show placeholder": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Completed label": {
+     "type": "TEXT",
+     "default": "Completed"
+    },
+    "Completed": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "search-normal / Style=Linear"
+    },
+    "Trailing icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "arrow-down / Style=Linear"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Danger",
+      "Accent"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Focused"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "Text",
+      "Avatar",
+      "None"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 20
+    },
+    "color/border/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 20
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 80
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 60
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 180
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: text colour",
+      "🇫🇷: text colour"
+     ],
+     "uses": 225
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 720
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 180
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 27
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 108
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 72
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 288
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom",
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 360
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 45
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 90
+    }
+   },
+   "issues": [],
+   "nested": {
+    "search-normal": 45,
+    "arrow-down": 180,
+    "Avatar": 45
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 90,
+    "Oblivion/Body/Medium": 90,
+    "Oblivion/Body/Large": 45
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 3,
+    "inComponents": {
+     "Select": 1
+    },
+    "pages": {
+     "❖ Select": 2
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Focused",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/inverse` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Focused",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Focused",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Select / Soft",
+   "description": "A select element to choose from a list of options.",
+   "variants": 180,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Danger",
+     "Accent"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Hover"
+    ],
+    "Leading content": [
+     "Icon",
+     "Text",
+     "Avatar",
+     "None"
+    ]
+   },
+   "defaults": {
+    "Placeholder": "Placeholder",
+    "Show placeholder": true,
+    "Completed label": "Completed",
+    "Completed": false,
+    "Leading icon": "search-normal / Style=Linear",
+    "Trailing icon": "arrow-down / Style=Linear",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "State": "Default",
+    "Leading content": "Icon"
+   },
+   "properties": {
+    "Placeholder": {
+     "type": "TEXT",
+     "default": "Placeholder"
+    },
+    "Show placeholder": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Completed label": {
+     "type": "TEXT",
+     "default": "Completed"
+    },
+    "Completed": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "search-normal / Style=Linear"
+    },
+    "Trailing icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "arrow-down / Style=Linear"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Danger",
+      "Accent"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Hover"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "Text",
+      "Avatar",
+      "None"
+     ]
+    }
+   },
+   "tokens": {
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 60
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 120
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 60
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: text colour",
+      "🇫🇷: text colour"
+     ],
+     "uses": 225
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 720
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 180
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 27
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 108
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 72
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 288
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom",
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 360
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 45
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 90
+    }
+   },
+   "issues": [],
+   "nested": {
+    "search-normal": 45,
+    "arrow-down": 180,
+    "Avatar": 45
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 90,
+    "Oblivion/Body/Medium": 90,
+    "Oblivion/Body/Large": 45
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 5,
+    "inComponents": {
+     "Select": 1
+    },
+    "pages": {
+     "❖ Select": 4
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "`color/surface/raised`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "`color/surface/raised`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Hover",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Hover",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Hover",
+     "fill": "`color/surface/sunken`",
+     "border": "—",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "name": "Select / Outlined",
+   "description": "A select element to choose from a list of options.",
+   "variants": 180,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Danger",
+     "Accent"
+    ],
+    "Size": [
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Focused"
+    ],
+    "Leading content": [
+     "Icon",
+     "Text",
+     "Avatar",
+     "None"
+    ]
+   },
+   "defaults": {
+    "Placeholder": "Placeholder",
+    "Show placeholder": true,
+    "Completed label": "Completed",
+    "Completed": false,
+    "Leading icon": "search-normal / Style=Linear",
+    "Trailing icon": "arrow-down / Style=Linear",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "State": "Default",
+    "Leading content": "Icon"
+   },
+   "properties": {
+    "Placeholder": {
+     "type": "TEXT",
+     "default": "Placeholder"
+    },
+    "Show placeholder": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Completed label": {
+     "type": "TEXT",
+     "default": "Completed"
+    },
+    "Completed": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Leading icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "search-normal / Style=Linear"
+    },
+    "Trailing icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "arrow-down / Style=Linear"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Danger",
+      "Accent"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Focused"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Icon",
+     "options": [
+      "Icon",
+      "Text",
+      "Avatar",
+      "None"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 20
+    },
+    "color/border/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 20
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 80
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 60
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 180
+    },
+    "color/text/placeholder": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: text colour",
+      "🇫🇷: text colour"
+     ],
+     "uses": 225
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 720
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 180
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 27
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Icon + Label: gap",
+      "Span + Label: gap",
+      "Avatar + Label: gap"
+     ],
+     "uses": 108
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 72
+    },
+    "space/inset/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 288
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom",
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 360
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 45
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 45
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 90
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font family",
+      "🇫🇷: font family"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font size",
+      "🇫🇷: font size"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: font weight",
+      "🇫🇷: font weight"
+     ],
+     "uses": 90
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Placeholder: line height",
+      "🇫🇷: line height"
+     ],
+     "uses": 90
+    }
+   },
+   "issues": [],
+   "nested": {
+    "search-normal": 45,
+    "arrow-down": 180,
+    "Avatar": 45
+   },
+   "textStyles": {
+    "Oblivion/Body/Small": 90,
+    "Oblivion/Body/Medium": 90,
+    "Oblivion/Body/Large": 45
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 7,
+    "inComponents": {
+     "Select": 1,
+     "Combobox / Select": 2
+    },
+    "pages": {
+     "❖ Select": 2,
+     "❖ Combobox": 4
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/feedback/danger/fill` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Focused",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/inverse` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Focused",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/feedback/danger/fill` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Focused",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/accent/default` (2px)",
+     "text": "`color/text/placeholder`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Select / Ghost",
+   "nodeId": "1706:6282",
+   "key": "c826cbf01edfd31cb2dd519410a78f851e8deb99",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-6282"
+  },
+  {
+   "set": "Select / Plain",
+   "nodeId": "1706:8053",
+   "key": "afa1930ccfd61aead0004cf444070597bc49c7b9",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-8053"
+  },
+  {
+   "set": "Select / Subtle",
+   "nodeId": "1706:4415",
+   "key": "cbc8ef47b358c53ce1834f3f0b9bfbedd7ea28fa",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-4415"
+  },
+  {
+   "set": "Select / Soft",
+   "nodeId": "1706:2548",
+   "key": "a2a9884dbb1ff65e3b0adce5f56c9e364510c54c",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-2548"
+  },
+  {
+   "set": "Select / Outlined",
+   "nodeId": "1706:681",
+   "key": "001ed9d9f85b10efcb622213fc4333dc7e760b27",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1706-681"
+  }
+ ],
+ "code": [
+  {
+   "react": "Select",
+   "import": "import {Select} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
+}

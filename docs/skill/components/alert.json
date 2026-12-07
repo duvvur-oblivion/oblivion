@@ -1,0 +1,760 @@
+{
+ "component": "Alert",
+ "figmaPage": "❖ Alert",
+ "sets": [
+  {
+   "name": "Alert",
+   "description": "A callout to draw user's attention.",
+   "variants": 224,
+   "axes": {
+    "Intent": [
+     "Accent",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger",
+     "Secondary",
+     "Neutral"
+    ],
+    "Appearance": [
+     "Filled",
+     "Outlined",
+     "Soft",
+     "Subtle"
+    ],
+    "Leading content": [
+     "Icon",
+     "Avatar"
+    ],
+    "Show description": [
+     "True",
+     "False"
+    ],
+    "Show action": [
+     "True",
+     "False"
+    ]
+   },
+   "defaults": {
+    "Show close button": true,
+    "Icon": "code / Style=Linear",
+    "Show icon": true,
+    "Title": "Heads up!",
+    "Description": "You can add components to your app using the cli.",
+    "Intent": "Neutral",
+    "Appearance": "Filled",
+    "Leading content": "Avatar",
+    "Show description": "True",
+    "Show action": "True"
+   },
+   "properties": {
+    "Show close button": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "code / Style=Linear"
+    },
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Heads up!"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "You can add components to your app using the cli."
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Accent",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger",
+      "Secondary",
+      "Neutral"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Filled",
+     "options": [
+      "Filled",
+      "Outlined",
+      "Soft",
+      "Subtle"
+     ]
+    },
+    "Leading content": {
+     "type": "VARIANT",
+     "default": "Avatar",
+     "options": [
+      "Icon",
+      "Avatar"
+     ]
+    },
+    "Show description": {
+     "type": "VARIANT",
+     "default": "True",
+     "options": [
+      "True",
+      "False"
+     ]
+    },
+    "Show action": {
+     "type": "VARIANT",
+     "default": "True",
+     "options": [
+      "True",
+      "False"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Primary: fill",
+      "container: fill"
+     ],
+     "uses": 24
+    },
+    "color/accent/hover": {
+     "kind": "oblivion",
+     "where": [
+      "You can add components to your app using the cli.: text colour"
+     ],
+     "uses": 12
+    },
+    "color/accent/subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: border",
+      "container: fill"
+     ],
+     "uses": 32
+    },
+    "color/accent/text": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: text colour"
+     ],
+     "uses": 24
+    },
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 8
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: border",
+      "container: border"
+     ],
+     "uses": 64
+    },
+    "color/feedback/danger/border": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 16
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 8
+    },
+    "color/feedback/danger/fill-subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 16
+    },
+    "color/feedback/danger/text": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: text colour",
+      "You can add components to your app using the cli.: text colour"
+     ],
+     "uses": 36
+    },
+    "color/feedback/info/border": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 16
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 8
+    },
+    "color/feedback/info/fill-subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 16
+    },
+    "color/feedback/info/text": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: text colour",
+      "You can add components to your app using the cli.: text colour"
+     ],
+     "uses": 36
+    },
+    "color/feedback/success/border": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 16
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 8
+    },
+    "color/feedback/success/fill-subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 16
+    },
+    "color/feedback/success/text": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: text colour",
+      "You can add components to your app using the cli.: text colour"
+     ],
+     "uses": 36
+    },
+    "color/feedback/warning/border": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 16
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 8
+    },
+    "color/feedback/warning/fill-subtle": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 16
+    },
+    "color/feedback/warning/text": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: text colour",
+      "You can add components to your app using the cli.: text colour"
+     ],
+     "uses": 36
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: text colour",
+      "Button / Neutral: fill",
+      "You can add components to your app using the cli.: text colour",
+      "container: fill"
+     ],
+     "uses": 148
+    },
+    "color/surface/hover": {
+     "kind": "oblivion",
+     "where": [
+      "container: border",
+      "container: fill"
+     ],
+     "uses": 32
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill",
+      "container: fill"
+     ],
+     "uses": 104
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 16
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: text colour",
+      "You can add components to your app using the cli.: text colour"
+     ],
+     "uses": 36
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: text colour",
+      "You can add components to your app using the cli.: text colour",
+      "container: fill"
+     ],
+     "uses": 44
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 896
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius",
+      "Button / Primary: corner radius"
+     ],
+     "uses": 1568
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 448
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Title and description: gap",
+      "Button / Primary: gap"
+     ],
+     "uses": 504
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Leading: gap",
+      "container: gap"
+     ],
+     "uses": 224
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Content: gap",
+      "Actions: gap",
+      "Trailing : gap",
+      "container: gap",
+      "Leading: gap"
+     ],
+     "uses": 189
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom",
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Button / Primary: padding top",
+      "Button / Primary: padding bottom"
+     ],
+     "uses": 1230
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding top",
+      "container: padding right",
+      "container: padding bottom"
+     ],
+     "uses": 896
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right",
+      "Button / Primary: padding left",
+      "Button / Primary: padding right"
+     ],
+     "uses": 338
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "You can add components to your app using the cli.: font family"
+     ],
+     "uses": 112
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "You can add components to your app using the cli.: font size"
+     ],
+     "uses": 112
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "You can add components to your app using the cli.: font weight"
+     ],
+     "uses": 112
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "You can add components to your app using the cli.: line height"
+     ],
+     "uses": 112
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: font family"
+     ],
+     "uses": 224
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: font size"
+     ],
+     "uses": 224
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: font weight"
+     ],
+     "uses": 224
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Heads up!: line height"
+     ],
+     "uses": 224
+    }
+   },
+   "issues": [],
+   "nested": {
+    "code": 112,
+    "Button": 392,
+    "Avatar": 112
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 224,
+    "Oblivion/Body/Medium": 112
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 0,
+    "inComponents": {},
+    "pages": {},
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "Appearance": "Filled",
+     "fill": "`color/accent/default`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Appearance": "Filled",
+     "fill": "`color/feedback/success/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Appearance": "Filled",
+     "fill": "`color/feedback/info/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Appearance": "Filled",
+     "fill": "`color/feedback/warning/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Filled",
+     "fill": "`color/feedback/danger/fill`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Appearance": "Filled",
+     "fill": "`color/text/secondary`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Filled",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Outlined",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/default` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Soft",
+     "fill": "`color/surface/raised`",
+     "border": "—",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "Appearance": "Subtle",
+     "fill": "`color/surface/raised`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/accent/subtle` (1px)",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/feedback/success/border` (1px)",
+     "text": "`color/feedback/success/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/feedback/info/border` (1px)",
+     "text": "`color/feedback/info/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/feedback/warning/border` (1px)",
+     "text": "`color/feedback/warning/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/feedback/danger/border` (1px)",
+     "text": "`color/feedback/danger/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Appearance": "Outlined",
+     "fill": "—",
+     "border": "`color/surface/hover` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Soft",
+     "fill": "`color/accent/subtle`",
+     "border": "—",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Appearance": "Soft",
+     "fill": "`color/feedback/success/fill-subtle`",
+     "border": "—",
+     "text": "`color/feedback/success/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Appearance": "Soft",
+     "fill": "`color/feedback/info/fill-subtle`",
+     "border": "—",
+     "text": "`color/feedback/info/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Appearance": "Soft",
+     "fill": "`color/feedback/warning/fill-subtle`",
+     "border": "—",
+     "text": "`color/feedback/warning/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Soft",
+     "fill": "`color/feedback/danger/fill-subtle`",
+     "border": "—",
+     "text": "`color/feedback/danger/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Appearance": "Soft",
+     "fill": "`color/surface/hover`",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "Appearance": "Subtle",
+     "fill": "`color/accent/subtle`",
+     "border": "`color/accent/subtle` (1px)",
+     "text": "`color/accent/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "Appearance": "Subtle",
+     "fill": "`color/feedback/success/fill-subtle`",
+     "border": "`color/feedback/success/border` (1px)",
+     "text": "`color/feedback/success/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "Appearance": "Subtle",
+     "fill": "`color/feedback/info/fill-subtle`",
+     "border": "`color/feedback/info/border` (1px)",
+     "text": "`color/feedback/info/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "Appearance": "Subtle",
+     "fill": "`color/feedback/warning/fill-subtle`",
+     "border": "`color/feedback/warning/border` (1px)",
+     "text": "`color/feedback/warning/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "Appearance": "Subtle",
+     "fill": "`color/feedback/danger/fill-subtle`",
+     "border": "`color/feedback/danger/border` (1px)",
+     "text": "`color/feedback/danger/text`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "Appearance": "Subtle",
+     "fill": "`color/surface/hover`",
+     "border": "`color/surface/hover` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Alert",
+   "nodeId": "1762:13256",
+   "key": "188e1325ecb54aeb86cb6662dd437f9c1886382e",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-13256"
+  }
+ ],
+ "code": [
+  {
+   "react": "Alert",
+   "import": "import {Alert} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/feedback.tsx"
+  }
+ ]
+}

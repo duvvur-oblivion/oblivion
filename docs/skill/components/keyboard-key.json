@@ -1,0 +1,622 @@
+{
+ "component": "Keyboard key",
+ "figmaPage": "❖ Keyboard key",
+ "sets": [
+  {
+   "name": "Keyboard key",
+   "description": "A kbd element to display a keyboard key.",
+   "variants": 135,
+   "axes": {
+    "Size": [
+     "Small",
+     "Medium",
+     "Large"
+    ],
+    "Appearance": [
+     "Outlined",
+     "Subtle",
+     "Filled"
+    ],
+    "Label": [
+     "⌘",
+     "⇧",
+     "⌃",
+     "⌥",
+     "⎇",
+     "⌦",
+     "⌫",
+     "⎋",
+     "⇪",
+     "↑",
+     "→",
+     "↓",
+     "←",
+     "↖",
+     "↘"
+    ]
+   },
+   "defaults": {
+    "Size": "Small",
+    "Appearance": "Outlined",
+    "Label": "⌘"
+   },
+   "properties": {
+    "Size": {
+     "type": "VARIANT",
+     "default": "Small",
+     "options": [
+      "Small",
+      "Medium",
+      "Large"
+     ]
+    },
+    "Appearance": {
+     "type": "VARIANT",
+     "default": "Outlined",
+     "options": [
+      "Outlined",
+      "Subtle",
+      "Filled"
+     ]
+    },
+    "Label": {
+     "type": "VARIANT",
+     "default": "⌘",
+     "options": [
+      "⌘",
+      "⇧",
+      "⌃",
+      "⌥",
+      "⎇",
+      "⌦",
+      "⌫",
+      "⎋",
+      "⇪",
+      "↑",
+      "→",
+      "↓",
+      "←",
+      "↖",
+      "↘"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "container: border"
+     ],
+     "uses": 90
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "⌘: text colour",
+      "⇧: text colour",
+      "⌃: text colour",
+      "⌥: text colour",
+      "⎇: text colour",
+      "⌦: text colour",
+      "⌫: text colour"
+     ],
+     "uses": 90
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 45
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 45
+    },
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "⌘: text colour",
+      "⇧: text colour",
+      "⌃: text colour",
+      "⌥: text colour",
+      "⎇: text colour",
+      "⌦: text colour",
+      "⌫: text colour",
+      "⎋: text colour"
+     ],
+     "uses": 45
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "⌘: text colour",
+      "⇧: text colour",
+      "⌃: text colour",
+      "⌥: text colour",
+      "⎇: text colour",
+      "⌦: text colour",
+      "⌫: text colour",
+      "⎋: text colour"
+     ],
+     "uses": 45
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 540
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 270
+    }
+   },
+   "issues": [
+    "135 values without a token, e.g. ⌘: text without a style (SF Pro Regular 10) (3×); ⇧: text without a style (SF Pro Regular 10) (3×); ⌃: text without a style (SF Pro Regular 10) (3×); ⌥: text without a style (SF Pro Regular 10) (3×); ⎇: text without a style (SF Pro Regular 10) (3×)."
+   ],
+   "nested": {},
+   "textStyles": {
+    "none:SF Pro Regular 10": 45,
+    "none:SF Pro Regular 11": 45,
+    "none:SF Pro Regular 12": 45
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 141,
+    "inComponents": {
+     "Dropdown menu item": 72,
+     "Page aside": 2,
+     "Tooltip": 10,
+     "Docs search button": 2,
+     "Sidebar": 2,
+     "Search button": 2
+    },
+    "pages": {
+     "FOUNDATIONS": 72,
+     "❖ Sidebar": 12,
+     "❖ Tooltip": 26,
+     "❖ Page aside": 14,
+     "❖ Dropdown menu": 12,
+     "❖ Keyboard key": 1,
+     "❖ Docs search button": 2,
+     "❖ Search button": 2
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Appearance": "Outlined",
+     "Label": "⌘",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⌘",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⌘",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "⇧",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⇧",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⇧",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "⌃",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⌃",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⌃",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "⌥",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⌥",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⌥",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "⎇",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⎇",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⎇",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "⌦",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⌦",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⌦",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "⌫",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⌫",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⌫",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "⎋",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⎋",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⎋",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "⇪",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "⇪",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "⇪",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "↑",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "↑",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "↑",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "→",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "→",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "→",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "↓",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "↓",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "↓",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "←",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "←",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "←",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "↖",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "↖",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "↖",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Outlined",
+     "Label": "↘",
+     "fill": "`color/surface/canvas`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/primary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Subtle",
+     "Label": "↘",
+     "fill": "`color/surface/sunken`",
+     "border": "`color/border/strong` (1px)",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Appearance": "Filled",
+     "Label": "↘",
+     "fill": "`color/surface/inverse`",
+     "border": "—",
+     "text": "`color/surface/canvas`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Keyboard key",
+   "nodeId": "1714:71849",
+   "key": "1aca1973221951b60d6961b4fe7798ce06306686",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-71849"
+  }
+ ],
+ "code": [
+  {
+   "react": "KeyboardKey",
+   "import": "import {KeyboardKey} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/actions.tsx"
+  }
+ ]
+}

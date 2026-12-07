@@ -1,0 +1,68 @@
+{
+ "component": "Pricing table",
+ "figmaPage": "❖ Pricing table",
+ "sets": [
+  {
+   "name": "Pricing table",
+   "description": "Pricing table (Oblivion). Uses Oblivion tokens only. Code: <PricingTable />",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing table column: border"
+     ],
+     "uses": 1
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing table column: fill"
+     ],
+     "uses": 1
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Pricing table column: corner radius"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Pricing table column": 4
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 3,
+    "inComponents": {},
+    "pages": {
+     "❖ Pricing table": 3
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Pricing table",
+   "nodeId": "4090:14727",
+   "key": "2a8799c13b3cc858b1dffe80646f299ffbf2fa2a",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4090-14727"
+  }
+ ],
+ "code": [
+  {
+   "react": "PricingTable",
+   "import": "import {PricingTable} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "component": "Dialog",
+ "figmaPage": "❖ Dialog",
+ "sets": [
+  {
+   "name": "Dialog",
+   "description": "A dialog window that can be used to display a message or request user input.",
+   "variants": 2,
+   "axes": {
+    "Show background": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Header slot": "Slot",
+    "Body slot": "Slot",
+    "Footer slot": "Slot",
+    "Show header": true,
+    "Show body": true,
+    "Show footer": true,
+    "Show background": "False"
+   },
+   "properties": {
+    "Header slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Body slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Footer slot": {
+     "type": "INSTANCE_SWAP",
+     "default": "Slot"
+    },
+    "Show header": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show body": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show footer": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show background": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: border",
+      "Modal: border"
+     ],
+     "uses": 2
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: border"
+     ],
+     "uses": 6
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill",
+      "Modal: fill"
+     ],
+     "uses": 2
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 1
+    },
+    "color/surface/sunken": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: fill"
+     ],
+     "uses": 6
+    },
+    "radius/container": {
+     "kind": "oblivion",
+     "where": [
+      "Slot: corner radius",
+      "Modal: corner radius"
+     ],
+     "uses": 28
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 4
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap",
+      "Modal: gap"
+     ],
+     "uses": 2
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding top",
+      "container: padding right",
+      "container: padding bottom",
+      "Modal: padding left",
+      "Modal: padding top",
+      "Modal: padding right",
+      "Modal: padding bottom"
+     ],
+     "uses": 8
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Slot": 6
+   },
+   "textStyles": {},
+   "effectStyles": {
+    "Oblivion/Elevation/Floating": 2
+   },
+   "usage": {
+    "count": 11,
+    "inComponents": {
+     "Header": 2
+    },
+    "pages": {
+     "❖ Dialog": 8,
+     "❖ Header": 3
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Dialog",
+   "nodeId": "1714:71268",
+   "key": "6d54d419396c857a37bea85a6091d76c343ef76c",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1714-71268"
+  }
+ ],
+ "code": [
+  {
+   "react": "Dialog",
+   "import": "import {Dialog} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/overlays.tsx"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "component": "Footer",
+ "figmaPage": "❖ Footer",
+ "sets": [
+  {
+   "name": "Footer",
+   "description": "A responsive footer component.",
+   "variants": 2,
+   "axes": {
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ]
+   },
+   "defaults": {
+    "Show left slot": true,
+    "Show right slot": true,
+    "Default": true,
+    "Show top": true,
+    "Show bottom": true,
+    "Breakpoint": "Desktop"
+   },
+   "properties": {
+    "Show left slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show right slot": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Default": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show top": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show bottom": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    }
+   },
+   "tokens": {
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Copyright © 2025: text colour"
+     ],
+     "uses": 2
+    },
+    "dimension/112": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 2
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 24
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: gap",
+      "Navigation menu: gap",
+      "RightSlot: gap"
+     ],
+     "uses": 10
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding right",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 24
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Copyright © 2025: font family"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Copyright © 2025: font size"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Copyright © 2025: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Copyright © 2025: line height"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Navigation menu": 2,
+    "Button": 6
+   },
+   "textStyles": {
+    "Oblivion/Body/Medium": 2
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 14,
+    "inComponents": {},
+    "pages": {
+     "👋 Welcome": 1,
+     "❖ Footer": 13
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Footer",
+   "nodeId": "3620:25846",
+   "key": "90589390a23627514aec4865ab1b71f02a75664d",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3620-25846"
+  }
+ ],
+ "code": [
+  {
+   "react": "Footer",
+   "import": "import {Footer} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

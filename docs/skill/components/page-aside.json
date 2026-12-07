@@ -1,0 +1,98 @@
+{
+ "component": "Page aside",
+ "figmaPage": "❖ Page aside",
+ "sets": [
+  {
+   "name": "Page aside",
+   "description": "A sticky aside to display your page navigation.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Top: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "Divider: gap"
+     ],
+     "uses": 1
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Top: padding right",
+      "Divider: padding top",
+      "Divider: padding right",
+      "Divider: padding bottom"
+     ],
+     "uses": 4
+    },
+    "space/inset/large": {
+     "kind": "oblivion",
+     "where": [
+      "Top: padding left",
+      "Divider: padding left"
+     ],
+     "uses": 2
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Docs navigation: padding left",
+      "Docs navigation: padding right"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Docs search button": 1,
+    "Page anchors": 1,
+    "Divider": 1,
+    "Docs navigation": 1
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 6,
+    "inComponents": {},
+    "pages": {
+     "❖ Page aside": 6
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Page aside",
+   "nodeId": "3682:47688",
+   "key": "2f7d80e51c11a1535b8a9f1915c023233eff5062",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3682-47688"
+  }
+ ],
+ "code": [
+  {
+   "react": "PageAside",
+   "import": "import {PageAside} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

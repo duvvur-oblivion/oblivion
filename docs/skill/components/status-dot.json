@@ -1,0 +1,274 @@
+{
+ "component": "Status dot",
+ "figmaPage": "❖ Status dot",
+ "sets": [
+  {
+   "name": "Status dot",
+   "description": "An indicator of a numeric value or a state.",
+   "variants": 108,
+   "axes": {
+    "Intent": [
+     "Accent",
+     "Secondary",
+     "Success",
+     "Info",
+     "Warning",
+     "Danger"
+    ],
+    "Size": [
+     "3x small",
+     "2x small",
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large",
+     "2x large",
+     "3x large"
+    ],
+    "Show label": [
+     "False",
+     "True"
+    ]
+   },
+   "defaults": {
+    "Label": "Label",
+    "Intent": "Accent",
+    "Size": "3x small",
+    "Show label": "False"
+   },
+   "properties": {
+    "Label": {
+     "type": "TEXT",
+     "default": "Label"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Accent",
+     "options": [
+      "Accent",
+      "Secondary",
+      "Success",
+      "Info",
+      "Warning",
+      "Danger"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "3x small",
+     "options": [
+      "3x small",
+      "2x small",
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large",
+      "2x large",
+      "3x large"
+     ]
+    },
+    "Show label": {
+     "type": "VARIANT",
+     "default": "False",
+     "options": [
+      "False",
+      "True"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 18
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 18
+    },
+    "color/feedback/info/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 18
+    },
+    "color/feedback/success/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 18
+    },
+    "color/feedback/warning/fill": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 18
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "container: border",
+      "Label: text colour"
+     ],
+     "uses": 162
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "container: fill"
+     ],
+     "uses": 18
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "container: corner radius"
+     ],
+     "uses": 432
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family"
+     ],
+     "uses": 18
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font size"
+     ],
+     "uses": 18
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font weight"
+     ],
+     "uses": 18
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Label: line height"
+     ],
+     "uses": 18
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Label: font family"
+     ],
+     "uses": 30
+    }
+   },
+   "issues": [
+    "90 values without a token, e.g. container: padding 0 1 0 1 without token (54×); Label: text without a style (Inter Regular 4) (6×); Label: text without a style (Inter Regular 5) (6×); Label: text without a style (Inter Regular 6) (6×); Label: text without a style (Inter Regular 7) (6×)."
+   ],
+   "nested": {},
+   "textStyles": {
+    "none:Inter Regular 4": 6,
+    "none:Inter Regular 5": 6,
+    "none:Inter Regular 6": 6,
+    "none:Inter Regular 7": 6,
+    "none:Inter Regular 8": 6,
+    "none:Inter Regular 9": 6,
+    "Oblivion/Body/Small": 18
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 260,
+    "inComponents": {
+     "calendar-item": 120,
+     "Avatar": 96,
+     "Calendar": 30,
+     "Identity": 8
+    },
+    "pages": {
+     "FOUNDATIONS": 120,
+     "❖ Avatar": 52,
+     "❖ Calendar": 32,
+     "❖ Identity": 8
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Accent",
+     "fill": "`color/accent/default`",
+     "border": "`color/surface/canvas` (1px)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Secondary",
+     "fill": "`color/text/secondary`",
+     "border": "`color/surface/canvas` (1px)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Success",
+     "fill": "`color/feedback/success/fill`",
+     "border": "`color/surface/canvas` (1px)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Info",
+     "fill": "`color/feedback/info/fill`",
+     "border": "`color/surface/canvas` (1px)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Warning",
+     "fill": "`color/feedback/warning/fill`",
+     "border": "`color/surface/canvas` (1px)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "fill": "`color/feedback/danger/fill`",
+     "border": "`color/surface/canvas` (1px)",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Status dot",
+   "nodeId": "1702:31068",
+   "key": "78560983d87fea0972bce8a9c341b3601804a008",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1702-31068"
+  }
+ ],
+ "code": [
+  {
+   "react": "StatusDot",
+   "import": "import {StatusDot} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "component": "Checkbox",
+ "figmaPage": "❖ Checkbox",
+ "sets": [
+  {
+   "name": "Checkbox",
+   "description": "An input element to toggle between checked and unchecked states.",
+   "variants": 60,
+   "axes": {
+    "Intent": [
+     "Neutral",
+     "Accent",
+     "Danger"
+    ],
+    "Size": [
+     "Medium",
+     "Large",
+     "Extra large",
+     "Small",
+     "Extra small"
+    ],
+    "State": [
+     "Default",
+     "Disabled",
+     "Checked",
+     "Focused"
+    ]
+   },
+   "defaults": {
+    "Required": true,
+    "Show description": true,
+    "Description": "This is a description",
+    "Label": "Check me",
+    "Icon": "check / Style=Linear",
+    "Intent": "Neutral",
+    "Size": "Extra small",
+    "State": "Default"
+   },
+   "properties": {
+    "Required": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "This is a description"
+    },
+    "Label": {
+     "type": "TEXT",
+     "default": "Check me"
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "check / Style=Linear"
+    },
+    "Intent": {
+     "type": "VARIANT",
+     "default": "Neutral",
+     "options": [
+      "Neutral",
+      "Accent",
+      "Danger"
+     ]
+    },
+    "Size": {
+     "type": "VARIANT",
+     "default": "Extra small",
+     "options": [
+      "Medium",
+      "Large",
+      "Extra large",
+      "Small",
+      "Extra small"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Disabled",
+      "Checked",
+      "Focused"
+     ]
+    }
+   },
+   "tokens": {
+    "color/accent/default": {
+     "kind": "oblivion",
+     "where": [
+      "Checkbox: fill",
+      "Checkbox: border"
+     ],
+     "uses": 15
+    },
+    "color/border/strong": {
+     "kind": "oblivion",
+     "where": [
+      "Checkbox: border"
+     ],
+     "uses": 30
+    },
+    "color/feedback/danger/fill": {
+     "kind": "oblivion",
+     "where": [
+      "Checkbox: fill"
+     ],
+     "uses": 10
+    },
+    "color/feedback/danger/text": {
+     "kind": "oblivion",
+     "where": [
+      "*: text colour"
+     ],
+     "uses": 60
+    },
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Checkbox: fill"
+     ],
+     "uses": 30
+    },
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Checkbox: fill"
+     ],
+     "uses": 10
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: text colour"
+     ],
+     "uses": 60
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: text colour"
+     ],
+     "uses": 60
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Checkbox: corner radius"
+     ],
+     "uses": 240
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 60
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font family",
+      "*: font family",
+      "This is a description: font family"
+     ],
+     "uses": 36
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font size",
+      "*: font size",
+      "This is a description: font size"
+     ],
+     "uses": 36
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font weight",
+      "*: font weight",
+      "This is a description: font weight"
+     ],
+     "uses": 36
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: line height",
+      "*: line height",
+      "This is a description: line height"
+     ],
+     "uses": 36
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font family"
+     ],
+     "uses": 12
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font size"
+     ],
+     "uses": 12
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font weight"
+     ],
+     "uses": 12
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: line height"
+     ],
+     "uses": 12
+    },
+    "typography/body/small/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font family"
+     ],
+     "uses": 36
+    },
+    "typography/body/small/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font size"
+     ],
+     "uses": 36
+    },
+    "typography/body/small/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: font weight"
+     ],
+     "uses": 36
+    },
+    "typography/body/small/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "This is a description: line height"
+     ],
+     "uses": 36
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font family",
+      "*: font family"
+     ],
+     "uses": 48
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font size",
+      "*: font size"
+     ],
+     "uses": 48
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font weight",
+      "*: font weight"
+     ],
+     "uses": 48
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: line height",
+      "*: line height"
+     ],
+     "uses": 48
+    },
+    "typography/label/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font family",
+      "*: font family"
+     ],
+     "uses": 48
+    },
+    "typography/label/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font size",
+      "*: font size"
+     ],
+     "uses": 48
+    },
+    "typography/label/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: font weight",
+      "*: font weight"
+     ],
+     "uses": 48
+    },
+    "typography/label/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Check me: line height",
+      "*: line height"
+     ],
+     "uses": 48
+    }
+   },
+   "issues": [],
+   "nested": {
+    "check": 30
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 48,
+    "Oblivion/Body/Small": 36,
+    "Oblivion/Body/Medium": 12,
+    "Oblivion/Body/Large": 36,
+    "Oblivion/Label/Medium": 48
+   },
+   "effectStyles": {
+    "Oblivion/Focus/Neutral": 5,
+    "Oblivion/Focus/Primary": 5,
+    "Oblivion/Focus/Error": 5
+   },
+   "usage": {
+    "count": 145,
+    "inComponents": {
+     "Table": 16,
+     "Table body item": 1,
+     "Sign-in form": 1,
+     "Table head item": 1
+    },
+    "pages": {
+     "👋 Welcome": 7,
+     "❖ Table": 100,
+     "❖ Checkbox": 20,
+     "❖ Sign-in form": 16,
+     "FOUNDATIONS": 2
+    },
+    "sampled": 40,
+    "allVariantsSampled": false
+   },
+   "looks": [
+    {
+     "Intent": "Neutral",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Default",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Accent",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Danger",
+     "State": "Disabled",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 0.75
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Checked",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Checked",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Checked",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Neutral",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Accent",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Intent": "Danger",
+     "State": "Focused",
+     "fill": "—",
+     "border": "—",
+     "text": "`color/text/secondary`",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Checkbox",
+   "nodeId": "1762:41526",
+   "key": "0ea23c6485f32afff18414d7cb5d6991f3194685",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1762-41526"
+  }
+ ],
+ "code": [
+  {
+   "react": "Checkbox",
+   "import": "import {Checkbox} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/forms.tsx"
+  }
+ ]
+}

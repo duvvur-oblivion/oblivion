@@ -1,0 +1,106 @@
+{
+ "component": "Avatar group",
+ "figmaPage": "❖ Avatar group",
+ "sets": [
+  {
+   "name": "Avatar group",
+   "description": "Avatar group: overlapping avatars of one size. Change a face by selecting that avatar and picking a Portrait. Code: <AvatarGroup size=\"medium\" max={4} />",
+   "variants": 9,
+   "axes": {
+    "Size": [
+     "3x small",
+     "2x small",
+     "Extra small",
+     "Small",
+     "Medium",
+     "Large",
+     "Extra large",
+     "2x large",
+     "3x large"
+    ]
+   },
+   "defaults": {
+    "Size": "3x small"
+   },
+   "properties": {
+    "Size": {
+     "type": "VARIANT",
+     "default": "3x small",
+     "options": [
+      "3x small",
+      "2x small",
+      "Extra small",
+      "Small",
+      "Medium",
+      "Large",
+      "Extra large",
+      "2x large",
+      "3x large"
+     ]
+    }
+   },
+   "tokens": {
+    "color/surface/canvas": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: border"
+     ],
+     "uses": 27
+    },
+    "color/surface/raised": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: fill"
+     ],
+     "uses": 9
+    },
+    "radius/pill": {
+     "kind": "oblivion",
+     "where": [
+      "Avatar: corner radius"
+     ],
+     "uses": 108
+    }
+   },
+   "issues": [
+    "9 values without a token, e.g. Avatar: image fill (9×)."
+   ],
+   "nested": {
+    "Avatar": 27
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 134,
+    "inComponents": {
+     "Blog post": 20,
+     "Blog posts": 24
+    },
+    "pages": {
+     "❖ Avatar group": 12,
+     "❖ Blog post": 47,
+     "❖ Blog posts": 70,
+     "❖ Page card": 5
+    },
+    "sampled": 9,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Avatar group",
+   "nodeId": "1701:57125",
+   "key": "2b0d32afbaea460b62f4104760d61ceb5915c0c7",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=1701-57125"
+  }
+ ],
+ "code": [
+  {
+   "react": "AvatarGroup",
+   "import": "import {AvatarGroup} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/display.tsx"
+  }
+ ]
+}

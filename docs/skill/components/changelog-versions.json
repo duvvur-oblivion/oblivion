@@ -1,0 +1,102 @@
+{
+ "component": "Changelog versions",
+ "figmaPage": "❖ Changelog versions",
+ "sets": [
+  {
+   "name": "Changelog versions",
+   "description": "Display a list of changelog versions in a timeline.",
+   "variants": 2,
+   "axes": {
+    "Indicator": [
+     "True",
+     "False"
+    ]
+   },
+   "defaults": {
+    "Indicator": "True"
+   },
+   "properties": {
+    "Indicator": {
+     "type": "VARIANT",
+     "default": "True",
+     "options": [
+      "True",
+      "False"
+     ]
+    }
+   },
+   "tokens": {
+    "color/border/default": {
+     "kind": "oblivion",
+     "where": [
+      "Line 1: border"
+     ],
+     "uses": 1
+    },
+    "dimension/64": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 2
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "Changelog version: gap"
+     ],
+     "uses": 3
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Changelog version": 6
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 1,
+    "inComponents": {},
+    "pages": {
+     "❖ Changelog versions": 1
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   },
+   "looks": [
+    {
+     "Indicator": "True",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    },
+    {
+     "Indicator": "False",
+     "fill": "—",
+     "border": "—",
+     "text": "—",
+     "effect": "—",
+     "opacity": 1
+    }
+   ]
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Changelog versions",
+   "nodeId": "4201:101939",
+   "key": "3ac6c16f11d82f677140066e4793571855e0aebc",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=4201-101939"
+  }
+ ],
+ "code": [
+  {
+   "react": "ChangelogVersions",
+   "import": "import {ChangelogVersions} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

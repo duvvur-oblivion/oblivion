@@ -1,0 +1,198 @@
+{
+ "component": "Page feature",
+ "figmaPage": "❖ Page feature",
+ "sets": [
+  {
+   "name": "Page feature",
+   "description": "A component to showcase key features of your application.",
+   "variants": 2,
+   "axes": {
+    "Orientation": [
+     "Horizontal",
+     "Vertical"
+    ]
+   },
+   "defaults": {
+    "Show icon": true,
+    "Icon": "shapes / Style=Linear",
+    "Title": "Title",
+    "Description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec",
+    "Show description": true,
+    "Orientation": "Horizontal"
+   },
+   "properties": {
+    "Show icon": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Icon": {
+     "type": "INSTANCE_SWAP",
+     "default": "shapes / Style=Linear"
+    },
+    "Title": {
+     "type": "TEXT",
+     "default": "Title"
+    },
+    "Description": {
+     "type": "TEXT",
+     "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec"
+    },
+    "Show description": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Orientation": {
+     "type": "VARIANT",
+     "default": "Horizontal",
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ]
+    }
+   },
+   "tokens": {
+    "color/text/primary": {
+     "kind": "oblivion",
+     "where": [
+      "Title: text colour"
+     ],
+     "uses": 2
+    },
+    "color/text/tertiary": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec: text colour"
+     ],
+     "uses": 2
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Title and description: gap"
+     ],
+     "uses": 2
+    },
+    "space/gap/medium": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 1
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "LeadingIcon: padding left",
+      "LeadingIcon: padding top",
+      "LeadingIcon: padding right",
+      "LeadingIcon: padding bottom"
+     ],
+     "uses": 4
+    },
+    "typography/body/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font family"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font size"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/body/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Title: line height"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec: font family"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec: font size"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec: font weight"
+     ],
+     "uses": 2
+    },
+    "typography/body/medium/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec: line height"
+     ],
+     "uses": 2
+    }
+   },
+   "issues": [],
+   "nested": {
+    "shapes": 2
+   },
+   "textStyles": {
+    "Oblivion/Body/Large": 2,
+    "Oblivion/Body/Medium": 2
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 170,
+    "inComponents": {
+     "Feature section": 30,
+     "Page grid": 20
+    },
+    "pages": {
+     "❖ Feature section": 114,
+     "👋 Welcome": 18,
+     "❖ Page grid": 26,
+     "❖ Page feature": 12
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Page feature",
+   "nodeId": "3682:80068",
+   "key": "9aae77a53f0011702de81b26f77002080999694e",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3682-80068"
+  }
+ ],
+ "code": [
+  {
+   "react": "PageFeature",
+   "import": "import {PageFeature} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

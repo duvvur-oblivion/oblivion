@@ -1,0 +1,237 @@
+{
+ "component": "Footer columns",
+ "figmaPage": "❖ Footer columns",
+ "sets": [
+  {
+   "name": "Footer columns",
+   "description": "A list of links as columns to display in your Footer.",
+   "variants": 2,
+   "axes": {
+    "Breakpoint": [
+     "Desktop",
+     "Mobile"
+    ]
+   },
+   "defaults": {
+    "Show newsletter": true,
+    "Show column4": false,
+    "Show column3": true,
+    "Title section1": "Title",
+    "Title section2": "Title",
+    "Title section3": "Title",
+    "Title section4": "Title",
+    "Breakpoint": "Desktop"
+   },
+   "properties": {
+    "Show newsletter": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Show column4": {
+     "type": "BOOLEAN",
+     "default": false
+    },
+    "Show column3": {
+     "type": "BOOLEAN",
+     "default": true
+    },
+    "Title section1": {
+     "type": "TEXT",
+     "default": "Title"
+    },
+    "Title section2": {
+     "type": "TEXT",
+     "default": "Title"
+    },
+    "Title section3": {
+     "type": "TEXT",
+     "default": "Title"
+    },
+    "Title section4": {
+     "type": "TEXT",
+     "default": "Title"
+    },
+    "Breakpoint": {
+     "type": "VARIANT",
+     "default": "Desktop",
+     "options": [
+      "Desktop",
+      "Mobile"
+     ]
+    }
+   },
+   "tokens": {
+    "color/surface/inverse": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: fill"
+     ],
+     "uses": 2
+    },
+    "color/text/secondary": {
+     "kind": "oblivion",
+     "where": [
+      "Title: text colour"
+     ],
+     "uses": 8
+    },
+    "dimension/112": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 2
+    },
+    "radius/control": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: corner radius"
+     ],
+     "uses": 8
+    },
+    "space/gap/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: gap"
+     ],
+     "uses": 2
+    },
+    "space/gap/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "Column 1: gap",
+      "Column 2: gap",
+      "Column 3: gap"
+     ],
+     "uses": 6
+    },
+    "space/gap/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Form field: gap",
+      "Button / Neutral: gap"
+     ],
+     "uses": 4
+    },
+    "space/gap/large": {
+     "kind": "oblivion",
+     "where": [
+      "Links: gap"
+     ],
+     "uses": 8
+    },
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Footer columns link: gap"
+     ],
+     "uses": 48
+    },
+    "space/inset/2x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/3x-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding top",
+      "container: padding bottom"
+     ],
+     "uses": 2
+    },
+    "space/inset/extra-large": {
+     "kind": "oblivion",
+     "where": [
+      "container: padding left",
+      "container: padding right"
+     ],
+     "uses": 2
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding top",
+      "Button / Neutral: padding bottom"
+     ],
+     "uses": 4
+    },
+    "space/inset/small": {
+     "kind": "oblivion",
+     "where": [
+      "Button / Neutral: padding left",
+      "Button / Neutral: padding right"
+     ],
+     "uses": 4
+    },
+    "typography/label/large/font-family": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font family"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/font-size": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font size"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/font-weight": {
+     "kind": "oblivion",
+     "where": [
+      "Title: font weight"
+     ],
+     "uses": 8
+    },
+    "typography/label/large/line-height": {
+     "kind": "oblivion",
+     "where": [
+      "Title: line height"
+     ],
+     "uses": 8
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Footer columns link": 48,
+    "Form field": 2,
+    "Button": 2
+   },
+   "textStyles": {
+    "Oblivion/Label/Large": 8
+   },
+   "effectStyles": {},
+   "usage": {
+    "count": 14,
+    "inComponents": {},
+    "pages": {
+     "❖ Footer columns": 14
+    },
+    "sampled": 2,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Footer columns",
+   "nodeId": "3762:22980",
+   "key": "f12acf68f593dffab5170a9c3f64c981efe20d18",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3762-22980"
+  }
+ ],
+ "code": [
+  {
+   "react": "FooterColumns",
+   "import": "import {FooterColumns} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/pages.tsx"
+  }
+ ]
+}

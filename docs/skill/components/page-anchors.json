@@ -1,0 +1,65 @@
+{
+ "component": "Page anchors",
+ "figmaPage": "❖ Page anchors",
+ "sets": [
+  {
+   "name": "Page anchors",
+   "description": "A list of anchors to be displayed in the page.",
+   "variants": 1,
+   "axes": {},
+   "defaults": {},
+   "properties": {},
+   "tokens": {
+    "space/gap/small": {
+     "kind": "oblivion",
+     "where": [
+      "Page anchors item: gap"
+     ],
+     "uses": 8
+    },
+    "space/inset/extra-small": {
+     "kind": "oblivion",
+     "where": [
+      "Page anchors item: padding top",
+      "Page anchors item: padding bottom"
+     ],
+     "uses": 16
+    }
+   },
+   "issues": [],
+   "nested": {
+    "Page anchors item": 8
+   },
+   "textStyles": {},
+   "effectStyles": {},
+   "usage": {
+    "count": 11,
+    "inComponents": {
+     "Page aside": 1
+    },
+    "pages": {
+     "❖ Page anchors": 4,
+     "❖ Page aside": 7
+    },
+    "sampled": 1,
+    "allVariantsSampled": true
+   }
+  }
+ ],
+ "status": "generated from read-only Figma export 2026-11-27 (plugin v24)",
+ "figma": [
+  {
+   "set": "Page anchors",
+   "nodeId": "3628:12180",
+   "key": "46d0bcf868106352ce7a85649bfa4c2dcd7458e4",
+   "url": "https://www.figma.com/design/5j9wNybiUzBshJdO0mO4E0/Oblivion-Design-System-V1?node-id=3628-12180"
+  }
+ ],
+ "code": [
+  {
+   "react": "PageAnchors",
+   "import": "import {PageAnchors} from '@oblivion/react';",
+   "source": "https://github.com/duvvur-oblivion/oblivion/blob/main/packages/react/src/components/navigation.tsx"
+  }
+ ]
+}
