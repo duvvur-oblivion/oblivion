@@ -1,20 +1,21 @@
 ---
 title: Oblivion tokens
-source: read-only export of "Oblivion Design System V1" (27 Nov 2026). Every name, value and description below is copied from the Figma Variables panel.
+source: read-only export of "Oblivion Design System V1" (27 Nov 2026), plus the v29 additions approved and applied on 30 Nov 2026. Every name, value and description below is copied from the Figma Variables panel.
 read_after: Oblivion.md
 ---
 
 # Oblivion tokens
 
-Tokens are named design decisions. **Only the four Oblivion collections are tokens.** Everything else in the Variables panel is legacy (see the end of this file) and must never be used.
+Tokens are named design decisions. **Only the five Oblivion collections are tokens** (336 tokens). Everything else in the Variables panel is legacy (see the end of this file) and must never be used.
 
 ## How the layers work
 
 | Layer | Collection | Modes | What it holds | Bind directly? |
 |---|---|---|---|---|
 | 1 | `Oblivion 1 · Primitives` | one | Raw values: colours named by lightness (`palette/green/53` = 53% lightness), dimensions, font sizes, weights, durations. Hidden from publishing. | **Never.** Primitives only feed layers 2–4. |
+| 1b | `Oblivion 1b · Brand` | Green, Blue, Purple | The brand accent family for each theme: `brand/accent/{dark,light}/{base,hover,strong,subtle}` and `brand/font/{display,body}`. | **Never.** Theme tokens point to it; switch the mode instead. |
 | 2 | `Oblivion 2 · Theme` | Light, Dark | Colours by purpose: surfaces, text, icons, borders, accent, actions, feedback, focus, overlay. | Yes: every colour on a layer. |
-| 3 | `Oblivion 3 · Scale` | one | Spacing (`space/inset`, `space/gap`), sizes, radius, border widths, breakpoints, opacity, motion, typography parts. | Yes: padding, gap, radius, sizes. |
+| 3 | `Oblivion 3 · Scale` | Default, Compact, Comfortable | Spacing (`space/inset`, `space/gap`), sizes, radius, border widths, breakpoints, opacity, motion, typography parts. | Yes: padding, gap, radius, sizes. |
 | 4 | `Oblivion 4 · Layout` | Compact, Medium, Expanded | Page-level spacing that grows with the window. | Yes: page margins, section and column spacing. |
 
 Text is applied with the 12 `Oblivion/*` **text styles** (built from the `typography/*` tokens), never by setting font, size or weight by hand. Shadows use the 3 `Oblivion/Elevation/*` **effect styles**.
@@ -53,6 +54,68 @@ Dark is the primary theme of Oblivion (pages are set to Dark); every Theme token
 
 Every row quotes the token's own description. The spacing tiers in the "stack" row are a proposed convention **[P]**.
 
+
+## Brand themes (v29)
+
+Switch the **Brand** mode (Figma) or `data-brand="green|blue|purple"` (code). These Theme tokens follow it: `color/accent/*`, `color/action/primary/fill/*`, `color/action/text/label/*`, `color/border/focus`, `color/focus/ring`, `color/text/link`. Everything else (surfaces, text, feedback, charts) stays the same in every brand.
+
+| Brand | Light base | Light hover | Light strong | Dark base | Dark hover | Dark strong | Subtle |
+|---|---|---|---|---|---|---|---|
+| Green (default) | #15803D | palette/green/45 | palette/green/39 | #5BE36B | palette/green/84 | palette/green/86 | base at 12% (Light), 16% (Dark) |
+| Blue | #346AB9 | #295392 | #234373 | #68A5FF | #7FB3FF | #9DC4FF | same rule |
+| Purple | #7855AD | #5F4389 | #4C376C | #B688FF | #C09AFF | #CDB2FF | same rule |
+
+All three share Green's lightness steps; text on the filled accent and accent text on the canvas pass AA in Light and AAA in Dark.
+
+## Density modes (v29)
+
+Scale modes. Default = the values listed in Layer 3. Only these tokens change:
+
+| Token | Compact | Default | Comfortable |
+|---|---|---|---|
+| `size/control/small` | 24 | 28 | 32 |
+| `size/control/medium` | 32 | 36 | 40 |
+| `size/control/large` | 40 | 44 | 48 |
+| `size/row/medium` | 32 | 40 | 48 |
+| `space/inset/medium` | 8 | 12 | 16 |
+| `space/inset/large` | 12 | 16 | 20 |
+| `space/gap/medium` | 8 | 12 | 16 |
+| `space/gap/large` | 12 | 16 | 20 |
+
+## Motion (v29 additions)
+
+| Token | Value | Use for |
+|---|---|---|
+| `motion/duration/deliberate` | → duration/400 | Large panels and side sheets. |
+| `motion/duration/page` | → duration/600 (new primitive) | Page transitions. |
+| `motion/easing/standard` | cubic-bezier(0.2, 0, 0, 1) | Most movement. |
+| `motion/easing/enter` | cubic-bezier(0, 0, 0, 1) | Things appearing. |
+| `motion/easing/exit` | cubic-bezier(0.3, 0, 1, 1) | Things leaving. |
+| `motion/easing/emphasized` | cubic-bezier(0.16, 1, 0.3, 1) | One hero moment per screen. |
+| `motion/easing/linear` | linear | Progress bars and spinners only. |
+
+## Chart colours (v29, Theme collection)
+
+| Token | Light | Dark | Use for |
+|---|---|---|---|
+| `color/chart/categorical/1` | palette/green/53 | palette/green/81 | Series 1 (always green, in every brand) |
+| `color/chart/categorical/2` | palette/blue/55 | palette/blue/71 | Series 2 |
+| `color/chart/categorical/3` | palette/amber/56 | palette/amber/81 | Series 3 |
+| `color/chart/categorical/4` | palette/red/58 | palette/red/71 | Series 4 |
+| `color/chart/categorical/5` | palette/violet/55 | palette/violet/72 | Series 5 |
+| `color/chart/categorical/6` | palette/teal/60 | palette/teal/79 | Series 6 |
+| `color/chart/categorical/other` | palette/neutral/54 | palette/neutral/66 | "Other" / grouped rest |
+| `color/chart/sequential/1–5` | green 91 → 39 | green 39 → 91 | Amounts, low → high |
+| `color/chart/diverging/neg-2, neg-1, mid, pos-1, pos-2` | red 58, red 71, neutral 87, green 66, green 53 | red 71, red 58, neutral 37, green 66, green 81 | Below / above a midpoint |
+| `color/chart/grid` | palette/neutral/92 | palette/neutral/23 | Grid lines |
+| `color/chart/axis` | palette/neutral/87 | palette/neutral/37 | Axis lines |
+| `color/chart/label` | palette/neutral/47 | palette/neutral/76 | Axis and data labels |
+
+More than 6 series: group the rest into `other`. Never use feedback or accent tokens for a series.
+
+## In code
+
+`@oblivion/tokens` gives every token as `--ob-<name>` (`/` → `-`), e.g. `color/accent/default` → `--ob-color-accent-default`. Set `data-theme`, `data-brand` and `data-density` on `<html>`. Text styles are classes (`.ob-text-heading-large`). Reduced motion sets every duration to 0.
 
 ## Layer 2 · Theme (colours)
 

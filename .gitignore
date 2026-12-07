@@ -7,3 +7,4 @@ release/
 .env.*
 *.log
 _to_delete/
+Claude outputs/

@@ -1,7 +1,7 @@
 ---
 title: Oblivion Design System
-version: 1.1 (27 Nov 2026, matches the Figma file after the final fixes)
-source: read-only exports of the Figma file "Oblivion Design System V1" (plugin v23 + v24). Facts are tagged [F]; proposals [P].
+version: 1.2 (1 Dec 2026, matches the Figma file after plugin v29: three brand themes, density, motion and chart tokens; React components and Figma links)
+source: read-only exports of the Figma file "Oblivion Design System V1" (plugins v23, v24, v29, v30). Facts are tagged [F]; proposals [P].
 files: Oblivion.md (this file) · OblivionTokens.md · components/<name>.md + components/<name>.json · index.json
 ---
 
@@ -18,7 +18,7 @@ files: Oblivion.md (this file) · OblivionTokens.md · components/<name>.md + co
 ### The character of Oblivion
 
 - **Dark first.** Pages are set to the Dark theme; the canvas is near-black (`color/surface/canvas`, Dark = neutral 15). Every token also has a checked Light value.
-- **One accent.** *Oblivion green* (`color/accent/default`: #15803D Light, #5BE36B Dark) is "the one accent": main actions and selected states only. Secondary colours are neutral grey on purpose so that green stays the only accent. Green is a signal, not decoration.
+- **One accent, three brand themes.** The accent (`color/accent/default`) is "the one accent": main actions and selected states only. It comes from the **Brand** collection, which has three modes: **Green** (default, *Oblivion green*: #15803D Light, #5BE36B Dark), **Blue** (#346AB9 / #68A5FF) and **Purple** (#7855AD / #B688FF). All three sit at the same lightness steps and pass WCAG AAA as accent text on the Dark canvas (Green 11.9:1, Blue 8.2:1, Purple 7.7:1). Only one brand is active on a screen. Secondary colours are neutral grey on purpose so that the accent stays the only accent. The accent is a signal, not decoration.
 - **Quiet surfaces, clear hierarchy.** Interfaces are made of layered neutral surfaces (canvas → sunken / raised → overlay) with thin borders, and text in three strengths (primary, secondary, tertiary). Emphasis comes from hierarchy and spacing, not from colour.
 - **Typography.** Urbanist (SemiBold) for display and large headings (24 px and up); Inter for headings small, body, labels and captions; 12 role styles, nothing else.
 - **Icons.** Iconsax: one set, six styles (Linear default, Outline, Bold for selected, Bulk, Broken, Twotone). One-colour icons are a single shape named "Icon" coloured by `color/icon/primary`; components colour them with their own label token.
@@ -35,7 +35,8 @@ Designers and AI agents creating or reviewing screens with ODS, in Figma or in c
 | Part | Where | Notes |
 |---|---|---|
 | Components | Figma pages named `❖ <Component>`; 89 documented components, ~12,000 variants | One file per component in `components/`. Button is the most detailed reference (`components/button.md`). [F] |
-| Tokens | 4 Oblivion variable collections | Primitives → Theme (Light/Dark) → Scale → Layout (Compact/Medium/Expanded). See `OblivionTokens.md`. [F] |
+| Tokens | 5 Oblivion variable collections, 336 tokens | Primitives → **Brand (Green/Blue/Purple)** → Theme (Light/Dark) → Scale (Default/Compact/Comfortable) → Layout (Compact/Medium/Expanded). See `OblivionTokens.md`. [F] |
+| Code | `@oblivion/tokens` (CSS variables + JSON) and `@oblivion/react` (90 components) in the repo `packages/` | Same names as Figma. Each component file lists its React import and links to its Figma set and source (section *Figma and code*). [F] |
 | Text styles | 12 `Oblivion/*` styles | Display L/M, Heading L/M/S, Body L/M/S, Label L/M, Caption M, Code M. [F] |
 | Effect styles | `Oblivion/Elevation/Raised`, `/Floating`, `/Overlay` | Shadow colour from `color/shadow`. [F] |
 | Icons | `❖ Icons` page | 999 Iconsax icons × 6 styles, grouped by category. [F] |
@@ -120,6 +121,7 @@ Full catalogue with descriptions: section 10 and `index.json`.
 - Colour = meaning. Feedback colours only for their states. Accent only for main actions and selection.
 
 **Density** [P]
+- Three density modes on the Scale collection (and `data-density` in code): **Default**, **Compact** (controls 24/32/40, rows 32) for data-heavy tools, **Comfortable** (controls 32/40/48, rows 48) for touch and reading. Pick one mode per screen; never mix modes inside one region.
 - Dense areas (tables, toolbars, alerts, menus): Extra small / Small controls.
 - Forms and dialogs: Medium controls. Hero / marketing CTAs: Extra large.
 - Controls side by side always share one Size and one Appearance family.
@@ -127,6 +129,12 @@ Full catalogue with descriptions: section 10 and `index.json`.
 **Surfaces** [T]
 - Canvas → Raised (cards) → Overlay (menus, dialogs). Never put a Raised card inside another Raised card; use spacing or a Divider instead.
 - Shadows only through `Oblivion/Elevation/*`.
+
+**Charts** [F]
+- Use only `color/chart/*`: `categorical/1–6` (+ `other`) for separate series, `sequential/1–5` for amounts, `diverging/*` for above/below a midpoint, `grid`, `axis`, `label` for the frame. Series 1 is always green, whatever the brand theme. Never colour a series with a feedback or accent token.
+
+**Motion** [F]
+- Durations: `motion/duration/quick` (hover, press) · `moderate` (menus, popovers) · `slow` (dialogs, sheets) · `deliberate` (400 ms, large panels) · `page` (600 ms, page transitions). Easings: `motion/easing/standard` (most movement) · `enter` · `exit` · `emphasized` (one hero moment per screen) · `linear` (progress only). No looping or pulsing animation. Reduced motion sets every duration to 0.
 
 **Responsive** [F]
 - Breakpoint tokens: `breakpoint/compact|medium|expanded|wide`; Layout mode switches page spacing. Components have no responsive variants except where a property says so (e.g. Table of contents → Breakpoint Desktop/Mobile). Mobile layouts use Bottom sheet instead of Side sheet / Dialog for large content.
@@ -144,8 +152,11 @@ Full catalogue with descriptions: section 10 and `index.json`.
 9. **Real screens use State = Default** (or Disabled). Hover / Focused / Pressed states only appear in spec frames that illustrate interaction.
 10. **Placeholders must be replaced**: placeholder icons (`shapes`, `line-arrow-right`), placeholder text ("Button", "Label", lorem ipsum) and placeholder slots.
 11. **If it does not exist, stop and flag it** (section 8). Never improvise a workaround that looks like a new component.
-12. **Figma and this skill are the authority.** The Oblivion token descriptions in Figma win over anything else, including the legacy style-guide pages in the file.
-13. Rules marked **[P]** are approved conventions for now but may change; facts marked **[F]** describe the file as it is.
+12. **Never hard-code a brand colour.** Use `color/accent/*`, `color/action/primary/*`, `color/border/focus`, `color/focus/ring` and `color/text/link`; they follow the active brand theme. Never bind `brand/*` or a palette colour directly, and never mix two brand themes on one screen.
+13. **Charts use `color/chart/*` only; motion uses `motion/*` only.** No raw hex in a chart, no raw milliseconds or cubic-beziers in code.
+14. **In code, use `@oblivion/react` components and `--ob-*` variables.** Never restyle a component with raw CSS values; theme, brand and density switch through `data-theme`, `data-brand` and `data-density` on `<html>`.
+15. **Figma and this skill are the authority.** The Oblivion token descriptions in Figma win over anything else, including the legacy style-guide pages in the file.
+16. Rules marked **[P]** are approved conventions for now but may change; facts marked **[F]** describe the file as it is.
 
 ## 7. Self-check before handing over
 
@@ -158,6 +169,8 @@ Full catalogue with descriptions: section 10 and `index.json`.
 - [ ] No placeholder icons, labels or slots left.
 - [ ] Icon-only buttons have a real Label value (accessible name); interactive targets are at least 24 × 24.
 - [ ] Works in Dark (primary) and Light: nothing relies on a colour that exists in only one theme.
+- [ ] Works in all three brand themes (Green, Blue, Purple): no hard-coded green anywhere.
+- [ ] One density mode per screen; charts use `color/chart/*`; motion uses `motion/*` and nothing pulses or loops.
 - [ ] Anything missing has been flagged, not invented.
 
 ## 8. When something is missing: the approval workflow
@@ -172,6 +185,13 @@ An agent may never add to the system on its own. When a need is not covered:
 6. In the current screen, use the closest existing solution and leave a visible note naming the gap.
 
 ## 9. State of the file and known issues
+
+**Added on 30 Nov – 1 Dec 2026** (plugins v29 and v30, each token group approved by a human) [F]
+- **Brand collection** `Oblivion 1b · Brand` with modes Green, Blue, Purple (`brand/accent/{dark,light}/{base,hover,strong,subtle}`, `brand/font/{display,body}`). 13 Theme tokens now point to it: `color/accent/*`, `color/action/primary/fill/*`, `color/action/text/label/*`, `color/border/focus`, `color/focus/ring`, `color/text/link`.
+- **Density**: Scale modes Compact and Comfortable, plus `size/row/medium`.
+- **Motion**: `motion/duration/deliberate`, `motion/duration/page`, `motion/easing/*` (5).
+- **Charts**: 20 `color/chart/*` tokens and primitives `palette/violet/55|72`, `palette/teal/60|79`.
+- **Code**: `@oblivion/tokens` and `@oblivion/react` (all 90 components), a docs site, and a Figma ↔ code map (`figma-map.json`). Native Figma Code Connect needs an Organization or Enterprise plan, so the links live in this skill and the docs instead.
 
 **Fixed on 27 Nov 2026** (plugins v25–v28) [F]
 - Every component set carries a Figma description (Use for / Not for / spec file); all legacy variables and legacy effect styles are labelled "Legacy, use X instead".
@@ -294,4 +314,5 @@ An agent may never add to the system on its own. When a need is not covered:
 | `OblivionTokens.md` | Every token and style, values, descriptions, which components use them, legacy list | choosing tokens for frames you create |
 | `components/<name>.md` | One component: when to use / not, properties, anatomy, sizes, looks, tokens, issues, usage | before placing that component |
 | `components/<name>.json` | The same data, machine-readable | tools and code generation |
-| `index.json` | List of all component files | finding a file |
+| `index.json` | List of all component files, with Figma set links and React imports | finding a file |
+| `figma-map.json` | Every Figma component set (node id, key, URL) mapped to its React component, import line and source | going from Figma to code or back |
